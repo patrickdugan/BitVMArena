@@ -31,6 +31,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import shutil
 import subprocess
 from types import SimpleNamespace
 
@@ -47,8 +48,8 @@ TARGET = {"repository": "github.com/patrickdugan/UTXO-Ref", "commit": TARGET_COM
           "directory": "bitvm3/utxo_referee",
           "modules": ["utxoref_v2.js", "bitvm_assertion_graph_v2.js", "bitvm_trace_v2.js"]}
 DRIVER = Path(__file__).resolve().parents[1] / "tools" / "utxoref_v2_driver.cjs"
-DEFAULT_NODE = Path(os.environ.get("LOCALAPPDATA", "")) / "Programs" / "nodejs" / "node.exe"
-DEFAULT_CHECKOUT = Path(r"C:\Users\patri\wt\sr-utxoref")
+# Node.js is $BVA_NODE, else `node` on PATH. The pinned UTXO-Ref checkout is $BVA_UTXOREF.
+DEFAULT_NODE = "node"
 
 NETWORK = "regtest"
 DOMAIN = "bitvm-arena/utxoref-v2/"
@@ -259,10 +260,12 @@ def scripts():
 # --- driver ----------------------------------------------------------------------------
 
 def tool_paths():
-    node = Path(os.environ.get("BVA_NODE") or DEFAULT_NODE)
-    checkout = Path(os.environ.get("BVA_UTXOREF") or DEFAULT_CHECKOUT)
+    node = Path(os.environ.get("BVA_NODE") or shutil.which(DEFAULT_NODE) or DEFAULT_NODE)
     if not node.is_file():
         raise ValidationError(f"Node.js not found at {node}; set BVA_NODE")
+    if not os.environ.get("BVA_UTXOREF"):
+        raise ValidationError("set BVA_UTXOREF to a UTXO-Ref checkout at commit " + TARGET_COMMIT)
+    checkout = Path(os.environ["BVA_UTXOREF"])
     if not all((checkout / TARGET["directory"] / name).is_file() for name in TARGET["modules"]):
         raise ValidationError(f"UTXO-Ref checkout not found at {checkout}; set BVA_UTXOREF")
     if not DRIVER.is_file():
