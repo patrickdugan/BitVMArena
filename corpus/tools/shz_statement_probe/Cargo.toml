@@ -1,0 +1,35 @@
+[package]
+name = "shz-statement-probe"
+version = "0.1.0"
+edition = "2021"
+publish = false
+license = "MIT"
+description = "Statement-layer probe of the SatsHedgeZero DLC batcher relation and V3 clearing step: recorded fixture, mutated inputs, the target's own native functions. No proving."
+build = "build.rs"
+
+[workspace]
+
+[[bin]]
+name = "shz-statement-probe"
+path = "src/main.rs"
+
+[features]
+default = ["clearing"]
+# Target B: synthesize the clearing step on Nova's TestConstraintSystem (constraint check, no fold).
+clearing = ["dep:lightninger-bitvm3-clearing", "dep:shz-dex", "dep:shz-dlc", "dep:shz-nova-bitvm", "dep:halo2curves", "dep:ff"]
+
+[dependencies]
+lightninger-dlc-batch-relation = { git = "https://github.com/patrickdugan/SatsHedgeZero", rev = "a852b320f0a9940b6ba23607537f4e4192197979" }
+lightninger-bitvm3-clearing = { git = "https://github.com/patrickdugan/SatsHedgeZero", rev = "a852b320f0a9940b6ba23607537f4e4192197979", optional = true }
+shz-dex = { git = "https://github.com/patrickdugan/SatsHedgeZero", rev = "a852b320f0a9940b6ba23607537f4e4192197979", optional = true }
+shz-dlc = { git = "https://github.com/patrickdugan/SatsHedgeZero", rev = "a852b320f0a9940b6ba23607537f4e4192197979", optional = true }
+shz-nova-bitvm = { git = "https://github.com/patrickdugan/SatsHedgeZero", rev = "a852b320f0a9940b6ba23607537f4e4192197979", optional = true }
+halo2curves = { version = "0.9", optional = true }
+ff = { version = "0.13", optional = true }
+serde_json = "1"
+hex = "0.4"
+sha2 = "=0.10.9"
+
+[profile.release]
+panic = "unwind"
+debug = false
