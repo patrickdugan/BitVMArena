@@ -7,9 +7,10 @@ done, how far each piece was checked, and what is left.
 
 Commits on `main` (this work):
 
-1. `Add the shz-batcher and utxoref-v2 tracks`
-2. `Add the shz-statement track and its probe`
-3. `BVA-PROVERS: report and handoff`
+1. `94b3ba5` Add the shz-batcher and utxoref-v2 tracks
+2. `7fe5a92` Add the shz-statement track and its probe
+3. `e151b11` utxoref-v2: take the checkout and Node paths from the environment
+4. `09a51ed` BVA-PROVERS: report and handoff
 
 | Piece | Files | Built by | Checked by the lead session |
 | --- | --- | --- | --- |
@@ -18,9 +19,8 @@ Commits on `main` (this work):
 | `shz-statement` | `corpus/bitvm_corpus/shz_statement.py` (486), `corpus/tools/shz_statement_probe/` (Rust, `src/main.rs` 1,004 lines), `corpus/tests/test_shz_statement.py`, `corpus/examples/native/shz-statement.json` | subagent | saved evidence audited clean, 12 offline tests pass, hard-coded local path removed. The claims behind B3, B4 and B5 were read in `relation/src/lib.rs` (lines 342-422, 548-601). The probe binary was not re-run and its source was not reviewed by the lead session |
 
 All three tracks are registered in `corpus/bitvm_corpus/cli.py` (`TRACK_MODULES`). The full
-offline suite passed with the first two tracks in place (196 tests, 25 skipped); after the
-third track only `tests.test_shz_statement`, `tests.test_utxoref_v2` and
-`tests.test_packaging_cli` were re-run.
+offline suite passes with all three in place: `python -m unittest discover -s tests`, 196
+tests, 19 skipped (the skipped ones need Core, Node, the probe binary or WSL).
 
 Local setup used:
 
