@@ -74,3 +74,45 @@ Initial implementation status: Lean proof and CLI regression source supplied.
 No local Lean toolchain was available to the authoring environment; build and
 regression status must be established by independent execution. No native
 receipt was regenerated.
+
+## BVA-LPDE-02: fixed-target settlement certificates
+
+The LPDE-01 hosted LeanBitVM and full Arena workflows passed at
+be2812fa9b871e1f4429223516c4efee94a77736.
+
+From this directory (trusted installed dependencies and checkout):
+
+```sh
+PYTHONPATH=../../src:../../corpus python -m unittest -v
+lean Settlement.lean
+PYTHONPATH=../../src python trace_adapter.py --out /tmp/lpde-settlement
+PYTHONPATH=../../corpus python native_inventory.py ../../corpus/examples/native/bitvm3-core31.1.json --expected-sha256 <evaluator-pinned-sha256> --out /tmp/lpde-native.json
+```
+
+The settlement certificate takes independently replayed synthetic trajectories
+and checks their policy fields (including the exact arithmetic witness),
+observed finalization phase, timing, unauthorized principal, diverted principal
+and exposure cap. The host fixes the scenario and profile before replay; the
+original funded target is never replaced by the claim. UTF-8 string identities
+are encoded injectively as natural numbers. The Lean proof partitions an
+unauthorized payout into an early release, an invalid proved release, or an
+invalid mature uncontested release. It proves a one-shot capital cap and its
+nonnegative weighted sum across arbitrary joint worlds. These are conditional
+model theorems and observed-score certificates; they do not prove that every
+Python execution refines the model. The score projection and deterministic
+replay remain trusted. Legitimate completion and frozen principal remain
+separate replayed metrics, not newly Lean-proved quantities.
+
+The native inventory requires an evaluator-pinned file digest, audits the
+complete BitVM3 catalog and binds each original vault to its recorded funding
+transaction, output index, amount and script. It retains native outcomes
+separately. It does not authenticate chain inclusion or convert a native attack
+outcome into a synthetic capital loss; griefing and bond failures are different
+from principal release. A source- and receipt-pinned transaction-graph-to-policy
+refinement is required before applying the Lean exposure theorem to native
+settlement. Recorded confirmation and liveness observations do not supply
+worst-case bounds.
+
+LPDE-02 has been submitted for hosted CI. No new local Lean or Core execution
+was performed. The new workflow retains generated settlement certificates and
+the offline inventory if those stages execute.
