@@ -1,0 +1,1219 @@
+{
+  "schema": "bitvm-arena/verifier-zoo/v1",
+  "observed_on": "2026-12-08",
+  "source": {
+    "repository": "patrickdugan/zk-rusto-no-bitcoino",
+    "commit": "c206024010dd04d505f89e2802d5b4b87a0e8574",
+    "cargo_directory": "integrations/bitvm3-nova/whir-bitvm",
+    "cargo_lock_git_blob": "e81ffc73771ac1757f4c3595414c570707b1f343",
+    "fixture_manifest_git_blob": "f15de17f3ad4c35730fb816b0dcb91a9f8bbb3b4",
+    "garbling_dependency_commit": "af374b4a5bb5a805ecaea749c61ff446986e8f10",
+    "proof_scheme": "Spartan-WHIR, SHZ k=1, V2 trace VM",
+    "relation_id": "shz-k1-clearing-spark-r1cs/v1",
+    "profile_id": "r1_f6_4_p16-116b-johnson/v1"
+  },
+  "schemes": [
+    {
+      "id": "spartan-whir-v2",
+      "scope": "local transition verifiers and bounded macros",
+      "adapter": "pinned Rust public fixture replay"
+    },
+    {
+      "id": "m14",
+      "scope": "whole-verifier historical control",
+      "source": {
+        "repository": "patrickdugan/garbled-snark-verifier",
+        "commit": "25c6c2300c3b932c68790b87ff56b40844902acc"
+      },
+      "adapter": "existing corpus bitvm3-m14 track",
+      "record": "corpus/tools/m14_record.json",
+      "receipt": "corpus/examples/native/bitvm3-m14-core31.1.json",
+      "upstream_run": 45374706843
+    }
+  ],
+  "targets": [
+    {
+      "id": "whir.v2.kind.poseidon2-w16",
+      "scheme": "spartan-whir-v2",
+      "unit": "step_kind",
+      "variant": "generic_v2",
+      "entrypoint": "run_step_circuit_v2_by_kind",
+      "status": "upstream_sampled",
+      "suites": [],
+      "stress_axes": [
+        "honest_reference_parity",
+        "semantic_negative",
+        "canonical_encoding_bounds",
+        "authenticated_context",
+        "cost_and_resource",
+        "fresh_garbling_parity"
+      ],
+      "kind": "poseidon2-w16",
+      "evidence_run": 48079586184,
+      "notes": "Historical all-kind garbling/parity suite; fresh Arena adapter pending."
+    },
+    {
+      "id": "whir.v2.kind.poseidon2-w24",
+      "scheme": "spartan-whir-v2",
+      "unit": "step_kind",
+      "variant": "generic_v2",
+      "entrypoint": "run_step_circuit_v2_by_kind",
+      "status": "upstream_sampled",
+      "suites": [],
+      "stress_axes": [
+        "honest_reference_parity",
+        "semantic_negative",
+        "canonical_encoding_bounds",
+        "authenticated_context",
+        "cost_and_resource",
+        "fresh_garbling_parity"
+      ],
+      "kind": "poseidon2-w24",
+      "evidence_run": 48079586184,
+      "notes": "Historical all-kind garbling/parity suite; fresh Arena adapter pending."
+    },
+    {
+      "id": "whir.v2.kind.quintic-arith",
+      "scheme": "spartan-whir-v2",
+      "unit": "step_kind",
+      "variant": "generic_v2",
+      "entrypoint": "run_step_circuit_v2_by_kind",
+      "status": "upstream_sampled",
+      "suites": [],
+      "stress_axes": [
+        "honest_reference_parity",
+        "semantic_negative",
+        "canonical_encoding_bounds",
+        "authenticated_context",
+        "cost_and_resource",
+        "fresh_garbling_parity"
+      ],
+      "kind": "quintic-arith",
+      "evidence_run": 48079586184,
+      "notes": "Historical all-kind garbling/parity suite; fresh Arena adapter pending."
+    },
+    {
+      "id": "whir.v2.kind.whir-fold",
+      "scheme": "spartan-whir-v2",
+      "unit": "step_kind",
+      "variant": "generic_v2",
+      "entrypoint": "run_step_circuit_v2_by_kind",
+      "status": "upstream_sampled",
+      "suites": [],
+      "stress_axes": [
+        "honest_reference_parity",
+        "semantic_negative",
+        "canonical_encoding_bounds",
+        "authenticated_context",
+        "cost_and_resource",
+        "fresh_garbling_parity"
+      ],
+      "kind": "whir-fold",
+      "evidence_run": 48079586184,
+      "notes": "Historical all-kind garbling/parity suite; fresh Arena adapter pending."
+    },
+    {
+      "id": "whir.v2.kind.merkle-opening",
+      "scheme": "spartan-whir-v2",
+      "unit": "step_kind",
+      "variant": "generic_v2",
+      "entrypoint": "run_step_circuit_v2_by_kind",
+      "status": "upstream_sampled",
+      "suites": [],
+      "stress_axes": [
+        "honest_reference_parity",
+        "semantic_negative",
+        "canonical_encoding_bounds",
+        "authenticated_context",
+        "cost_and_resource",
+        "fresh_garbling_parity"
+      ],
+      "kind": "merkle-opening",
+      "evidence_run": 48079586184,
+      "notes": "Historical all-kind garbling/parity suite; fresh Arena adapter pending."
+    },
+    {
+      "id": "whir.v2.kind.mem-and-transcript",
+      "scheme": "spartan-whir-v2",
+      "unit": "step_kind",
+      "variant": "generic_v2",
+      "entrypoint": "run_step_circuit_v2_by_kind",
+      "status": "upstream_sampled",
+      "suites": [],
+      "stress_axes": [
+        "honest_reference_parity",
+        "semantic_negative",
+        "canonical_encoding_bounds",
+        "authenticated_context",
+        "cost_and_resource",
+        "fresh_garbling_parity"
+      ],
+      "kind": "mem-and-transcript",
+      "evidence_run": 48079586184,
+      "notes": "Historical all-kind garbling/parity suite; fresh Arena adapter pending."
+    },
+    {
+      "id": "whir.v2.generic.proof-read-word",
+      "scheme": "spartan-whir-v2",
+      "unit": "opcode_coverage",
+      "variant": "generic_mem",
+      "entrypoint": "step_circuit_v2_mem_and_transcript",
+      "status": "inventory",
+      "suites": [],
+      "stress_axes": [
+        "honest_reference_parity",
+        "semantic_negative",
+        "canonical_encoding_bounds",
+        "authenticated_context",
+        "cost_and_resource",
+        "fresh_garbling_parity"
+      ],
+      "opcode": 0,
+      "shared_implementation": "generic_mem_v2",
+      "notes": "Coverage cell of a shared implementation; not an independently compiled verifier."
+    },
+    {
+      "id": "whir.v2.pinned.proof-read-word",
+      "scheme": "spartan-whir-v2",
+      "unit": "opcode_coverage",
+      "variant": "pinned_generic_fallback",
+      "entrypoint": "step_circuit_v2_mem_pinned_local",
+      "status": "upstream_sampled",
+      "suites": [
+        "operation-ledger-32"
+      ],
+      "stress_axes": [
+        "honest_reference_parity",
+        "semantic_negative",
+        "canonical_encoding_bounds",
+        "authenticated_context",
+        "cost_and_resource",
+        "fresh_garbling_parity"
+      ],
+      "opcode": 0,
+      "shared_implementation": "pinned_generic_mem_v2",
+      "notes": "Same generic fallback for un-specialized families; independent per-opcode coverage required."
+    },
+    {
+      "id": "whir.v2.generic.proof-read-at",
+      "scheme": "spartan-whir-v2",
+      "unit": "opcode_coverage",
+      "variant": "generic_mem",
+      "entrypoint": "step_circuit_v2_mem_and_transcript",
+      "status": "inventory",
+      "suites": [],
+      "stress_axes": [
+        "honest_reference_parity",
+        "semantic_negative",
+        "canonical_encoding_bounds",
+        "authenticated_context",
+        "cost_and_resource",
+        "fresh_garbling_parity"
+      ],
+      "opcode": 1,
+      "shared_implementation": "generic_mem_v2",
+      "notes": "Coverage cell of a shared implementation; not an independently compiled verifier."
+    },
+    {
+      "id": "whir.v2.pinned.proof-read-at",
+      "scheme": "spartan-whir-v2",
+      "unit": "opcode_coverage",
+      "variant": "pinned_generic_fallback",
+      "entrypoint": "step_circuit_v2_mem_pinned_local",
+      "status": "inventory",
+      "suites": [],
+      "stress_axes": [
+        "honest_reference_parity",
+        "semantic_negative",
+        "canonical_encoding_bounds",
+        "authenticated_context",
+        "cost_and_resource",
+        "fresh_garbling_parity"
+      ],
+      "opcode": 1,
+      "shared_implementation": "pinned_generic_mem_v2",
+      "notes": "Same generic fallback for un-specialized families; independent per-opcode coverage required."
+    },
+    {
+      "id": "whir.v2.generic.mem-load",
+      "scheme": "spartan-whir-v2",
+      "unit": "opcode_coverage",
+      "variant": "generic_mem",
+      "entrypoint": "step_circuit_v2_mem_and_transcript",
+      "status": "inventory",
+      "suites": [],
+      "stress_axes": [
+        "honest_reference_parity",
+        "semantic_negative",
+        "canonical_encoding_bounds",
+        "authenticated_context",
+        "cost_and_resource",
+        "fresh_garbling_parity"
+      ],
+      "opcode": 2,
+      "shared_implementation": "generic_mem_v2",
+      "notes": "Coverage cell of a shared implementation; not an independently compiled verifier."
+    },
+    {
+      "id": "whir.v2.pinned.mem-load",
+      "scheme": "spartan-whir-v2",
+      "unit": "opcode_coverage",
+      "variant": "pinned_generic_fallback",
+      "entrypoint": "step_circuit_v2_mem_pinned_local",
+      "status": "inventory",
+      "suites": [],
+      "stress_axes": [
+        "honest_reference_parity",
+        "semantic_negative",
+        "canonical_encoding_bounds",
+        "authenticated_context",
+        "cost_and_resource",
+        "fresh_garbling_parity"
+      ],
+      "opcode": 2,
+      "shared_implementation": "pinned_generic_mem_v2",
+      "notes": "Same generic fallback for un-specialized families; independent per-opcode coverage required."
+    },
+    {
+      "id": "whir.v2.generic.mem-store",
+      "scheme": "spartan-whir-v2",
+      "unit": "opcode_coverage",
+      "variant": "generic_mem",
+      "entrypoint": "step_circuit_v2_mem_and_transcript",
+      "status": "inventory",
+      "suites": [],
+      "stress_axes": [
+        "honest_reference_parity",
+        "semantic_negative",
+        "canonical_encoding_bounds",
+        "authenticated_context",
+        "cost_and_resource",
+        "fresh_garbling_parity"
+      ],
+      "opcode": 3,
+      "shared_implementation": "generic_mem_v2",
+      "notes": "Coverage cell of a shared implementation; not an independently compiled verifier."
+    },
+    {
+      "id": "whir.v2.pinned.mem-store",
+      "scheme": "spartan-whir-v2",
+      "unit": "opcode_coverage",
+      "variant": "pinned_generic_fallback",
+      "entrypoint": "step_circuit_v2_mem_pinned_local",
+      "status": "inventory",
+      "suites": [],
+      "stress_axes": [
+        "honest_reference_parity",
+        "semantic_negative",
+        "canonical_encoding_bounds",
+        "authenticated_context",
+        "cost_and_resource",
+        "fresh_garbling_parity"
+      ],
+      "opcode": 3,
+      "shared_implementation": "pinned_generic_mem_v2",
+      "notes": "Same generic fallback for un-specialized families; independent per-opcode coverage required."
+    },
+    {
+      "id": "whir.v2.generic.tr-observe-u0",
+      "scheme": "spartan-whir-v2",
+      "unit": "opcode_coverage",
+      "variant": "generic_mem",
+      "entrypoint": "step_circuit_v2_mem_and_transcript",
+      "status": "inventory",
+      "suites": [],
+      "stress_axes": [
+        "honest_reference_parity",
+        "semantic_negative",
+        "canonical_encoding_bounds",
+        "authenticated_context",
+        "cost_and_resource",
+        "fresh_garbling_parity"
+      ],
+      "opcode": 4,
+      "shared_implementation": "generic_mem_v2",
+      "notes": "Coverage cell of a shared implementation; not an independently compiled verifier."
+    },
+    {
+      "id": "whir.v2.pinned.tr-observe-u0",
+      "scheme": "spartan-whir-v2",
+      "unit": "opcode_coverage",
+      "variant": "pinned_generic_fallback",
+      "entrypoint": "step_circuit_v2_mem_pinned_local",
+      "status": "inventory",
+      "suites": [],
+      "stress_axes": [
+        "honest_reference_parity",
+        "semantic_negative",
+        "canonical_encoding_bounds",
+        "authenticated_context",
+        "cost_and_resource",
+        "fresh_garbling_parity"
+      ],
+      "opcode": 4,
+      "shared_implementation": "pinned_generic_mem_v2",
+      "notes": "Same generic fallback for un-specialized families; independent per-opcode coverage required."
+    },
+    {
+      "id": "whir.v2.generic.tr-squeeze-u0",
+      "scheme": "spartan-whir-v2",
+      "unit": "opcode_coverage",
+      "variant": "generic_mem",
+      "entrypoint": "step_circuit_v2_mem_and_transcript",
+      "status": "inventory",
+      "suites": [],
+      "stress_axes": [
+        "honest_reference_parity",
+        "semantic_negative",
+        "canonical_encoding_bounds",
+        "authenticated_context",
+        "cost_and_resource",
+        "fresh_garbling_parity"
+      ],
+      "opcode": 5,
+      "shared_implementation": "generic_mem_v2",
+      "notes": "Coverage cell of a shared implementation; not an independently compiled verifier."
+    },
+    {
+      "id": "whir.v2.pinned.tr-squeeze-u0",
+      "scheme": "spartan-whir-v2",
+      "unit": "opcode_coverage",
+      "variant": "pinned_generic_fallback",
+      "entrypoint": "step_circuit_v2_mem_pinned_local",
+      "status": "inventory",
+      "suites": [],
+      "stress_axes": [
+        "honest_reference_parity",
+        "semantic_negative",
+        "canonical_encoding_bounds",
+        "authenticated_context",
+        "cost_and_resource",
+        "fresh_garbling_parity"
+      ],
+      "opcode": 5,
+      "shared_implementation": "pinned_generic_mem_v2",
+      "notes": "Same generic fallback for un-specialized families; independent per-opcode coverage required."
+    },
+    {
+      "id": "whir.v2.generic.tr-pow-check",
+      "scheme": "spartan-whir-v2",
+      "unit": "opcode_coverage",
+      "variant": "generic_mem",
+      "entrypoint": "step_circuit_v2_mem_and_transcript",
+      "status": "inventory",
+      "suites": [],
+      "stress_axes": [
+        "honest_reference_parity",
+        "semantic_negative",
+        "canonical_encoding_bounds",
+        "authenticated_context",
+        "cost_and_resource",
+        "fresh_garbling_parity"
+      ],
+      "opcode": 6,
+      "shared_implementation": "generic_mem_v2",
+      "notes": "Coverage cell of a shared implementation; not an independently compiled verifier."
+    },
+    {
+      "id": "whir.v2.pinned.tr-pow-check",
+      "scheme": "spartan-whir-v2",
+      "unit": "opcode_coverage",
+      "variant": "pinned_generic_fallback",
+      "entrypoint": "step_circuit_v2_mem_pinned_local",
+      "status": "inventory",
+      "suites": [],
+      "stress_axes": [
+        "honest_reference_parity",
+        "semantic_negative",
+        "canonical_encoding_bounds",
+        "authenticated_context",
+        "cost_and_resource",
+        "fresh_garbling_parity"
+      ],
+      "opcode": 6,
+      "shared_implementation": "pinned_generic_mem_v2",
+      "notes": "Same generic fallback for un-specialized families; independent per-opcode coverage required."
+    },
+    {
+      "id": "whir.v2.generic.assert-u0-eq-imm",
+      "scheme": "spartan-whir-v2",
+      "unit": "opcode_coverage",
+      "variant": "generic_mem",
+      "entrypoint": "step_circuit_v2_mem_and_transcript",
+      "status": "inventory",
+      "suites": [],
+      "stress_axes": [
+        "honest_reference_parity",
+        "semantic_negative",
+        "canonical_encoding_bounds",
+        "authenticated_context",
+        "cost_and_resource",
+        "fresh_garbling_parity"
+      ],
+      "opcode": 7,
+      "shared_implementation": "generic_mem_v2",
+      "notes": "Coverage cell of a shared implementation; not an independently compiled verifier."
+    },
+    {
+      "id": "whir.v2.pinned.assert-u0-eq-imm",
+      "scheme": "spartan-whir-v2",
+      "unit": "opcode_coverage",
+      "variant": "pinned_generic_fallback",
+      "entrypoint": "step_circuit_v2_mem_pinned_local",
+      "status": "inventory",
+      "suites": [],
+      "stress_axes": [
+        "honest_reference_parity",
+        "semantic_negative",
+        "canonical_encoding_bounds",
+        "authenticated_context",
+        "cost_and_resource",
+        "fresh_garbling_parity"
+      ],
+      "opcode": 7,
+      "shared_implementation": "pinned_generic_mem_v2",
+      "notes": "Same generic fallback for un-specialized families; independent per-opcode coverage required."
+    },
+    {
+      "id": "whir.v2.generic.assert-u-eq-mem",
+      "scheme": "spartan-whir-v2",
+      "unit": "opcode_coverage",
+      "variant": "generic_mem",
+      "entrypoint": "step_circuit_v2_mem_and_transcript",
+      "status": "inventory",
+      "suites": [],
+      "stress_axes": [
+        "honest_reference_parity",
+        "semantic_negative",
+        "canonical_encoding_bounds",
+        "authenticated_context",
+        "cost_and_resource",
+        "fresh_garbling_parity"
+      ],
+      "opcode": 8,
+      "shared_implementation": "generic_mem_v2",
+      "notes": "Coverage cell of a shared implementation; not an independently compiled verifier."
+    },
+    {
+      "id": "whir.v2.pinned.assert-u-eq-mem",
+      "scheme": "spartan-whir-v2",
+      "unit": "opcode_coverage",
+      "variant": "pinned_generic_fallback",
+      "entrypoint": "step_circuit_v2_mem_pinned_local",
+      "status": "upstream_sampled",
+      "suites": [
+        "operation-ledger-32"
+      ],
+      "stress_axes": [
+        "honest_reference_parity",
+        "semantic_negative",
+        "canonical_encoding_bounds",
+        "authenticated_context",
+        "cost_and_resource",
+        "fresh_garbling_parity"
+      ],
+      "opcode": 8,
+      "shared_implementation": "pinned_generic_mem_v2",
+      "notes": "Same generic fallback for un-specialized families; independent per-opcode coverage required."
+    },
+    {
+      "id": "whir.v2.generic.halt",
+      "scheme": "spartan-whir-v2",
+      "unit": "opcode_coverage",
+      "variant": "generic_mem",
+      "entrypoint": "step_circuit_v2_mem_and_transcript",
+      "status": "inventory",
+      "suites": [],
+      "stress_axes": [
+        "honest_reference_parity",
+        "semantic_negative",
+        "canonical_encoding_bounds",
+        "authenticated_context",
+        "cost_and_resource",
+        "fresh_garbling_parity"
+      ],
+      "opcode": 9,
+      "shared_implementation": "generic_mem_v2",
+      "notes": "Coverage cell of a shared implementation; not an independently compiled verifier."
+    },
+    {
+      "id": "whir.v2.pinned.halt",
+      "scheme": "spartan-whir-v2",
+      "unit": "opcode_coverage",
+      "variant": "pinned_generic_fallback",
+      "entrypoint": "step_circuit_v2_mem_pinned_local",
+      "status": "inventory",
+      "suites": [],
+      "stress_axes": [
+        "honest_reference_parity",
+        "semantic_negative",
+        "canonical_encoding_bounds",
+        "authenticated_context",
+        "cost_and_resource",
+        "fresh_garbling_parity"
+      ],
+      "opcode": 9,
+      "shared_implementation": "pinned_generic_mem_v2",
+      "notes": "Same generic fallback for un-specialized families; independent per-opcode coverage required."
+    },
+    {
+      "id": "whir.v2.generic.set-const-u0",
+      "scheme": "spartan-whir-v2",
+      "unit": "opcode_coverage",
+      "variant": "generic_mem",
+      "entrypoint": "step_circuit_v2_mem_and_transcript",
+      "status": "inventory",
+      "suites": [],
+      "stress_axes": [
+        "honest_reference_parity",
+        "semantic_negative",
+        "canonical_encoding_bounds",
+        "authenticated_context",
+        "cost_and_resource",
+        "fresh_garbling_parity"
+      ],
+      "opcode": 10,
+      "shared_implementation": "generic_mem_v2",
+      "notes": "Coverage cell of a shared implementation; not an independently compiled verifier."
+    },
+    {
+      "id": "whir.v2.pinned.set-const-u0",
+      "scheme": "spartan-whir-v2",
+      "unit": "opcode_coverage",
+      "variant": "pinned_generic_fallback",
+      "entrypoint": "step_circuit_v2_mem_pinned_local",
+      "status": "upstream_sampled",
+      "suites": [
+        "operation-ledger-0"
+      ],
+      "stress_axes": [
+        "honest_reference_parity",
+        "semantic_negative",
+        "canonical_encoding_bounds",
+        "authenticated_context",
+        "cost_and_resource",
+        "fresh_garbling_parity"
+      ],
+      "opcode": 10,
+      "shared_implementation": "pinned_generic_mem_v2",
+      "notes": "Same generic fallback for un-specialized families; independent per-opcode coverage required."
+    },
+    {
+      "id": "whir.v2.generic.reg-route",
+      "scheme": "spartan-whir-v2",
+      "unit": "opcode_coverage",
+      "variant": "generic_mem",
+      "entrypoint": "step_circuit_v2_mem_and_transcript",
+      "status": "upstream_sampled",
+      "suites": [
+        "opcode-families"
+      ],
+      "stress_axes": [
+        "honest_reference_parity",
+        "semantic_negative",
+        "canonical_encoding_bounds",
+        "authenticated_context",
+        "cost_and_resource",
+        "fresh_garbling_parity"
+      ],
+      "opcode": 11,
+      "shared_implementation": "generic_mem_v2",
+      "notes": "Coverage cell of a shared implementation; not an independently compiled verifier."
+    },
+    {
+      "id": "whir.v2.pinned.reg-route",
+      "scheme": "spartan-whir-v2",
+      "unit": "opcode_coverage",
+      "variant": "pinned_specialized",
+      "entrypoint": "step_circuit_v2_mem_pinned_local",
+      "status": "upstream_sampled",
+      "suites": [
+        "pinned-rom",
+        "operation-ledger-0",
+        "operation-ledger-32"
+      ],
+      "stress_axes": [
+        "honest_reference_parity",
+        "semantic_negative",
+        "canonical_encoding_bounds",
+        "authenticated_context",
+        "cost_and_resource",
+        "fresh_garbling_parity"
+      ],
+      "opcode": 11,
+      "shared_implementation": "pinned_family_reg-route",
+      "notes": "Same generic fallback for un-specialized families; independent per-opcode coverage required."
+    },
+    {
+      "id": "whir.v2.generic.tr-slot-io",
+      "scheme": "spartan-whir-v2",
+      "unit": "opcode_coverage",
+      "variant": "generic_mem",
+      "entrypoint": "step_circuit_v2_mem_and_transcript",
+      "status": "inventory",
+      "suites": [],
+      "stress_axes": [
+        "honest_reference_parity",
+        "semantic_negative",
+        "canonical_encoding_bounds",
+        "authenticated_context",
+        "cost_and_resource",
+        "fresh_garbling_parity"
+      ],
+      "opcode": 12,
+      "shared_implementation": "generic_mem_v2",
+      "notes": "Coverage cell of a shared implementation; not an independently compiled verifier."
+    },
+    {
+      "id": "whir.v2.pinned.tr-slot-io",
+      "scheme": "spartan-whir-v2",
+      "unit": "opcode_coverage",
+      "variant": "pinned_generic_fallback",
+      "entrypoint": "step_circuit_v2_mem_pinned_local",
+      "status": "inventory",
+      "suites": [],
+      "stress_axes": [
+        "honest_reference_parity",
+        "semantic_negative",
+        "canonical_encoding_bounds",
+        "authenticated_context",
+        "cost_and_resource",
+        "fresh_garbling_parity"
+      ],
+      "opcode": 12,
+      "shared_implementation": "pinned_generic_mem_v2",
+      "notes": "Same generic fallback for un-specialized families; independent per-opcode coverage required."
+    },
+    {
+      "id": "whir.v2.generic.r-alu",
+      "scheme": "spartan-whir-v2",
+      "unit": "opcode_coverage",
+      "variant": "generic_mem",
+      "entrypoint": "step_circuit_v2_mem_and_transcript",
+      "status": "upstream_sampled",
+      "suites": [
+        "opcode-families"
+      ],
+      "stress_axes": [
+        "honest_reference_parity",
+        "semantic_negative",
+        "canonical_encoding_bounds",
+        "authenticated_context",
+        "cost_and_resource",
+        "fresh_garbling_parity"
+      ],
+      "opcode": 13,
+      "shared_implementation": "generic_mem_v2",
+      "notes": "Coverage cell of a shared implementation; not an independently compiled verifier."
+    },
+    {
+      "id": "whir.v2.pinned.r-alu",
+      "scheme": "spartan-whir-v2",
+      "unit": "opcode_coverage",
+      "variant": "pinned_specialized",
+      "entrypoint": "step_circuit_v2_mem_pinned_local",
+      "status": "upstream_sampled",
+      "suites": [
+        "pinned-rom",
+        "operation-ledger-0",
+        "operation-ledger-32"
+      ],
+      "stress_axes": [
+        "honest_reference_parity",
+        "semantic_negative",
+        "canonical_encoding_bounds",
+        "authenticated_context",
+        "cost_and_resource",
+        "fresh_garbling_parity"
+      ],
+      "opcode": 13,
+      "shared_implementation": "pinned_family_r-alu",
+      "notes": "Same generic fallback for un-specialized families; independent per-opcode coverage required."
+    },
+    {
+      "id": "whir.v2.generic.branch",
+      "scheme": "spartan-whir-v2",
+      "unit": "opcode_coverage",
+      "variant": "generic_mem",
+      "entrypoint": "step_circuit_v2_mem_and_transcript",
+      "status": "upstream_sampled",
+      "suites": [
+        "opcode-families"
+      ],
+      "stress_axes": [
+        "honest_reference_parity",
+        "semantic_negative",
+        "canonical_encoding_bounds",
+        "authenticated_context",
+        "cost_and_resource",
+        "fresh_garbling_parity"
+      ],
+      "opcode": 14,
+      "shared_implementation": "generic_mem_v2",
+      "notes": "Coverage cell of a shared implementation; not an independently compiled verifier."
+    },
+    {
+      "id": "whir.v2.pinned.branch",
+      "scheme": "spartan-whir-v2",
+      "unit": "opcode_coverage",
+      "variant": "pinned_specialized",
+      "entrypoint": "step_circuit_v2_mem_pinned_local",
+      "status": "upstream_sampled",
+      "suites": [
+        "pinned-rom",
+        "operation-ledger-0",
+        "operation-ledger-32"
+      ],
+      "stress_axes": [
+        "honest_reference_parity",
+        "semantic_negative",
+        "canonical_encoding_bounds",
+        "authenticated_context",
+        "cost_and_resource",
+        "fresh_garbling_parity"
+      ],
+      "opcode": 14,
+      "shared_implementation": "pinned_family_branch",
+      "notes": "Same generic fallback for un-specialized families; independent per-opcode coverage required."
+    },
+    {
+      "id": "whir.v2.specialized.reg-route",
+      "scheme": "spartan-whir-v2",
+      "unit": "local_variant",
+      "variant": "fixed_family",
+      "entrypoint": "step_circuit_v2_mem_specialized",
+      "status": "upstream_sampled",
+      "suites": [
+        "opcode-families"
+      ],
+      "stress_axes": [
+        "honest_reference_parity",
+        "semantic_negative",
+        "canonical_encoding_bounds",
+        "authenticated_context",
+        "cost_and_resource",
+        "fresh_garbling_parity"
+      ],
+      "opcode": 11
+    },
+    {
+      "id": "whir.v2.specialized.r-alu",
+      "scheme": "spartan-whir-v2",
+      "unit": "local_variant",
+      "variant": "fixed_family",
+      "entrypoint": "step_circuit_v2_mem_specialized",
+      "status": "upstream_sampled",
+      "suites": [
+        "opcode-families"
+      ],
+      "stress_axes": [
+        "honest_reference_parity",
+        "semantic_negative",
+        "canonical_encoding_bounds",
+        "authenticated_context",
+        "cost_and_resource",
+        "fresh_garbling_parity"
+      ],
+      "opcode": 13
+    },
+    {
+      "id": "whir.v2.specialized.branch",
+      "scheme": "spartan-whir-v2",
+      "unit": "local_variant",
+      "variant": "fixed_family",
+      "entrypoint": "step_circuit_v2_mem_specialized",
+      "status": "upstream_sampled",
+      "suites": [
+        "opcode-families"
+      ],
+      "stress_axes": [
+        "honest_reference_parity",
+        "semantic_negative",
+        "canonical_encoding_bounds",
+        "authenticated_context",
+        "cost_and_resource",
+        "fresh_garbling_parity"
+      ],
+      "opcode": 14
+    },
+    {
+      "id": "whir.v2.candidate.set-const-u0",
+      "scheme": "spartan-whir-v2",
+      "unit": "local_variant",
+      "variant": "test_only_full_auth",
+      "entrypoint": "trace08d_set_constant_local::set_const_local",
+      "status": "upstream_sampled",
+      "suites": [
+        "set-constant-local"
+      ],
+      "stress_axes": [
+        "honest_reference_parity",
+        "semantic_negative",
+        "canonical_encoding_bounds",
+        "authenticated_context",
+        "cost_and_resource",
+        "fresh_garbling_parity"
+      ],
+      "opcode": 10,
+      "source_path": "src/trace08d_set_constant_local.rs"
+    },
+    {
+      "id": "whir.v2.candidate.proof-read-word",
+      "scheme": "spartan-whir-v2",
+      "unit": "local_variant",
+      "variant": "test_only_full_auth",
+      "entrypoint": "trace08g_proof_read_local::proof_read_local",
+      "status": "upstream_sampled",
+      "suites": [
+        "proof-read-local"
+      ],
+      "stress_axes": [
+        "honest_reference_parity",
+        "semantic_negative",
+        "canonical_encoding_bounds",
+        "authenticated_context",
+        "cost_and_resource",
+        "fresh_garbling_parity"
+      ],
+      "opcode": 0,
+      "source_path": "src/trace08g_proof_read_local.rs"
+    },
+    {
+      "id": "whir.v2.macro.repeated",
+      "scheme": "spartan-whir-v2",
+      "unit": "macro",
+      "variant": "width8_repeated_auth",
+      "entrypoint": "step_circuit_v2_mem_path(shared=false)",
+      "status": "upstream_sampled",
+      "suites": [
+        "operation-ledger-0",
+        "operation-ledger-32"
+      ],
+      "stress_axes": [
+        "honest_reference_parity",
+        "semantic_negative",
+        "canonical_encoding_bounds",
+        "authenticated_context",
+        "cost_and_resource",
+        "fresh_garbling_parity"
+      ]
+    },
+    {
+      "id": "whir.v2.macro.shared",
+      "scheme": "spartan-whir-v2",
+      "unit": "macro",
+      "variant": "width8_shared_auth",
+      "entrypoint": "step_circuit_v2_mem_path(shared=true)",
+      "status": "upstream_sampled",
+      "suites": [
+        "operation-ledger-0",
+        "operation-ledger-32",
+        "constant-macro-0",
+        "constant-macro-32"
+      ],
+      "stress_axes": [
+        "honest_reference_parity",
+        "semantic_negative",
+        "canonical_encoding_bounds",
+        "authenticated_context",
+        "cost_and_resource",
+        "fresh_garbling_parity"
+      ]
+    },
+    {
+      "id": "whir.v2.macro.set-constant",
+      "scheme": "spartan-whir-v2",
+      "unit": "macro",
+      "variant": "test_only_set_const_composition",
+      "entrypoint": "trace08e_set_constant_macro",
+      "status": "upstream_sampled",
+      "suites": [
+        "constant-macro-0",
+        "constant-macro-32"
+      ],
+      "stress_axes": [
+        "honest_reference_parity",
+        "semantic_negative",
+        "canonical_encoding_bounds",
+        "authenticated_context",
+        "cost_and_resource",
+        "fresh_garbling_parity"
+      ],
+      "source_path": "src/trace08e_set_constant_macro.rs"
+    },
+    {
+      "id": "whir.v2.macro.rom-constant",
+      "scheme": "spartan-whir-v2",
+      "unit": "macro",
+      "variant": "retired_constant_only_wrapper",
+      "entrypoint": "trace08c_rom_constant_diagnostic",
+      "status": "retired",
+      "suites": [
+        "rom-constant-0",
+        "rom-constant-32"
+      ],
+      "stress_axes": [
+        "honest_reference_parity",
+        "semantic_negative",
+        "canonical_encoding_bounds",
+        "authenticated_context",
+        "cost_and_resource",
+        "fresh_garbling_parity"
+      ],
+      "source_path": "src/trace08c_rom_constant_diagnostic.rs"
+    },
+    {
+      "id": "whir.v2.candidate.assert-u-eq-mem",
+      "scheme": "spartan-whir-v2",
+      "unit": "planned_local_variant",
+      "variant": "planned",
+      "entrypoint": "none",
+      "status": "planned",
+      "suites": [],
+      "stress_axes": [
+        "honest_reference_parity",
+        "semantic_negative",
+        "canonical_encoding_bounds",
+        "authenticated_context",
+        "cost_and_resource",
+        "fresh_garbling_parity"
+      ],
+      "opcode": 8,
+      "notes": "Future candidate; current baseline is the pinned generic fallback."
+    },
+    {
+      "id": "whir.v2.macro.proof-read",
+      "scheme": "spartan-whir-v2",
+      "unit": "planned_macro",
+      "variant": "planned",
+      "entrypoint": "none",
+      "status": "planned",
+      "suites": [],
+      "stress_axes": [
+        "honest_reference_parity",
+        "semantic_negative",
+        "canonical_encoding_bounds",
+        "authenticated_context",
+        "cost_and_resource",
+        "fresh_garbling_parity"
+      ],
+      "notes": "Future composition; local candidate has upstream sampled evidence only."
+    }
+  ],
+  "suites": [
+    {
+      "id": "authentication-cost",
+      "target": "whir_bitvm",
+      "filter": "trace08a_authentication_cost_inventory",
+      "marker": "TRACE08A_RECEIPT",
+      "env": {},
+      "kind": "lib",
+      "ignored": false,
+      "timeout_seconds": 240,
+      "upstream_run": 48065308281
+    },
+    {
+      "id": "opcode-families",
+      "target": "trace05c_opcode_specialization",
+      "filter": "trace05c_opcode_specialization",
+      "marker": "TRACE05CB_OPCODE_RESULT",
+      "env": {},
+      "kind": "test",
+      "ignored": false,
+      "timeout_seconds": 600,
+      "upstream_run": 48079586191
+    },
+    {
+      "id": "pinned-rom",
+      "target": "trace05c_pinned_rom",
+      "filter": "trace05c_pinned_rom",
+      "marker": "TRACE05CC_ROM_RESULT",
+      "env": {},
+      "kind": "test",
+      "ignored": false,
+      "timeout_seconds": 300,
+      "upstream_run": 48079586309
+    },
+    {
+      "id": "operation-ledger-0",
+      "target": "trace08b_operation_ledger",
+      "filter": "trace08b_operation_ledger",
+      "marker": "TRACE08B_RECEIPT",
+      "env": {
+        "TRACE08B_START": "0"
+      },
+      "kind": "test",
+      "ignored": false,
+      "timeout_seconds": 240,
+      "upstream_run": 48066799489
+    },
+    {
+      "id": "rom-constant-0",
+      "target": "whir_bitvm",
+      "filter": "trace08c_rom_constant_diagnostic::trace08c_rom_constant_diagnostic",
+      "marker": "TRACE08C_RECEIPT",
+      "env": {
+        "TRACE08C_START": "0"
+      },
+      "kind": "lib",
+      "ignored": true,
+      "timeout_seconds": 240,
+      "upstream_run": 48071001870
+    },
+    {
+      "id": "constant-macro-0",
+      "target": "whir_bitvm",
+      "filter": "trace08e_set_constant_macro::trace08e_set_constant_macro",
+      "marker": "TRACE08E_RECEIPT",
+      "env": {
+        "TRACE08E_START": "0"
+      },
+      "kind": "lib",
+      "ignored": true,
+      "timeout_seconds": 360,
+      "upstream_run": 48076748274
+    },
+    {
+      "id": "operation-ledger-32",
+      "target": "trace08b_operation_ledger",
+      "filter": "trace08b_operation_ledger",
+      "marker": "TRACE08B_RECEIPT",
+      "env": {
+        "TRACE08B_START": "32"
+      },
+      "kind": "test",
+      "ignored": false,
+      "timeout_seconds": 240,
+      "upstream_run": 48066799489
+    },
+    {
+      "id": "rom-constant-32",
+      "target": "whir_bitvm",
+      "filter": "trace08c_rom_constant_diagnostic::trace08c_rom_constant_diagnostic",
+      "marker": "TRACE08C_RECEIPT",
+      "env": {
+        "TRACE08C_START": "32"
+      },
+      "kind": "lib",
+      "ignored": true,
+      "timeout_seconds": 240,
+      "upstream_run": 48071001870
+    },
+    {
+      "id": "constant-macro-32",
+      "target": "whir_bitvm",
+      "filter": "trace08e_set_constant_macro::trace08e_set_constant_macro",
+      "marker": "TRACE08E_RECEIPT",
+      "env": {
+        "TRACE08E_START": "32"
+      },
+      "kind": "lib",
+      "ignored": true,
+      "timeout_seconds": 360,
+      "upstream_run": 48076748274
+    },
+    {
+      "id": "set-constant-local",
+      "target": "whir_bitvm",
+      "filter": "trace08d_set_constant_local::trace08d_set_constant_local",
+      "marker": "TRACE08D_RECEIPT",
+      "env": {},
+      "kind": "lib",
+      "ignored": true,
+      "timeout_seconds": 240,
+      "upstream_run": 48072678787
+    },
+    {
+      "id": "proof-read-local",
+      "target": "whir_bitvm",
+      "filter": "trace08g_proof_read_local::trace08g_proof_read_local",
+      "marker": "TRACE08G_RECEIPT",
+      "env": {},
+      "kind": "lib",
+      "ignored": true,
+      "timeout_seconds": 360,
+      "upstream_run": 48079586207
+    }
+  ],
+  "stress_axes": {
+    "honest_reference_parity": "Independent expected local verdict",
+    "semantic_negative": "Coherently rehashed invalid transition or claim",
+    "canonical_encoding_bounds": "Applicable width, range and malformed encoding boundaries",
+    "authenticated_context": "Wrong program/ROM/statement context as applicable",
+    "cost_and_resource": "Counted gates, measured bytes, runtime/RSS distinguished",
+    "fresh_garbling_parity": "Fresh garbling and terminal output commitment agreement"
+  },
+  "separate_layers": {
+    "formal": [
+      {
+        "id": "set-constant-abstract",
+        "source_commit": "db73d58c377e1ef1992335fa859ce3ed5cd246fd",
+        "path": "formal/Trace08FSetConstant.lean",
+        "run": 48078316614,
+        "verified_theorems": 8,
+        "scope": "abstract model only"
+      }
+    ],
+    "runtime": {
+      "reference": [
+        "full",
+        "window"
+      ],
+      "ciphertext": [
+        "buffered",
+        "streaming"
+      ],
+      "upstream_report_commit": "e392333a5611a2ab7b779dd9fc5eea1344d34a81",
+      "upstream_run": 48062520410,
+      "scope": "same circuit, different runtime profiles"
+    },
+    "protocol": [
+      "role_isolation",
+      "availability",
+      "malicious_garbler_correctness",
+      "funded_verdict_binding",
+      "settlement"
+    ],
+    "policy": "Separate evidence and adapters; no promotion from local or garbling parity."
+  },
+  "known_blockers": [
+    {
+      "run": 48079586384,
+      "test": "trace06b_terminal_manifest",
+      "status": "upstream_failure",
+      "reason": "missing TRACE06B_MANIFEST_OUT; test panicked at line 109 with set output path; full upstream suite not green"
+    }
+  ],
+  "metrics": {
+    "set_constant_local": {
+      "baseline_nonfree": 2489380,
+      "candidate_nonfree": 492002,
+      "upstream_run": 48072678787
+    },
+    "proof_read_local": {
+      "baseline_nonfree": 2489380,
+      "candidate_nonfree": 1209706,
+      "upstream_run": 48079586207
+    },
+    "set_constant_macro": {
+      "baseline_ciphertext_bytes": 164691888,
+      "candidate_ciphertext_bytes": 52312944,
+      "upstream_run": 48076748274,
+      "scope": "same process public fixture"
+    },
+    "compact_streaming": {
+      "peaks_kib": [
+        88404,
+        85060
+      ],
+      "upstream_run": 48062520410
+    },
+    "rom_constant_retired": {
+      "saving_fractions": [
+        0.008400157812020468,
+        0.006922199485653787
+      ],
+      "upstream_run": 48071001870
+    }
+  }
+}
