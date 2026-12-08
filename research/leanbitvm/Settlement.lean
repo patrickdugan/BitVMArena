@@ -69,7 +69,7 @@ theorem exposure_sound (o : Observation)
     unauthorized o ≤ exposure o := by
   unfold unauthorized exposure
   rw [failure_exact o]
-  split <;> omega
+  cases hf : failure o <;> simp [hf, h]
 
 /-- Conditional safety: the abstract settlement guards imply zero loss.
     Each guard needs an independent implementation/liveness argument. -/
