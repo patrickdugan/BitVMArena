@@ -1,0 +1,42 @@
+name: LeanBitVM research envelope
+on:
+  pull_request:
+    paths:
+      - 'research/leanbitvm/**'
+      - '.github/workflows/leanbitvm.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: research/leanbitvm
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Python regressions
+        run: python3 -m unittest -v
+      - name: Install pinned Lean release
+        run: |
+          curl --fail --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.19.0/lean-4.19.0-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          sha256sum "$RUNNER_TEMP/lean.tar.zst"
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.19.0-linux/bin" >> "$GITHUB_PATH"
+      - name: Verify theorems and boundary fixtures
+        run: |
+          lean --version
+          lean Envelope.lean
+          python3 certify.py --window 7 --data 1 --evaluation 2 --broadcast 1 --inclusion 2 --out "$RUNNER_TEMP/lpde-pass"
+          set +e
+          python3 certify.py --window 6 --data 1 --evaluation 2 --broadcast 1 --inclusion 2 --out "$RUNNER_TEMP/lpde-fail"
+          rc=$?
+          set -e
+          test "$rc" -eq 1
+          python3 certify.py --boundary inclusive --window 6 --data 1 --evaluation 2 --broadcast 1 --inclusion 2 --out "$RUNNER_TEMP/lpde-inclusive"
+          set +e
+          python3 certify.py --lean /nonexistent/lean --window 7 --data 1 --evaluation 2 --broadcast 1 --inclusion 2 --out "$RUNNER_TEMP/lpde-no-kernel"
+          rc=$?
+          set -e
+          test "$rc" -eq 2
