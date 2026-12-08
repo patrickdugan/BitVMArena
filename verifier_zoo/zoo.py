@@ -20,6 +20,13 @@ ALLOWED_MARKERS = {"TRACE08A_RECEIPT", "TRACE05CB_OPCODE_RESULT", "TRACE05CC_ROM
                    "TRACE08B_RECEIPT", "TRACE08C_RECEIPT", "TRACE08D_RECEIPT",
                    "TRACE08E_RECEIPT", "TRACE08G_RECEIPT"}
 ALLOWED_ENV = {"TRACE08B_START", "TRACE08C_START", "TRACE08E_START"}
+SET_NEGATIVES = {"u0","u1","q","r","transcript","memory_root","leaf24",
+                 "proof_cursor","pc","step_index","latch","halted","flags","code_path"}
+PROOF_EXTRA_NEGATIVES = {"proof_chunk","proof_path","proof_root","end_proof_cursor",
+                         "end_latch","end_u0","noncanonical_latch","noncanonical_u0"}
+ROM_NEGATIVES = {"instruction_kind","instruction_opcode","instruction_flags","instruction_aux",
+                 "instruction_imm0","instruction_imm1","instruction_next_pc","instruction_branch_pc",
+                 "code_path","interior_boundary","terminal_endpoint"}
 
 
 class ZooError(ValueError):
@@ -162,7 +169,13 @@ def audit_receipt(s, r):
             controls = row["controls"]
             require(len(controls) == (37 if proof else 16) and
                     len({x["variant"] for x in controls}) == len(controls), "control inventory")
-            require(all(type(x["expected"]) is bool and x["native"] is x["expected"] and
+            positives={"honest","sticky_false"}
+            negatives=set(SET_NEGATIVES)
+            if proof:
+                positives |= {"at_end","beyond_end","maximum_cursor","unused_opening_at_end","committed_noncanonical"} | {f"offset_{i}" for i in range(8)}
+                negatives |= PROOF_EXTRA_NEGATIVES
+            require({x["variant"] for x in controls}==positives|negatives, "named control inventory")
+            require(all(x["expected"] is (x["variant"] in positives) and x["native"] is x["expected"] and
                         x["baseline"] is x["expected"] and x["candidate"] is x["expected"] for x in controls), "verdict parity")
             p = sum(x["expected"] for x in controls)
             require(p == (15 if proof else 2), "positive inventory")
@@ -192,15 +205,18 @@ def audit_receipt(s, r):
         require(r["schema"] == "whir-trace08c/rom-constant-diagnostic/v1", "schema")
         require(all(x["honest_verdict"] is True and x["registered_verdict"] is (start==0) and
                     len(x["negative_controls"]) == 11 and
+                    {n["mutation"] for n in x["negative_controls"]} == ROM_NEGATIVES and
                     all(n["rejected"] is True and n["gate_invariance"] is True for n in x["negative_controls"]) for x in (a,b)), "retired contrast parity")
         require(b["nonfree"] == (10206794 if start==0 else 8217690) and r["case_gate_passed"] is False, "retired result drift")
         return {"negative":22,"baseline_nonfree":baseline,"candidate_nonfree":b["nonfree"],"advancement":False}
     require(marker == "TRACE08E_RECEIPT" and r["schema"] == "whir-trace08e/set-constant-macro/v1", "schema")
     for arm in (a,b):
         controls=arm["controls"]
-        require(len(controls) == (18 if start==0 else 4) and all(type(x["expected"]) is bool and
-                x["verdict"] is x["expected"] for x in controls), "macro controls")
-        require({x["case"] for x in controls} >= {"honest","operator","terminal_endpoint","interior_boundary"}, "macro inventory")
+        expected={"honest":True,"operator":start==0,"terminal_endpoint":False,"interior_boundary":False}
+        if start==0:
+            expected.update({n:False for n in SET_NEGATIVES})
+        require(len(controls)==len(expected) and {x["case"] for x in controls}==set(expected), "macro inventory")
+        require(all(x["expected"] is expected[x["case"]] and x["verdict"] is x["expected"] for x in controls), "macro controls")
     garblings=r["garblings"]
     if start==0:
         require(b["nonfree"] == 3269563 and r["replaced_steps"] == 4 and r["advancement_gate_passed"] is True, "macro count")
@@ -224,7 +240,7 @@ def build_binary(s, crate, target, env, allow_fetch):
     argv += (["--lib"] if s["kind"]=="lib" else ["--test",s["target"]])
     argv += [s["filter"],"--no-run","--message-format=json"]
     result=run_command(argv,crate,env,timeout=1200)
-    require(result.returncode==0,"locked build failed")
+    require(result.returncode==0, f"locked build failed (exit {result.returncode}, output sha256 {hashlib.sha256(result.stdout.encode()).hexdigest()})")
     candidates=set()
     for line in result.stdout.splitlines():
         try:
@@ -253,8 +269,10 @@ def run_suite(c,s,source,crate,target,scratch,allow_fetch):
     argv=[str(binary),s["filter"],"--nocapture","--test-threads=1"]
     if s["ignored"]:
         argv.append("--ignored")
+    binary_digest=sha256_file(binary)
     started=time.monotonic()
     result=run_command(argv,crate,env,timeout=s["timeout_seconds"])
+    require(sha256_file(binary)==binary_digest,"test executable changed during replay")
     log_digest=hashlib.sha256(result.stdout.encode()).hexdigest()
     require(result.returncode==0,f"test failed (exit {result.returncode}, log sha256 {log_digest})")
     require(re.search(r"test result: ok\. 1 passed; 0 failed;",result.stdout),"expected exactly one passing test")
@@ -262,7 +280,7 @@ def run_suite(c,s,source,crate,target,scratch,allow_fetch):
     require(checked_git(source,"rev-parse","HEAD")==c["source"]["commit"],"source moved during replay")
     require(not checked_git(source,"status","--porcelain","--untracked-files=all"),"replay modified source")
     return {"suite":s["id"],"status":"passed","evidence_level":"arena_replayed_public_fixture",
-            "source_revision":c["source"]["commit"],"binary_sha256":sha256_file(binary),
+            "source_revision":c["source"]["commit"],"binary_sha256":binary_digest,
             "cargo_lock_sha256":sha256_file(crate/"Cargo.lock"),"build_argv":build_argv,
             "test_filter":s["filter"],"fixture_env":s["env"],"seconds":time.monotonic()-started,
             "test_output_sha256":log_digest,"summary":summary,
@@ -276,6 +294,7 @@ def replay(c,source,out,suite_ids,allow_fetch):
     require(not out.exists(),"receipt path must be fresh")
     crate=verify_source(c,source)
     suites={s["id"]:s for s in c["suites"]}
+    require(bool(suite_ids),"at least one suite is required")
     require(len(suite_ids)==len(set(suite_ids)) and all(x in suites for x in suite_ids),"unknown or duplicate suite")
     rows=[]
     with tempfile.TemporaryDirectory(prefix="bva-verifier-zoo-") as tmp:
