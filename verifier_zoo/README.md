@@ -1,0 +1,70 @@
+# BitVM Arena Verifier Zoo
+
+A Circom-zoo-style registry for circuit implementations and their verification obligations. This is a sibling of the protocol corruption corpus. Circuit correctness, garbled evaluation and funded settlement have separate evidence levels.
+
+## Inventory
+
+The first scheme is the V2 authenticated Spartan-WHIR trace VM for the SHZ k=1 relation. Its upstream Rust checkout is pinned at [c2060240](https://github.com/patrickdugan/zk-rusto-no-bitcoino/tree/c206024010dd04d505f89e2802d5b4b87a0e8574/integrations/bitvm3-nova/whir-bitvm). Arena references the existing GPL-licensed implementation in its own repository rather than copying it into this package. No compiler or cryptographic primitive is reimplemented.
+
+| Coverage group | Targets |
+| --- | ---: |
+| V2 transition kinds | 6 |
+| Generic memory/transcript opcode coverage | 15 |
+| Authenticated ROM-pinned opcode coverage | 15 |
+| Existing fixed-family specializations | 3 |
+| Test-only SET_CONST_U0 and PROOF_READ_WORD variants | 2 |
+| Complete macro variants, including retired constant-only wrapper | 4 |
+| Planned ASSERT_U_EQ_MEM specialization and proof-read macro | 2 |
+| Total | 47 |
+
+A target is a coverage unit; several targets use the same circuit implementation. There are six stress axes per target (282 open cells), with separately catalogued formal models, runtime profiles and protocol obligations. An upstream sample or passing replay suite cannot close every cell that references it. In particular, the eight-step test-only SET_CONST macro is distinct from the proof-read local candidate.
+
+The whole-verifier M14 historical control is registered against the existing corpus track and its exact source pin. More proof schemes require their own source identity, adapter, expected verdicts and held-out fixtures. The registry does not treat M14 and Spartan-WHIR as interchangeable statements or proof systems.
+
+## Run
+
+Python 3.11+, standard library:
+
+```sh
+python verifier_zoo/zoo.py list
+python verifier_zoo/zoo.py plan > /tmp/verifier-zoo-plan.json
+python -m unittest discover -s verifier_zoo/tests -v
+```
+
+The offline tests audit selected public receipt fields from eleven upstream runs/profiles and reject altered expected outcomes, missing receipts and provenance mismatches. Those samples retain their original upstream source revisions; this is an offline audit of log-derived data, not new circuit execution.
+
+For independent execution, prepare a clean, disposable checkout of the pinned source above, with its locked Cargo dependencies available. The runner verifies HEAD and the two pinned Git blobs, builds a selected test binary, hashes that binary before and after execution, verifies the expected result and exports only scoped metrics. Cargo is offline by default; `--allow-fetch` explicitly permits dependency retrieval. Use a dedicated CPU host with enough RAM and disk. The runner has timeouts and two build jobs, but does not provide a hard memory or OS sandbox boundary.
+
+```sh
+python verifier_zoo/zoo.py replay \
+  --source /path/to/disposable/zk-rusto-no-bitcoino \
+  --suite proof-read-local --suite set-constant-local \
+  --out /tmp/zoo-local.json
+
+python verifier_zoo/zoo.py replay \
+  --source /path/to/disposable/zk-rusto-no-bitcoino \
+  --suite all --out /tmp/zoo-full.json
+```
+
+The replay command is opt-in. It never uses a wallet, node, transaction or live settlement backend. A temporary build directory and separate transient scratch directory for each suite keep generated data outside the source tree. Raw test logs, labels, witnesses and ciphertexts are excluded from exported Arena receipts. Use an independent OS sandbox for stronger isolation. Failure reports retain the suite and bounded error information; empty and zero-test successes are rejected.
+
+## Current upstream anchors
+
+| Measurement | Scope | Result |
+| --- | --- | --- |
+| TRACE-08D | SET_CONST_U0 local | 2,489,380 to 492,002 non-free gates |
+| TRACE-08E | eight-step SET_CONST macro | 164,691,888 to 52,312,944 actual ciphertext bytes |
+| TRACE-08G | PROOF_READ_WORD local | 2,489,380 to 1,209,706 non-free gates |
+| TRACE-07E | complete compact/streaming runtime | 88,404 and 85,060 KiB peak process RSS |
+| TRACE-08C | constant-only wrapper | failed advancement threshold |
+| TRACE-08F | abstract decoded-state equations | 8 Lean declarations; Rust refinement open |
+
+The primary pinned source's dedicated proof-read, opcode, pinned-ROM, shared-path and V2 parity suites passed upstream. Its broad verifier suite [failed](https://github.com/patrickdugan/zk-rusto-no-bitcoino/actions/runs/48079586384) because `trace06b_terminal_manifest` required `TRACE06B_MANIFEST_OUT` at line 109. Do not claim the entire upstream suite is green.
+
+## Stress-test expansion
+
+For each new implementation or opcode coverage cell, freeze a source revision, scheme/relation/profile, input ABI and independently chosen expected result. Run honest/native parity, coherent semantic negatives, canonical encoding/boundary checks, context authentication, resource measurements and fresh garbling parity. Keep different measurements (estimated bytes, actual serialized ciphertext, total setup volume, process memory and native execution time) in separate fields. For a macro, check all local transitions, linkage, endpoints and the unchanged comparison arm.
+
+Assign complete semantic fixture families to calibration or held-out splits before extending the matrix. Repeated public fixtures measure regression and performance; fresh independent fixtures measure broader coverage. Keep unsupported cells explicitly open. The existing corpus tracks assess protocol and funded effects separately, with the original funded target preserved. The formal model layer only supplies theorem-level claims under its stated assumptions.
+
+This folder changes neither the existing campaign registry nor the production verifier. It does not authorize mainnet execution, prove malicious-garbler correctness, establish data availability, or solve late funded circuit selection.
