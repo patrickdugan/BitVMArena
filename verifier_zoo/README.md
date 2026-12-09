@@ -68,3 +68,35 @@ For each new implementation or opcode coverage cell, freeze a source revision, s
 Assign complete semantic fixture families to calibration or held-out splits before extending the matrix. Repeated public fixtures measure regression and performance; fresh independent fixtures measure broader coverage. Keep unsupported cells explicitly open. The existing corpus tracks assess protocol and funded effects separately, with the original funded target preserved. The formal model layer only supplies theorem-level claims under its stated assumptions.
 
 This folder changes neither the existing campaign registry nor the production verifier. It does not authorize mainnet execution, prove malicious-garbler correctness, establish data availability, or solve late funded circuit selection.
+
+## Replay 01 and scoped sample coverage (2026-12-09)
+
+The initial zoo's 10 offline tests passed on both Python 3.11 and 3.13 at
+`be1194b61421e19f4607279832d29694948902d6`; the existing Arena workflow
+also passed all eight jobs. See [baseline CI evidence](evidence/offline_ci_baseline.json)
+and [the hosted run](https://github.com/patrickdugan/BitVMArena/actions/runs/48093707736).
+The archived CI receipt is log-derived; original artifact ZIPs were not independently hashed.
+
+`matrix.py` maps receipt samples to individually named target/axis cells using
+an explicit scope contract. It never closes a stress cell. The initial
+contracts cover 26 distinct cells; 256 have no mapped sample. In particular,
+the local proof-read and set-constant circuits still need independent fresh
+garbled evaluation coverage. Pooled opcode-family controls are not assigned
+to individual opcode cells without per-case evidence.
+
+```sh
+python verifier_zoo/matrix.py > /tmp/zoo-coverage.json
+python verifier_zoo/matrix.py --replay-receipt /tmp/zoo-local.json > /tmp/zoo-coverage-with-replay.json
+```
+
+An imported replay receipt is content-checked against the exact catalog pin,
+named suite and prior deterministic summary. It is not authenticated by that
+check; use evaluator-owned receipts or independently verified CI provenance.
+
+[Replay 01](https://github.com/patrickdugan/BitVMArena/actions/runs/48210422625)
+registers authentication-cost, set-constant-local, proof-read-local and
+constant-macro-0 at the existing source pin. The dedicated research-branch
+workflow uses a disposable checkout and temporary build/output directories;
+a fresh replay is intentionally launched by the workflow commit. Further
+execution remains opt-in. The replay and new matrix tests are pending at this
+handoff. This runner has timeouts, not a hard memory or OS sandbox boundary.
