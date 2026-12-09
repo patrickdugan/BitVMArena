@@ -1,0 +1,43 @@
+name: EspressoVM Independent Track Qualification
+
+on:
+  push:
+    branches:
+      - 'research/espressovm-track-20261209'
+    paths:
+      - 'research/espressovm_track/**'
+      - 'research/pq_race_03/**'
+      - '.github/workflows/espressovm-track.yml'
+  pull_request:
+    paths:
+      - 'research/espressovm_track/**'
+      - 'research/pq_race_03/**'
+      - '.github/workflows/espressovm-track.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  qualify-espressovm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      matrix:
+        python-version: ['3.11', '3.12']
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Verify PQ-RACE-03 baseline and run EspressoVM track tests
+        run: |
+          set -euo pipefail
+          python3 research/pq_race_03/admission.py --test
+          python3 -m unittest discover -s research/espressovm_track -p "test_*.py" -v
+      - name: Verify deterministic independent qualification receipt and pin integrity
+        run: |
+          set -euo pipefail
+          python3 research/espressovm_track/evaluator.py --check research/espressovm_track/receipt.json
+      - name: Run core BitVMArena unit test suite (regression guard)
+        run: |
+          PYTHONPATH=src python3 -m unittest discover -s tests -v

@@ -1,0 +1,583 @@
+{
+  "arena_measurements": {
+    "disclosure_state_preservation": {
+      "finite_model_zero_violations": true,
+      "global_linearizable_authority_established": false,
+      "native_conflicting_reservation_rejected": true,
+      "native_reorg_exact_reconfirm": true,
+      "native_reorg_reservation_retained": true,
+      "negative_result_assertion_shares_recovery_pool": true,
+      "negative_result_split_brain_allows_conflict": true
+    },
+    "fee_overhead": {
+      "espressovm_n48_honest_vb": 3927,
+      "espressovm_n74_fee_10_to_50_satvb_sats": [
+        42870,
+        225350
+      ],
+      "espressovm_n74_honest_vb": 4287,
+      "espressovm_n74_vs_softfork_dispute_ratio": 7.109,
+      "espressovm_n74_vs_softfork_honest_ratio": 6.361,
+      "espressovm_n74_vs_vanilla_honest_ratio": 8.678,
+      "softfork_comparator_honest_vb": 674,
+      "softfork_fee_10_to_50_satvb_sats": [
+        6340,
+        33700
+      ],
+      "vanilla_bitvm3_honest_vb": 494
+    },
+    "legitimate_settlement_completion": {
+      "censored_honest_control_separated_from_custody_safety": true,
+      "reduced_dual_pool_wrappers": "UNMEASURED",
+      "standalone_l64_regtest_controls": {
+        "arm1_completed": true,
+        "arm1_solve_seconds": 0.468,
+        "arm2_completed": true,
+        "arm2_solve_seconds": 0.719
+      }
+    },
+    "policy_conformance": {
+      "holding_32_matrix_exact": true,
+      "native_arm1_conforms_zero_diversion": true,
+      "native_arm2_conforms_zero_diversion": true,
+      "synthetic_diverted_rejected_with_nonzero_diversion": true,
+      "synthetic_honest_conforms": true,
+      "synthetic_recovery_conforms": true
+    },
+    "resource_limits": {
+      "all_six_fit_standard_p2wsh": true
+    }
+  },
+  "arena_track": "espressovm",
+  "evidence_layers": {
+    "cryptographic_security_arguments": {
+      "arena_blocked_count": 0,
+      "arena_conditional_pass_count": 0,
+      "arena_native_pq_certificates_granted": 0,
+      "arena_unverified_count": 6,
+      "arena_verified_count": 0,
+      "candidates_evaluated": 6,
+      "evidence_layer": "independent_pq_race_cryptographic_qualification",
+      "wrapper_verdicts": [
+        {
+          "arena_legitimate_completion": "UNMEASURED",
+          "arena_native_pq_certificate": false,
+          "arena_verdict": "UNVERIFIED",
+          "candidate_id": "reserve_reduced_422_n74",
+          "independent_classical_ordinary_bits_T56": 80.0,
+          "independent_idealized_grover_bits_T56": 39.6515,
+          "layout": "reduced_422_n74",
+          "open_obstacle_count": 6,
+          "pq_race_details": {
+            "arena_legitimate_completion": "UNMEASURED",
+            "arena_native_pq_certificate": false,
+            "arena_pq_race_authorization": "UNVERIFIED",
+            "arena_route_states": [
+              "unknown",
+              "unknown"
+            ],
+            "audited_routes": [
+              {
+                "branch": "A",
+                "guards": [
+                  {
+                    "audited_evidence": {
+                      "consensus_support": "checked",
+                      "disclosure_lifetime": "unknown",
+                      "one_time_history": "unknown",
+                      "security_bound": "unknown",
+                      "transaction_binding": "unknown"
+                    },
+                    "family": "pqsb",
+                    "survives_ecc_loss": "unknown"
+                  },
+                  {
+                    "family": "ecc",
+                    "survives_ecc_loss": "failed"
+                  }
+                ]
+              },
+              {
+                "branch": "B",
+                "guards": [
+                  {
+                    "audited_evidence": {
+                      "consensus_support": "checked",
+                      "disclosure_lifetime": "unknown",
+                      "one_time_history": "unknown",
+                      "security_bound": "unknown",
+                      "transaction_binding": "unknown"
+                    },
+                    "family": "pqsb",
+                    "survives_ecc_loss": "unknown"
+                  },
+                  {
+                    "family": "ecc",
+                    "survives_ecc_loss": "failed"
+                  }
+                ]
+              }
+            ]
+          },
+          "signer_work_penalty_factor": 68.875,
+          "wrapper": "reserve"
+        },
+        {
+          "arena_legitimate_completion": "UNMEASURED",
+          "arena_native_pq_certificate": false,
+          "arena_verdict": "UNVERIFIED",
+          "candidate_id": "reserve_reduced_224_n74",
+          "independent_classical_ordinary_bits_T56": 79.0,
+          "independent_idealized_grover_bits_T56": 39.1515,
+          "layout": "reduced_224_n74",
+          "open_obstacle_count": 6,
+          "pq_race_details": {
+            "arena_legitimate_completion": "UNMEASURED",
+            "arena_native_pq_certificate": false,
+            "arena_pq_race_authorization": "UNVERIFIED",
+            "arena_route_states": [
+              "unknown",
+              "unknown"
+            ],
+            "audited_routes": [
+              {
+                "branch": "A",
+                "guards": [
+                  {
+                    "audited_evidence": {
+                      "consensus_support": "checked",
+                      "disclosure_lifetime": "unknown",
+                      "one_time_history": "unknown",
+                      "security_bound": "unknown",
+                      "transaction_binding": "unknown"
+                    },
+                    "family": "pqsb",
+                    "survives_ecc_loss": "unknown"
+                  },
+                  {
+                    "family": "ecc",
+                    "survives_ecc_loss": "failed"
+                  }
+                ]
+              },
+              {
+                "branch": "B",
+                "guards": [
+                  {
+                    "audited_evidence": {
+                      "consensus_support": "checked",
+                      "disclosure_lifetime": "unknown",
+                      "one_time_history": "unknown",
+                      "security_bound": "unknown",
+                      "transaction_binding": "unknown"
+                    },
+                    "family": "pqsb",
+                    "survives_ecc_loss": "unknown"
+                  },
+                  {
+                    "family": "ecc",
+                    "survives_ecc_loss": "failed"
+                  }
+                ]
+              }
+            ]
+          },
+          "signer_work_penalty_factor": 52.611,
+          "wrapper": "reserve"
+        },
+        {
+          "arena_legitimate_completion": "UNMEASURED",
+          "arena_native_pq_certificate": false,
+          "arena_verdict": "UNVERIFIED",
+          "candidate_id": "reserve_reduced_424_n56",
+          "independent_classical_ordinary_bits_T56": 85.0,
+          "independent_idealized_grover_bits_T56": 42.1515,
+          "layout": "reduced_424_n56",
+          "open_obstacle_count": 6,
+          "pq_race_details": {
+            "arena_legitimate_completion": "UNMEASURED",
+            "arena_native_pq_certificate": false,
+            "arena_pq_race_authorization": "UNVERIFIED",
+            "arena_route_states": [
+              "unknown",
+              "unknown"
+            ],
+            "audited_routes": [
+              {
+                "branch": "A",
+                "guards": [
+                  {
+                    "audited_evidence": {
+                      "consensus_support": "checked",
+                      "disclosure_lifetime": "unknown",
+                      "one_time_history": "unknown",
+                      "security_bound": "unknown",
+                      "transaction_binding": "unknown"
+                    },
+                    "family": "pqsb",
+                    "survives_ecc_loss": "unknown"
+                  },
+                  {
+                    "family": "ecc",
+                    "survives_ecc_loss": "failed"
+                  }
+                ]
+              },
+              {
+                "branch": "B",
+                "guards": [
+                  {
+                    "audited_evidence": {
+                      "consensus_support": "checked",
+                      "disclosure_lifetime": "unknown",
+                      "one_time_history": "unknown",
+                      "security_bound": "unknown",
+                      "transaction_binding": "unknown"
+                    },
+                    "family": "pqsb",
+                    "survives_ecc_loss": "unknown"
+                  },
+                  {
+                    "family": "ecc",
+                    "survives_ecc_loss": "failed"
+                  }
+                ]
+              }
+            ]
+          },
+          "signer_work_penalty_factor": 183.737,
+          "wrapper": "reserve"
+        },
+        {
+          "arena_legitimate_completion": "UNMEASURED",
+          "arena_native_pq_certificate": false,
+          "arena_verdict": "UNVERIFIED",
+          "candidate_id": "assertion_reduced_422_n74",
+          "independent_classical_ordinary_bits_T56": 80.0,
+          "independent_idealized_grover_bits_T56": 39.6515,
+          "layout": "reduced_422_n74",
+          "open_obstacle_count": 6,
+          "pq_race_details": {
+            "arena_legitimate_completion": "UNMEASURED",
+            "arena_native_pq_certificate": false,
+            "arena_pq_race_authorization": "UNVERIFIED",
+            "arena_route_states": [
+              "unknown",
+              "unknown"
+            ],
+            "audited_routes": [
+              {
+                "branch": "recovery",
+                "guards": [
+                  {
+                    "audited_evidence": {
+                      "consensus_support": "checked",
+                      "disclosure_lifetime": "unknown",
+                      "one_time_history": "unknown",
+                      "security_bound": "unknown",
+                      "transaction_binding": "unknown"
+                    },
+                    "family": "pqsb",
+                    "survives_ecc_loss": "unknown"
+                  },
+                  {
+                    "family": "ecc",
+                    "survives_ecc_loss": "failed"
+                  }
+                ]
+              },
+              {
+                "branch": "release",
+                "guards": [
+                  {
+                    "audited_evidence": {
+                      "consensus_support": "checked",
+                      "disclosure_lifetime": "unknown",
+                      "one_time_history": "unknown",
+                      "security_bound": "unknown",
+                      "transaction_binding": "unknown"
+                    },
+                    "family": "pqsb",
+                    "survives_ecc_loss": "unknown"
+                  },
+                  {
+                    "family": "ecc",
+                    "survives_ecc_loss": "failed"
+                  }
+                ]
+              }
+            ]
+          },
+          "signer_work_penalty_factor": 68.875,
+          "wrapper": "assertion"
+        },
+        {
+          "arena_legitimate_completion": "UNMEASURED",
+          "arena_native_pq_certificate": false,
+          "arena_verdict": "UNVERIFIED",
+          "candidate_id": "assertion_reduced_224_n74",
+          "independent_classical_ordinary_bits_T56": 79.0,
+          "independent_idealized_grover_bits_T56": 39.1515,
+          "layout": "reduced_224_n74",
+          "open_obstacle_count": 6,
+          "pq_race_details": {
+            "arena_legitimate_completion": "UNMEASURED",
+            "arena_native_pq_certificate": false,
+            "arena_pq_race_authorization": "UNVERIFIED",
+            "arena_route_states": [
+              "unknown",
+              "unknown"
+            ],
+            "audited_routes": [
+              {
+                "branch": "recovery",
+                "guards": [
+                  {
+                    "audited_evidence": {
+                      "consensus_support": "checked",
+                      "disclosure_lifetime": "unknown",
+                      "one_time_history": "unknown",
+                      "security_bound": "unknown",
+                      "transaction_binding": "unknown"
+                    },
+                    "family": "pqsb",
+                    "survives_ecc_loss": "unknown"
+                  },
+                  {
+                    "family": "ecc",
+                    "survives_ecc_loss": "failed"
+                  }
+                ]
+              },
+              {
+                "branch": "release",
+                "guards": [
+                  {
+                    "audited_evidence": {
+                      "consensus_support": "checked",
+                      "disclosure_lifetime": "unknown",
+                      "one_time_history": "unknown",
+                      "security_bound": "unknown",
+                      "transaction_binding": "unknown"
+                    },
+                    "family": "pqsb",
+                    "survives_ecc_loss": "unknown"
+                  },
+                  {
+                    "family": "ecc",
+                    "survives_ecc_loss": "failed"
+                  }
+                ]
+              }
+            ]
+          },
+          "signer_work_penalty_factor": 52.611,
+          "wrapper": "assertion"
+        },
+        {
+          "arena_legitimate_completion": "UNMEASURED",
+          "arena_native_pq_certificate": false,
+          "arena_verdict": "UNVERIFIED",
+          "candidate_id": "assertion_reduced_424_n48",
+          "independent_classical_ordinary_bits_T56": 85.0,
+          "independent_idealized_grover_bits_T56": 42.1515,
+          "layout": "reduced_424_n48",
+          "open_obstacle_count": 6,
+          "pq_race_details": {
+            "arena_legitimate_completion": "UNMEASURED",
+            "arena_native_pq_certificate": false,
+            "arena_pq_race_authorization": "UNVERIFIED",
+            "arena_route_states": [
+              "unknown",
+              "unknown"
+            ],
+            "audited_routes": [
+              {
+                "branch": "recovery",
+                "guards": [
+                  {
+                    "audited_evidence": {
+                      "consensus_support": "checked",
+                      "disclosure_lifetime": "unknown",
+                      "one_time_history": "unknown",
+                      "security_bound": "unknown",
+                      "transaction_binding": "unknown"
+                    },
+                    "family": "pqsb",
+                    "survives_ecc_loss": "unknown"
+                  },
+                  {
+                    "family": "ecc",
+                    "survives_ecc_loss": "failed"
+                  }
+                ]
+              },
+              {
+                "branch": "release",
+                "guards": [
+                  {
+                    "audited_evidence": {
+                      "consensus_support": "checked",
+                      "disclosure_lifetime": "unknown",
+                      "one_time_history": "unknown",
+                      "security_bound": "unknown",
+                      "transaction_binding": "unknown"
+                    },
+                    "family": "pqsb",
+                    "survives_ecc_loss": "unknown"
+                  },
+                  {
+                    "family": "ecc",
+                    "survives_ecc_loss": "failed"
+                  }
+                ]
+              }
+            ]
+          },
+          "signer_work_penalty_factor": 2292.649,
+          "wrapper": "assertion"
+        }
+      ]
+    },
+    "lean_theorem_evidence": {
+      "audited_theorem_count": 38,
+      "discharges_cryptographic_qrom_bounds": false,
+      "discharges_native_core_refinement": false,
+      "evidence_layer": "lean_4_19_0_theorems",
+      "forbidden_axioms_found": [],
+      "grants_security_certificate": false,
+      "lean_files_hashed": 9,
+      "sorry_free_and_axiom_clean": true,
+      "toolchain": "leanprover/lean4:v4.19.0"
+    },
+    "model_evidence": {
+      "all_six_within_p2wsh_limits": true,
+      "disclosure_model_zero_violations": true,
+      "disclosure_split_brain_negative_control_confirmed": true,
+      "evidence_layer": "model_and_static_accounting",
+      "five_byte_operands_rejected_by_independent_model": true,
+      "frontier_feasible_grouped_tag": 338,
+      "frontier_feasible_total": 616,
+      "grants_security_certificate": false,
+      "holding_policy_matrix_passed": true,
+      "numeric_encodings_checked": 65793,
+      "published_profiles_checked": 20,
+      "published_wrapper_substitutions_fit": 0,
+      "resource_checks": [
+        {
+          "byte_headroom": 27,
+          "layout": "reduced_422_n74",
+          "op_headroom": 6,
+          "within_standard_p2wsh_limits": true,
+          "wrapped_bytes": 3573,
+          "wrapped_ops": 195,
+          "wrapper": "reserve"
+        },
+        {
+          "byte_headroom": 27,
+          "layout": "reduced_224_n74",
+          "op_headroom": 6,
+          "within_standard_p2wsh_limits": true,
+          "wrapped_bytes": 3573,
+          "wrapped_ops": 195,
+          "wrapper": "reserve"
+        },
+        {
+          "byte_headroom": 769,
+          "layout": "reduced_424_n56",
+          "op_headroom": 0,
+          "within_standard_p2wsh_limits": true,
+          "wrapped_bytes": 2831,
+          "wrapped_ops": 201,
+          "wrapper": "reserve"
+        },
+        {
+          "byte_headroom": 22,
+          "layout": "reduced_422_n74",
+          "op_headroom": 2,
+          "within_standard_p2wsh_limits": true,
+          "wrapped_bytes": 3578,
+          "wrapped_ops": 199,
+          "wrapper": "assertion"
+        },
+        {
+          "byte_headroom": 22,
+          "layout": "reduced_224_n74",
+          "op_headroom": 2,
+          "within_standard_p2wsh_limits": true,
+          "wrapped_bytes": 3578,
+          "wrapped_ops": 199,
+          "wrapper": "assertion"
+        },
+        {
+          "byte_headroom": 1104,
+          "layout": "reduced_424_n48",
+          "op_headroom": 0,
+          "within_standard_p2wsh_limits": true,
+          "wrapped_bytes": 2496,
+          "wrapped_ops": 201,
+          "wrapper": "assertion"
+        }
+      ]
+    },
+    "native_consensus_observations": {
+      "bitvm3_whir_l64_arm1_honest_reorg_passed": true,
+      "bitvm3_whir_l64_arm2_disprove_recovery_passed": true,
+      "boundary_controls_cases": 12,
+      "boundary_unexpected_outcomes": 0,
+      "evidence_layer": "native_core_31_1_regtest",
+      "grants_security_certificate": false,
+      "isolated_core31_verified": true,
+      "l64_control_scope_warning": "L64 is a low-cost positive control only; does not qualify L64 or reduced wrappers for deployment.",
+      "model_vs_core_consensus_disagreements": 4,
+      "policy_vs_consensus_disagreements": 1,
+      "reduced_dual_pool_native_candidate_executions": 0
+    }
+  },
+  "overall_arena_verdict": {
+    "all_six_wrappers_unverified": true,
+    "anti_self_certification_control_passed": true,
+    "native_pq_certificates_granted": 0,
+    "reduced_wrappers_cryptographic_qualification": "UNVERIFIED"
+  },
+  "pinned_bundle": {
+    "bundle_content_sha256": "dea9d39dbda5695b90b8583b9b58e4d5947c6d29b88e2dcc0f1d23d8ac113a28",
+    "file_sha256": "50983b75a2f9092705f9387faa47dc6fe35a629f3d96a47f77496b12d5b0df73",
+    "source_commit": "94947db5d9f6c96840f796c247a5237b2756f5c4",
+    "source_repository": "https://github.com/patrickdugan/EspressoVM",
+    "upstream_pqsb_commit": "3580b122962cca4089b92ae11cbd0ab1791682c5"
+  },
+  "reproducible_negative_results": [
+    {
+      "finding": "0/40 published Espresso PQSB SegWit profiles fit direct two-branch reserve/assertion wrappers under 201 ops and 3,600 B.",
+      "id": "NEG-01-published-wrapper-overflow",
+      "reproduced": true
+    },
+    {
+      "finding": "Upstream qsb2/model.py accepts 4 five-byte numeric operand scripts that Bitcoin Core 31.1 consensus rejects; negative-zero OP_PICK fails mempool policy but passes block consensus.",
+      "id": "NEG-02-python-model-vs-core31-consensus-divergence",
+      "reproduced": true
+    },
+    {
+      "finding": "Independent non-linearizable local disclosure registries permit conflicting spend reservations on the same commitment pool.",
+      "id": "NEG-03-split-brain-disclosure-conflict",
+      "reproduced": true
+    },
+    {
+      "finding": "Shrinking 9-position 424 layout to n=48 for assertion wrapper collapses kept survival to 1.43% and multiplies expected signing trials by 2,292.6x (+11.16 bits).",
+      "id": "NEG-04-reduced-pool-n48-signing-blowup",
+      "reproduced": true
+    },
+    {
+      "finding": "Without keyless covenants, unauthenticated BitVM3 disprove hash-locks risk mempool front-running theft, while PQSB-gating makes slashing permissioned and enters the unverified reduced-pool frontier.",
+      "id": "NEG-05-stock-consensus-permissionless-disprove-dilemma",
+      "reproduced": true
+    },
+    {
+      "finding": "Planted bundle asserting VERIFIED + all-checked PQ-RACE claims without discharged underlying Lean/Core/QROM obligations is downgraded to UNVERIFIED by BitVMArena.",
+      "id": "NEG-06-anti-self-certification-rejection",
+      "reproduced": true
+    }
+  ],
+  "schema": "bitvm-arena-espressovm-verdict-v1"
+}
