@@ -1,12 +1,12 @@
 {
-  "bundle_content_sha256": "dea9d39dbda5695b90b8583b9b58e4d5947c6d29b88e2dcc0f1d23d8ac113a28",
-  "file_bytes": 171085,
-  "file_sha256": "50983b75a2f9092705f9387faa47dc6fe35a629f3d96a47f77496b12d5b0df73",
-  "git_blob_sha1": "abee649d2f84f13529309957da7242e9e9f74df8",
+  "bundle_content_sha256": "affa2ca35819e8ba7850ea8fe634f51ff6f97d108db81e876591805729bf6cc5",
+  "file_bytes": 170456,
+  "file_sha256": "dc1b3dbc74a9667e6822ef09c78e618d1b30c260e40d1798e7d753e990ae56a1",
+  "git_blob_sha1": "3c7644ecf70a9e21bff7d2b4cd7208d27bf5e4ec",
   "pinned_local_path": "pinned_bundles/espressovm_09_bundle.json",
   "schema": "bitvm-arena-espressovm-pin-v1",
   "source_branch": "research/espressovm-09-architecture-20261209",
-  "source_commit": "94947db5d9f6c96840f796c247a5237b2756f5c4",
+  "source_commit": "620c991d54798b39541ce3eee33a6beaf76696b7",
   "source_path": "receipts/evidence_bundle.json",
   "source_repository": "https://github.com/patrickdugan/EspressoVM",
   "upstream_pqsb_commit": "3580b122962cca4089b92ae11cbd0ab1791682c5"

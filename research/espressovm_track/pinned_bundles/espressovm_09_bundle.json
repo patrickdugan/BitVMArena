@@ -1,5 +1,5 @@
 {
-  "bundle_content_sha256": "dea9d39dbda5695b90b8583b9b58e4d5947c6d29b88e2dcc0f1d23d8ac113a28",
+  "bundle_content_sha256": "affa2ca35819e8ba7850ea8fe634f51ff6f97d108db81e876591805729bf6cc5",
   "evidence_layers": {
     "bitvm3_whir_study": {
       "architectures": [
@@ -289,9 +289,9 @@
             "target_profile_T56": {
               "cap": 1,
               "classical_per_query_bound": {
-                "alpha_per_query": 8.2718071568485e-25,
+                "alpha_per_query": 8.271807157e-25,
                 "arrangement_cap": 1,
-                "classical_2pow40_queries_prob": 9.094948151675661e-13,
+                "classical_2pow40_queries_prob": 9.094948152e-13,
                 "conditional_premises": [
                   "random-oracle independence across distinct BIP-143 sighash digests",
                   "HASH160 preimage and second-preimage resistance on 20-byte commitments",
@@ -300,9 +300,9 @@
                   "exact Script-to-selection refinement under Bitcoin Core consensus (unproved in full)"
                 ],
                 "exceptional_bits": 102.9353,
-                "exceptional_term": 1.031318224520326e-31,
+                "exceptional_term": 1.031318225e-31,
                 "ordinary_bits": 80.0,
-                "ordinary_term": 8.271806125530277e-25,
+                "ordinary_term": 8.271806126e-25,
                 "t_lengths": [
                   56,
                   59,
@@ -331,14 +331,14 @@
                   },
                   "dispute_24_blocks": {
                     "parallel_processors": 1024.0,
-                    "qrom_success_upper_bound": 0.7025630954140545,
+                    "qrom_success_upper_bound": 0.7025630954,
                     "sequential_oracle_depth": 14400000000.0,
                     "status": "SEVERE_EXPOSURE",
                     "window_seconds": 14400.0
                   },
                   "dispute_6_blocks": {
                     "parallel_processors": 1024.0,
-                    "qrom_success_upper_bound": 0.043910193472526365,
+                    "qrom_success_upper_bound": 0.04391019347,
                     "sequential_oracle_depth": 3600000000.0,
                     "status": "SEVERE_EXPOSURE",
                     "window_seconds": 3600.0
@@ -352,13 +352,13 @@
                   },
                   "mempool_1_block": {
                     "parallel_processors": 1024.0,
-                    "qrom_success_upper_bound": 0.0012197275981531317,
+                    "qrom_success_upper_bound": 0.001219727598,
                     "sequential_oracle_depth": 600000000.0,
                     "status": "SEVERE_EXPOSURE",
                     "window_seconds": 600.0
                   }
                 },
-                "grover_expected_iterations": 863554359255.9835,
+                "grover_expected_iterations": 863554359200.0,
                 "hash160_collision_bht_ceiling_bits": 53.33,
                 "hash160_preimage_quantum_ceiling_bits": 80.0,
                 "idealized_grover_query_bits": 39.6515,
@@ -367,7 +367,7 @@
               },
               "schedule": "AllBlCllllf",
               "signer_work": {
-                "expected_trials": 12717979792.331856,
+                "expected_trials": 12717979790.0,
                 "extrapolated_rtx5090_seconds": 2.3552,
                 "extrapolated_x86_4core_seconds": 302.0898,
                 "falling_factorial_nh": 607681858331520,
@@ -386,9 +386,9 @@
             },
             "test_profile_T59": {
               "classical_per_query_bound": {
-                "alpha_per_query": 1.3877789224807032e-17,
+                "alpha_per_query": 1.387778922e-17,
                 "arrangement_cap": 1,
-                "classical_2pow40_queries_prob": 1.5258790620499813e-05,
+                "classical_2pow40_queries_prob": 1.525879062e-05,
                 "conditional_premises": [
                   "random-oracle independence across distinct BIP-143 sighash digests",
                   "HASH160 preimage and second-preimage resistance on 20-byte commitments",
@@ -397,9 +397,9 @@
                   "exact Script-to-selection refinement under Bitcoin Core consensus (unproved in full)"
                 ],
                 "exceptional_bits": 79.2234,
-                "exceptional_term": 1.4169925746046659e-24,
+                "exceptional_term": 1.416992575e-24,
                 "ordinary_bits": 56.0,
-                "ordinary_term": 1.3877787807814457e-17,
+                "ordinary_term": 1.387778781e-17,
                 "t_lengths": [
                   59,
                   59,
@@ -451,7 +451,7 @@
                     "window_seconds": 600.0
                   }
                 },
-                "grover_expected_iterations": 210828703.36981642,
+                "grover_expected_iterations": 210828703.4,
                 "hash160_collision_bht_ceiling_bits": 53.33,
                 "hash160_preimage_quantum_ceiling_bits": 80.0,
                 "idealized_grover_query_bits": 27.6515,
@@ -562,14 +562,14 @@
                   },
                   "dispute_24_blocks": {
                     "parallel_processors": 1024.0,
-                    "qrom_success_upper_bound": 0.7025630954140545,
+                    "qrom_success_upper_bound": 0.7025630954,
                     "sequential_oracle_depth": 14400000000.0,
                     "status": "SEVERE_EXPOSURE",
                     "window_seconds": 14400.0
                   },
                   "dispute_6_blocks": {
                     "parallel_processors": 1024.0,
-                    "qrom_success_upper_bound": 0.043910193472526365,
+                    "qrom_success_upper_bound": 0.04391019347,
                     "sequential_oracle_depth": 3600000000.0,
                     "status": "SEVERE_EXPOSURE",
                     "window_seconds": 3600.0
@@ -583,7 +583,7 @@
                   },
                   "mempool_1_block": {
                     "parallel_processors": 1024.0,
-                    "qrom_success_upper_bound": 0.0012197275981531317,
+                    "qrom_success_upper_bound": 0.001219727598,
                     "sequential_oracle_depth": 600000000.0,
                     "status": "SEVERE_EXPOSURE",
                     "window_seconds": 600.0
@@ -722,9 +722,9 @@
             "target_profile_T56": {
               "cap": 2,
               "classical_per_query_bound": {
-                "alpha_per_query": 1.6543613282378777e-24,
+                "alpha_per_query": 1.654361328e-24,
                 "arrangement_cap": 2,
-                "classical_2pow40_queries_prob": 1.8189895169404944e-12,
+                "classical_2pow40_queries_prob": 1.818989517e-12,
                 "conditional_premises": [
                   "random-oracle independence across distinct BIP-143 sighash digests",
                   "HASH160 preimage and second-preimage resistance on 20-byte commitments",
@@ -733,9 +733,9 @@
                   "exact Script-to-selection refinement under Bitcoin Core consensus (unproved in full)"
                 ],
                 "exceptional_bits": 102.9353,
-                "exceptional_term": 1.031318224520326e-31,
+                "exceptional_term": 1.031318225e-31,
                 "ordinary_bits": 79.0,
-                "ordinary_term": 1.6543612251060553e-24,
+                "ordinary_term": 1.654361225e-24,
                 "t_lengths": [
                   56,
                   59,
@@ -771,7 +771,7 @@
                   },
                   "dispute_6_blocks": {
                     "parallel_processors": 1024.0,
-                    "qrom_success_upper_bound": 0.08782038147038657,
+                    "qrom_success_upper_bound": 0.08782038146,
                     "sequential_oracle_depth": 3600000000.0,
                     "status": "SEVERE_EXPOSURE",
                     "window_seconds": 3600.0
@@ -785,13 +785,13 @@
                   },
                   "mempool_1_block": {
                     "parallel_processors": 1024.0,
-                    "qrom_success_upper_bound": 0.0024394550442322035,
+                    "qrom_success_upper_bound": 0.002439455044,
                     "sequential_oracle_depth": 600000000.0,
                     "status": "SEVERE_EXPOSURE",
                     "window_seconds": 600.0
                   }
                 },
-                "grover_expected_iterations": 610625162386.0992,
+                "grover_expected_iterations": 610625162400.0,
                 "hash160_collision_bht_ceiling_bits": 53.33,
                 "hash160_preimage_quantum_ceiling_bits": 80.0,
                 "idealized_grover_query_bits": 39.1515,
@@ -800,7 +800,7 @@
               },
               "schedule": "AlBllCllllf",
               "signer_work": {
-                "expected_trials": 7021316704.232466,
+                "expected_trials": 7021316704.0,
                 "extrapolated_rtx5090_seconds": 1.3002,
                 "extrapolated_x86_4core_seconds": 166.7771,
                 "falling_factorial_nh": 607681858331520,
@@ -819,9 +819,9 @@
             },
             "test_profile_T59": {
               "classical_per_query_bound": {
-                "alpha_per_query": 2.7755577032621485e-17,
+                "alpha_per_query": 2.775557703e-17,
                 "arrangement_cap": 2,
-                "classical_2pow40_queries_prob": 3.051757968299981e-05,
+                "classical_2pow40_queries_prob": 3.051757968e-05,
                 "conditional_premises": [
                   "random-oracle independence across distinct BIP-143 sighash digests",
                   "HASH160 preimage and second-preimage resistance on 20-byte commitments",
@@ -830,9 +830,9 @@
                   "exact Script-to-selection refinement under Bitcoin Core consensus (unproved in full)"
                 ],
                 "exceptional_bits": 79.2234,
-                "exceptional_term": 1.4169925746046659e-24,
+                "exceptional_term": 1.416992575e-24,
                 "ordinary_bits": 55.0,
-                "ordinary_term": 2.7755575615628914e-17,
+                "ordinary_term": 2.775557562e-17,
                 "t_lengths": [
                   59,
                   59,
@@ -884,7 +884,7 @@
                     "window_seconds": 600.0
                   }
                 },
-                "grover_expected_iterations": 149078409.6269796,
+                "grover_expected_iterations": 149078409.6,
                 "hash160_collision_bht_ceiling_bits": 53.33,
                 "hash160_preimage_quantum_ceiling_bits": 80.0,
                 "idealized_grover_query_bits": 27.1515,
@@ -1003,7 +1003,7 @@
                   },
                   "dispute_6_blocks": {
                     "parallel_processors": 1024.0,
-                    "qrom_success_upper_bound": 0.08782038147038657,
+                    "qrom_success_upper_bound": 0.08782038146,
                     "sequential_oracle_depth": 3600000000.0,
                     "status": "SEVERE_EXPOSURE",
                     "window_seconds": 3600.0
@@ -1017,7 +1017,7 @@
                   },
                   "mempool_1_block": {
                     "parallel_processors": 1024.0,
-                    "qrom_success_upper_bound": 0.0024394550442322035,
+                    "qrom_success_upper_bound": 0.002439455044,
                     "sequential_oracle_depth": 600000000.0,
                     "status": "SEVERE_EXPOSURE",
                     "window_seconds": 600.0
@@ -1156,9 +1156,9 @@
             "target_profile_T56": {
               "cap": 4,
               "classical_per_query_bound": {
-                "alpha_per_query": 2.584951095011363e-26,
+                "alpha_per_query": 2.584951095e-26,
                 "arrangement_cap": 4,
-                "classical_2pow40_queries_prob": 2.8421837861972973e-14,
+                "classical_2pow40_queries_prob": 2.842183786e-14,
                 "conditional_premises": [
                   "random-oracle independence across distinct BIP-143 sighash digests",
                   "HASH160 preimage and second-preimage resistance on 20-byte commitments",
@@ -1167,9 +1167,9 @@
                   "exact Script-to-selection refinement under Bitcoin Core consensus (unproved in full)"
                 ],
                 "exceptional_bits": 102.7556,
-                "exceptional_term": 1.168078315158437e-31,
+                "exceptional_term": 1.168078315e-31,
                 "ordinary_bits": 85.0,
-                "ordinary_term": 2.5849394142282115e-26,
+                "ordinary_term": 2.584939414e-26,
                 "t_lengths": [
                   56,
                   59,
@@ -1192,21 +1192,21 @@
                 "exposure_window_stress": {
                   "dispute_144_blocks": {
                     "parallel_processors": 1024.0,
-                    "qrom_success_upper_bound": 0.7903869553229563,
+                    "qrom_success_upper_bound": 0.7903869553,
                     "sequential_oracle_depth": 86400000000.0,
                     "status": "SEVERE_EXPOSURE",
                     "window_seconds": 86400.0
                   },
                   "dispute_24_blocks": {
                     "parallel_processors": 1024.0,
-                    "qrom_success_upper_bound": 0.02195519320468601,
+                    "qrom_success_upper_bound": 0.0219551932,
                     "sequential_oracle_depth": 14400000000.0,
                     "status": "SEVERE_EXPOSURE",
                     "window_seconds": 14400.0
                   },
                   "dispute_6_blocks": {
                     "parallel_processors": 1024.0,
-                    "qrom_success_upper_bound": 0.0013721995755787504,
+                    "qrom_success_upper_bound": 0.001372199576,
                     "sequential_oracle_depth": 3600000000.0,
                     "status": "SEVERE_EXPOSURE",
                     "window_seconds": 3600.0
@@ -1220,13 +1220,13 @@
                   },
                   "mempool_1_block": {
                     "parallel_processors": 1024.0,
-                    "qrom_success_upper_bound": 3.8116654930127314e-05,
+                    "qrom_success_upper_bound": 3.811665493e-05,
                     "sequential_oracle_depth": 600000000.0,
                     "status": "SEVERE_EXPOSURE",
                     "window_seconds": 600.0
                   }
                 },
-                "grover_expected_iterations": 4884990414256.659,
+                "grover_expected_iterations": 4884990414000.0,
                 "hash160_collision_bht_ceiling_bits": 53.33,
                 "hash160_preimage_quantum_ceiling_bits": 80.0,
                 "idealized_grover_query_bits": 42.1515,
@@ -1235,7 +1235,7 @@
               },
               "schedule": "AllBlClllllf",
               "signer_work": {
-                "expected_trials": 1476078327106.4314,
+                "expected_trials": 1476078327000.0,
                 "extrapolated_rtx5090_seconds": 273.3478,
                 "extrapolated_x86_4core_seconds": 35061.2429,
                 "falling_factorial_nh": 2749167412992000,
@@ -1254,9 +1254,9 @@
             },
             "test_profile_T59": {
               "classical_per_query_bound": {
-                "alpha_per_query": 4.336824762730985e-19,
+                "alpha_per_query": 4.336824763e-19,
                 "arrangement_cap": 4,
-                "classical_2pow40_queries_prob": 4.768389254249611e-07,
+                "classical_2pow40_queries_prob": 4.768389254e-07,
                 "conditional_premises": [
                   "random-oracle independence across distinct BIP-143 sighash digests",
                   "HASH160 preimage and second-preimage resistance on 20-byte commitments",
@@ -1265,9 +1265,9 @@
                   "exact Script-to-selection refinement under Bitcoin Core consensus (unproved in full)"
                 ],
                 "exceptional_bits": 79.0417,
-                "exceptional_term": 1.6072788967928404e-24,
+                "exceptional_term": 1.607278897e-24,
                 "ordinary_bits": 61.0,
-                "ordinary_term": 4.336808689942018e-19,
+                "ordinary_term": 4.33680869e-19,
                 "t_lengths": [
                   59,
                   59,
@@ -1320,7 +1320,7 @@
                     "window_seconds": 600.0
                   }
                 },
-                "grover_expected_iterations": 1192625097.447708,
+                "grover_expected_iterations": 1192625097.0,
                 "hash160_collision_bht_ceiling_bits": 53.33,
                 "hash160_preimage_quantum_ceiling_bits": 80.0,
                 "idealized_grover_query_bits": 30.1515,
@@ -1427,21 +1427,21 @@
                 "exposure_window_stress": {
                   "dispute_144_blocks": {
                     "parallel_processors": 1024.0,
-                    "qrom_success_upper_bound": 0.7903869553229563,
+                    "qrom_success_upper_bound": 0.7903869553,
                     "sequential_oracle_depth": 86400000000.0,
                     "status": "SEVERE_EXPOSURE",
                     "window_seconds": 86400.0
                   },
                   "dispute_24_blocks": {
                     "parallel_processors": 1024.0,
-                    "qrom_success_upper_bound": 0.02195519320468601,
+                    "qrom_success_upper_bound": 0.0219551932,
                     "sequential_oracle_depth": 14400000000.0,
                     "status": "SEVERE_EXPOSURE",
                     "window_seconds": 14400.0
                   },
                   "dispute_6_blocks": {
                     "parallel_processors": 1024.0,
-                    "qrom_success_upper_bound": 0.0013721995755787504,
+                    "qrom_success_upper_bound": 0.001372199576,
                     "sequential_oracle_depth": 3600000000.0,
                     "status": "SEVERE_EXPOSURE",
                     "window_seconds": 3600.0
@@ -1455,7 +1455,7 @@
                   },
                   "mempool_1_block": {
                     "parallel_processors": 1024.0,
-                    "qrom_success_upper_bound": 3.8116654930127314e-05,
+                    "qrom_success_upper_bound": 3.811665493e-05,
                     "sequential_oracle_depth": 600000000.0,
                     "status": "SEVERE_EXPOSURE",
                     "window_seconds": 600.0
@@ -1594,9 +1594,9 @@
             "target_profile_T56": {
               "cap": 1,
               "classical_per_query_bound": {
-                "alpha_per_query": 8.2718071568485e-25,
+                "alpha_per_query": 8.271807157e-25,
                 "arrangement_cap": 1,
-                "classical_2pow40_queries_prob": 9.094948151675661e-13,
+                "classical_2pow40_queries_prob": 9.094948152e-13,
                 "conditional_premises": [
                   "random-oracle independence across distinct BIP-143 sighash digests",
                   "HASH160 preimage and second-preimage resistance on 20-byte commitments",
@@ -1605,9 +1605,9 @@
                   "exact Script-to-selection refinement under Bitcoin Core consensus (unproved in full)"
                 ],
                 "exceptional_bits": 102.9353,
-                "exceptional_term": 1.031318224520326e-31,
+                "exceptional_term": 1.031318225e-31,
                 "ordinary_bits": 80.0,
-                "ordinary_term": 8.271806125530277e-25,
+                "ordinary_term": 8.271806126e-25,
                 "t_lengths": [
                   56,
                   59,
@@ -1636,14 +1636,14 @@
                   },
                   "dispute_24_blocks": {
                     "parallel_processors": 1024.0,
-                    "qrom_success_upper_bound": 0.7025630954140545,
+                    "qrom_success_upper_bound": 0.7025630954,
                     "sequential_oracle_depth": 14400000000.0,
                     "status": "SEVERE_EXPOSURE",
                     "window_seconds": 14400.0
                   },
                   "dispute_6_blocks": {
                     "parallel_processors": 1024.0,
-                    "qrom_success_upper_bound": 0.043910193472526365,
+                    "qrom_success_upper_bound": 0.04391019347,
                     "sequential_oracle_depth": 3600000000.0,
                     "status": "SEVERE_EXPOSURE",
                     "window_seconds": 3600.0
@@ -1657,13 +1657,13 @@
                   },
                   "mempool_1_block": {
                     "parallel_processors": 1024.0,
-                    "qrom_success_upper_bound": 0.0012197275981531317,
+                    "qrom_success_upper_bound": 0.001219727598,
                     "sequential_oracle_depth": 600000000.0,
                     "status": "SEVERE_EXPOSURE",
                     "window_seconds": 600.0
                   }
                 },
-                "grover_expected_iterations": 863554359255.9835,
+                "grover_expected_iterations": 863554359200.0,
                 "hash160_collision_bht_ceiling_bits": 53.33,
                 "hash160_preimage_quantum_ceiling_bits": 80.0,
                 "idealized_grover_query_bits": 39.6515,
@@ -1672,7 +1672,7 @@
               },
               "schedule": "AllBlCllllf",
               "signer_work": {
-                "expected_trials": 12717979792.331856,
+                "expected_trials": 12717979790.0,
                 "extrapolated_rtx5090_seconds": 2.3552,
                 "extrapolated_x86_4core_seconds": 302.0898,
                 "falling_factorial_nh": 607681858331520,
@@ -1691,9 +1691,9 @@
             },
             "test_profile_T59": {
               "classical_per_query_bound": {
-                "alpha_per_query": 1.3877789224807032e-17,
+                "alpha_per_query": 1.387778922e-17,
                 "arrangement_cap": 1,
-                "classical_2pow40_queries_prob": 1.5258790620499813e-05,
+                "classical_2pow40_queries_prob": 1.525879062e-05,
                 "conditional_premises": [
                   "random-oracle independence across distinct BIP-143 sighash digests",
                   "HASH160 preimage and second-preimage resistance on 20-byte commitments",
@@ -1702,9 +1702,9 @@
                   "exact Script-to-selection refinement under Bitcoin Core consensus (unproved in full)"
                 ],
                 "exceptional_bits": 79.2234,
-                "exceptional_term": 1.4169925746046659e-24,
+                "exceptional_term": 1.416992575e-24,
                 "ordinary_bits": 56.0,
-                "ordinary_term": 1.3877787807814457e-17,
+                "ordinary_term": 1.387778781e-17,
                 "t_lengths": [
                   59,
                   59,
@@ -1756,7 +1756,7 @@
                     "window_seconds": 600.0
                   }
                 },
-                "grover_expected_iterations": 210828703.36981642,
+                "grover_expected_iterations": 210828703.4,
                 "hash160_collision_bht_ceiling_bits": 53.33,
                 "hash160_preimage_quantum_ceiling_bits": 80.0,
                 "idealized_grover_query_bits": 27.6515,
@@ -1867,14 +1867,14 @@
                   },
                   "dispute_24_blocks": {
                     "parallel_processors": 1024.0,
-                    "qrom_success_upper_bound": 0.7025630954140545,
+                    "qrom_success_upper_bound": 0.7025630954,
                     "sequential_oracle_depth": 14400000000.0,
                     "status": "SEVERE_EXPOSURE",
                     "window_seconds": 14400.0
                   },
                   "dispute_6_blocks": {
                     "parallel_processors": 1024.0,
-                    "qrom_success_upper_bound": 0.043910193472526365,
+                    "qrom_success_upper_bound": 0.04391019347,
                     "sequential_oracle_depth": 3600000000.0,
                     "status": "SEVERE_EXPOSURE",
                     "window_seconds": 3600.0
@@ -1888,7 +1888,7 @@
                   },
                   "mempool_1_block": {
                     "parallel_processors": 1024.0,
-                    "qrom_success_upper_bound": 0.0012197275981531317,
+                    "qrom_success_upper_bound": 0.001219727598,
                     "sequential_oracle_depth": 600000000.0,
                     "status": "SEVERE_EXPOSURE",
                     "window_seconds": 600.0
@@ -2027,9 +2027,9 @@
             "target_profile_T56": {
               "cap": 2,
               "classical_per_query_bound": {
-                "alpha_per_query": 1.6543613282378777e-24,
+                "alpha_per_query": 1.654361328e-24,
                 "arrangement_cap": 2,
-                "classical_2pow40_queries_prob": 1.8189895169404944e-12,
+                "classical_2pow40_queries_prob": 1.818989517e-12,
                 "conditional_premises": [
                   "random-oracle independence across distinct BIP-143 sighash digests",
                   "HASH160 preimage and second-preimage resistance on 20-byte commitments",
@@ -2038,9 +2038,9 @@
                   "exact Script-to-selection refinement under Bitcoin Core consensus (unproved in full)"
                 ],
                 "exceptional_bits": 102.9353,
-                "exceptional_term": 1.031318224520326e-31,
+                "exceptional_term": 1.031318225e-31,
                 "ordinary_bits": 79.0,
-                "ordinary_term": 1.6543612251060553e-24,
+                "ordinary_term": 1.654361225e-24,
                 "t_lengths": [
                   56,
                   59,
@@ -2076,7 +2076,7 @@
                   },
                   "dispute_6_blocks": {
                     "parallel_processors": 1024.0,
-                    "qrom_success_upper_bound": 0.08782038147038657,
+                    "qrom_success_upper_bound": 0.08782038146,
                     "sequential_oracle_depth": 3600000000.0,
                     "status": "SEVERE_EXPOSURE",
                     "window_seconds": 3600.0
@@ -2090,13 +2090,13 @@
                   },
                   "mempool_1_block": {
                     "parallel_processors": 1024.0,
-                    "qrom_success_upper_bound": 0.0024394550442322035,
+                    "qrom_success_upper_bound": 0.002439455044,
                     "sequential_oracle_depth": 600000000.0,
                     "status": "SEVERE_EXPOSURE",
                     "window_seconds": 600.0
                   }
                 },
-                "grover_expected_iterations": 610625162386.0992,
+                "grover_expected_iterations": 610625162400.0,
                 "hash160_collision_bht_ceiling_bits": 53.33,
                 "hash160_preimage_quantum_ceiling_bits": 80.0,
                 "idealized_grover_query_bits": 39.1515,
@@ -2105,7 +2105,7 @@
               },
               "schedule": "AlBllCllllf",
               "signer_work": {
-                "expected_trials": 7021316704.232466,
+                "expected_trials": 7021316704.0,
                 "extrapolated_rtx5090_seconds": 1.3002,
                 "extrapolated_x86_4core_seconds": 166.7771,
                 "falling_factorial_nh": 607681858331520,
@@ -2124,9 +2124,9 @@
             },
             "test_profile_T59": {
               "classical_per_query_bound": {
-                "alpha_per_query": 2.7755577032621485e-17,
+                "alpha_per_query": 2.775557703e-17,
                 "arrangement_cap": 2,
-                "classical_2pow40_queries_prob": 3.051757968299981e-05,
+                "classical_2pow40_queries_prob": 3.051757968e-05,
                 "conditional_premises": [
                   "random-oracle independence across distinct BIP-143 sighash digests",
                   "HASH160 preimage and second-preimage resistance on 20-byte commitments",
@@ -2135,9 +2135,9 @@
                   "exact Script-to-selection refinement under Bitcoin Core consensus (unproved in full)"
                 ],
                 "exceptional_bits": 79.2234,
-                "exceptional_term": 1.4169925746046659e-24,
+                "exceptional_term": 1.416992575e-24,
                 "ordinary_bits": 55.0,
-                "ordinary_term": 2.7755575615628914e-17,
+                "ordinary_term": 2.775557562e-17,
                 "t_lengths": [
                   59,
                   59,
@@ -2189,7 +2189,7 @@
                     "window_seconds": 600.0
                   }
                 },
-                "grover_expected_iterations": 149078409.6269796,
+                "grover_expected_iterations": 149078409.6,
                 "hash160_collision_bht_ceiling_bits": 53.33,
                 "hash160_preimage_quantum_ceiling_bits": 80.0,
                 "idealized_grover_query_bits": 27.1515,
@@ -2308,7 +2308,7 @@
                   },
                   "dispute_6_blocks": {
                     "parallel_processors": 1024.0,
-                    "qrom_success_upper_bound": 0.08782038147038657,
+                    "qrom_success_upper_bound": 0.08782038146,
                     "sequential_oracle_depth": 3600000000.0,
                     "status": "SEVERE_EXPOSURE",
                     "window_seconds": 3600.0
@@ -2322,7 +2322,7 @@
                   },
                   "mempool_1_block": {
                     "parallel_processors": 1024.0,
-                    "qrom_success_upper_bound": 0.0024394550442322035,
+                    "qrom_success_upper_bound": 0.002439455044,
                     "sequential_oracle_depth": 600000000.0,
                     "status": "SEVERE_EXPOSURE",
                     "window_seconds": 600.0
@@ -2461,9 +2461,9 @@
             "target_profile_T56": {
               "cap": 4,
               "classical_per_query_bound": {
-                "alpha_per_query": 2.584951095011363e-26,
+                "alpha_per_query": 2.584951095e-26,
                 "arrangement_cap": 4,
-                "classical_2pow40_queries_prob": 2.8421837861972973e-14,
+                "classical_2pow40_queries_prob": 2.842183786e-14,
                 "conditional_premises": [
                   "random-oracle independence across distinct BIP-143 sighash digests",
                   "HASH160 preimage and second-preimage resistance on 20-byte commitments",
@@ -2472,9 +2472,9 @@
                   "exact Script-to-selection refinement under Bitcoin Core consensus (unproved in full)"
                 ],
                 "exceptional_bits": 102.7556,
-                "exceptional_term": 1.168078315158437e-31,
+                "exceptional_term": 1.168078315e-31,
                 "ordinary_bits": 85.0,
-                "ordinary_term": 2.5849394142282115e-26,
+                "ordinary_term": 2.584939414e-26,
                 "t_lengths": [
                   56,
                   59,
@@ -2497,21 +2497,21 @@
                 "exposure_window_stress": {
                   "dispute_144_blocks": {
                     "parallel_processors": 1024.0,
-                    "qrom_success_upper_bound": 0.7903869553229563,
+                    "qrom_success_upper_bound": 0.7903869553,
                     "sequential_oracle_depth": 86400000000.0,
                     "status": "SEVERE_EXPOSURE",
                     "window_seconds": 86400.0
                   },
                   "dispute_24_blocks": {
                     "parallel_processors": 1024.0,
-                    "qrom_success_upper_bound": 0.02195519320468601,
+                    "qrom_success_upper_bound": 0.0219551932,
                     "sequential_oracle_depth": 14400000000.0,
                     "status": "SEVERE_EXPOSURE",
                     "window_seconds": 14400.0
                   },
                   "dispute_6_blocks": {
                     "parallel_processors": 1024.0,
-                    "qrom_success_upper_bound": 0.0013721995755787504,
+                    "qrom_success_upper_bound": 0.001372199576,
                     "sequential_oracle_depth": 3600000000.0,
                     "status": "SEVERE_EXPOSURE",
                     "window_seconds": 3600.0
@@ -2525,13 +2525,13 @@
                   },
                   "mempool_1_block": {
                     "parallel_processors": 1024.0,
-                    "qrom_success_upper_bound": 3.8116654930127314e-05,
+                    "qrom_success_upper_bound": 3.811665493e-05,
                     "sequential_oracle_depth": 600000000.0,
                     "status": "SEVERE_EXPOSURE",
                     "window_seconds": 600.0
                   }
                 },
-                "grover_expected_iterations": 4884990414256.659,
+                "grover_expected_iterations": 4884990414000.0,
                 "hash160_collision_bht_ceiling_bits": 53.33,
                 "hash160_preimage_quantum_ceiling_bits": 80.0,
                 "idealized_grover_query_bits": 42.1515,
@@ -2540,7 +2540,7 @@
               },
               "schedule": "AllBlClllllf",
               "signer_work": {
-                "expected_trials": 18418231948602.836,
+                "expected_trials": 18418231950000.0,
                 "extrapolated_rtx5090_seconds": 3410.7837,
                 "extrapolated_x86_4core_seconds": 437487.6947,
                 "falling_factorial_nh": 608588457523200,
@@ -2559,9 +2559,9 @@
             },
             "test_profile_T59": {
               "classical_per_query_bound": {
-                "alpha_per_query": 4.336824762730985e-19,
+                "alpha_per_query": 4.336824763e-19,
                 "arrangement_cap": 4,
-                "classical_2pow40_queries_prob": 4.768389254249611e-07,
+                "classical_2pow40_queries_prob": 4.768389254e-07,
                 "conditional_premises": [
                   "random-oracle independence across distinct BIP-143 sighash digests",
                   "HASH160 preimage and second-preimage resistance on 20-byte commitments",
@@ -2570,9 +2570,9 @@
                   "exact Script-to-selection refinement under Bitcoin Core consensus (unproved in full)"
                 ],
                 "exceptional_bits": 79.0417,
-                "exceptional_term": 1.6072788967928404e-24,
+                "exceptional_term": 1.607278897e-24,
                 "ordinary_bits": 61.0,
-                "ordinary_term": 4.336808689942018e-19,
+                "ordinary_term": 4.33680869e-19,
                 "t_lengths": [
                   59,
                   59,
@@ -2625,7 +2625,7 @@
                     "window_seconds": 600.0
                   }
                 },
-                "grover_expected_iterations": 1192625097.447708,
+                "grover_expected_iterations": 1192625097.0,
                 "hash160_collision_bht_ceiling_bits": 53.33,
                 "hash160_preimage_quantum_ceiling_bits": 80.0,
                 "idealized_grover_query_bits": 30.1515,
@@ -2732,21 +2732,21 @@
                 "exposure_window_stress": {
                   "dispute_144_blocks": {
                     "parallel_processors": 1024.0,
-                    "qrom_success_upper_bound": 0.7903869553229563,
+                    "qrom_success_upper_bound": 0.7903869553,
                     "sequential_oracle_depth": 86400000000.0,
                     "status": "SEVERE_EXPOSURE",
                     "window_seconds": 86400.0
                   },
                   "dispute_24_blocks": {
                     "parallel_processors": 1024.0,
-                    "qrom_success_upper_bound": 0.02195519320468601,
+                    "qrom_success_upper_bound": 0.0219551932,
                     "sequential_oracle_depth": 14400000000.0,
                     "status": "SEVERE_EXPOSURE",
                     "window_seconds": 14400.0
                   },
                   "dispute_6_blocks": {
                     "parallel_processors": 1024.0,
-                    "qrom_success_upper_bound": 0.0013721995755787504,
+                    "qrom_success_upper_bound": 0.001372199576,
                     "sequential_oracle_depth": 3600000000.0,
                     "status": "SEVERE_EXPOSURE",
                     "window_seconds": 3600.0
@@ -2760,7 +2760,7 @@
                   },
                   "mempool_1_block": {
                     "parallel_processors": 1024.0,
-                    "qrom_success_upper_bound": 3.8116654930127314e-05,
+                    "qrom_success_upper_bound": 3.811665493e-05,
                     "sequential_oracle_depth": 600000000.0,
                     "status": "SEVERE_EXPOSURE",
                     "window_seconds": 600.0
@@ -3548,7 +3548,7 @@
     "manifests/dependencies.json": "91fc0b5b47487822c6a6dbf731cb419e9f20fc6fefb4385a74365f5eb000a1fa",
     "manifests/imported_inventory.json": "2b274c57001a86d115ddaf48ff8ebcda239a49f2e5fce9bae38b275c62500633"
   },
-  "producer_commit": "099052b77a6047a0c17ac5d8f253a18955a6c4e6",
+  "producer_commit": "94947db5d9f6c96840f796c247a5237b2756f5c4",
   "producer_repository": "https://github.com/patrickdugan/EspressoVM",
   "schema": "espressovm-evidence-bundle-v1",
   "self_report_warning": "Produced by the EspressoVM implementation repository. Passing implementation tests do NOT grant a security certificate; independent qualification verdicts must be computed externally.",

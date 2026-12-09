@@ -9,7 +9,7 @@ Core-isolation, fee-overhead, and policy-conformance checks.
 
 - **Source repository:** `https://github.com/patrickdugan/EspressoVM`
 - **Source branch:** `research/espressovm-09-architecture-20261209`
-- **Pinned commit:** `94947db5d9f6c96840f796c247a5237b2756f5c4`
+- **Pinned commit:** `620c991d54798b39541ce3eee33a6beaf76696b7`
 - **Upstream PQSB pin:** `3580b122962cca4089b92ae11cbd0ab1791682c5`
 - **Pin manifest:** [`pinned_bundles/PIN_MANIFEST.json`](pinned_bundles/PIN_MANIFEST.json)
 
