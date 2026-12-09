@@ -1,0 +1,55 @@
+name: BitVM Arena Zoo Garbling 01
+on:
+  push:
+    branches: ['research/verifier-zoo-20261208']
+    paths:
+      - '.github/workflows/verifier-zoo-garbling01.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  public-garbling-panel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Offline zoo and garbling audit regressions
+        run: python -m unittest discover -s verifier_zoo/tests -v
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: patrickdugan/zk-rusto-no-bitcoino
+          ref: c206024010dd04d505f89e2802d5b4b87a0e8574
+          path: .deps/zoo-whir
+          persist-credentials: false
+      - name: Execute bounded public garbling measurement panel
+        env:
+          RUSTUP_TOOLCHAIN: stable
+        run: |
+          set -euo pipefail
+          rustc --version
+          cargo --version
+          set +e
+          python -m verifier_zoo.garbling.panel --source .deps/zoo-whir --allow-fetch --out "$RUNNER_TEMP/zoo-garbling01.json"
+          rc=$?
+          set -e
+          if [ -f "$RUNNER_TEMP/zoo-garbling01.json" ]; then
+            python - <<'PY'
+          import json, os
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"])/"zoo-garbling01.json"
+          print("ZOO_GARBLING01_HOSTED",json.dumps(json.loads(p.read_text()),sort_keys=True))
+          PY
+            sha256sum "$RUNNER_TEMP/zoo-garbling01.json"
+          fi
+          exit "$rc"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: zoo-garbling01-${{ github.sha }}
+          path: ${{ runner.temp }}/zoo-garbling01.json
+          if-no-files-found: warn
