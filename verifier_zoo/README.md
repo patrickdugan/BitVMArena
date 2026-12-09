@@ -146,3 +146,38 @@ catalog pins. Eighteen offline tests and the seven replay suites are pending
 at registration. This completes the registered replay inventory if all
 suites pass; fresh fixture generation and per-opcode broader stress testing
 remain separate work.
+
+## Replay 02 complete; independent fixture panel registered (2026-12-09)
+
+[Replay 02](https://github.com/patrickdugan/BitVMArena/actions/runs/48211615387)
+passed 7/7 suites at Arena commit `65aea3c85fc8e341b543ba0e44033d832be25471`.
+Combined with Replay 01, all 11 registered public-fixture suites have executed
+in Arena. The eighteen-test preflight passed. Source blobs, binary digests,
+lockfile digest and both receipts are retained in the
+[Replay 02 evidence](evidence/replay02_hosted.json). Original artifact ZIP
+bytes were not independently downloaded or hashed.
+
+The opcode-family suite reproduced 131 positive and 286 negative checks;
+pinned ROM reproduced 131 positive and 174 negative checks. Both ledgers
+matched all sixteen local rows. The retired ROM-constant contrasts retained
+their negative efficiency conclusions. The unchanged macro control matched
+8,274,971 non-free gates. Combined coverage is 38/282 independently replayed
+sample cells; 244 cells lack mapped samples and all 282 remain open.
+
+[ZOO-FIXTURES-01](fresh_fixtures/README.md) freezes a new independent Arena-authored
+test harness against the unchanged upstream pin. It selects two historical
+public proof roots, covers all fifteen memory opcode families and the five
+other transition kinds, and selects eight additional late sites per root.
+The registered inventory is 56 sites, with honest, recomputed incorrect
+successor-step and code-path controls; memory sites have both generic and
+ROM-pinned arms. Late sites are new selections, not fresh proof roots.
+The disposable checkout receives a single test-only overlay; source and
+overlay/binary digests and per-process peak RSS are recorded. GNU time
+measures the process peak; this is not an aggregate memory sandbox.
+The five new offline audit regressions use explicitly synthetic receipts.
+
+Panel implementation at `5f186696bc7ba576ace78fdc70b57e6ac5aaf8b0`;
+[hosted CI](https://github.com/patrickdugan/BitVMArena/actions/runs/48218722601)
+queued at registration. No panel execution or new coverage credit is claimed
+until the independently audited receipt passes. Full verifier security,
+funded verdict binding and production qualification remain separate.
