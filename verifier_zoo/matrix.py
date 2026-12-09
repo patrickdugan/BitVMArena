@@ -159,7 +159,55 @@ def check_replay(catalog, data):
     return samples, failures
 
 
-def coverage(catalog, replay_receipts=()):
+def panel_samples(catalog, data):
+    """Content-check an Arena-authored panel; provenance is checked separately."""
+    from verifier_zoo.fresh_fixtures import panel
+    require=zoo.require
+    require(data["schema"]=="bitvm-arena/zoo-fixtures01/v1", "panel receipt schema")
+    require(data["source_revision"]==catalog["source"]["commit"], "panel source pin")
+    require(data["overlay_sha256"]==zoo.sha256_file(panel.HERE/"zoo_fixtures01.rs"), "panel overlay pin")
+    require(data["evidence_level"]=="arena_authored_public_fixture_panel", "panel evidence level")
+    require(data["source_clean_after"] is True and data["all_passed"] is True, "panel completion")
+    require(all(data[k] is False for k in ("new_proof_roots","production_ready","funded_verdict_binding")), "panel scope")
+    require([r["fixture"] for r in data["results"]]==list(panel.PINS), "panel fixture inventory")
+    kinds=("poseidon2-w16","poseidon2-w24","quintic-arith","whir-fold","merkle-opening","mem-and-transcript")
+    ids={r["id"]:r for r in catalog["targets"]}
+    opids={(r["id"].split(".")[2],r["opcode"]):r["id"]
+           for r in catalog["targets"] if r["unit"]=="opcode_coverage"}
+    axes={
+        "honest_reference_parity":"honest local transition against native reference",
+        "semantic_negative":"recomputed incorrect successor step index only",
+        "authenticated_context":"changed code-path bit only",
+        "cost_and_resource":"counted non-free gates; ciphertext bytes estimated",
+    }
+    samples=[]
+    for result in data["results"]:
+        fixture=result["fixture"]
+        require(result["status"]=="passed", "panel fixture failed")
+        require(result["summary"]==panel.audit(result["receipt"],fixture), "panel summary drift")
+        for key in ("binary_sha256","lock_sha256"):
+            require(re.fullmatch(r"[0-9a-f]{64}",result[key]), "panel binary/lock digest")
+        require(type(result["peak_process_rss_kib"]) is int and result["peak_process_rss_kib"]>0, "panel RSS")
+        for row in result["receipt"]["rows"]:
+            for arm in row["arms"]:
+                targets=[]
+                if arm["mode"]=="generic":
+                    targets.append("whir.v2.kind."+kinds[row["kind"]])
+                if row["kind"]==5:
+                    family="generic" if arm["mode"]=="generic" else "pinned"
+                    targets.append(opids[(family,row["opcode"])])
+                for target in targets:
+                    require(target in ids and set(axes)<=set(ids[target]["stress_axes"]), "panel target link")
+                    for axis,scope in axes.items():
+                        samples.append({"target":target,"axis":axis,"suite":"zoo-fixtures01",
+                            "level":"arena_panel_receipt_content_checked","source_revision":data["source_revision"],
+                            "binary_sha256":result["binary_sha256"],"fixture":fixture,
+                            "step":row["step"],"pc":row["pc"],"selection":row["selection"],
+                            "mode":arm["mode"],"scope":scope,"nonfree":arm["nonfree"]})
+    return samples
+
+
+def coverage(catalog, replay_receipts=(), panel_receipts=()):
     check_contracts(catalog)
     samples = upstream_samples(catalog)
     failures = []
@@ -175,12 +223,18 @@ def coverage(catalog, replay_receipts=()):
                 row = {k:v for k,v in sample.items() if k!="summary"}
                 row["scope"] = scope
                 cells[(target,axis)]["samples"].append(row)
+    for receipt in panel_receipts:
+        for sample in panel_samples(catalog,receipt):
+            cells[(sample["target"],sample["axis"])]["samples"].append(
+                {k:v for k,v in sample.items() if k not in ("target","axis")})
     values = list(cells.values())
     return {"schema":"bitvm-arena/verifier-zoo-coverage/v1",
             "source_revision":catalog["source"]["commit"],"target_count":len(catalog["targets"]),
             "cell_count":len(values),"open_cells":len(values),
             "cells_with_upstream_samples":sum(any(x["level"].startswith("upstream") for x in c["samples"]) for c in values),
             "cells_with_replay_receipt_content_checked":sum(any(x["level"]=="arena_replay_receipt_content_checked" for x in c["samples"]) for c in values),
+            "cells_with_panel_receipt_content_checked":sum(any(x["level"]=="arena_panel_receipt_content_checked" for x in c["samples"]) for c in values),
+            "cells_with_arena_receipt_content_checked":sum(any(x["level"] in ("arena_replay_receipt_content_checked","arena_panel_receipt_content_checked") for x in c["samples"]) for c in values),
             "cells_without_samples":sum(not c["samples"] for c in values),
             "replay_failures":failures,"cells":values,
             "scope":"Finite sample map; no cell is qualified or closed. Imported replay files need independent provenance."}
@@ -189,9 +243,16 @@ def coverage(catalog, replay_receipts=()):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--replay-receipt",action="append",default=[],type=Path)
+    parser.add_argument("--panel-receipt",action="append",default=[],type=Path)
+    parser.add_argument("--archived",action="store_true",help="include repository-owned archived receipts")
     args=parser.parse_args()
     receipts=[json.loads(path.read_text(encoding="utf-8")) for path in args.replay_receipt]
-    print(json.dumps(coverage(zoo.load_catalog(),receipts),indent=2))
+    panels=[json.loads(path.read_text(encoding="utf-8")) for path in args.panel_receipt]
+    if args.archived:
+        for name in ("replay01_hosted.json","replay02_hosted.json"):
+            receipts.append(json.loads((zoo.ROOT/"evidence"/name).read_text(encoding="utf-8"))["receipt"])
+        panels.append(json.loads((zoo.ROOT/"evidence/fixtures01_hosted.json").read_text(encoding="utf-8"))["receipt"])
+    print(json.dumps(coverage(zoo.load_catalog(),receipts,panels),indent=2))
 
 
 if __name__=="__main__":
