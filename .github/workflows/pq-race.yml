@@ -6,11 +6,13 @@ on:
     paths:
       - 'research/pq_race_01/**'
       - 'research/pq_race_02/**'
+      - 'research/pq_race_03/**'
       - '.github/workflows/pq-race.yml'
   pull_request:
     paths:
       - 'research/pq_race_01/**'
       - 'research/pq_race_02/**'
+      - 'research/pq_race_03/**'
       - '.github/workflows/pq-race.yml'
 permissions:
   contents: read
@@ -42,6 +44,12 @@ jobs:
               raise SystemExit("native metadata replay differs from connector recount")
           print("Pinned metadata replay matches all five connector rows.")
           PY
+      - name: Verify setup authorization model and receipt
+        run: |
+          set -euo pipefail
+          python3 ../pq_race_03/admission.py --test
+          python3 ../pq_race_03/admission.py > "$RUNNER_TEMP/pq-race/setup-authorization.json"
+          cmp "$RUNNER_TEMP/pq-race/setup-authorization.json" ../pq_race_03/receipt.json
       - name: Install Lean 4.19.0
         run: |
           set -euo pipefail
