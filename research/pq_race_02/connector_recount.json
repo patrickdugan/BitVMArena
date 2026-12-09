@@ -1,0 +1,62 @@
+{
+  "execution": "read-only connector JSON metadata recount",
+  "native_executions": 0,
+  "rows": [
+    {
+      "authorization_admission": "UNVERIFIED",
+      "blob_sha": "c2662147f92480e4792b074ba58f29ce42870036",
+      "cases": 32,
+      "confirmed_transactions": 106,
+      "evidence_level": "pinned-recorded-regtest-metadata",
+      "funding_events": 32,
+      "recount_pass": true,
+      "rejected_transactions": 27,
+      "track": "bitvm2"
+    },
+    {
+      "authorization_admission": "UNVERIFIED",
+      "blob_sha": "a6802e7e5420dc43f5b7e7691eff8b62bc373359",
+      "cases": 96,
+      "confirmed_transactions": 192,
+      "evidence_level": "pinned-recorded-regtest-metadata",
+      "funding_events": 98,
+      "recount_pass": true,
+      "rejected_transactions": 53,
+      "track": "bitvm3"
+    },
+    {
+      "authorization_admission": "UNVERIFIED",
+      "blob_sha": "2abfd9900dfc6a72cd773b895ce39b3dd692c622",
+      "cases": 46,
+      "confirmed_transactions": 90,
+      "evidence_level": "pinned-recorded-regtest-metadata",
+      "funding_events": 47,
+      "recount_pass": true,
+      "rejected_transactions": 32,
+      "track": "bitvm3-iob"
+    },
+    {
+      "authorization_admission": "UNVERIFIED",
+      "blob_sha": "549f57236851bd7ac447bb595b3502830cab91c7",
+      "cases": 8,
+      "confirmed_transactions": 20,
+      "evidence_level": "pinned-recorded-regtest-metadata",
+      "funding_events": 10,
+      "recount_pass": true,
+      "rejected_transactions": 2,
+      "track": "bitvm3-m14"
+    },
+    {
+      "authorization_admission": "UNVERIFIED",
+      "blob_sha": "fa013c29d73391ed0909fb1353e52e39edba7015",
+      "cases": 16,
+      "confirmed_transactions": 25,
+      "evidence_level": "pinned-recorded-regtest-metadata",
+      "funding_events": 16,
+      "recount_pass": true,
+      "rejected_transactions": 6,
+      "track": "bitvm3-setup"
+    }
+  ],
+  "source_revision": "2953eed03fccf30e0545f147ff4f2be35baa7dc3"
+}

@@ -1,0 +1,18 @@
+{
+  "counts": {
+    "binding_gap": 500,
+    "certified_valuations": 12768,
+    "inventories": 4160,
+    "nonconforming_valuations": 33280,
+    "protected": 1596,
+    "unverified": 2064
+  },
+  "distinct_route_sets": 64,
+  "evidence_level": "synthetic-model",
+  "guard_types": 6,
+  "lean_kernel_executions": 0,
+  "legitimate_availability": "unmeasured",
+  "max_routes_per_inventory": 2,
+  "native_executions": 0,
+  "nonconforming_guard_assignments": 8
+}
