@@ -24,14 +24,34 @@ class MatrixTests(unittest.TestCase):
     def test_scoped_coverage_stays_open(self):
         data=matrix.coverage(self.catalog)
         self.assertEqual(data["open_cells"],282)
-        self.assertEqual(data["cells_with_upstream_samples"],26)
-        self.assertEqual(data["cells_without_samples"],256)
+        self.assertEqual(data["cells_with_upstream_samples"],38)
+        self.assertEqual(data["cells_without_samples"],244)
         self.assertEqual(data["cells_with_replay_receipt_content_checked"],0)
         self.assertTrue(all(c["status"]=="open" for c in data["cells"]))
         cells={(c["target"],c["axis"]):c for c in data["cells"]}
         self.assertFalse(cells[("whir.v2.candidate.set-const-u0","fresh_garbling_parity")]["samples"])
         self.assertFalse(cells[("whir.v2.candidate.proof-read-word","fresh_garbling_parity")]["samples"])
         self.assertFalse(cells[("whir.v2.generic.mem-load","semantic_negative")]["samples"])
+
+    def test_local_ledger_mapping_does_not_inherit_macro_negatives(self):
+        data=matrix.coverage(self.catalog,[self.receipt("operation-ledger-32")])
+        cells={(c["target"],c["axis"]):c for c in data["cells"]}
+        self.assertEqual(data["cells_with_replay_receipt_content_checked"],14)
+        for name in ("branch","proof-read-word","assert-u-eq-mem","r-alu"):
+            target=f"whir.v2.pinned.{name}"
+            for axis in ("honest_reference_parity","cost_and_resource"):
+                self.assertTrue(any(s["level"]=="arena_replay_receipt_content_checked"
+                                    for s in cells[(target,axis)]["samples"]))
+            self.assertFalse(cells[(target,"semantic_negative")]["samples"])
+            self.assertFalse(cells[(target,"fresh_garbling_parity")]["samples"])
+
+    def test_archived_replay01_remains_readable(self):
+        import json
+        evidence=json.loads((zoo.ROOT/"evidence/replay01_hosted.json").read_text())
+        data=matrix.coverage(self.catalog,[evidence["receipt"]])
+        self.assertEqual(data["cells_with_replay_receipt_content_checked"],19)
+        self.assertEqual(data["open_cells"],282)
+        self.assertEqual(data["replay_failures"],[])
 
     def test_imported_receipt_is_content_checked_only(self):
         data=matrix.coverage(self.catalog,[self.receipt("proof-read-local")])
