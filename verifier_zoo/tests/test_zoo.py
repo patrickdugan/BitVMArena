@@ -83,6 +83,21 @@ class CatalogTests(unittest.TestCase):
         with self.assertRaises(zoo.ZooError):
             zoo.audit_receipt(self.suites["rom-constant-0"],r)
 
+    def test_local_ledger_identity_and_cost_cannot_be_swapped(self):
+        sid="operation-ledger-32"
+        base=self.evidence[sid]["receipt"]
+        r=copy.deepcopy(base)
+        r["local"][0]["pc"] ^= 1
+        with self.assertRaisesRegex(zoo.ZooError,"opcode/PC"):
+            zoo.audit_receipt(self.suites[sid],r)
+        r=copy.deepcopy(base)
+        r["local"][0]["nonfree"] += 1
+        r["local"][1]["nonfree"] -= 1
+        for row in r["local"]:
+            row["estimated_bytes"]=16*row["nonfree"]
+        with self.assertRaisesRegex(zoo.ZooError,"cost drift"):
+            zoo.audit_receipt(self.suites[sid],r)
+
     def test_missing_duplicate_and_malformed_receipt_rejected(self):
         marker="TRACE08A_RECEIPT"
         for log in ("",marker+" {}",marker+" {}\n"+marker+" {}",marker+" []",marker+" x"):
