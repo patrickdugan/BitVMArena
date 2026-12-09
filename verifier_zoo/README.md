@@ -100,3 +100,49 @@ workflow uses a disposable checkout and temporary build/output directories;
 a fresh replay is intentionally launched by the workflow commit. Further
 execution remains opt-in. The replay and new matrix tests are pending at this
 handoff. This runner has timeouts, not a hard memory or OS sandbox boundary.
+
+## Replay 01 results and Replay 02 registration (2026-12-09)
+
+[Replay 01](https://github.com/patrickdugan/BitVMArena/actions/runs/48210422625)
+passed all four independently executed suites at Arena source
+`a9f13740b7482e22351dfc8be4d443774f72ddb6`, upstream source
+`c206024010dd04d505f89e2802d5b4b87a0e8574`. Six Arena implementation,
+catalog, evidence, test and workflow blobs match the executed source.
+All four runs used the same recorded test executable SHA-256
+`023d325a6594f02187b83971e498f53c9c91fc1c247e740bbb5a18d261a17924`.
+The locked dependency file SHA-256 was
+`f7ca01d137ac6b46bf9e01b2dd91d66bed0828725be25e2b5c10d760f47e7ef4`.
+
+| Suite | Reproduced result | Execution seconds |
+| --- | --- | ---: |
+| Authentication cost | 8 valid / 8 negative; all four gate counts matched | 0.225 |
+| SET_CONST_U0 local | 8 valid / 56 negative; 492,002 candidate gates | 28.369 |
+| PROOF_READ_WORD local | 30 valid / 44 negative; 1,209,706 candidate gates | 38.069 |
+| SET_CONST macro, window 0 | Four fresh garblings; 52,312,944 candidate ciphertext bytes | 51.874 |
+
+Timings exclude compilation. Fifteen offline tests passed in the replay
+preflight, and the report-head dedicated Python 3.11/3.13 workflow
+48210517893 passed. [Hosted execution evidence](evidence/replay01_hosted.json)
+archives selected log-derived JSON with source and binary provenance;
+the original artifact ZIP was not independently downloaded or hashed.
+Nineteen stress cells have independently replayed sample evidence, all
+282 remain open for qualification.
+
+The next revision checks the exact step, PC, opcode, implementation family,
+gate count and estimated bytes for all 16 local operation-ledger rows before
+crediting any per-opcode coverage. It maps honest parity and cost evidence
+to six individually sampled pinned opcodes, adding 12 mapped cells (38
+mapped upstream, 244 with no mapped sample). Macro-level negative checks
+cannot credit per-opcode negative or fresh-garbling coverage. The archived
+Replay 01 receipt remains compatible; operation-ledger receipts now require
+the more detailed local summary.
+
+[Replay 02](https://github.com/patrickdugan/BitVMArena/actions/runs/48211615387),
+registered at `65aea3c85fc8e341b543ba0e44033d832be25471`, selects the remaining
+seven suites: opcode families, pinned ROM, both operation ledgers, both
+retired ROM-constant contrasts and the unchanged macro control. It combines
+the new receipts with Replay 01 under the same unchanged upstream and
+catalog pins. Eighteen offline tests and the seven replay suites are pending
+at registration. This completes the registered replay inventory if all
+suites pass; fresh fixture generation and per-opcode broader stress testing
+remain separate work.
