@@ -212,7 +212,52 @@ def panel_samples(catalog, data):
     return samples
 
 
-def coverage(catalog, replay_receipts=(), panel_receipts=()):
+def garbling_samples(catalog, data):
+    """Map same-process public fixture measurements only to exercised local arms."""
+    from verifier_zoo.garbling import panel
+    require=zoo.require
+    require(data["schema"]=="bitvm-arena/zoo-garbling01/v1", "garbling receipt schema")
+    require(data["source_revision"]==catalog["source"]["commit"], "garbling source pin")
+    require(data["overlay_sha256"]==zoo.sha256_file(panel.HERE/"zoo_garbling01.rs"), "garbling overlay pin")
+    require(data["archived_panel_sha256"]==zoo.sha256_file(panel.ARCHIVE), "garbling reference archive pin")
+    require(data["evidence_level"]=="arena_public_fixture_garbling_panel", "garbling evidence level")
+    require(data["source_clean_after"] is True and data["all_passed"] is True, "garbling completion")
+    require(all(data[k] is False for k in ("new_proof_roots","production_ready","funded_verdict_binding")), "garbling scope")
+    result=data["result"]
+    require(result["status"]=="passed", "garbling result failed")
+    require(result["summary"]==panel.audit(result["receipt"]), "garbling summary drift")
+    for key in ("binary_sha256","lock_sha256","test_log_sha256"):
+        require(isinstance(result[key],str) and re.fullmatch(r"[0-9a-f]{64}",result[key]), "garbling digest")
+    require(type(result["peak_process_rss_kib"]) is int and result["peak_process_rss_kib"]>0,"garbling RSS")
+    kinds=("poseidon2-w16","poseidon2-w24","quintic-arith","whir-fold","merkle-opening","mem-and-transcript")
+    ids={r["id"]:r for r in catalog["targets"]}
+    opids={(r["id"].split(".")[2],r["opcode"]):r["id"]
+           for r in catalog["targets"] if r["unit"]=="opcode_coverage"}
+    samples=[]
+    for row in result["receipt"]["rows"]:
+        for arm in row["arms"]:
+            targets=[]
+            if arm["mode"]=="generic":
+                targets.append("whir.v2.kind."+kinds[row["kind"]])
+            if row["kind"]==5:
+                family="generic" if arm["mode"]=="generic" else "pinned"
+                targets.append(opids[(family,row["opcode"])])
+            for target in targets:
+                for axis,scope in (
+                    ("fresh_garbling_parity","two fresh same-process public fixture garblings; honest and incorrect successor step"),
+                    ("cost_and_resource","actual serialized ciphertext bytes per local invocation; count and commitment readback checked")):
+                    require(target in ids and axis in ids[target]["stress_axes"], "garbling target link")
+                    samples.append({"target":target,"axis":axis,"suite":"zoo-garbling01",
+                        "level":"arena_garbling_receipt_content_checked","source_revision":data["source_revision"],
+                        "binary_sha256":result["binary_sha256"],"fixture":panel.FIXTURE,
+                        "step":row["step"],"pc":row["pc"],"mode":arm["mode"],"scope":scope,
+                        "nonfree":arm["nonfree"],"estimated_bytes":arm["estimated_bytes"],
+                        "actual_ciphertext_bytes":arm["controls"][0]["ciphertext_bytes"],
+                        "fresh_garblings":2})
+    return samples
+
+
+def coverage(catalog, replay_receipts=(), panel_receipts=(), garbling_receipts=()):
     check_contracts(catalog)
     samples = upstream_samples(catalog)
     failures = []
@@ -232,6 +277,10 @@ def coverage(catalog, replay_receipts=(), panel_receipts=()):
         for sample in panel_samples(catalog,receipt):
             cells[(sample["target"],sample["axis"])]["samples"].append(
                 {k:v for k,v in sample.items() if k not in ("target","axis")})
+    for receipt in garbling_receipts:
+        for sample in garbling_samples(catalog,receipt):
+            cells[(sample["target"],sample["axis"])]["samples"].append(
+                {k:v for k,v in sample.items() if k not in ("target","axis")})
     values = list(cells.values())
     return {"schema":"bitvm-arena/verifier-zoo-coverage/v1",
             "source_revision":catalog["source"]["commit"],"target_count":len(catalog["targets"]),
@@ -239,7 +288,8 @@ def coverage(catalog, replay_receipts=(), panel_receipts=()):
             "cells_with_upstream_samples":sum(any(x["level"].startswith("upstream") for x in c["samples"]) for c in values),
             "cells_with_replay_receipt_content_checked":sum(any(x["level"]=="arena_replay_receipt_content_checked" for x in c["samples"]) for c in values),
             "cells_with_panel_receipt_content_checked":sum(any(x["level"]=="arena_panel_receipt_content_checked" for x in c["samples"]) for c in values),
-            "cells_with_arena_receipt_content_checked":sum(any(x["level"] in ("arena_replay_receipt_content_checked","arena_panel_receipt_content_checked") for x in c["samples"]) for c in values),
+            "cells_with_garbling_receipt_content_checked":sum(any(x["level"]=="arena_garbling_receipt_content_checked" for x in c["samples"]) for c in values),
+            "cells_with_arena_receipt_content_checked":sum(any(x["level"] in ("arena_replay_receipt_content_checked","arena_panel_receipt_content_checked","arena_garbling_receipt_content_checked") for x in c["samples"]) for c in values),
             "cells_without_samples":sum(not c["samples"] for c in values),
             "replay_failures":failures,"cells":values,
             "scope":"Finite sample map; no cell is qualified or closed. Imported replay files need independent provenance."}
@@ -249,15 +299,18 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--replay-receipt",action="append",default=[],type=Path)
     parser.add_argument("--panel-receipt",action="append",default=[],type=Path)
+    parser.add_argument("--garbling-receipt",action="append",default=[],type=Path)
     parser.add_argument("--archived",action="store_true",help="include repository-owned archived receipts")
     args=parser.parse_args()
     receipts=[json.loads(path.read_text(encoding="utf-8")) for path in args.replay_receipt]
     panels=[json.loads(path.read_text(encoding="utf-8")) for path in args.panel_receipt]
+    garblings=[json.loads(path.read_text(encoding="utf-8")) for path in args.garbling_receipt]
     if args.archived:
         for name in ("replay01_hosted.json","replay02_hosted.json"):
             receipts.append(json.loads((zoo.ROOT/"evidence"/name).read_text(encoding="utf-8"))["receipt"])
         panels.append(json.loads((zoo.ROOT/"evidence/fixtures01_hosted.json").read_text(encoding="utf-8"))["receipt"])
-    print(json.dumps(coverage(zoo.load_catalog(),receipts,panels),indent=2))
+        garblings.append(json.loads((zoo.ROOT/"evidence/garbling01_hosted.json").read_text(encoding="utf-8"))["receipt"])
+    print(json.dumps(coverage(zoo.load_catalog(),receipts,panels,garblings),indent=2))
 
 
 if __name__=="__main__":
