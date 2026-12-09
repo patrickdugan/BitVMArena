@@ -193,13 +193,22 @@ def audit_receipt(s, r):
     a,b = r["arms"]
     if marker == "TRACE08B_RECEIPT":
         require(r["schema"] == "whir-trace08b/operation-ledger/v1", "schema")
-        require(len(r["local"]) == 8 and all(x["verdict"] is True and x["nonfree"] > 0 for x in r["local"]), "local parity")
+        expected = ([(i, i, 11 if i % 2 == 0 else 10) for i in range(8)] if start == 0
+                    else list(zip(range(32,40), [32,28,29,30,31,32,28,29], [14,14,0,8,13,14,14,0])))
+        costs = {0:2489380,8:2489380,10:2489380,11:498366,13:493160,14:492849}
+        local = r["local"]
+        require([(x["step"],x["pc"],x["opcode"]) for x in local] == expected, "local opcode/PC inventory")
+        require(all(x["verdict"] is True and x["nonfree"] == costs[x["opcode"]] and
+                    x["estimated_bytes"] == 16*x["nonfree"] and
+                    x["family"] == ("specialized" if x["opcode"] in (11,13,14) else "generic_fallback")
+                    for x in local), "local parity or cost drift")
         require(a["shared"] is False and b["shared"] is True and b["nonfree"] == baseline, "macro baseline")
         require(all(x["honest_verdict"] is True and x["negative_verdict"] is False and
                     x["registered_verdict"] is (start==0) and x["gate_invariance"] is True for x in (a,b)), "macro parity")
         require(a["nonfree"] - b["nonfree"] == r["shared_savings"] == 1690178 and
                 sum(x["nonfree"] for x in r["local"]) == r["local_sum"], "ledger arithmetic")
-        return {"local_positive":8,"repeated_nonfree":a["nonfree"],"shared_nonfree":b["nonfree"]}
+        return {"local_positive":8,"repeated_nonfree":a["nonfree"],"shared_nonfree":b["nonfree"],
+                "local":[{k:x[k] for k in ("step","pc","opcode","family","nonfree")} for x in local]}
     require(a["candidate"] is False and b["candidate"] is True and a["nonfree"] == baseline, "baseline identity")
     if marker == "TRACE08C_RECEIPT":
         require(r["schema"] == "whir-trace08c/rom-constant-diagnostic/v1", "schema")
