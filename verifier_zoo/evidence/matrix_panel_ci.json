@@ -1,0 +1,59 @@
+{
+  "schema": "bitvm-arena/zoo-matrix-ci/v1",
+  "origin": "GitHub Actions test logs; original artifact ZIPs not independently downloaded or hashed",
+  "source_commit": "939150a46819311ba178c5572aeebca6a468859b",
+  "tested_merge": "ab5a54971240ce5f0646deaf4416f943eb265ad9",
+  "matched_blobs": [
+    {
+      "path": "verifier_zoo/matrix.py",
+      "blob": "fa5ee76483a6bf1531d7affb6a8d41c9ead520c8",
+      "match": true
+    },
+    {
+      "path": "verifier_zoo/tests/test_matrix.py",
+      "blob": "5d4a62ba002ccbea6d8cb0aaf3b78e5c42f7a658",
+      "match": true
+    },
+    {
+      "path": "verifier_zoo/evidence/fixtures01_hosted.json",
+      "blob": "eaa74dfac78362119db5dc4c45def994e0a41e95",
+      "match": true
+    },
+    {
+      "path": "verifier_zoo/catalog.json",
+      "blob": "8e5ba1df52b67a026b13cc8a2dbc1698485aa1df",
+      "match": true
+    }
+  ],
+  "run_id": 48223691921,
+  "jobs": [
+    {
+      "python": "3.11",
+      "job": 148029983099,
+      "tests": 25,
+      "passed": true,
+      "artifact": 16246379171,
+      "github_reported_zip_sha256": "00f262b3116173283a96c2c66ff88ac832d4e6289bb791601504cd7e3ba2b784"
+    },
+    {
+      "python": "3.13",
+      "job": 148029983613,
+      "tests": 25,
+      "passed": true,
+      "artifact": 16247215806,
+      "github_reported_zip_sha256": "d869d58b8149b85f55f786ffdbcfe4200dce5c28727f7037daaa51e4b16f4ae2"
+    }
+  ],
+  "existing_arena_ci": {
+    "run": 48223691910,
+    "jobs_passed": 8
+  },
+  "checked_matrix": {
+    "cells": 282,
+    "replay_samples": 38,
+    "panel_samples": 144,
+    "combined_samples": 170,
+    "unsampled": 112,
+    "open": 282
+  }
+}

@@ -1,0 +1,3157 @@
+{
+  "schema": "bitvm-arena/zoo-hosted-panel-evidence/v1",
+  "origin": "Selected JSON object from successful GitHub Actions logs; original ZIP not independently downloaded or hashed.",
+  "arena_source_commit": "5f186696bc7ba576ace78fdc70b57e6ac5aaf8b0",
+  "matched_blobs": [
+    {
+      "path": "verifier_zoo/zoo.py",
+      "blob": "02dd953a06114f9114e79e8cfcf7f813b290e4f6",
+      "match": true
+    },
+    {
+      "path": "verifier_zoo/catalog.json",
+      "blob": "8e5ba1df52b67a026b13cc8a2dbc1698485aa1df",
+      "match": true
+    },
+    {
+      "path": "verifier_zoo/fresh_fixtures/panel.py",
+      "blob": "3273c1910602300689504d05202ed98370ee1764",
+      "match": true
+    },
+    {
+      "path": "verifier_zoo/fresh_fixtures/zoo_fixtures01.rs",
+      "blob": "57057e8b747a09b8fbb976841f8849127ea1928b",
+      "match": true
+    },
+    {
+      "path": "verifier_zoo/tests/test_panel.py",
+      "blob": "5f04ece60eb4f5119a444478176bc16610fc5788",
+      "match": true
+    },
+    {
+      "path": ".github/workflows/verifier-zoo-fixtures01.yml",
+      "blob": "a0ad0678f16ea8a0e98529f454b651efd078d7d9",
+      "match": true
+    }
+  ],
+  "run_id": 48218722601,
+  "job_id": 148013107454,
+  "artifact": {
+    "id": 16243129885,
+    "github_reported_zip_sha256": "322e6cd6a1e1949e8f113404057e0494fdcab0683a269cc886242d109f0097b1",
+    "receipt_sha256": "8e3dd07371d98fe231a0226a076cb9c822197a95e066d27e5cae3e2787e83b64"
+  },
+  "receipt": {
+    "all_passed": true,
+    "evidence_level": "arena_authored_public_fixture_panel",
+    "funded_verdict_binding": false,
+    "new_proof_roots": false,
+    "overlay_sha256": "e9b54084e30b4c9681bd346290dd40853fccfcb03d0a06eee4794f0d7c259af9",
+    "production_ready": false,
+    "results": [
+      {
+        "binary_sha256": "2eea1063ed0cd1e38ffb0f9ce07856fab74da380ff0263d58110399a72544b75",
+        "build_argv": [
+          "cargo",
+          "test",
+          "--release",
+          "--locked",
+          "-j",
+          "2",
+          "--test",
+          "zoo_fixtures01",
+          "zoo_fixtures01",
+          "--no-run",
+          "--message-format=json"
+        ],
+        "fixture": "shard0_gpu",
+        "lock_sha256": "f7ca01d137ac6b46bf9e01b2dd91d66bed0828725be25e2b5c10d760f47e7ef4",
+        "peak_process_rss_kib": 602740,
+        "receipt": {
+          "actual_ciphertext_measured": false,
+          "code_root": "2ac9369ae9defeffdb95e43a0bed9847ffd44bf4bf1740d6ebde557567c7386d",
+          "first_signature_site_count": 76,
+          "fixture": "shard0_gpu",
+          "funded_verdict_binding": false,
+          "late_indices": [
+            795512,
+            1591025,
+            2386538,
+            3182051,
+            3977564,
+            4773077,
+            5568590,
+            6364103
+          ],
+          "new_proof_roots": false,
+          "production_relation_changed": false,
+          "program_id": "f1a9174352fcebe64bd0cced6a47f05d075e2c8946b7f435609fc703863985d6",
+          "proof_sha256": "fdd95793089b347879854818652e829f5b31d960c468eb62d68854397c6a1a36",
+          "public_inputs_sha256": "1d1a4462202a991005d89c2d439bf5bd7855b1af453c08cc0034e0aa7cd6ee4f",
+          "reference_accepted": true,
+          "reference_steps": 7159616,
+          "rows": [
+            {
+              "arms": [
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 25319504,
+                  "mode": "generic",
+                  "nonfree": 1582469
+                }
+              ],
+              "kind": 0,
+              "opcode": 0,
+              "pc": 4547,
+              "selection": "coverage",
+              "step": 1003832
+            },
+            {
+              "arms": [
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 50451072,
+                  "mode": "generic",
+                  "nonfree": 3153192
+                }
+              ],
+              "kind": 1,
+              "opcode": 0,
+              "pc": 52652,
+              "selection": "coverage",
+              "step": 1424321
+            },
+            {
+              "arms": [
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 23484800,
+                  "mode": "generic",
+                  "nonfree": 1467800
+                }
+              ],
+              "kind": 2,
+              "opcode": 3,
+              "pc": 6821,
+              "selection": "coverage",
+              "step": 1006656
+            },
+            {
+              "arms": [
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 19678512,
+                  "mode": "generic",
+                  "nonfree": 1229907
+                }
+              ],
+              "kind": 3,
+              "opcode": 0,
+              "pc": 10658,
+              "selection": "coverage",
+              "step": 1013875
+            },
+            {
+              "arms": [
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 35395376,
+                  "mode": "generic",
+                  "nonfree": 2212211
+                }
+              ],
+              "kind": 4,
+              "opcode": 0,
+              "pc": 53011,
+              "selection": "coverage",
+              "step": 1661282
+            },
+            {
+              "arms": [
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 51917008,
+                  "mode": "generic",
+                  "nonfree": 3244813
+                },
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 39830080,
+                  "mode": "rom_pinned",
+                  "nonfree": 2489380
+                }
+              ],
+              "kind": 5,
+              "opcode": 0,
+              "pc": 17,
+              "selection": "coverage",
+              "step": 17
+            },
+            {
+              "arms": [
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 51917008,
+                  "mode": "generic",
+                  "nonfree": 3244813
+                },
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 39830080,
+                  "mode": "rom_pinned",
+                  "nonfree": 2489380
+                }
+              ],
+              "kind": 5,
+              "opcode": 1,
+              "pc": 52599,
+              "selection": "coverage",
+              "step": 1424268
+            },
+            {
+              "arms": [
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 51917008,
+                  "mode": "generic",
+                  "nonfree": 3244813
+                },
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 39830080,
+                  "mode": "rom_pinned",
+                  "nonfree": 2489380
+                }
+              ],
+              "kind": 5,
+              "opcode": 2,
+              "pc": 2161,
+              "selection": "coverage",
+              "step": 25957
+            },
+            {
+              "arms": [
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 51917008,
+                  "mode": "generic",
+                  "nonfree": 3244813
+                },
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 39830080,
+                  "mode": "rom_pinned",
+                  "nonfree": 2489380
+                }
+              ],
+              "kind": 5,
+              "opcode": 3,
+              "pc": 16,
+              "selection": "coverage",
+              "step": 16
+            },
+            {
+              "arms": [
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 51917008,
+                  "mode": "generic",
+                  "nonfree": 3244813
+                },
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 39830080,
+                  "mode": "rom_pinned",
+                  "nonfree": 2489380
+                }
+              ],
+              "kind": 5,
+              "opcode": 4,
+              "pc": 4509,
+              "selection": "coverage",
+              "step": 1003802
+            },
+            {
+              "arms": [
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 51917008,
+                  "mode": "generic",
+                  "nonfree": 3244813
+                },
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 39830080,
+                  "mode": "rom_pinned",
+                  "nonfree": 2489380
+                }
+              ],
+              "kind": 5,
+              "opcode": 5,
+              "pc": 6797,
+              "selection": "coverage",
+              "step": 1006636
+            },
+            {
+              "arms": [
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 51917008,
+                  "mode": "generic",
+                  "nonfree": 3244813
+                },
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 39830080,
+                  "mode": "rom_pinned",
+                  "nonfree": 2489380
+                }
+              ],
+              "kind": 5,
+              "opcode": 6,
+              "pc": 51832,
+              "selection": "coverage",
+              "step": 1094419
+            },
+            {
+              "arms": [
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 51917008,
+                  "mode": "generic",
+                  "nonfree": 3244813
+                },
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 39830080,
+                  "mode": "rom_pinned",
+                  "nonfree": 2489380
+                }
+              ],
+              "kind": 5,
+              "opcode": 7,
+              "pc": 18,
+              "selection": "coverage",
+              "step": 18
+            },
+            {
+              "arms": [
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 51917008,
+                  "mode": "generic",
+                  "nonfree": 3244813
+                },
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 39830080,
+                  "mode": "rom_pinned",
+                  "nonfree": 2489380
+                }
+              ],
+              "kind": 5,
+              "opcode": 8,
+              "pc": 30,
+              "selection": "coverage",
+              "step": 30
+            },
+            {
+              "arms": [
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 51917008,
+                  "mode": "generic",
+                  "nonfree": 3244813
+                },
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 39830080,
+                  "mode": "rom_pinned",
+                  "nonfree": 2489380
+                }
+              ],
+              "kind": 5,
+              "opcode": 9,
+              "pc": 96601,
+              "selection": "coverage",
+              "step": 7159615
+            },
+            {
+              "arms": [
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 51917008,
+                  "mode": "generic",
+                  "nonfree": 3244813
+                },
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 39830080,
+                  "mode": "rom_pinned",
+                  "nonfree": 2489380
+                }
+              ],
+              "kind": 5,
+              "opcode": 10,
+              "pc": 1,
+              "selection": "coverage",
+              "step": 1
+            },
+            {
+              "arms": [
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 51917008,
+                  "mode": "generic",
+                  "nonfree": 3244813
+                },
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 7973856,
+                  "mode": "rom_pinned",
+                  "nonfree": 498366
+                }
+              ],
+              "kind": 5,
+              "opcode": 11,
+              "pc": 0,
+              "selection": "coverage",
+              "step": 0
+            },
+            {
+              "arms": [
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 51917008,
+                  "mode": "generic",
+                  "nonfree": 3244813
+                },
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 39830080,
+                  "mode": "rom_pinned",
+                  "nonfree": 2489380
+                }
+              ],
+              "kind": 5,
+              "opcode": 12,
+              "pc": 43546,
+              "selection": "coverage",
+              "step": 1087652
+            },
+            {
+              "arms": [
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 51917008,
+                  "mode": "generic",
+                  "nonfree": 3244813
+                },
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 7890560,
+                  "mode": "rom_pinned",
+                  "nonfree": 493160
+                }
+              ],
+              "kind": 5,
+              "opcode": 13,
+              "pc": 27,
+              "selection": "coverage",
+              "step": 27
+            },
+            {
+              "arms": [
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 51917008,
+                  "mode": "generic",
+                  "nonfree": 3244813
+                },
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 7885584,
+                  "mode": "rom_pinned",
+                  "nonfree": 492849
+                }
+              ],
+              "kind": 5,
+              "opcode": 14,
+              "pc": 28,
+              "selection": "coverage",
+              "step": 28
+            },
+            {
+              "arms": [
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 51917008,
+                  "mode": "generic",
+                  "nonfree": 3244813
+                },
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 7890560,
+                  "mode": "rom_pinned",
+                  "nonfree": 493160
+                }
+              ],
+              "kind": 5,
+              "opcode": 13,
+              "pc": 3667,
+              "selection": "late",
+              "step": 795512
+            },
+            {
+              "arms": [
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 51917008,
+                  "mode": "generic",
+                  "nonfree": 3244813
+                },
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 7973856,
+                  "mode": "rom_pinned",
+                  "nonfree": 498366
+                }
+              ],
+              "kind": 5,
+              "opcode": 11,
+              "pc": 52851,
+              "selection": "late",
+              "step": 1591025
+            },
+            {
+              "arms": [
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 51917008,
+                  "mode": "generic",
+                  "nonfree": 3244813
+                },
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 7973856,
+                  "mode": "rom_pinned",
+                  "nonfree": 498366
+                }
+              ],
+              "kind": 5,
+              "opcode": 11,
+              "pc": 53895,
+              "selection": "late",
+              "step": 2386538
+            },
+            {
+              "arms": [
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 51917008,
+                  "mode": "generic",
+                  "nonfree": 3244813
+                },
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 7885584,
+                  "mode": "rom_pinned",
+                  "nonfree": 492849
+                }
+              ],
+              "kind": 5,
+              "opcode": 14,
+              "pc": 64799,
+              "selection": "late",
+              "step": 3182051
+            },
+            {
+              "arms": [
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 51917008,
+                  "mode": "generic",
+                  "nonfree": 3244813
+                },
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 7890560,
+                  "mode": "rom_pinned",
+                  "nonfree": 493160
+                }
+              ],
+              "kind": 5,
+              "opcode": 13,
+              "pc": 65913,
+              "selection": "late",
+              "step": 3977564
+            },
+            {
+              "arms": [
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 51917008,
+                  "mode": "generic",
+                  "nonfree": 3244813
+                },
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 7973856,
+                  "mode": "rom_pinned",
+                  "nonfree": 498366
+                }
+              ],
+              "kind": 5,
+              "opcode": 11,
+              "pc": 80732,
+              "selection": "late",
+              "step": 4773077
+            },
+            {
+              "arms": [
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 51917008,
+                  "mode": "generic",
+                  "nonfree": 3244813
+                },
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 7890560,
+                  "mode": "rom_pinned",
+                  "nonfree": 493160
+                }
+              ],
+              "kind": 5,
+              "opcode": 13,
+              "pc": 83099,
+              "selection": "late",
+              "step": 5568590
+            },
+            {
+              "arms": [
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 23484800,
+                  "mode": "generic",
+                  "nonfree": 1467800
+                }
+              ],
+              "kind": 2,
+              "opcode": 2,
+              "pc": 88782,
+              "selection": "late",
+              "step": 6364103
+            }
+          ],
+          "schema": "bitvm-arena/zoo-fixtures01-native/v1",
+          "seconds": 38.382173872,
+          "trace_root": "d20ae874239521b95011f2f98281e4e7cd8d72bb03dee6154f633e35bbe8424d",
+          "vk_sha256": "2c63be2e270271ccb9383ee405a85de095d2f6d381e964d9c54ab24316703271"
+        },
+        "status": "passed",
+        "summary": {
+          "coverage_sites": 20,
+          "fixture": "shard0_gpu",
+          "late_sites": 8,
+          "memory_opcodes": 15,
+          "negative_arm_checks": 100,
+          "positive_arm_checks": 50,
+          "sites": 28,
+          "transition_kinds": 6
+        }
+      },
+      {
+        "binary_sha256": "2eea1063ed0cd1e38ffb0f9ce07856fab74da380ff0263d58110399a72544b75",
+        "build_argv": [
+          "cargo",
+          "test",
+          "--release",
+          "--locked",
+          "-j",
+          "2",
+          "--test",
+          "zoo_fixtures01",
+          "zoo_fixtures01",
+          "--no-run",
+          "--message-format=json"
+        ],
+        "fixture": "shard1_cpu",
+        "lock_sha256": "f7ca01d137ac6b46bf9e01b2dd91d66bed0828725be25e2b5c10d760f47e7ef4",
+        "peak_process_rss_kib": 603800,
+        "receipt": {
+          "actual_ciphertext_measured": false,
+          "code_root": "2ac9369ae9defeffdb95e43a0bed9847ffd44bf4bf1740d6ebde557567c7386d",
+          "first_signature_site_count": 76,
+          "fixture": "shard1_cpu",
+          "funded_verdict_binding": false,
+          "late_indices": [
+            796773,
+            1593547,
+            2390321,
+            3187094,
+            3983868,
+            4780642,
+            5577415,
+            6374189
+          ],
+          "new_proof_roots": false,
+          "production_relation_changed": false,
+          "program_id": "f1a9174352fcebe64bd0cced6a47f05d075e2c8946b7f435609fc703863985d6",
+          "proof_sha256": "7eac331fc9843f90fd27876ccff96b39e014d4119e4034163c978b3422e6f221",
+          "public_inputs_sha256": "306d8f1bf2099914609558bec86d33d3ed1c95d5dcf659a68e63c0c649ed47e2",
+          "reference_accepted": true,
+          "reference_steps": 7170963,
+          "rows": [
+            {
+              "arms": [
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 25319504,
+                  "mode": "generic",
+                  "nonfree": 1582469
+                }
+              ],
+              "kind": 0,
+              "opcode": 0,
+              "pc": 4547,
+              "selection": "coverage",
+              "step": 1003729
+            },
+            {
+              "arms": [
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 50451072,
+                  "mode": "generic",
+                  "nonfree": 3153192
+                }
+              ],
+              "kind": 1,
+              "opcode": 0,
+              "pc": 52652,
+              "selection": "coverage",
+              "step": 1436558
+            },
+            {
+              "arms": [
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 23484800,
+                  "mode": "generic",
+                  "nonfree": 1467800
+                }
+              ],
+              "kind": 2,
+              "opcode": 3,
+              "pc": 6821,
+              "selection": "coverage",
+              "step": 1006553
+            },
+            {
+              "arms": [
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 19678512,
+                  "mode": "generic",
+                  "nonfree": 1229907
+                }
+              ],
+              "kind": 3,
+              "opcode": 0,
+              "pc": 10658,
+              "selection": "coverage",
+              "step": 1013772
+            },
+            {
+              "arms": [
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 35395376,
+                  "mode": "generic",
+                  "nonfree": 2212211
+                }
+              ],
+              "kind": 4,
+              "opcode": 0,
+              "pc": 53011,
+              "selection": "coverage",
+              "step": 1673519
+            },
+            {
+              "arms": [
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 51917008,
+                  "mode": "generic",
+                  "nonfree": 3244813
+                },
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 39830080,
+                  "mode": "rom_pinned",
+                  "nonfree": 2489380
+                }
+              ],
+              "kind": 5,
+              "opcode": 0,
+              "pc": 17,
+              "selection": "coverage",
+              "step": 17
+            },
+            {
+              "arms": [
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 51917008,
+                  "mode": "generic",
+                  "nonfree": 3244813
+                },
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 39830080,
+                  "mode": "rom_pinned",
+                  "nonfree": 2489380
+                }
+              ],
+              "kind": 5,
+              "opcode": 1,
+              "pc": 52599,
+              "selection": "coverage",
+              "step": 1436505
+            },
+            {
+              "arms": [
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 51917008,
+                  "mode": "generic",
+                  "nonfree": 3244813
+                },
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 39830080,
+                  "mode": "rom_pinned",
+                  "nonfree": 2489380
+                }
+              ],
+              "kind": 5,
+              "opcode": 2,
+              "pc": 2161,
+              "selection": "coverage",
+              "step": 25957
+            },
+            {
+              "arms": [
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 51917008,
+                  "mode": "generic",
+                  "nonfree": 3244813
+                },
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 39830080,
+                  "mode": "rom_pinned",
+                  "nonfree": 2489380
+                }
+              ],
+              "kind": 5,
+              "opcode": 3,
+              "pc": 16,
+              "selection": "coverage",
+              "step": 16
+            },
+            {
+              "arms": [
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 51917008,
+                  "mode": "generic",
+                  "nonfree": 3244813
+                },
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 39830080,
+                  "mode": "rom_pinned",
+                  "nonfree": 2489380
+                }
+              ],
+              "kind": 5,
+              "opcode": 4,
+              "pc": 4509,
+              "selection": "coverage",
+              "step": 1003699
+            },
+            {
+              "arms": [
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 51917008,
+                  "mode": "generic",
+                  "nonfree": 3244813
+                },
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 39830080,
+                  "mode": "rom_pinned",
+                  "nonfree": 2489380
+                }
+              ],
+              "kind": 5,
+              "opcode": 5,
+              "pc": 6797,
+              "selection": "coverage",
+              "step": 1006533
+            },
+            {
+              "arms": [
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 51917008,
+                  "mode": "generic",
+                  "nonfree": 3244813
+                },
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 39830080,
+                  "mode": "rom_pinned",
+                  "nonfree": 2489380
+                }
+              ],
+              "kind": 5,
+              "opcode": 6,
+              "pc": 51832,
+              "selection": "coverage",
+              "step": 1094316
+            },
+            {
+              "arms": [
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 51917008,
+                  "mode": "generic",
+                  "nonfree": 3244813
+                },
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 39830080,
+                  "mode": "rom_pinned",
+                  "nonfree": 2489380
+                }
+              ],
+              "kind": 5,
+              "opcode": 7,
+              "pc": 18,
+              "selection": "coverage",
+              "step": 18
+            },
+            {
+              "arms": [
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 51917008,
+                  "mode": "generic",
+                  "nonfree": 3244813
+                },
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 39830080,
+                  "mode": "rom_pinned",
+                  "nonfree": 2489380
+                }
+              ],
+              "kind": 5,
+              "opcode": 8,
+              "pc": 30,
+              "selection": "coverage",
+              "step": 30
+            },
+            {
+              "arms": [
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 51917008,
+                  "mode": "generic",
+                  "nonfree": 3244813
+                },
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 39830080,
+                  "mode": "rom_pinned",
+                  "nonfree": 2489380
+                }
+              ],
+              "kind": 5,
+              "opcode": 9,
+              "pc": 96601,
+              "selection": "coverage",
+              "step": 7170962
+            },
+            {
+              "arms": [
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 51917008,
+                  "mode": "generic",
+                  "nonfree": 3244813
+                },
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 39830080,
+                  "mode": "rom_pinned",
+                  "nonfree": 2489380
+                }
+              ],
+              "kind": 5,
+              "opcode": 10,
+              "pc": 1,
+              "selection": "coverage",
+              "step": 1
+            },
+            {
+              "arms": [
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 51917008,
+                  "mode": "generic",
+                  "nonfree": 3244813
+                },
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 7973856,
+                  "mode": "rom_pinned",
+                  "nonfree": 498366
+                }
+              ],
+              "kind": 5,
+              "opcode": 11,
+              "pc": 0,
+              "selection": "coverage",
+              "step": 0
+            },
+            {
+              "arms": [
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 51917008,
+                  "mode": "generic",
+                  "nonfree": 3244813
+                },
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 39830080,
+                  "mode": "rom_pinned",
+                  "nonfree": 2489380
+                }
+              ],
+              "kind": 5,
+              "opcode": 12,
+              "pc": 43546,
+              "selection": "coverage",
+              "step": 1087549
+            },
+            {
+              "arms": [
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 51917008,
+                  "mode": "generic",
+                  "nonfree": 3244813
+                },
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 7890560,
+                  "mode": "rom_pinned",
+                  "nonfree": 493160
+                }
+              ],
+              "kind": 5,
+              "opcode": 13,
+              "pc": 27,
+              "selection": "coverage",
+              "step": 27
+            },
+            {
+              "arms": [
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 51917008,
+                  "mode": "generic",
+                  "nonfree": 3244813
+                },
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 7885584,
+                  "mode": "rom_pinned",
+                  "nonfree": 492849
+                }
+              ],
+              "kind": 5,
+              "opcode": 14,
+              "pc": 28,
+              "selection": "coverage",
+              "step": 28
+            },
+            {
+              "arms": [
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 51917008,
+                  "mode": "generic",
+                  "nonfree": 3244813
+                },
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 7890560,
+                  "mode": "rom_pinned",
+                  "nonfree": 493160
+                }
+              ],
+              "kind": 5,
+              "opcode": 13,
+              "pc": 3667,
+              "selection": "late",
+              "step": 796773
+            },
+            {
+              "arms": [
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 19678512,
+                  "mode": "generic",
+                  "nonfree": 1229907
+                }
+              ],
+              "kind": 3,
+              "opcode": 0,
+              "pc": 52819,
+              "selection": "late",
+              "step": 1593547
+            },
+            {
+              "arms": [
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 51917008,
+                  "mode": "generic",
+                  "nonfree": 3244813
+                },
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 7973856,
+                  "mode": "rom_pinned",
+                  "nonfree": 498366
+                }
+              ],
+              "kind": 5,
+              "opcode": 11,
+              "pc": 53925,
+              "selection": "late",
+              "step": 2390321
+            },
+            {
+              "arms": [
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 51917008,
+                  "mode": "generic",
+                  "nonfree": 3244813
+                },
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 39830080,
+                  "mode": "rom_pinned",
+                  "nonfree": 2489380
+                }
+              ],
+              "kind": 5,
+              "opcode": 3,
+              "pc": 64801,
+              "selection": "late",
+              "step": 3187094
+            },
+            {
+              "arms": [
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 51917008,
+                  "mode": "generic",
+                  "nonfree": 3244813
+                },
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 39830080,
+                  "mode": "rom_pinned",
+                  "nonfree": 2489380
+                }
+              ],
+              "kind": 5,
+              "opcode": 2,
+              "pc": 65908,
+              "selection": "late",
+              "step": 3983868
+            },
+            {
+              "arms": [
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 51917008,
+                  "mode": "generic",
+                  "nonfree": 3244813
+                },
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 39830080,
+                  "mode": "rom_pinned",
+                  "nonfree": 2489380
+                }
+              ],
+              "kind": 5,
+              "opcode": 2,
+              "pc": 80731,
+              "selection": "late",
+              "step": 4780642
+            },
+            {
+              "arms": [
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 51917008,
+                  "mode": "generic",
+                  "nonfree": 3244813
+                },
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 7885584,
+                  "mode": "rom_pinned",
+                  "nonfree": 492849
+                }
+              ],
+              "kind": 5,
+              "opcode": 14,
+              "pc": 83095,
+              "selection": "late",
+              "step": 5577415
+            },
+            {
+              "arms": [
+                {
+                  "controls": [
+                    {
+                      "expected": true,
+                      "name": "honest",
+                      "native": true,
+                      "verdict": true
+                    },
+                    {
+                      "expected": false,
+                      "name": "successor_step",
+                      "native": false,
+                      "verdict": false
+                    },
+                    {
+                      "expected": false,
+                      "name": "code_path",
+                      "native": false,
+                      "verdict": false
+                    }
+                  ],
+                  "estimated_bytes": 23484800,
+                  "mode": "generic",
+                  "nonfree": 1467800
+                }
+              ],
+              "kind": 2,
+              "opcode": 4,
+              "pc": 88777,
+              "selection": "late",
+              "step": 6374189
+            }
+          ],
+          "schema": "bitvm-arena/zoo-fixtures01-native/v1",
+          "seconds": 39.199883311,
+          "trace_root": "1773e12e8a784f9220e71b5406bdc894c227e48be2917612df7eaccde5ac3094",
+          "vk_sha256": "2c63be2e270271ccb9383ee405a85de095d2f6d381e964d9c54ab24316703271"
+        },
+        "status": "passed",
+        "summary": {
+          "coverage_sites": 20,
+          "fixture": "shard1_cpu",
+          "late_sites": 8,
+          "memory_opcodes": 15,
+          "negative_arm_checks": 98,
+          "positive_arm_checks": 49,
+          "sites": 28,
+          "transition_kinds": 6
+        }
+      }
+    ],
+    "schema": "bitvm-arena/zoo-fixtures01/v1",
+    "source_clean_after": true,
+    "source_revision": "c206024010dd04d505f89e2802d5b4b87a0e8574"
+  },
+  "offline_tests_passed": 23
+}

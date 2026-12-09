@@ -1,0 +1,80 @@
+name: BitVM Arena Verifier Zoo
+on:
+  push:
+    paths:
+      - 'verifier_zoo/**'
+      - '.github/workflows/verifier-zoo.yml'
+  pull_request:
+    paths:
+      - 'verifier_zoo/**'
+      - '.github/workflows/verifier-zoo.yml'
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: Explicit public-fixture replay selection
+        required: true
+        type: choice
+        options:
+          - proof-read-local
+          - set-constant-local
+          - authentication-cost
+          - operation-ledger-0
+          - operation-ledger-32
+          - constant-macro-0
+          - constant-macro-32
+          - rom-constant-0
+          - rom-constant-32
+          - opcode-families
+          - pinned-rom
+          - all
+permissions:
+  contents: read
+jobs:
+  offline-zoo:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        python: ['3.11', '3.13']
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m unittest discover -s verifier_zoo/tests -v
+      - run: python verifier_zoo/zoo.py plan > "$RUNNER_TEMP/verifier-zoo-plan.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: zoo-plan-${{ matrix.python }}-${{ github.sha }}
+          path: ${{ runner.temp }}/verifier-zoo-plan.json
+  explicit-upstream-replay:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: patrickdugan/zk-rusto-no-bitcoino
+          ref: c206024010dd04d505f89e2802d5b4b87a0e8574
+          path: .deps/zoo-whir
+          persist-credentials: false
+      - name: Explicit locked public-fixture replay
+        env:
+          ZOO_SUITE: ${{ inputs.suite }}
+          RUSTUP_TOOLCHAIN: stable
+        run: |
+          set -euo pipefail
+          python verifier_zoo/zoo.py replay --source .deps/zoo-whir --suite "$ZOO_SUITE" --allow-fetch --out "$RUNNER_TEMP/verifier-zoo-replay.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: zoo-replay-${{ github.sha }}
+          path: ${{ runner.temp }}/verifier-zoo-replay.json
+          if-no-files-found: warn

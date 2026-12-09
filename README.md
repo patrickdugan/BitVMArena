@@ -136,6 +136,10 @@ their original bytes. The wrapper verifies its CPA dependencies before
 execution and reproduces the frozen evidence. See
 [the research guide](research/authority_enumeration/README.md).
 
+## Verifier zoo
+
+[`verifier_zoo/`](verifier_zoo/README.md) catalogs the pinned Spartan-WHIR local circuits, opcode variants and bounded macros, with M14 as a separately scoped historical control. The initial matrix has 47 coverage targets, 282 open stress cells and 11 opt-in public-fixture replay suites. Offline receipt audits retain upstream evidence labels; funded effects remain in the native corpus.
+
 ## Development
 
 | Path | Purpose |

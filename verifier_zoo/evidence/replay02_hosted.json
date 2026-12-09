@@ -1,0 +1,429 @@
+{
+  "schema": "bitvm-arena/zoo-hosted-replay-evidence/v1",
+  "origin": "Selected JSON objects from successful GitHub Actions logs; original ZIP not independently downloaded or hashed.",
+  "arena_source_commit": "65aea3c85fc8e341b543ba0e44033d832be25471",
+  "matched_blobs": [
+    {
+      "path": "verifier_zoo/zoo.py",
+      "blob": "02dd953a06114f9114e79e8cfcf7f813b290e4f6",
+      "match": true
+    },
+    {
+      "path": "verifier_zoo/catalog.json",
+      "blob": "8e5ba1df52b67a026b13cc8a2dbc1698485aa1df",
+      "match": true
+    },
+    {
+      "path": "verifier_zoo/upstream_evidence.json",
+      "blob": "6a6ed82d0ecb67a18f18ae45a5d2705bb6678561",
+      "match": true
+    },
+    {
+      "path": "verifier_zoo/matrix.py",
+      "blob": "531faa7ffea66baecf9ec97c28a5bd302361fda0",
+      "match": true
+    },
+    {
+      "path": "verifier_zoo/tests/test_matrix.py",
+      "blob": "b8afae67165dc9f7bef3ddc752fe9c6f4e81c147",
+      "match": true
+    },
+    {
+      "path": "verifier_zoo/tests/test_zoo.py",
+      "blob": "4a968d102609c485e7cd33c08e32c6078aa859f0",
+      "match": true
+    },
+    {
+      "path": ".github/workflows/verifier-zoo-replay02.yml",
+      "blob": "17d95c9951e48e9aa612805420aff0a3d335889a",
+      "match": true
+    },
+    {
+      "path": "verifier_zoo/evidence/replay01_hosted.json",
+      "blob": "e1f5f83ac1a073c42efd1dac7aac3fc34f906227",
+      "match": true
+    }
+  ],
+  "run_id": 48211615387,
+  "job_id": 147988985153,
+  "artifact": {
+    "id": 16242711025,
+    "github_reported_zip_sha256": "939a94e8263dd10dc6a56d926cb1f80731d0d1fc3464f00a91f67772fdf5f6e2",
+    "receipt_sha256": "bff2e0411b0112afd6c3615c4d831189d23ae961d844085f32ec09841408f947",
+    "coverage_sha256": "7df198f4cb1d8bec31ef8fd6b6242e87e1268b7944203f30c1139d41706ca606"
+  },
+  "receipt": {
+    "all_passed": true,
+    "allow_dependency_fetch": true,
+    "catalog_sha256": "17083ca016835ccc83266d6c1c5b42d635f084f541e259458edca75c5aaf66e7",
+    "funded_verdict_binding": false,
+    "production_ready": false,
+    "results": [
+      {
+        "binary_sha256": "3529a108d4f5cd05a046a4dbac7f49819b9d8d0d63270237c08851e0527fd18b",
+        "build_argv": [
+          "cargo",
+          "test",
+          "--release",
+          "--locked",
+          "-j",
+          "2",
+          "--test",
+          "trace05c_opcode_specialization",
+          "trace05c_opcode_specialization",
+          "--no-run",
+          "--message-format=json"
+        ],
+        "cargo_lock_sha256": "f7ca01d137ac6b46bf9e01b2dd91d66bed0828725be25e2b5c10d760f47e7ef4",
+        "evidence_level": "arena_replayed_public_fixture",
+        "fixture_env": {},
+        "funded_verdict_binding": false,
+        "production_ready": false,
+        "seconds": 238.326046752,
+        "source_revision": "c206024010dd04d505f89e2802d5b4b87a0e8574",
+        "status": "passed",
+        "suite": "opcode-families",
+        "summary": {
+          "families": 3,
+          "negative": 286,
+          "positive": 131
+        },
+        "test_filter": "trace05c_opcode_specialization",
+        "test_output_sha256": "04e18dd9d8c24d95acc7be8521baecdd9809fb321b9cc027731ecf84fff32ecc"
+      },
+      {
+        "binary_sha256": "b321ef2cab81976e3f48e957729ac6fd7925c8f274b485756dd1ac7fee26fd34",
+        "build_argv": [
+          "cargo",
+          "test",
+          "--release",
+          "--locked",
+          "-j",
+          "2",
+          "--test",
+          "trace05c_pinned_rom",
+          "trace05c_pinned_rom",
+          "--no-run",
+          "--message-format=json"
+        ],
+        "cargo_lock_sha256": "f7ca01d137ac6b46bf9e01b2dd91d66bed0828725be25e2b5c10d760f47e7ef4",
+        "evidence_level": "arena_replayed_public_fixture",
+        "fixture_env": {},
+        "funded_verdict_binding": false,
+        "production_ready": false,
+        "seconds": 89.72106140400001,
+        "source_revision": "c206024010dd04d505f89e2802d5b4b87a0e8574",
+        "status": "passed",
+        "suite": "pinned-rom",
+        "summary": {
+          "families": 3,
+          "negative": 174,
+          "positive": 131
+        },
+        "test_filter": "trace05c_pinned_rom",
+        "test_output_sha256": "975a259a5a84cda0a72cb648fa67f06f77abfd94482eb176e1a045143b5a2847"
+      },
+      {
+        "binary_sha256": "80a1f5fd414378b4533f3de9272149dfa2361e73819e5c26f9e52f2939f61d70",
+        "build_argv": [
+          "cargo",
+          "test",
+          "--release",
+          "--locked",
+          "-j",
+          "2",
+          "--test",
+          "trace08b_operation_ledger",
+          "trace08b_operation_ledger",
+          "--no-run",
+          "--message-format=json"
+        ],
+        "cargo_lock_sha256": "f7ca01d137ac6b46bf9e01b2dd91d66bed0828725be25e2b5c10d760f47e7ef4",
+        "evidence_level": "arena_replayed_public_fixture",
+        "fixture_env": {
+          "TRACE08B_START": "0"
+        },
+        "funded_verdict_binding": false,
+        "production_ready": false,
+        "seconds": 14.594646839999996,
+        "source_revision": "c206024010dd04d505f89e2802d5b4b87a0e8574",
+        "status": "passed",
+        "suite": "operation-ledger-0",
+        "summary": {
+          "local": [
+            {
+              "family": "specialized",
+              "nonfree": 498366,
+              "opcode": 11,
+              "pc": 0,
+              "step": 0
+            },
+            {
+              "family": "generic_fallback",
+              "nonfree": 2489380,
+              "opcode": 10,
+              "pc": 1,
+              "step": 1
+            },
+            {
+              "family": "specialized",
+              "nonfree": 498366,
+              "opcode": 11,
+              "pc": 2,
+              "step": 2
+            },
+            {
+              "family": "generic_fallback",
+              "nonfree": 2489380,
+              "opcode": 10,
+              "pc": 3,
+              "step": 3
+            },
+            {
+              "family": "specialized",
+              "nonfree": 498366,
+              "opcode": 11,
+              "pc": 4,
+              "step": 4
+            },
+            {
+              "family": "generic_fallback",
+              "nonfree": 2489380,
+              "opcode": 10,
+              "pc": 5,
+              "step": 5
+            },
+            {
+              "family": "specialized",
+              "nonfree": 498366,
+              "opcode": 11,
+              "pc": 6,
+              "step": 6
+            },
+            {
+              "family": "generic_fallback",
+              "nonfree": 2489380,
+              "opcode": 10,
+              "pc": 7,
+              "step": 7
+            }
+          ],
+          "local_positive": 8,
+          "repeated_nonfree": 11983437,
+          "shared_nonfree": 10293259
+        },
+        "test_filter": "trace08b_operation_ledger",
+        "test_output_sha256": "b5a2108321e960c3a50bd6487da1e65706c9381e2211eae4737848d6d818aa09"
+      },
+      {
+        "binary_sha256": "80a1f5fd414378b4533f3de9272149dfa2361e73819e5c26f9e52f2939f61d70",
+        "build_argv": [
+          "cargo",
+          "test",
+          "--release",
+          "--locked",
+          "-j",
+          "2",
+          "--test",
+          "trace08b_operation_ledger",
+          "trace08b_operation_ledger",
+          "--no-run",
+          "--message-format=json"
+        ],
+        "cargo_lock_sha256": "f7ca01d137ac6b46bf9e01b2dd91d66bed0828725be25e2b5c10d760f47e7ef4",
+        "evidence_level": "arena_replayed_public_fixture",
+        "fixture_env": {
+          "TRACE08B_START": "32"
+        },
+        "funded_verdict_binding": false,
+        "production_ready": false,
+        "seconds": 13.068596716000002,
+        "source_revision": "c206024010dd04d505f89e2802d5b4b87a0e8574",
+        "status": "passed",
+        "suite": "operation-ledger-32",
+        "summary": {
+          "local": [
+            {
+              "family": "specialized",
+              "nonfree": 492849,
+              "opcode": 14,
+              "pc": 32,
+              "step": 32
+            },
+            {
+              "family": "specialized",
+              "nonfree": 492849,
+              "opcode": 14,
+              "pc": 28,
+              "step": 33
+            },
+            {
+              "family": "generic_fallback",
+              "nonfree": 2489380,
+              "opcode": 0,
+              "pc": 29,
+              "step": 34
+            },
+            {
+              "family": "generic_fallback",
+              "nonfree": 2489380,
+              "opcode": 8,
+              "pc": 30,
+              "step": 35
+            },
+            {
+              "family": "specialized",
+              "nonfree": 493160,
+              "opcode": 13,
+              "pc": 31,
+              "step": 36
+            },
+            {
+              "family": "specialized",
+              "nonfree": 492849,
+              "opcode": 14,
+              "pc": 32,
+              "step": 37
+            },
+            {
+              "family": "specialized",
+              "nonfree": 492849,
+              "opcode": 14,
+              "pc": 28,
+              "step": 38
+            },
+            {
+              "family": "generic_fallback",
+              "nonfree": 2489380,
+              "opcode": 0,
+              "pc": 29,
+              "step": 39
+            }
+          ],
+          "local_positive": 8,
+          "repeated_nonfree": 9965149,
+          "shared_nonfree": 8274971
+        },
+        "test_filter": "trace08b_operation_ledger",
+        "test_output_sha256": "4d849ce1ec1a93559d69929f900bb991cd6f9ac325659b177f9a59e5b81306dd"
+      },
+      {
+        "binary_sha256": "023d325a6594f02187b83971e498f53c9c91fc1c247e740bbb5a18d261a17924",
+        "build_argv": [
+          "cargo",
+          "test",
+          "--release",
+          "--locked",
+          "-j",
+          "2",
+          "--lib",
+          "trace08c_rom_constant_diagnostic::trace08c_rom_constant_diagnostic",
+          "--no-run",
+          "--message-format=json"
+        ],
+        "cargo_lock_sha256": "f7ca01d137ac6b46bf9e01b2dd91d66bed0828725be25e2b5c10d760f47e7ef4",
+        "evidence_level": "arena_replayed_public_fixture",
+        "fixture_env": {
+          "TRACE08C_START": "0"
+        },
+        "funded_verdict_binding": false,
+        "production_ready": false,
+        "seconds": 36.39882558099998,
+        "source_revision": "c206024010dd04d505f89e2802d5b4b87a0e8574",
+        "status": "passed",
+        "suite": "rom-constant-0",
+        "summary": {
+          "advancement": false,
+          "baseline_nonfree": 10293259,
+          "candidate_nonfree": 10206794,
+          "negative": 22
+        },
+        "test_filter": "trace08c_rom_constant_diagnostic::trace08c_rom_constant_diagnostic",
+        "test_output_sha256": "394c122a51447e6696a7d9a82f1e41b10cddb9c04d387df58ffd22618b34a568"
+      },
+      {
+        "binary_sha256": "023d325a6594f02187b83971e498f53c9c91fc1c247e740bbb5a18d261a17924",
+        "build_argv": [
+          "cargo",
+          "test",
+          "--release",
+          "--locked",
+          "-j",
+          "2",
+          "--lib",
+          "trace08c_rom_constant_diagnostic::trace08c_rom_constant_diagnostic",
+          "--no-run",
+          "--message-format=json"
+        ],
+        "cargo_lock_sha256": "f7ca01d137ac6b46bf9e01b2dd91d66bed0828725be25e2b5c10d760f47e7ef4",
+        "evidence_level": "arena_replayed_public_fixture",
+        "fixture_env": {
+          "TRACE08C_START": "32"
+        },
+        "funded_verdict_binding": false,
+        "production_ready": false,
+        "seconds": 30.65505414800009,
+        "source_revision": "c206024010dd04d505f89e2802d5b4b87a0e8574",
+        "status": "passed",
+        "suite": "rom-constant-32",
+        "summary": {
+          "advancement": false,
+          "baseline_nonfree": 8274971,
+          "candidate_nonfree": 8217690,
+          "negative": 22
+        },
+        "test_filter": "trace08c_rom_constant_diagnostic::trace08c_rom_constant_diagnostic",
+        "test_output_sha256": "264a21c72b0fa74630270e9f493b788379074e09b15ec169306e036f78d90f4e"
+      },
+      {
+        "binary_sha256": "023d325a6594f02187b83971e498f53c9c91fc1c247e740bbb5a18d261a17924",
+        "build_argv": [
+          "cargo",
+          "test",
+          "--release",
+          "--locked",
+          "-j",
+          "2",
+          "--lib",
+          "trace08e_set_constant_macro::trace08e_set_constant_macro",
+          "--no-run",
+          "--message-format=json"
+        ],
+        "cargo_lock_sha256": "f7ca01d137ac6b46bf9e01b2dd91d66bed0828725be25e2b5c10d760f47e7ef4",
+        "evidence_level": "arena_replayed_public_fixture",
+        "fixture_env": {
+          "TRACE08E_START": "32"
+        },
+        "funded_verdict_binding": false,
+        "production_ready": false,
+        "seconds": 12.91477920200009,
+        "source_revision": "c206024010dd04d505f89e2802d5b4b87a0e8574",
+        "status": "passed",
+        "suite": "constant-macro-32",
+        "summary": {
+          "baseline_nonfree": 8274971,
+          "candidate_nonfree": 8274971,
+          "fresh_garblings": 0,
+          "unchanged_control": true
+        },
+        "test_filter": "trace08e_set_constant_macro::trace08e_set_constant_macro",
+        "test_output_sha256": "46c843468915c9d7046e05f76cf9fead594cb4bda7b7f460a39c4e299fddd574"
+      }
+    ],
+    "schema": "bitvm-arena/verifier-zoo-replay/v1",
+    "source_revision": "c206024010dd04d505f89e2802d5b4b87a0e8574"
+  },
+  "coverage": {
+    "cell_count": 282,
+    "cells_with_replay_receipt_content_checked": 38,
+    "cells_with_upstream_samples": 38,
+    "cells_without_samples": 244,
+    "open_cells": 282,
+    "replay_failures": [],
+    "schema": "bitvm-arena/verifier-zoo-coverage/v1",
+    "scope": "Finite sample map; no cell is qualified or closed. Imported replay files need independent provenance.",
+    "source_revision": "c206024010dd04d505f89e2802d5b4b87a0e8574",
+    "target_count": 47
+  },
+  "offline_tests_passed": 18
+}

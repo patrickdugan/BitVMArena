@@ -1,0 +1,60 @@
+{
+  "schema": "bitvm-arena/zoo-offline-ci/v1",
+  "source_commit": "be1194b61421e19f4607279832d29694948902d6",
+  "tested_merge": "4b266302ce8e883dec9436d3603b767255de05f9",
+  "source_blobs": [
+    {
+      "path": "verifier_zoo/zoo.py",
+      "blob": "20fc62889561e8bc7b5d2072c9d015430f80f12d",
+      "match": true
+    },
+    {
+      "path": "verifier_zoo/catalog.json",
+      "blob": "8e5ba1df52b67a026b13cc8a2dbc1698485aa1df",
+      "match": true
+    },
+    {
+      "path": "verifier_zoo/upstream_evidence.json",
+      "blob": "6a6ed82d0ecb67a18f18ae45a5d2705bb6678561",
+      "match": true
+    },
+    {
+      "path": "verifier_zoo/tests/test_zoo.py",
+      "blob": "a9673f5f11f00d44cb0875418b16c13246bbc1bf",
+      "match": true
+    },
+    {
+      "path": ".github/workflows/verifier-zoo.yml",
+      "blob": "8e61aa8a80050acc1cbbcbd26b7600c3beda9500",
+      "match": true
+    }
+  ],
+  "run": 48093707736,
+  "offline_jobs": [
+    {
+      "python": "3.13",
+      "job": 147573971777,
+      "tests": 10,
+      "conclusion": "success",
+      "artifact": 16185266224,
+      "github_reported_zip_sha256": "069bec22d82c7b7b52f450ddbc057dfb14055a9e26817e93a220e7b7c12f6337"
+    },
+    {
+      "python": "3.11",
+      "job": 147573972403,
+      "tests": 10,
+      "conclusion": "success",
+      "artifact": 16184910984,
+      "github_reported_zip_sha256": "e57d5d760077e73a00bdb05e4656aa686f07f253a35b7e847adb3e81f1c5f61f"
+    }
+  ],
+  "existing_arena_ci": {
+    "run": 48093707913,
+    "jobs_passed": 8,
+    "jobs_failed": 0
+  },
+  "evidence_level": "arena_offline_receipt_audit",
+  "upstream_replay_executed": false,
+  "artifact_zip_independently_hashed": false,
+  "open_cells": 282
+}

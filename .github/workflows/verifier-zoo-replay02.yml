@@ -1,0 +1,70 @@
+name: BitVM Arena Zoo Replay 02
+on:
+  push:
+    branches: ['research/verifier-zoo-20261208']
+    paths:
+      - '.github/workflows/verifier-zoo-replay02.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pinned-public-fixture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Offline schema and coverage checks
+        run: |
+          python -m unittest discover -s verifier_zoo/tests -v
+          python verifier_zoo/matrix.py > "$RUNNER_TEMP/zoo-coverage-before.json"
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: patrickdugan/zk-rusto-no-bitcoino
+          ref: c206024010dd04d505f89e2802d5b4b87a0e8574
+          path: .deps/zoo-whir
+          persist-credentials: false
+      - name: Independently execute remaining seven public fixture suites
+        env:
+          RUSTUP_TOOLCHAIN: stable
+        run: |
+          set -euo pipefail
+          rustc --version
+          cargo --version
+          set +e
+          python verifier_zoo/zoo.py replay --source .deps/zoo-whir --allow-fetch \
+            --suite opcode-families --suite pinned-rom \
+            --suite operation-ledger-0 --suite operation-ledger-32 \
+            --suite rom-constant-0 --suite rom-constant-32 --suite constant-macro-32 \
+            --out "$RUNNER_TEMP/zoo-replay02.json"
+          rc=$?
+          set -e
+          if [ -f "$RUNNER_TEMP/zoo-replay02.json" ]; then
+            python -c 'import json; from pathlib import Path; p=Path("verifier_zoo/evidence/replay01_hosted.json"); print(json.dumps(json.loads(p.read_text())["receipt"]))' > "$RUNNER_TEMP/zoo-replay01-archived.json"
+            python verifier_zoo/matrix.py --replay-receipt "$RUNNER_TEMP/zoo-replay01-archived.json" --replay-receipt "$RUNNER_TEMP/zoo-replay02.json" > "$RUNNER_TEMP/zoo-coverage-after.json"
+            python - <<'PY'
+          import json, os
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"])
+          r=json.loads((p/"zoo-replay02.json").read_text())
+          c=json.loads((p/"zoo-coverage-after.json").read_text())
+          assert [x["suite"] for x in r["results"]]==["opcode-families","pinned-rom","operation-ledger-0","operation-ledger-32","rom-constant-0","rom-constant-32","constant-macro-32"]
+          print("ZOO_REPLAY02_RECEIPT",json.dumps(r,sort_keys=True))
+          print("ZOO_REPLAY02_COVERAGE",json.dumps({k:v for k,v in c.items() if k!="cells"},sort_keys=True))
+          PY
+            sha256sum "$RUNNER_TEMP/zoo-replay02.json" "$RUNNER_TEMP/zoo-coverage-after.json"
+          fi
+          exit "$rc"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: zoo-replay02-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/zoo-replay02.json
+            ${{ runner.temp }}/zoo-coverage-before.json
+            ${{ runner.temp }}/zoo-coverage-after.json
+          if-no-files-found: warn
