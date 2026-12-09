@@ -94,6 +94,48 @@ class MatrixTests(unittest.TestCase):
         with self.assertRaisesRegex(zoo.ZooError,"fixture inventory"):
             matrix.panel_samples(self.catalog,r)
 
+    def test_combined_garbling_coverage_and_scope(self):
+        replays=[self.archived("replay01_hosted.json"),self.archived("replay02_hosted.json")]
+        data=matrix.coverage(self.catalog,replays,[self.archived("fixtures01_hosted.json")],
+                             [self.archived("garbling01_hosted.json")])
+        self.assertEqual(data["cells_with_replay_receipt_content_checked"],38)
+        self.assertEqual(data["cells_with_panel_receipt_content_checked"],144)
+        self.assertEqual(data["cells_with_garbling_receipt_content_checked"],72)
+        self.assertEqual(data["cells_with_arena_receipt_content_checked"],206)
+        self.assertEqual(data["cells_without_samples"],76)
+        self.assertEqual(data["open_cells"],282)
+        cells={(c["target"],c["axis"]):c for c in data["cells"]}
+        for t in self.catalog["targets"]:
+            target=t["id"]
+            if t["unit"] in ("opcode_coverage","step_kind"):
+                samples=cells[(target,"fresh_garbling_parity")]["samples"]
+                self.assertTrue(any(s["level"]=="arena_garbling_receipt_content_checked" for s in samples))
+                self.assertFalse(cells[(target,"canonical_encoding_bounds")]["samples"])
+            else:
+                self.assertFalse(any(s["level"]=="arena_garbling_receipt_content_checked"
+                                     for c in data["cells"] if c["target"]==target for s in c["samples"]))
+        s=cells[("whir.v2.pinned.branch","fresh_garbling_parity")]["samples"]
+        self.assertEqual(len(s),1)
+        self.assertEqual(s[0]["actual_ciphertext_bytes"],7885584)
+
+    def test_garbling_receipt_provenance_and_scope(self):
+        base=self.archived("garbling01_hosted.json")
+        for key,value in (("overlay_sha256","0"*64),("archived_panel_sha256","0"*64),
+                          ("source_revision","0"*40),("all_passed",False),
+                          ("funded_verdict_binding",True)):
+            r=copy.deepcopy(base)
+            r[key]=value
+            with self.subTest(key=key),self.assertRaises(zoo.ZooError):
+                matrix.garbling_samples(self.catalog,r)
+        r=copy.deepcopy(base)
+        r["result"]["summary"]["total_serialized_bytes"]+=16
+        with self.assertRaisesRegex(zoo.ZooError,"summary drift"):
+            matrix.garbling_samples(self.catalog,r)
+        r=copy.deepcopy(base)
+        r["result"]["receipt"]["rows"][0]["arms"][0]["controls"][0]["verified_full_ciphertext"]=False
+        with self.assertRaisesRegex(zoo.ZooError,"readback"):
+            matrix.garbling_samples(self.catalog,r)
+
     def test_imported_receipt_is_content_checked_only(self):
         data=matrix.coverage(self.catalog,[self.receipt("proof-read-local")])
         self.assertEqual(data["cells_with_replay_receipt_content_checked"],5)
