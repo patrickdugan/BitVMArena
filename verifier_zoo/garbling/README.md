@@ -35,3 +35,35 @@ remain unverified at this handoff. Any summed ciphertext size is the sum
 of separate fixture experiments; it is not a whole-verifier or funded
 setup-size measurement. No additional coverage credit until a checked
 passing execution receipt.
+
+## Hosted result (2026-12-09)
+
+[Run 48227378334](https://github.com/patrickdugan/BitVMArena/actions/runs/48227378334)
+passed at registered source `de6d0a976bc751cd6efc88f74b82216a21fedb81`.
+The seven relevant source/fixture blobs matched the report branch. All
+31 offline preflight tests passed. The [archived receipt](../evidence/garbling01_hosted.json)
+records 20 sites, 35 arms, 70 fresh garblings, 35 honest verdicts and
+35 negative verdicts with full ciphertext readback and output commitment
+agreement. The source checkout was restored clean.
+
+Measured total 2,869,588,032 bytes across the 70 separate runs, compared
+with 2,869,590,688 estimated. Runtime 123.642 seconds excluding compilation,
+peak process RSS 595,296 KiB. See the [35-arm cost leaderboard](leaderboard.md)
+for individual measurements. It is a local invocation cost comparison, not
+an end-to-end proof or funded setup measurement. Standalone garbled costs
+for the two experimental SET_CONST_U0 and PROOF_READ_WORD candidates
+remain unmeasured by this panel.
+
+The updated matrix accepts this receipt only under its exact source and
+overlay/reference-archive pins. Fresh-garbling parity and measured byte
+cost samples apply to the exercised 36 generic/pinned coverage targets,
+with shared implementation distinctions retained. The combined sample
+map is expected to move from 170 to 206 of 282 cells; 76 remain without
+mapped samples. Two regression tests verify that inventory and reject
+changed provenance, totals or readback results. Their hosted result is
+pending at registration. No cells are qualified or closed.
+
+The receipt is log-derived, with GitHub-reported artifact and file hashes.
+The original artifact ZIP was not independently downloaded or hashed.
+No changes to upstream proof parameters, production dispatch, role isolation,
+availability or funded settlement qualification.
