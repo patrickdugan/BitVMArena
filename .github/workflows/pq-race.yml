@@ -1,0 +1,74 @@
+name: PQ-RACE conditional authorization
+on:
+  push:
+    branches:
+      - 'research/pq-race-01-20261209'
+    paths:
+      - 'research/pq_race_01/**'
+      - 'research/pq_race_02/**'
+      - 'research/pq_race_03/**'
+      - '.github/workflows/pq-race.yml'
+  pull_request:
+    paths:
+      - 'research/pq_race_01/**'
+      - 'research/pq_race_02/**'
+      - 'research/pq_race_03/**'
+      - '.github/workflows/pq-race.yml'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: research/pq_race_02
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Replay finite model and verify pinned recorded metadata
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/pq-race"
+          python3 ../pq_race_01/audit.py --test
+          python3 verify.py --test
+          python3 verify.py > "$RUNNER_TEMP/pq-race/model.json"
+          cmp "$RUNNER_TEMP/pq-race/model.json" model_receipt.json
+          python3 verify.py --native-root ../../corpus/examples/native > "$RUNNER_TEMP/pq-race/native.json"
+          python3 - "$RUNNER_TEMP/pq-race/native.json" <<'PY'
+          import json, sys
+          from pathlib import Path
+          expected = json.loads(Path("connector_recount.json").read_text())["rows"]
+          expected = [{k: v for k, v in r.items() if k != "recount_pass"} for r in expected]
+          actual = json.loads(Path(sys.argv[1]).read_text())["native_metadata"]
+          if actual != expected:
+              raise SystemExit("native metadata replay differs from connector recount")
+          print("Pinned metadata replay matches all five connector rows.")
+          PY
+      - name: Verify setup authorization model and receipt
+        run: |
+          set -euo pipefail
+          python3 ../pq_race_03/admission.py --test
+          python3 ../pq_race_03/admission.py > "$RUNNER_TEMP/pq-race/setup-authorization.json"
+          cmp "$RUNNER_TEMP/pq-race/setup-authorization.json" ../pq_race_03/receipt.json
+      - name: Install Lean 4.19.0
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.19.0/lean-4.19.0-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          sha256sum "$RUNNER_TEMP/lean.tar.zst" | tee "$RUNNER_TEMP/pq-race/lean-archive.sha256"
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.19.0-linux/bin" >> "$GITHUB_PATH"
+      - name: Check conditional theorem and axioms
+        run: |
+          set -euo pipefail
+          lean --version | tee "$RUNNER_TEMP/pq-race/lean-version.txt"
+          lean Authorization.lean 2>&1 | tee "$RUNNER_TEMP/pq-race/lean.log"
+          if grep -q 'sorryAx' "$RUNNER_TEMP/pq-race/lean.log"; then
+            echo "Unexpected sorryAx dependency"
+            exit 1
+          fi
+      - name: Retain replay artifacts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: pq-race-verification
+          path: ${{ runner.temp }}/pq-race/

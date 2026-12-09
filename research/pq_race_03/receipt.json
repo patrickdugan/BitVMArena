@@ -1,0 +1,142 @@
+{
+  "evidence_level": "synthetic-model",
+  "exhaustive_single_guard": {
+    "BLOCKED": 460,
+    "CONDITIONAL_PASS": 4,
+    "UNVERIFIED": 76,
+    "assignments": 540
+  },
+  "fixture_count": 15,
+  "fixture_counts": {
+    "BLOCKED": 6,
+    "CONDITIONAL_PASS": 4,
+    "UNVERIFIED": 5
+  },
+  "fixtures": {
+    "ecc_setup": {
+      "authorization": "BLOCKED",
+      "legitimate_completion": "UNMEASURED",
+      "native_pq_certificate": false,
+      "routes": [
+        "failed"
+      ]
+    },
+    "independent_binding": {
+      "authorization": "CONDITIONAL_PASS",
+      "legitimate_completion": "UNMEASURED",
+      "native_pq_certificate": false,
+      "routes": [
+        "checked"
+      ]
+    },
+    "missing_route_inventory": {
+      "authorization": "UNVERIFIED",
+      "legitimate_completion": "UNMEASURED",
+      "native_pq_certificate": false,
+      "routes": []
+    },
+    "pq_and_ecc": {
+      "authorization": "CONDITIONAL_PASS",
+      "legitimate_completion": "UNMEASURED",
+      "native_pq_certificate": false,
+      "routes": [
+        "checked"
+      ]
+    },
+    "pq_or_ecc": {
+      "authorization": "BLOCKED",
+      "legitimate_completion": "UNMEASURED",
+      "native_pq_certificate": false,
+      "routes": [
+        "checked",
+        "failed"
+      ]
+    },
+    "pq_proof_ecc_binding": {
+      "authorization": "BLOCKED",
+      "legitimate_completion": "UNMEASURED",
+      "native_pq_certificate": false,
+      "routes": [
+        "failed"
+      ]
+    },
+    "pqsb_conditional": {
+      "authorization": "CONDITIONAL_PASS",
+      "legitimate_completion": "UNMEASURED",
+      "native_pq_certificate": false,
+      "routes": [
+        "checked"
+      ]
+    },
+    "pqsb_history_failed": {
+      "authorization": "BLOCKED",
+      "legitimate_completion": "UNMEASURED",
+      "native_pq_certificate": false,
+      "routes": [
+        "failed"
+      ]
+    },
+    "pqsb_history_unknown": {
+      "authorization": "UNVERIFIED",
+      "legitimate_completion": "UNMEASURED",
+      "native_pq_certificate": false,
+      "routes": [
+        "unknown"
+      ]
+    },
+    "pqsb_lifetime_unknown": {
+      "authorization": "UNVERIFIED",
+      "legitimate_completion": "UNMEASURED",
+      "native_pq_certificate": false,
+      "routes": [
+        "unknown"
+      ]
+    },
+    "shrincs_compact_conditional": {
+      "authorization": "CONDITIONAL_PASS",
+      "legitimate_completion": "UNMEASURED",
+      "native_pq_certificate": false,
+      "routes": [
+        "checked",
+        "checked"
+      ]
+    },
+    "shrincs_fallback_unknown": {
+      "authorization": "UNVERIFIED",
+      "legitimate_completion": "UNMEASURED",
+      "native_pq_certificate": false,
+      "routes": [
+        "checked",
+        "unknown"
+      ]
+    },
+    "shrincs_state_failed": {
+      "authorization": "BLOCKED",
+      "legitimate_completion": "UNMEASURED",
+      "native_pq_certificate": false,
+      "routes": [
+        "failed",
+        "checked"
+      ]
+    },
+    "shrincs_unavailable_opcode": {
+      "authorization": "BLOCKED",
+      "legitimate_completion": "UNMEASURED",
+      "native_pq_certificate": false,
+      "routes": [
+        "failed"
+      ]
+    },
+    "unknown_route": {
+      "authorization": "UNVERIFIED",
+      "legitimate_completion": "UNMEASURED",
+      "native_pq_certificate": false,
+      "routes": [
+        "checked",
+        "unknown"
+      ]
+    }
+  },
+  "native_executions": 0,
+  "native_pq_certificates": 0
+}
