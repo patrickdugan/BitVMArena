@@ -53,6 +53,47 @@ class MatrixTests(unittest.TestCase):
         self.assertEqual(data["open_cells"],282)
         self.assertEqual(data["replay_failures"],[])
 
+    def archived(self, name):
+        import json
+        return json.loads((zoo.ROOT/"evidence"/name).read_text())["receipt"]
+
+    def test_combined_panel_maps_only_exercised_arms(self):
+        replays=[self.archived("replay01_hosted.json"),self.archived("replay02_hosted.json")]
+        data=matrix.coverage(self.catalog,replays,[self.archived("fixtures01_hosted.json")])
+        self.assertEqual(data["cells_with_replay_receipt_content_checked"],38)
+        self.assertEqual(data["cells_with_panel_receipt_content_checked"],144)
+        self.assertEqual(data["cells_with_arena_receipt_content_checked"],170)
+        self.assertEqual(data["cells_without_samples"],112)
+        self.assertEqual(data["open_cells"],282)
+        cells={(c["target"],c["axis"]):c for c in data["cells"]}
+        for kind in ("generic","pinned"):
+            for target in (r for r in self.catalog["targets"] if r["id"].startswith(f"whir.v2.{kind}.")):
+                for axis in ("honest_reference_parity","semantic_negative","authenticated_context","cost_and_resource"):
+                    self.assertTrue(any(s["level"]=="arena_panel_receipt_content_checked"
+                                        for s in cells[(target["id"],axis)]["samples"]))
+                self.assertFalse(cells[(target["id"],"canonical_encoding_bounds")]["samples"])
+                self.assertFalse(cells[(target["id"],"fresh_garbling_parity")]["samples"])
+        self.assertFalse(any(s["level"]=="arena_panel_receipt_content_checked"
+                             for c in data["cells"] if ".candidate." in c["target"] or ".macro." in c["target"]
+                             for s in c["samples"]))
+
+    def test_panel_scope_and_identity_regressions(self):
+        base=self.archived("fixtures01_hosted.json")
+        for key,value in (("overlay_sha256","0"*64),("source_revision","0"*40),
+                          ("new_proof_roots",True),("source_clean_after",False)):
+            r=copy.deepcopy(base)
+            r[key]=value
+            with self.subTest(key=key),self.assertRaises(zoo.ZooError):
+                matrix.panel_samples(self.catalog,r)
+        r=copy.deepcopy(base)
+        r["results"][0]["summary"]["positive_arm_checks"]+=1
+        with self.assertRaisesRegex(zoo.ZooError,"summary drift"):
+            matrix.panel_samples(self.catalog,r)
+        r=copy.deepcopy(base)
+        r["results"].reverse()
+        with self.assertRaisesRegex(zoo.ZooError,"fixture inventory"):
+            matrix.panel_samples(self.catalog,r)
+
     def test_imported_receipt_is_content_checked_only(self):
         data=matrix.coverage(self.catalog,[self.receipt("proof-read-local")])
         self.assertEqual(data["cells_with_replay_receipt_content_checked"],5)
