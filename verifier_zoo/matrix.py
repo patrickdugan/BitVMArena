@@ -6,6 +6,11 @@ import json
 import re
 from pathlib import Path
 
+# Also support the existing direct-script CLI invocation.
+if not __package__:
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 try:
     from . import zoo
 except ImportError:
