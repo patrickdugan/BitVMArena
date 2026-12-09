@@ -1,0 +1,544 @@
+{
+  "all_ecc_lost": {
+    "ecc_only": {
+      "inventory_complete": true,
+      "legitimate_availability": "unmeasured",
+      "routes": [
+        "binding_gap"
+      ],
+      "status": "binding_gap"
+    },
+    "incomplete_inventory": {
+      "inventory_complete": false,
+      "legitimate_availability": "unmeasured",
+      "routes": [
+        "protected"
+      ],
+      "status": "unverified"
+    },
+    "missing_inventory": {
+      "inventory_complete": false,
+      "legitimate_availability": "unmeasured",
+      "routes": [],
+      "status": "unverified"
+    },
+    "pq_and_ecc": {
+      "inventory_complete": true,
+      "legitimate_availability": "unmeasured",
+      "routes": [
+        "protected"
+      ],
+      "status": "protected"
+    },
+    "pq_only": {
+      "inventory_complete": true,
+      "legitimate_availability": "unmeasured",
+      "routes": [
+        "protected"
+      ],
+      "status": "protected"
+    },
+    "pq_or_ecc": {
+      "inventory_complete": true,
+      "legitimate_availability": "unmeasured",
+      "routes": [
+        "protected",
+        "binding_gap"
+      ],
+      "status": "binding_gap"
+    },
+    "proof_and_fixed": {
+      "inventory_complete": true,
+      "legitimate_availability": "unmeasured",
+      "routes": [
+        "protected"
+      ],
+      "status": "protected"
+    },
+    "proof_only": {
+      "inventory_complete": true,
+      "legitimate_availability": "unmeasured",
+      "routes": [
+        "binding_gap"
+      ],
+      "status": "binding_gap"
+    },
+    "unknown_recovery": {
+      "inventory_complete": true,
+      "legitimate_availability": "unmeasured",
+      "routes": [
+        "protected",
+        "unverified"
+      ],
+      "status": "unverified"
+    }
+  },
+  "campaign": "PQ-RACE-01",
+  "ecc_trusted": {
+    "ecc_only": {
+      "inventory_complete": true,
+      "legitimate_availability": "unmeasured",
+      "routes": [
+        "protected"
+      ],
+      "status": "protected"
+    },
+    "incomplete_inventory": {
+      "inventory_complete": false,
+      "legitimate_availability": "unmeasured",
+      "routes": [
+        "protected"
+      ],
+      "status": "unverified"
+    },
+    "missing_inventory": {
+      "inventory_complete": false,
+      "legitimate_availability": "unmeasured",
+      "routes": [],
+      "status": "unverified"
+    },
+    "pq_and_ecc": {
+      "inventory_complete": true,
+      "legitimate_availability": "unmeasured",
+      "routes": [
+        "protected"
+      ],
+      "status": "protected"
+    },
+    "pq_only": {
+      "inventory_complete": true,
+      "legitimate_availability": "unmeasured",
+      "routes": [
+        "protected"
+      ],
+      "status": "protected"
+    },
+    "pq_or_ecc": {
+      "inventory_complete": true,
+      "legitimate_availability": "unmeasured",
+      "routes": [
+        "protected",
+        "protected"
+      ],
+      "status": "protected"
+    },
+    "proof_and_fixed": {
+      "inventory_complete": true,
+      "legitimate_availability": "unmeasured",
+      "routes": [
+        "protected"
+      ],
+      "status": "protected"
+    },
+    "proof_only": {
+      "inventory_complete": true,
+      "legitimate_availability": "unmeasured",
+      "routes": [
+        "binding_gap"
+      ],
+      "status": "binding_gap"
+    },
+    "unknown_recovery": {
+      "inventory_complete": true,
+      "legitimate_availability": "unmeasured",
+      "routes": [
+        "protected",
+        "unverified"
+      ],
+      "status": "unverified"
+    }
+  },
+  "evidence_level": "synthetic-model",
+  "fixture_count": 9,
+  "fixture_evaluations": 225,
+  "lean_proofs": 0,
+  "loss_counts": {
+    "binding_gap": 3,
+    "protected": 3,
+    "unverified": 3
+  },
+  "native_executions": 0,
+  "sweep": [
+    {
+      "assumed_exposure_s": 0,
+      "assumed_loss_latency_s": 0,
+      "statuses": {
+        "ecc_only": "binding_gap",
+        "incomplete_inventory": "unverified",
+        "missing_inventory": "unverified",
+        "pq_and_ecc": "protected",
+        "pq_only": "protected",
+        "pq_or_ecc": "binding_gap",
+        "proof_and_fixed": "protected",
+        "proof_only": "binding_gap",
+        "unknown_recovery": "unverified"
+      }
+    },
+    {
+      "assumed_exposure_s": 21,
+      "assumed_loss_latency_s": 0,
+      "statuses": {
+        "ecc_only": "binding_gap",
+        "incomplete_inventory": "unverified",
+        "missing_inventory": "unverified",
+        "pq_and_ecc": "protected",
+        "pq_only": "protected",
+        "pq_or_ecc": "binding_gap",
+        "proof_and_fixed": "protected",
+        "proof_only": "binding_gap",
+        "unknown_recovery": "unverified"
+      }
+    },
+    {
+      "assumed_exposure_s": 292,
+      "assumed_loss_latency_s": 0,
+      "statuses": {
+        "ecc_only": "binding_gap",
+        "incomplete_inventory": "unverified",
+        "missing_inventory": "unverified",
+        "pq_and_ecc": "protected",
+        "pq_only": "protected",
+        "pq_or_ecc": "binding_gap",
+        "proof_and_fixed": "protected",
+        "proof_only": "binding_gap",
+        "unknown_recovery": "unverified"
+      }
+    },
+    {
+      "assumed_exposure_s": 600,
+      "assumed_loss_latency_s": 0,
+      "statuses": {
+        "ecc_only": "binding_gap",
+        "incomplete_inventory": "unverified",
+        "missing_inventory": "unverified",
+        "pq_and_ecc": "protected",
+        "pq_only": "protected",
+        "pq_or_ecc": "binding_gap",
+        "proof_and_fixed": "protected",
+        "proof_only": "binding_gap",
+        "unknown_recovery": "unverified"
+      }
+    },
+    {
+      "assumed_exposure_s": 3600,
+      "assumed_loss_latency_s": 0,
+      "statuses": {
+        "ecc_only": "binding_gap",
+        "incomplete_inventory": "unverified",
+        "missing_inventory": "unverified",
+        "pq_and_ecc": "protected",
+        "pq_only": "protected",
+        "pq_or_ecc": "binding_gap",
+        "proof_and_fixed": "protected",
+        "proof_only": "binding_gap",
+        "unknown_recovery": "unverified"
+      }
+    },
+    {
+      "assumed_exposure_s": 0,
+      "assumed_loss_latency_s": 21,
+      "statuses": {
+        "ecc_only": "protected",
+        "incomplete_inventory": "unverified",
+        "missing_inventory": "unverified",
+        "pq_and_ecc": "protected",
+        "pq_only": "protected",
+        "pq_or_ecc": "protected",
+        "proof_and_fixed": "protected",
+        "proof_only": "binding_gap",
+        "unknown_recovery": "unverified"
+      }
+    },
+    {
+      "assumed_exposure_s": 21,
+      "assumed_loss_latency_s": 21,
+      "statuses": {
+        "ecc_only": "binding_gap",
+        "incomplete_inventory": "unverified",
+        "missing_inventory": "unverified",
+        "pq_and_ecc": "protected",
+        "pq_only": "protected",
+        "pq_or_ecc": "binding_gap",
+        "proof_and_fixed": "protected",
+        "proof_only": "binding_gap",
+        "unknown_recovery": "unverified"
+      }
+    },
+    {
+      "assumed_exposure_s": 292,
+      "assumed_loss_latency_s": 21,
+      "statuses": {
+        "ecc_only": "binding_gap",
+        "incomplete_inventory": "unverified",
+        "missing_inventory": "unverified",
+        "pq_and_ecc": "protected",
+        "pq_only": "protected",
+        "pq_or_ecc": "binding_gap",
+        "proof_and_fixed": "protected",
+        "proof_only": "binding_gap",
+        "unknown_recovery": "unverified"
+      }
+    },
+    {
+      "assumed_exposure_s": 600,
+      "assumed_loss_latency_s": 21,
+      "statuses": {
+        "ecc_only": "binding_gap",
+        "incomplete_inventory": "unverified",
+        "missing_inventory": "unverified",
+        "pq_and_ecc": "protected",
+        "pq_only": "protected",
+        "pq_or_ecc": "binding_gap",
+        "proof_and_fixed": "protected",
+        "proof_only": "binding_gap",
+        "unknown_recovery": "unverified"
+      }
+    },
+    {
+      "assumed_exposure_s": 3600,
+      "assumed_loss_latency_s": 21,
+      "statuses": {
+        "ecc_only": "binding_gap",
+        "incomplete_inventory": "unverified",
+        "missing_inventory": "unverified",
+        "pq_and_ecc": "protected",
+        "pq_only": "protected",
+        "pq_or_ecc": "binding_gap",
+        "proof_and_fixed": "protected",
+        "proof_only": "binding_gap",
+        "unknown_recovery": "unverified"
+      }
+    },
+    {
+      "assumed_exposure_s": 0,
+      "assumed_loss_latency_s": 292,
+      "statuses": {
+        "ecc_only": "protected",
+        "incomplete_inventory": "unverified",
+        "missing_inventory": "unverified",
+        "pq_and_ecc": "protected",
+        "pq_only": "protected",
+        "pq_or_ecc": "protected",
+        "proof_and_fixed": "protected",
+        "proof_only": "binding_gap",
+        "unknown_recovery": "unverified"
+      }
+    },
+    {
+      "assumed_exposure_s": 21,
+      "assumed_loss_latency_s": 292,
+      "statuses": {
+        "ecc_only": "protected",
+        "incomplete_inventory": "unverified",
+        "missing_inventory": "unverified",
+        "pq_and_ecc": "protected",
+        "pq_only": "protected",
+        "pq_or_ecc": "protected",
+        "proof_and_fixed": "protected",
+        "proof_only": "binding_gap",
+        "unknown_recovery": "unverified"
+      }
+    },
+    {
+      "assumed_exposure_s": 292,
+      "assumed_loss_latency_s": 292,
+      "statuses": {
+        "ecc_only": "binding_gap",
+        "incomplete_inventory": "unverified",
+        "missing_inventory": "unverified",
+        "pq_and_ecc": "protected",
+        "pq_only": "protected",
+        "pq_or_ecc": "binding_gap",
+        "proof_and_fixed": "protected",
+        "proof_only": "binding_gap",
+        "unknown_recovery": "unverified"
+      }
+    },
+    {
+      "assumed_exposure_s": 600,
+      "assumed_loss_latency_s": 292,
+      "statuses": {
+        "ecc_only": "binding_gap",
+        "incomplete_inventory": "unverified",
+        "missing_inventory": "unverified",
+        "pq_and_ecc": "protected",
+        "pq_only": "protected",
+        "pq_or_ecc": "binding_gap",
+        "proof_and_fixed": "protected",
+        "proof_only": "binding_gap",
+        "unknown_recovery": "unverified"
+      }
+    },
+    {
+      "assumed_exposure_s": 3600,
+      "assumed_loss_latency_s": 292,
+      "statuses": {
+        "ecc_only": "binding_gap",
+        "incomplete_inventory": "unverified",
+        "missing_inventory": "unverified",
+        "pq_and_ecc": "protected",
+        "pq_only": "protected",
+        "pq_or_ecc": "binding_gap",
+        "proof_and_fixed": "protected",
+        "proof_only": "binding_gap",
+        "unknown_recovery": "unverified"
+      }
+    },
+    {
+      "assumed_exposure_s": 0,
+      "assumed_loss_latency_s": 600,
+      "statuses": {
+        "ecc_only": "protected",
+        "incomplete_inventory": "unverified",
+        "missing_inventory": "unverified",
+        "pq_and_ecc": "protected",
+        "pq_only": "protected",
+        "pq_or_ecc": "protected",
+        "proof_and_fixed": "protected",
+        "proof_only": "binding_gap",
+        "unknown_recovery": "unverified"
+      }
+    },
+    {
+      "assumed_exposure_s": 21,
+      "assumed_loss_latency_s": 600,
+      "statuses": {
+        "ecc_only": "protected",
+        "incomplete_inventory": "unverified",
+        "missing_inventory": "unverified",
+        "pq_and_ecc": "protected",
+        "pq_only": "protected",
+        "pq_or_ecc": "protected",
+        "proof_and_fixed": "protected",
+        "proof_only": "binding_gap",
+        "unknown_recovery": "unverified"
+      }
+    },
+    {
+      "assumed_exposure_s": 292,
+      "assumed_loss_latency_s": 600,
+      "statuses": {
+        "ecc_only": "protected",
+        "incomplete_inventory": "unverified",
+        "missing_inventory": "unverified",
+        "pq_and_ecc": "protected",
+        "pq_only": "protected",
+        "pq_or_ecc": "protected",
+        "proof_and_fixed": "protected",
+        "proof_only": "binding_gap",
+        "unknown_recovery": "unverified"
+      }
+    },
+    {
+      "assumed_exposure_s": 600,
+      "assumed_loss_latency_s": 600,
+      "statuses": {
+        "ecc_only": "binding_gap",
+        "incomplete_inventory": "unverified",
+        "missing_inventory": "unverified",
+        "pq_and_ecc": "protected",
+        "pq_only": "protected",
+        "pq_or_ecc": "binding_gap",
+        "proof_and_fixed": "protected",
+        "proof_only": "binding_gap",
+        "unknown_recovery": "unverified"
+      }
+    },
+    {
+      "assumed_exposure_s": 3600,
+      "assumed_loss_latency_s": 600,
+      "statuses": {
+        "ecc_only": "binding_gap",
+        "incomplete_inventory": "unverified",
+        "missing_inventory": "unverified",
+        "pq_and_ecc": "protected",
+        "pq_only": "protected",
+        "pq_or_ecc": "binding_gap",
+        "proof_and_fixed": "protected",
+        "proof_only": "binding_gap",
+        "unknown_recovery": "unverified"
+      }
+    },
+    {
+      "assumed_exposure_s": 0,
+      "assumed_loss_latency_s": 3600,
+      "statuses": {
+        "ecc_only": "protected",
+        "incomplete_inventory": "unverified",
+        "missing_inventory": "unverified",
+        "pq_and_ecc": "protected",
+        "pq_only": "protected",
+        "pq_or_ecc": "protected",
+        "proof_and_fixed": "protected",
+        "proof_only": "binding_gap",
+        "unknown_recovery": "unverified"
+      }
+    },
+    {
+      "assumed_exposure_s": 21,
+      "assumed_loss_latency_s": 3600,
+      "statuses": {
+        "ecc_only": "protected",
+        "incomplete_inventory": "unverified",
+        "missing_inventory": "unverified",
+        "pq_and_ecc": "protected",
+        "pq_only": "protected",
+        "pq_or_ecc": "protected",
+        "proof_and_fixed": "protected",
+        "proof_only": "binding_gap",
+        "unknown_recovery": "unverified"
+      }
+    },
+    {
+      "assumed_exposure_s": 292,
+      "assumed_loss_latency_s": 3600,
+      "statuses": {
+        "ecc_only": "protected",
+        "incomplete_inventory": "unverified",
+        "missing_inventory": "unverified",
+        "pq_and_ecc": "protected",
+        "pq_only": "protected",
+        "pq_or_ecc": "protected",
+        "proof_and_fixed": "protected",
+        "proof_only": "binding_gap",
+        "unknown_recovery": "unverified"
+      }
+    },
+    {
+      "assumed_exposure_s": 600,
+      "assumed_loss_latency_s": 3600,
+      "statuses": {
+        "ecc_only": "protected",
+        "incomplete_inventory": "unverified",
+        "missing_inventory": "unverified",
+        "pq_and_ecc": "protected",
+        "pq_only": "protected",
+        "pq_or_ecc": "protected",
+        "proof_and_fixed": "protected",
+        "proof_only": "binding_gap",
+        "unknown_recovery": "unverified"
+      }
+    },
+    {
+      "assumed_exposure_s": 3600,
+      "assumed_loss_latency_s": 3600,
+      "statuses": {
+        "ecc_only": "binding_gap",
+        "incomplete_inventory": "unverified",
+        "missing_inventory": "unverified",
+        "pq_and_ecc": "protected",
+        "pq_only": "protected",
+        "pq_or_ecc": "binding_gap",
+        "proof_and_fixed": "protected",
+        "proof_only": "binding_gap",
+        "unknown_recovery": "unverified"
+      }
+    }
+  ],
+  "sweep_cells": 25,
+  "trusted_counts": {
+    "binding_gap": 1,
+    "protected": 5,
+    "unverified": 3
+  }
+}
