@@ -1,0 +1,73 @@
+import copy
+import unittest
+from verifier_zoo import matrix, zoo
+
+
+class MatrixTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.catalog=zoo.load_catalog()
+        cls.samples={r["suite"]:r for r in matrix.upstream_samples(cls.catalog)}
+        cls.suites={r["id"]:r for r in cls.catalog["suites"]}
+
+    def receipt(self, sid):
+        return {"schema":"bitvm-arena/verifier-zoo-replay/v1",
+                "source_revision":zoo.PIN,"catalog_sha256":zoo.sha256_file(zoo.ROOT/"catalog.json"),
+                "production_ready":False,"funded_verdict_binding":False,"all_passed":True,
+                "results":[{"suite":sid,"status":"passed","evidence_level":"arena_replayed_public_fixture",
+                            "source_revision":zoo.PIN,"binary_sha256":"1"*64,
+                            "cargo_lock_sha256":"2"*64,"test_output_sha256":"3"*64,
+                            "production_ready":False,"funded_verdict_binding":False,
+                            "test_filter":self.suites[sid]["filter"],"fixture_env":self.suites[sid]["env"],
+                            "summary":copy.deepcopy(self.samples[sid]["summary"])}]}
+
+    def test_scoped_coverage_stays_open(self):
+        data=matrix.coverage(self.catalog)
+        self.assertEqual(data["open_cells"],282)
+        self.assertEqual(data["cells_with_upstream_samples"],26)
+        self.assertEqual(data["cells_without_samples"],256)
+        self.assertEqual(data["cells_with_replay_receipt_content_checked"],0)
+        self.assertTrue(all(c["status"]=="open" for c in data["cells"]))
+        cells={(c["target"],c["axis"]):c for c in data["cells"]}
+        self.assertFalse(cells[("whir.v2.candidate.set-const-u0","fresh_garbling_parity")]["samples"])
+        self.assertFalse(cells[("whir.v2.candidate.proof-read-word","fresh_garbling_parity")]["samples"])
+        self.assertFalse(cells[("whir.v2.generic.mem-load","semantic_negative")]["samples"])
+
+    def test_imported_receipt_is_content_checked_only(self):
+        data=matrix.coverage(self.catalog,[self.receipt("proof-read-local")])
+        self.assertEqual(data["cells_with_replay_receipt_content_checked"],5)
+        self.assertEqual(data["open_cells"],282)
+        self.assertEqual(data["replay_failures"],[])
+        self.assertIn("provenance",data["scope"])
+
+    def test_receipt_scope_and_metric_drift(self):
+        for field,value in (("source_revision","0"*40),("catalog_sha256","0"*64),
+                            ("production_ready",True),("funded_verdict_binding",True)):
+            r=self.receipt("proof-read-local")
+            r[field]=value
+            with self.subTest(field=field),self.assertRaises(zoo.ZooError):
+                matrix.check_replay(self.catalog,r)
+        r=self.receipt("proof-read-local")
+        r["results"][0]["summary"]["negative"]=43
+        with self.assertRaisesRegex(zoo.ZooError,"summary drift"):
+            matrix.check_replay(self.catalog,r)
+
+    def test_failure_retained_and_no_sample_promoted(self):
+        r=self.receipt("proof-read-local")
+        r["all_passed"]=False
+        r["results"]=[{"suite":"proof-read-local","status":"failed","evidence_level":"arena_replay_failure",
+                       "source_revision":zoo.PIN,"reason":"fixture failed"}]
+        data=matrix.coverage(self.catalog,[r])
+        self.assertEqual(data["cells_with_replay_receipt_content_checked"],0)
+        self.assertEqual(data["replay_failures"],[{"suite":"proof-read-local","reason":"fixture failed"}])
+
+    def test_duplicate_and_empty_replay_rejected(self):
+        for rows in ([],[self.receipt("proof-read-local")["results"][0]]*2):
+            r=self.receipt("proof-read-local")
+            r["results"]=rows
+            with self.assertRaises(zoo.ZooError):
+                matrix.check_replay(self.catalog,r)
+
+
+if __name__=="__main__":
+    unittest.main()
