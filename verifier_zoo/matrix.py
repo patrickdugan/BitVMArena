@@ -82,6 +82,17 @@ CONTRACTS = {
 }
 
 
+# Exact, individually identified local rows in the two operation-ledger windows.
+# Their endpoint mutations apply to the macro, not to every local opcode.
+for start, names in ((0, ("reg-route","set-const-u0")),
+                     (32, ("branch","proof-read-word","assert-u-eq-mem","r-alu"))):
+    for name in names:
+        CONTRACTS[f"operation-ledger-{start}"][f"whir.v2.pinned.{name}"] = {
+            "honest_reference_parity": f"window {start} individually pinned native/circuit honest local rows",
+            "cost_and_resource": f"window {start} exact per-opcode local non-free counts; estimated bytes only",
+        }
+
+
 def check_contracts(catalog):
     suites = {s["id"] for s in catalog["suites"]}
     targets = {r["id"]: r for r in catalog["targets"]}
