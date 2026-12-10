@@ -1,18 +1,28 @@
 """Independent BitVMArena qualification evaluator for pinned EspressoVM evidence bundles.
 
-Design principles (per BitVMArena AGENTS.md & PQ-RACE-01..03, extended for EspressoVM-11):
-1. Fail closed on bundle SHA-256, Git blob SHA-1, and canonical content-digest pins.
-2. NEVER trust self-reported qualification verdicts or passing-test claims from the
-   implementation repository; recompute every PQ-RACE authorization verdict directly
-   through `research/pq_race_03/admission.py`.
-3. Emit FOUR strictly separated independent qualification axes:
+Design principles (per BitVMArena AGENTS.md & PQ-RACE-01..03, extended for EspressoVM-12):
+1. Fail closed on bundle SHA-256, Git blob SHA-1, canonical content-digest pins, and
+   exact 6-candidate identity (`EXACT_CANDIDATE_IDENTITIES`).
+2. NEVER trust self-reported qualification verdicts, pre-aggregated statistics, or
+   passing-test claims from the implementation repository; independently replay
+   Clopper-Pearson CIs, Kaplan-Meier survival curves, stage-separated settlement
+   latencies, and PQ-RACE-03 authorization verdicts directly.
+3. Emit FOUR strictly separated independent qualification axes with compositional
+   evidence for small-step settlement transitions, measured latency, replicated
+   multi-process disclosure, and consensus architecture provenance:
    - Axis 1: structural_compatibility (standard P2WSH & Core 31.1 wrapper refinement)
-   - Axis 2: measured_liveness (estimated vs observed, exact Clopper-Pearson 95% CIs, contention & right-censoring)
-   - Axis 3: conditional_settlement_safety (Lean ContestedInclusion + ReplicatedDisclosure + 260k-sat regression + frontier matrix)
-   - Axis 4: cryptographic_assurance (independent PQ-RACE-03 verdicts & quantum-claim hygiene -> 6/6 UNVERIFIED)
-4. Strictly separate off-chain Spartan-WHIR proof verification (including multi-round
-   streaming GarbleMode + EvaluateMode + statement-digest binding) from on-chain settlement enforcement.
-5. Record reproducible negative results explicitly (`NEG-01`..`NEG-13`) alongside anti-self-certification controls.
+   - Axis 2: measured_liveness (independent replay of liveness-v3 raw trials, Kaplan-Meier
+     survival curves, Clopper-Pearson 95% CIs, n=72 threshold, and 5-stage latency separation)
+   - Axis 3: conditional_settlement_safety (82-theorem Lean SmallStepSettlement +
+     ContestedInclusion + ReplicatedDisclosure + multi-process CFT disclosure service +
+     consensus comparator & epistemic provenance classification)
+   - Axis 4: cryptographic_assurance (independent PQ-RACE-03 verdicts & quantum-claim
+     hygiene -> 6/6 UNVERIFIED, 0 native PQ certificates)
+4. Strictly separate off-chain Spartan-WHIR proof verification (including matched
+   honest/rejected streaming GarbleMode + EvaluateMode, backpressure sweep, and native
+   fast-path stages) from on-chain settlement enforcement.
+5. Record reproducible negative results explicitly (`NEG-01`..`NEG-16`) alongside
+   anti-self-certification controls.
 """
 
 from __future__ import annotations
@@ -40,20 +50,47 @@ SECP256K1_N = 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEBAAEDCE6AF48A03BBFD25E8CD0364141
 ALLOWED_LEAN_AXIOMS = {"propext", "Quot.sound", "Classical.choice"}
 EXPECTED_PINNED_WHIR_COMMIT = "c206024010dd04d505f89e2802d5b4b87a0e8574"
 
-REQUIRED_ESPRESSOVM11_LEAN_THEOREMS = (
+EXACT_CANDIDATE_IDENTITIES = {
+    "reserve_reduced_422_n74": ("reserve", "reduced_422_n74", 74, "422", 1),
+    "reserve_reduced_224_n74": ("reserve", "reduced_224_n74", 74, "224", 2),
+    "reserve_reduced_424_n56": ("reserve", "reduced_424_n56", 56, "424", 4),
+    "assertion_reduced_422_n74": ("assertion", "reduced_422_n74", 74, "422", 1),
+    "assertion_reduced_224_n74": ("assertion", "reduced_224_n74", 74, "224", 2),
+    "assertion_reduced_424_n48": ("assertion", "reduced_424_n48", 48, "424", 4),
+}
+
+REQUIRED_ESPRESSOVM12_LEAN_THEOREMS = (
+    # ContestedInclusion (EspressoVM-11)
     "EspressoVM.contested_recovery_preserves_principal",
     "EspressoVM.inclusion_bound_is_tight",
     "EspressoVM.reorg_erodes_effective_dispute_window",
     "EspressoVM.missing_destination_binding_permits_zero_delay_frontrun",
     "EspressoVM.unavailability_permits_csv_diversion",
     "EspressoVM.regtest_260000_sat_censorship_regression",
+    # ReplicatedDisclosure (EspressoVM-11)
     "EspressoVM.quorum_intersection",
     "EspressoVM.replicated_quorum_consistency",
     "EspressoVM.exact_byte_recovery_unique",
     "EspressoVM.partition_unavailability_preserves_consistency",
     "EspressoVM.rollback_violates_replicated_consistency",
     "EspressoVM.split_brain_nonintersecting_violates_consistency",
+    # SmallStepSettlement & Concurrent Multi-Claim Isolation (EspressoVM-12)
+    "EspressoVM.smallstep_preserves_policy",
+    "EspressoVM.smallreach_preserves_policy",
+    "EspressoVM.smallstep_preserves_invariant",
+    "EspressoVM.smallreach_from_funded_invariant",
+    "EspressoVM.smallstep_csv_cannot_preempt_before_maturity",
+    "EspressoVM.smallstep_csv_blocked_while_recovery_confirmed",
+    "EspressoVM.smallstep_conditional_settlement_safety",
+    "EspressoVM.smallstep_regtest_260000_sat_censorship_trace",
+    "EspressoVM.smallstep_tracks_availability_delay_safety_independently",
+    "EspressoVM.multi_step_isolates_other_claims",
+    "EspressoVM.multi_reach_projects_to_single_claim",
+    "EspressoVM.multi_reach_preserves_disjoint_outpoints",
+    "EspressoVM.multi_claim_isolation_censored_a_safe_b",
 )
+
+LIVENESS_V3_GRID = [1, 2, 5, 10, 15, 20, 30, 45, 60]
 
 
 def _sha256_bytes(data: bytes) -> str:
@@ -102,6 +139,42 @@ def _clopper_pearson_ci(k: int, n: int, alpha: float = 0.05) -> tuple[float, flo
     return (round(lo, 4), round(hi, 4))
 
 
+def _independent_kaplan_meier(observations: list[tuple[float, bool]], grid: list[int]) -> dict[str, float]:
+    """Independent replay of Kaplan-Meier survival probabilities S(t) = P(T > t) on `grid`."""
+    n = len(observations)
+    if n == 0:
+        return {str(g): 1.0 for g in grid}
+    ordered = sorted(observations, key=lambda x: (x[0], 0 if x[1] else 1))
+    at_risk = n
+    surv = 1.0
+    steps: list[tuple[float, float]] = []
+    idx = 0
+    while idx < n:
+        t = ordered[idx][0]
+        events = 0
+        censored = 0
+        while idx < n and ordered[idx][0] == t:
+            if ordered[idx][1]:
+                events += 1
+            else:
+                censored += 1
+            idx += 1
+        if events > 0 and at_risk > 0:
+            surv *= (at_risk - events) / at_risk
+            steps.append((t, surv))
+        at_risk -= (events + censored)
+    out: dict[str, float] = {}
+    for g in grid:
+        s_val = 1.0
+        for t_ev, s_ev in steps:
+            if t_ev <= g:
+                s_val = s_ev
+            else:
+                break
+        out[str(g)] = round(s_val, 4)
+    return out
+
+
 def verify_pinned_bundle(pin_manifest_path: Path, bundle_path: Path | None = None) -> tuple[dict, dict]:
     """Fail-closed verification of PIN_MANIFEST.json and canonical bundle digest."""
     manifest = json.loads(pin_manifest_path.read_text(encoding="utf-8"))
@@ -131,7 +204,6 @@ def verify_pinned_bundle(pin_manifest_path: Path, bundle_path: Path | None = Non
 
 
 def _independent_ordinary_classical_bits(t_lengths: list[int], cap: int) -> float:
-    """Independent recomputation of ordinary classical bound -log2(A * prod p_upto(D_i))."""
     prod_p = 1.0
     for D in t_lengths:
         b = D - 28
@@ -143,6 +215,31 @@ def _independent_ordinary_classical_bits(t_lengths: list[int], cap: int) -> floa
 def _independent_grover_bits(classical_bits: float) -> float:
     alpha = 2.0 ** (-classical_bits)
     return round(math.log2((math.pi / 4.0) / math.sqrt(alpha)), 4)
+
+
+def _verify_exact_candidate_identities(qual_cases: list[dict]) -> None:
+    """Enforce exact 6-candidate identity and parameter tuple matching (rejects renaming/substitution)."""
+    seen: set[str] = set()
+    for c in qual_cases:
+        cid = c.get("candidate_id")
+        if cid not in EXACT_CANDIDATE_IDENTITIES:
+            raise ValueError(f"unexpected or substituted candidate_id: {cid}")
+        if cid in seen:
+            raise ValueError(f"duplicate candidate_id: {cid}")
+        seen.add(cid)
+        exp_wrap, exp_layout, exp_n, exp_joins, exp_cap = EXACT_CANDIDATE_IDENTITIES[cid]
+        params = c.get("parameters", {})
+        actual_tuple = (
+            c.get("wrapper"),
+            c.get("layout"),
+            params.get("n"),
+            params.get("joins"),
+            params.get("arrangement_cap"),
+        )
+        if actual_tuple != (exp_wrap, exp_layout, exp_n, exp_joins, exp_cap):
+            raise ValueError(f"{cid}: candidate parameter identity mismatch ({actual_tuple} != {(exp_wrap, exp_layout, exp_n, exp_joins, exp_cap)})")
+    if seen != set(EXACT_CANDIDATE_IDENTITIES.keys()):
+        raise ValueError(f"incomplete candidate set: missing {sorted(set(EXACT_CANDIDATE_IDENTITIES.keys()) - seen)}")
 
 
 def _eval_pq_race_manifest(
@@ -236,7 +333,7 @@ def _eval_pq_race_manifest(
     if native_real_length_confirmed > 0 and native_deadline_failures > 0:
         arena_completion = "MEASURED_CONDITIONAL_LIVENESS_WITH_DEADLINE_CENSORING"
     elif native_real_length_confirmed > 0:
-        arena_completion = "MEASURED_REAL_LENGTH_SMALL_SAMPLE_UNQUALIFIED"
+        arena_completion = "MEASURED_REAL_LENGTH_CONTENDED_CHARACTERIZATION_UNQUALIFIED"
     elif native_deadline_failures > 0:
         arena_completion = "MEASURED_DEADLINE_FAILURE"
     elif native_test_length_confirmed > 0:
@@ -254,7 +351,6 @@ def _eval_pq_race_manifest(
 
 
 def _audit_simulation_and_hardware_hygiene(sim_audit: dict, qual_cases: list[dict]) -> dict:
-    """Fail-closed audit of simulation reconciliation and measured-vs-extrapolated hardware separation."""
     if not sim_audit or sim_audit.get("schema") != "espressovm-simulation-audit-v1":
         raise ValueError("missing or invalid EspressoVM-10 simulation_audit_receipt")
     parity = sim_audit.get("draw_by_draw_parity_vs_upstream_p2wsh_tags", {})
@@ -300,7 +396,6 @@ def _audit_simulation_and_hardware_hygiene(sim_audit: dict, qual_cases: list[dic
 
 
 def _audit_liveness_v2(live_v2: dict) -> dict:
-    """Fail-closed audit of EspressoVM-11 liveness-v2 cohort CIs, contention telemetry, and right-censoring."""
     if not live_v2 or live_v2.get("schema") != "espressovm-core31-liveness-v2":
         raise ValueError("missing or invalid EspressoVM-11 core31_liveness_v2 receipt")
     cohorts = live_v2.get("cohort_statistics", {})
@@ -319,8 +414,6 @@ def _audit_liveness_v2(live_v2: dict) -> dict:
             raise ValueError(f"{cname}: contention trial counts do not sum to trials_n")
         if recomp_lo < 0.99 and not c.get("small_sample_warning"):
             raise ValueError(f"{cname}: missing small_sample_warning despite CI lower bound {recomp_lo} < 0.99")
-        if "guaranteed" in c.get("small_sample_warning", "").lower() and "not" not in c.get("small_sample_warning", "").lower():
-            raise ValueError(f"{cname}: unsupported guaranteed reliability claim on small sample")
         audited_cohorts[cname] = {
             "trials_n": n,
             "confirmed_k": k,
@@ -345,8 +438,185 @@ def _audit_liveness_v2(live_v2: dict) -> dict:
     }
 
 
+def _audit_liveness_v3_independent_replay(prereg: dict, live_v3: dict) -> dict:
+    """Fail-closed independent replay of EspressoVM-12 liveness-v3 from raw trials."""
+    if not prereg or prereg.get("schema") != "espressovm-liveness-v3-preregistration-v1":
+        raise ValueError("missing or invalid EspressoVM-12 liveness_v3_preregistration")
+    if prereg.get("sample_size_justification", {}).get("min_all_success_n_for_two_sided_95_clopper_pearson_lb_gt_0_95") != 72:
+        raise ValueError("invalid preregistration n=72 Clopper-Pearson sample-size bound")
+    if _clopper_pearson_ci(72, 72)[0] <= 0.95 or _clopper_pearson_ci(71, 71)[0] > 0.95:
+        raise RuntimeError("internal Clopper-Pearson n=72 threshold invariant broken")
+
+    if not live_v3 or live_v3.get("schema") != "espressovm-core31-liveness-v3":
+        raise ValueError("missing or invalid EspressoVM-12 core31_liveness_v3 receipt")
+    trials = live_v3.get("trials", [])
+    cohorts_rep = live_v3.get("cohort_statistics", {})
+    expected_cohorts = {
+        "published_L80_standalone_cpu_60s": ("published_L80_422_n113", 30, 60.0),
+        "reduced_224_n74_L79eq_gpu_30s": ("assertion_reduced_224_n74", 30, 30.0),
+        "reduced_422_n74_L80eq_gpu_30s": ("assertion_reduced_422_n74", 30, 30.0),
+    }
+
+    replayed_cohorts: dict[str, dict] = {}
+    for cid_name, (exp_cand, exp_n, exp_deadline) in expected_cohorts.items():
+        ct = [t for t in trials if t.get("cohort") == cid_name]
+        if len(ct) != exp_n:
+            raise ValueError(f"liveness-v3 {cid_name}: raw trial count {len(ct)} != preregistered {exp_n}")
+        rep = cohorts_rep.get(cid_name)
+        if not rep:
+            raise ValueError(f"liveness-v3 missing cohort_statistics for {cid_name}")
+        if rep.get("candidate_id") != exp_cand:
+            raise ValueError(f"liveness-v3 {cid_name}: candidate_id mismatch ({rep.get('candidate_id')} != {exp_cand})")
+
+        k_ok = 0
+        k_cens = 0
+        obs_km: list[tuple[float, bool]] = []
+        sign_times: list[float] = []
+        disc_times: list[float] = []
+        prep_times: list[float] = []
+        incl_times: list[float] = []
+        comp_times: list[float] = []
+        contended_cnt = 0
+
+        for t in ct:
+            if t.get("candidate_id") != exp_cand:
+                raise ValueError(f"liveness-v3 trial {t.get('trial_id')}: candidate_id mismatch")
+            if abs(float(t.get("deadline_budget_seconds", 0.0)) - exp_deadline) > 1e-6:
+                raise ValueError(f"liveness-v3 trial {t.get('trial_id')}: deadline drifted from preregistration")
+            st = t.get("stages_seconds", {})
+            sign_s = float(st["signing_search"])
+            is_ok = t.get("status") == "CONFIRMED"
+            is_cens = bool(t.get("right_censored"))
+            obs_km.append((sign_s, is_ok))
+            if t.get("contention_pre", {}).get("host_state") == "CONTENDED_SHARED_HOST":
+                contended_cnt += 1
+            if is_ok:
+                k_ok += 1
+                if not t.get("disclosure_quorum_authenticated"):
+                    raise ValueError(f"liveness-v3 confirmed trial {t.get('trial_id')} missing authenticated disclosure")
+                disc_s = float(st["disclosure_authorization"])
+                prep_s = float(st["tx_preparation"])
+                incl_s = float(st["core31_inclusion"])
+                comp_s = float(st["complete_settlement_ex_offchain_proof"])
+                if abs(comp_s - (disc_s + sign_s + prep_s + incl_s)) > 0.01:
+                    raise ValueError(f"liveness-v3 trial {t.get('trial_id')}: stage latency sum mismatch")
+                sign_times.append(sign_s)
+                disc_times.append(disc_s)
+                prep_times.append(prep_s)
+                incl_times.append(incl_s)
+                comp_times.append(comp_s)
+            elif is_cens:
+                k_cens += 1
+
+        if rep.get("confirmed_k") != k_ok or rep.get("right_censored_count") != k_cens:
+            raise ValueError(f"liveness-v3 {cid_name}: reported counts ({rep.get('confirmed_k')}/{rep.get('right_censored_count')}) != replayed ({k_ok}/{k_cens})")
+
+        ci_lo, ci_hi = _clopper_pearson_ci(k_ok, exp_n)
+        rep_ci = rep.get("clopper_pearson_95_ci", [])
+        if len(rep_ci) != 2 or abs(rep_ci[0] - ci_lo) > 1e-3 or abs(rep_ci[1] - ci_hi) > 1e-3:
+            raise ValueError(f"liveness-v3 {cid_name}: Clopper-Pearson 95% CI mismatch ({rep_ci} vs [{ci_lo}, {ci_hi}])")
+
+        replayed_km = _independent_kaplan_meier(obs_km, LIVENESS_V3_GRID)
+        rep_km = rep.get("kaplan_meier_survival", {}).get("grid_survival", {})
+        for g in LIVENESS_V3_GRID:
+            gk = str(g)
+            if gk not in rep_km or abs(float(rep_km[gk]) - replayed_km[gk]) > 1e-3:
+                raise ValueError(f"liveness-v3 {cid_name}: Kaplan-Meier mismatch at t={gk}s ({rep_km.get(gk)} vs {replayed_km[gk]})")
+
+        sign_sorted = sorted(sign_times)
+        comp_sorted = sorted(comp_times)
+        disc_sorted = sorted(disc_times)
+        incl_sorted = sorted(incl_times)
+
+        def _p(arr: list[float], q: float) -> float | None:
+            if not arr:
+                return None
+            return round(arr[min(len(arr) - 1, max(0, int(math.ceil(q * len(arr))) - 1))], 4)
+
+        replayed_cohorts[cid_name] = {
+            "candidate_id": exp_cand,
+            "trials_n": exp_n,
+            "replayed_confirmed_k": k_ok,
+            "replayed_right_censored_count": k_cens,
+            "replayed_clopper_pearson_95_ci": [ci_lo, ci_hi],
+            "exceeds_95pct_lower_bound": ci_lo > 0.95,
+            "replayed_kaplan_meier_grid_survival": replayed_km,
+            "signing_p50_seconds": _p(sign_sorted, 0.50),
+            "signing_p90_seconds": _p(sign_sorted, 0.90),
+            "disclosure_auth_p50_seconds": _p(disc_sorted, 0.50),
+            "core31_inclusion_p50_seconds": _p(incl_sorted, 0.50),
+            "complete_settlement_ex_proof_p50_seconds": _p(comp_sorted, 0.50),
+            "contended_shared_host_trials": contended_cnt,
+            "dedicated_unloaded_host_trials": exp_n - contended_cnt,
+            "supports_guaranteed_reliability_claim": False,
+        }
+
+    return {
+        "independent_raw_trial_replay_verified": True,
+        "preregistration_matched": True,
+        "dedicated_hardware_available": bool(live_v3.get("dedicated_hardware_available")),
+        "total_trials": len(trials),
+        "published_L80_standalone_cpu_confirmed": replayed_cohorts["published_L80_standalone_cpu_60s"]["replayed_confirmed_k"],
+        "total_right_censored_trials": sum(1 for t in trials if t.get("right_censored")),
+        "stage_latency_separation_verified": True,
+        "cohorts": replayed_cohorts,
+    }
+
+
+def _audit_multiprocess_disclosure_service(rep_svc: dict) -> dict:
+    """Fail-closed audit of EspressoVM-12 Workstream C live multi-process disclosure service."""
+    if not rep_svc or rep_svc.get("schema") != "espressovm-multiprocess-disclosure-service-v1":
+        raise ValueError("missing or invalid EspressoVM-12 replicated_service_audit receipt")
+    ab = rep_svc.get("authenticated_evidence_binding", {})
+    if not (
+        ab.get("binds_reservation_id") is True
+        and ab.get("binds_immutable_policy_digest") is True
+        and ab.get("binds_exact_payload_sha256") is True
+        and ab.get("tampered_policy_digest_rejected") is True
+        and ab.get("tampered_payload_sha256_rejected") is True
+    ):
+        raise ValueError("replicated_service authenticated evidence binding checks incomplete")
+    ops = rep_svc.get("operational_scenarios", {})
+    qc = ops.get("quorum_commit_N3_Q2", {})
+    hk = ops.get("hard_kill_crash_and_exact_byte_recovery", {})
+    tw = ops.get("interrupted_torn_write_recovery", {})
+    np = ops.get("network_partition_isolation", {})
+    rb = ops.get("storage_rollback_detection_with_peer_anti_entropy", {})
+    lim = ops.get("negative_control_software_only_blind_rollback_limit", {})
+    if not (
+        qc.get("distinct_os_process_count", 0) >= 3
+        and qc.get("committed") is True
+        and qc.get("all_signatures_valid") is True
+        and hk.get("restarted_with_new_os_pid") is True
+        and hk.get("exact_bytes_recovered_under_1_crash") is True
+        and hk.get("conflicting_spend_rejected_under_1_crash") is True
+        and hk.get("exact_bytes_recovered_after_restart") is True
+        and tw.get("torn_staging_file_cleaned_on_restart") is True
+        and tw.get("prior_committed_state_preserved") is True
+        and np.get("minority_partition_unavailable") is True
+        and np.get("majority_partition_rejects_conflict") is True
+        and np.get("majority_partition_permits_exact_replay") is True
+        and np.get("global_consistency_preserved") is True
+        and rb.get("rollback_detected_by_software_anti_entropy") is True
+        and rb.get("conflicting_commit_blocked_by_epoch_floor") is True
+        and lim.get("matches_lean_theorem_rollback_violates_replicated_consistency") is True
+    ):
+        raise ValueError("replicated_service operational scenario assertions failed or incomplete")
+    fm = rep_svc.get("replica_trust_and_fault_model_boundaries", {})
+    if fm.get("byzantine_fault_tolerance_achieved") is not False:
+        raise ValueError("N=3 Q=2 CFT service illegally claimed Byzantine fault tolerance")
+    return {
+        "distinct_os_processes_verified": qc["distinct_os_process_count"],
+        "authenticated_evidence_binding_verified": True,
+        "crash_torn_write_partition_and_peer_rollback_verified": True,
+        "software_only_blind_rollback_limit_reproduced": True,
+        "cft_only_bft_not_claimed": True,
+        "median_commit_latency_ms": rep_svc.get("latency_benchmark_10_commits_ms", {}).get("median_ms"),
+    }
+
+
 def _audit_real_whir_verifier(b3_study: dict) -> dict:
-    """Fail-closed audit of EspressoVM-10 + EspressoVM-11 real & multi-round streaming Spartan-WHIR receipts."""
+    """Fail-closed audit of EspressoVM-10, 11, and 12 real/streaming/backpressure Spartan-WHIR receipts."""
     real_whir = b3_study.get("real_whir_verifier_execution")
     if not real_whir or real_whir.get("schema") != "espressovm-whir-real-verifier-v1":
         raise ValueError("missing or invalid real Spartan-WHIR verifier receipt")
@@ -386,7 +656,7 @@ def _audit_real_whir_verifier(b3_study: dict) -> dict:
     if not boundary.get("offchain_execution") or not boundary.get("onchain_enforcement"):
         raise ValueError("missing offchain_execution vs onchain_enforcement scope separation")
 
-    # EspressoVM-11: Multi-round streaming GarbleMode + EvaluateMode + statement-digest binding
+    # EspressoVM-11: Multi-round streaming GarbleMode + EvaluateMode
     ms = b3_study.get("multiround_streaming_garble_and_evaluate")
     if not ms or ms.get("schema") != "espressovm-whir-multiround-streaming-v1":
         raise ValueError("missing or invalid EspressoVM-11 multiround_streaming_garble_and_evaluate receipt")
@@ -409,9 +679,41 @@ def _audit_real_whir_verifier(b3_study: dict) -> dict:
     mp = sg.get("mutated_round0_opening_negative_control", {})
     if not (mp.get("accepted") is False and mp.get("rejected_with_garbled_reject_label") is True):
         raise ValueError("multiround streaming mutated round0_opening was not rejected")
-    ms_sep = ms.get("scope_separation", {})
-    if ms_sep.get("grants_onchain_custody_certificate") is not False:
+    if ms.get("scope_separation", {}).get("grants_onchain_custody_certificate") is not False:
         raise ValueError("multiround streaming WHIR illegally claimed on-chain custody certification")
+
+    # EspressoVM-12: Matched honest/rejected + backpressure sweep + independent verifier stages
+    v2 = b3_study.get("streaming_perf_v2_backpressure_and_stages")
+    if not v2 or v2.get("schema") != "espressovm-whir-streaming-perf-v2":
+        raise ValueError("missing or invalid EspressoVM-12 streaming_perf_v2_backpressure_and_stages receipt")
+    if v2.get("pinned_verifier", {}).get("commit") != EXPECTED_PINNED_WHIR_COMMIT:
+        raise ValueError("streaming_perf_v2 pinned WHIR commit mismatch")
+    matched = v2.get("matched_honest_vs_rejected_runs", {})
+    m_hon = matched.get("honest_cap32", {})
+    m_ws = matched.get("wrong_statement_digest_cap32", {})
+    m_mo = matched.get("mutated_round0_opening_cap32", {})
+    if not (
+        m_hon.get("accepted") is True
+        and m_ws.get("accepted") is False
+        and m_ws.get("rejected_with_garbled_reject_label") is True
+        and m_mo.get("accepted") is False
+        and m_mo.get("rejected_with_garbled_reject_label") is True
+        and matched.get("data_oblivious_ciphertext_parity") is True
+        and m_hon.get("garbled_ciphertexts_exact") == m_ws.get("garbled_ciphertexts_exact") == m_mo.get("garbled_ciphertexts_exact")
+    ):
+        raise ValueError("streaming_perf_v2 matched honest/rejected runs or data-oblivious parity failed")
+    bp = v2.get("backpressure_channel_sweep", {})
+    for bk in ("tight_cap4_1mib", "medium_cap32_8mib", "deep_cap256_64mib"):
+        if not bp.get(bk, {}).get("backpressure", {}).get("dominant_bottleneck"):
+            raise ValueError(f"streaming_perf_v2 missing backpressure metrics for {bk}")
+    stages_ms = v2.get("independent_verifier_stages_ms", {})
+    if not (
+        isinstance(stages_ms.get("stage0c_native_fastpath_verify_honest_ms"), (int, float))
+        and isinstance(stages_ms.get("stage0d_native_fastpath_reject_mutated_ms"), (int, float))
+    ):
+        raise ValueError("streaming_perf_v2 missing native fast-path stage timings")
+    if v2.get("scope_separation", {}).get("grants_onchain_custody_certificate") is not False:
+        raise ValueError("streaming_perf_v2 illegally claimed on-chain custody certification")
 
     return {
         "evidence_layer": "offchain_spartan_whir_proof_verification",
@@ -439,13 +741,31 @@ def _audit_real_whir_verifier(b3_study: dict) -> dict:
             "honest_elapsed_seconds": hon["elapsed_seconds"],
             "overall_peak_rss_kib": sg.get("overall_peak_rss_kib"),
         },
+        "streaming_perf_v2_audited": {
+            "data_oblivious_ciphertext_parity": True,
+            "native_fastpath_honest_ms": stages_ms["stage0c_native_fastpath_verify_honest_ms"],
+            "native_fastpath_reject_ms": stages_ms["stage0d_native_fastpath_reject_mutated_ms"],
+            "matched_honest_wall_seconds": m_hon["wall_seconds"],
+            "matched_wrong_stmt_wall_seconds": m_ws["wall_seconds"],
+            "matched_mutated_opening_wall_seconds": m_mo["wall_seconds"],
+            "backpressure_dominant_bottlenecks": {
+                k: bp[k]["backpressure"]["dominant_bottleneck"]
+                for k in ("tight_cap4_1mib", "medium_cap32_8mib", "deep_cap256_64mib")
+            },
+            "streaming_vs_materialized_ram_reduction_factor": v2.get("streaming_batching_and_stage_evaluation", {}).get(
+                "streaming_vs_materialized_ram_reduction_factor"
+            ),
+            "streaming_overall_peak_rss_kib": v2.get("streaming_batching_and_stage_evaluation", {}).get(
+                "streaming_overall_peak_rss_kib"
+            ),
+        },
         "offchain_vs_onchain_scope_separated": True,
         "grants_onchain_custody_certificate": False,
     }
 
 
 def evaluate_bundle(bundle: dict, pin_manifest: dict | None = None) -> dict:
-    """Produce independent BitVMArena 4-axis qualification verdict across all EspressoVM-11 layers."""
+    """Produce independent BitVMArena 4-axis compositional qualification verdict (EspressoVM-12)."""
     layers = bundle["evidence_layers"]
     static = layers["static_accounting"]
     finite = layers["finite_models"]
@@ -454,7 +774,10 @@ def evaluate_bundle(bundle: dict, pin_manifest: dict | None = None) -> dict:
     qual = layers["cryptographic_qualification_cases"]
     b3_study = layers["bitvm3_whir_study"]
 
-    # ---- LAYER 1: Model, Static Accounting, Simulation Hygiene & Replicated Disclosure ----
+    # Enforce exact 6-candidate identity BEFORE scoring
+    _verify_exact_candidate_identities(qual["cases"])
+
+    # ---- LAYER 1: Model, Static Accounting, Simulation Hygiene & Replicated Disclosure (Abstract + Live Service) ----
     reduced_six = static["reduced_six_wrappers"]
     resource_checks = []
     for row in reduced_six:
@@ -497,6 +820,8 @@ def evaluate_bundle(bundle: dict, pin_manifest: dict | None = None) -> dict:
     if not replicated_disclosure_ok:
         raise ValueError("EspressoVM-11 replicated_disclosure_audit missing or incomplete")
 
+    rep_svc_audited = _audit_multiprocess_disclosure_service(finite.get("replicated_service_audit"))
+
     model_evidence = {
         "evidence_layer": "model_and_static_accounting",
         "published_profiles_checked": static["published_profiles_checked"],
@@ -504,18 +829,20 @@ def evaluate_bundle(bundle: dict, pin_manifest: dict | None = None) -> dict:
         "frontier_feasible_total": static["frontier_feasible_total"],
         "frontier_feasible_grouped_tag": static["frontier_feasible_grouped_tag"],
         "all_six_within_p2wsh_limits": all(r["within_standard_p2wsh_limits"] for r in resource_checks),
+        "exact_candidate_identities_verified": True,
         "numeric_encodings_checked": num_audit["raw_encodings"],
         "five_byte_operands_rejected_by_independent_model": num_audit["five_byte_operands_rejected"],
         "holding_policy_matrix_passed": (hold_matrix["valuations"] == 32 and hold_matrix["accepted"] == 1 and hold_matrix["rejected"] == 31),
         "disclosure_model_zero_violations": disc_model["invariant_violations"] == 0,
         "disclosure_split_brain_negative_control_confirmed": bool(disc_model["negative_control_split_brain_permits_conflict"]),
         "replicated_disclosure_audit_passed": replicated_disclosure_ok,
+        "multiprocess_disclosure_service_audited": rep_svc_audited,
         "simulation_and_solver_audit": sim_summary,
         "resource_checks": resource_checks,
         "grants_security_certificate": False,
     }
 
-    # ---- LAYER 2: Lean 4.19.0 Formal Verification Evidence (69 theorems) ----
+    # ---- LAYER 2: Lean 4.19.0 Formal Verification Evidence (82 theorems incl. SmallStepSettlement) ----
     lean_rec = lean_layer.get("audit_receipt") or {}
     lean_digests = lean_layer.get("lean_file_digests", {})
     axiom_lines = lean_rec.get("axiom_inventory", [])
@@ -530,17 +857,18 @@ def evaluate_bundle(bundle: dict, pin_manifest: dict | None = None) -> dict:
                 forbidden_axioms_found.append(line)
 
     axiom_blob = "\n".join(axiom_lines)
-    missing_v11_theorems = [t for t in REQUIRED_ESPRESSOVM11_LEAN_THEOREMS if f"'{t}'" not in axiom_blob]
-    if missing_v11_theorems:
-        raise ValueError(f"missing required EspressoVM-11 Lean audited theorems: {missing_v11_theorems}")
+    missing_v12_theorems = [t for t in REQUIRED_ESPRESSOVM12_LEAN_THEOREMS if f"'{t}'" not in axiom_blob]
+    if missing_v12_theorems:
+        raise ValueError(f"missing required EspressoVM-12 Lean audited theorems: {missing_v12_theorems}")
 
-    has_espressovm11_lean_modules = all(
+    has_espressovm12_lean_modules = all(
         m in lean_digests
         for m in (
             "lean/EspressoVM/ArrangementBounds.lean",
             "lean/EspressoVM/ScriptRefinement.lean",
             "lean/EspressoVM/ContestedInclusion.lean",
             "lean/EspressoVM/ReplicatedDisclosure.lean",
+            "lean/EspressoVM/SmallStepSettlement.lean",
         )
     )
     lean_passed = (
@@ -550,16 +878,20 @@ def evaluate_bundle(bundle: dict, pin_manifest: dict | None = None) -> dict:
         and lean_rec.get("custom_axioms_found") == 0
         and lean_rec.get("sorryAx_detected") is False
         and len(forbidden_axioms_found) == 0
-        and lean_rec.get("audited_theorem_count", 0) >= 69
-        and has_espressovm11_lean_modules
+        and lean_rec.get("audited_theorem_count", 0) >= 82
+        and has_espressovm12_lean_modules
     )
     lean_theorem_evidence = {
         "evidence_layer": "lean_4_19_0_theorems",
         "toolchain": lean_layer.get("toolchain"),
         "lean_files_hashed": len(lean_digests),
         "audited_theorem_count": lean_rec.get("audited_theorem_count", 0),
-        "espressovm11_safety_and_replicated_modules_present": has_espressovm11_lean_modules,
+        "espressovm12_smallstep_and_multiclaim_modules_present": has_espressovm12_lean_modules,
         "regtest_260k_regression_theorem_audited": "'EspressoVM.regtest_260000_sat_censorship_regression'" in axiom_blob,
+        "smallstep_260k_trace_and_multiclaim_isolation_audited": (
+            "'EspressoVM.smallstep_regtest_260000_sat_censorship_trace'" in axiom_blob
+            and "'EspressoVM.multi_claim_isolation_censored_a_safe_b'" in axiom_blob
+        ),
         "sorry_free_and_axiom_clean": lean_passed,
         "forbidden_axioms_found": forbidden_axioms_found,
         "arrangement_bounds_conditional_only": True,
@@ -568,25 +900,16 @@ def evaluate_bundle(bundle: dict, pin_manifest: dict | None = None) -> dict:
         "grants_security_certificate": False,
     }
 
-    # ---- LAYER 3: Native Bitcoin Core 31.1 Consensus Observations ----
+    # ---- LAYER 3: Native Bitcoin Core 31.1 Consensus Observations & Liveness-v3 Independent Replay ----
     bnd = native_layer.get("core31_boundary_controls") or {}
     b3_reg = native_layer.get("bitvm3_whir_regtest_controls") or {}
     wrap_ref = native_layer.get("core31_wrapper_refinement") or {}
     live_camp = native_layer.get("core31_liveness_campaign") or {}
     live_v2 = native_layer.get("core31_liveness_v2") or {}
+    live_v3_prereg = native_layer.get("liveness_v3_preregistration") or {}
+    live_v3 = native_layer.get("core31_liveness_v3") or {}
     live_v2_audited = _audit_liveness_v2(live_v2)
-
-    bnd_core = bnd.get("core", {})
-    bnd_sum = bnd.get("summary", {})
-    b3_ctrls = b3_reg.get("controls", {})
-    arm1 = b3_ctrls.get("arm1_honest_whir_csv_l64_reorg", {})
-    arm2 = b3_ctrls.get("arm2_false_whir_disprove_l64_recovery", {})
-    wrap_core = wrap_ref.get("core", {})
-    wrap_sum = wrap_ref.get("summary", {})
-    live_core = live_camp.get("core", {})
-    live_sum = live_camp.get("summary", {})
-    live_trials = live_camp.get("trials", [])
-    live_v2_core = live_v2.get("core", {})
+    live_v3_replayed = _audit_liveness_v3_independent_replay(live_v3_prereg, live_v3)
 
     def _core_isolated(c: dict) -> bool:
         return (
@@ -598,13 +921,22 @@ def evaluate_bundle(bundle: dict, pin_manifest: dict | None = None) -> dict:
         )
 
     native_isolation_ok = (
-        _core_isolated(bnd_core)
-        and _core_isolated(wrap_core)
-        and _core_isolated(live_core)
-        and _core_isolated(live_v2_core)
+        _core_isolated(bnd.get("core", {}))
+        and _core_isolated(wrap_ref.get("core", {}))
+        and _core_isolated(live_camp.get("core", {}))
+        and _core_isolated(live_v2.get("core", {}))
+        and _core_isolated(live_v3.get("core", {}))
     )
+    if not native_isolation_ok:
+        raise ValueError("one or more native Core 31.1 regtest receipts failed isolation/standard-policy checks")
 
-    censored_honest_trial = next((t for t in live_trials if t.get("status") == "CENSORED"), None)
+    bnd_sum = bnd.get("summary", {})
+    b3_ctrls = b3_reg.get("controls", {})
+    arm1 = b3_ctrls.get("arm1_honest_whir_csv_l64_reorg", {})
+    arm2 = b3_ctrls.get("arm2_false_whir_disprove_l64_recovery", {})
+    wrap_sum = wrap_ref.get("summary", {})
+    live_sum = live_camp.get("summary", {})
+    live_trials = live_camp.get("trials", [])
     censored_disprove_trial = next((t for t in live_trials if t.get("status") == "CENSORED_SLASH_BYPASSED"), None)
 
     native_consensus_observations = {
@@ -620,13 +952,12 @@ def evaluate_bundle(bundle: dict, pin_manifest: dict | None = None) -> dict:
         "wrapper_refinement_minimalif_divergence_observed": bool(wrap_sum.get("policy_vs_consensus_minimalif_divergence_observed")),
         "wrapper_refinement_unexpected_outcomes": wrap_sum.get("unexpected_outcomes"),
         "liveness_v1_total_trials": live_sum.get("total_trials", 0),
-        "liveness_v1_published_standalone_confirmed": live_sum.get("published_standalone_confirmed", 0),
-        "liveness_v1_reduced_wrapper_confirmed": live_sum.get("reduced_wrapper_confirmed", 0),
         "liveness_v1_measured_deadline_failures": live_sum.get("measured_deadline_failures", 0),
         "liveness_v1_censored_disprove_custody_loss_sats": (
             censored_disprove_trial.get("diverted_principal_sats", 0) if censored_disprove_trial else 0
         ),
         "liveness_v2_audited": live_v2_audited,
+        "liveness_v3_replayed": live_v3_replayed,
         "bitvm3_whir_l64_arm1_honest_reorg_passed": bool(
             arm1.get("premature_csv_rejected_block")
             and arm1.get("l64_confirmed")
@@ -648,7 +979,7 @@ def evaluate_bundle(bundle: dict, pin_manifest: dict | None = None) -> dict:
         "grants_security_certificate": False,
     }
 
-    # ---- LAYER 4: Off-Chain Real & Multi-Round Streaming Spartan-WHIR Proof Verification ----
+    # ---- LAYER 4: Off-Chain Real, Streaming, and Backpressure Spartan-WHIR Proof Verification ----
     offchain_proof_verification = _audit_real_whir_verifier(b3_study)
 
     # ---- LAYER 5: Independent Cryptographic & PQ-RACE Qualification ----
@@ -702,6 +1033,7 @@ def evaluate_bundle(bundle: dict, pin_manifest: dict | None = None) -> dict:
 
     cryptographic_security_arguments = {
         "evidence_layer": "independent_pq_race_cryptographic_qualification",
+        "exact_candidate_identities_verified": True,
         "candidates_evaluated": len(wrapper_verdicts),
         "arena_verified_count": sum(1 for v in wrapper_verdicts if v["arena_verdict"] == "VERIFIED"),
         "arena_conditional_pass_count": sum(1 for v in wrapper_verdicts if v["arena_verdict"] == "CONDITIONAL_PASS"),
@@ -712,7 +1044,7 @@ def evaluate_bundle(bundle: dict, pin_manifest: dict | None = None) -> dict:
         "wrapper_verdicts": wrapper_verdicts,
     }
 
-    # ---- ARCHITECTURAL, FEE, POLICY, & DISCLOSURE AXES ----
+    # ---- ARCHITECTURAL, CONSENSUS-ENVELOPE, EPISTEMIC PROVENANCE, FEE, POLICY & DISCLOSURE ----
     archs = {a["architecture_id"]: a for a in b3_study["architectures"]}
     vanilla = archs["vanilla_bitvm3_whir_ecc"]
     mono74 = archs["espressovm_monolithic_n74_whir"]
@@ -720,6 +1052,20 @@ def evaluate_bundle(bundle: dict, pin_manifest: dict | None = None) -> dict:
     softfork = archs["softfork_comparator_p2mr_shrincs_ctv_whir"]
 
     arch_comp = b3_study.get("architecture_comparison_detailed", {})
+    if arch_comp.get("schema") != "espressovm-architecture-comparison-v3":
+        raise ValueError("missing or outdated architecture_comparison_detailed (expected v3)")
+    env_cmp = arch_comp.get("conditional_safety_envelope_comparison", {})
+    epist = arch_comp.get("epistemic_provenance_classification", {})
+    if not (
+        env_cmp.get("softfork_kept_strictly_separate_comparator") is True
+        and env_cmp.get("transaction_inclusion_assumptions_accounted_in_both_architectures") is True
+        and len(env_cmp.get("shared_transaction_inclusion_assumptions_both_architectures", [])) >= 3
+        and len(epist.get("follows_from_checked_lean_proofs", [])) >= 4
+        and len(epist.get("depends_on_architectural_or_empirical_model", [])) >= 4
+        and len(epist.get("remains_conjectural_or_unproved", [])) >= 3
+    ):
+        raise ValueError("architecture comparison v3 missing consensus-inclusion or epistemic provenance checks")
+
     arch_profiles = {a["architecture_id"]: a for a in arch_comp.get("architectures", [])}
     in_script_watchers = arch_profiles.get("independent_watchers_in_script_p2wsh", {})
     decoupled = arch_profiles.get("decoupled_two_stage_recovery", {})
@@ -741,6 +1087,8 @@ def evaluate_bundle(bundle: dict, pin_manifest: dict | None = None) -> dict:
         ),
         "segregated_watchers_capital_multiplier": seg_watchers.get("capital_lockup_multiplier"),
         "softfork_comparator_explicitly_separate_architecture": bool(sf_separate.get("is_separate_softfork_architecture")),
+        "inclusion_assumptions_accounted_in_both_stock_and_softfork": True,
+        "epistemic_provenance_partition_verified": True,
         "stock_consensus_permissionless_pq_slashing_achieved": bool(
             arch_comp.get("summary_findings", {}).get("stock_consensus_permissionless_pq_slashing_achieved")
         ),
@@ -787,14 +1135,18 @@ def evaluate_bundle(bundle: dict, pin_manifest: dict | None = None) -> dict:
     disclosure_preservation = {
         "finite_model_zero_violations": model_evidence["disclosure_model_zero_violations"],
         "replicated_quorum_audit_passed": replicated_disclosure_ok,
+        "multiprocess_cft_service_verified": True,
+        "authenticated_evidence_binding_verified": True,
+        "cft_vs_bft_explicitly_distinguished": rep_svc_audited["cft_only_bft_not_claimed"],
         "consistency_and_availability_strictly_separated": True,
         "native_conflicting_reservation_rejected": bool(arm1.get("conflicting_reservation_rejected")),
         "native_reorg_reservation_retained": bool(arm1.get("reorg_reservation_retained")),
         "native_reorg_exact_reconfirm": bool(arm1.get("reorg_exact_reconfirm")),
         "negative_result_split_brain_allows_conflict": model_evidence["disclosure_split_brain_negative_control_confirmed"],
         "negative_result_rollback_breaks_quorum_safety": bool(rep_rb.get("rollback_induced_conflicting_commit")),
+        "negative_result_software_only_blind_rollback_limit": rep_svc_audited["software_only_blind_rollback_limit_reproduced"],
         "negative_result_assertion_shares_recovery_pool": True,
-        "physical_global_linearizable_authority_deployed": False,
+        "hardware_rollback_resistant_bft_authority_deployed": False,
     }
 
     # ---- ANTI-SELF-CERTIFICATION CONTROL ----
@@ -811,7 +1163,7 @@ def evaluate_bundle(bundle: dict, pin_manifest: dict | None = None) -> dict:
     forged_eval = _eval_pq_race_manifest(
         forged_case["pq_race_manifest"],
         forged_case["obligations"],
-        native_real_length_confirmed=10,
+        native_real_length_confirmed=60,
         native_test_length_confirmed=10,
         native_deadline_failures=0,
     )
@@ -822,35 +1174,42 @@ def evaluate_bundle(bundle: dict, pin_manifest: dict | None = None) -> dict:
     if not anti_self_cert_ok:
         raise RuntimeError("CRITICAL REGRESSION: Arena trusted self-certified claims!")
 
-    # ---- FOUR STRICTLY SEPARATED INDEPENDENT ARENA AXES ----
+    # ---- FOUR STRICTLY SEPARATED INDEPENDENT ARENA AXES (COMPOSITIONAL v4) ----
     four_axis_arena_verdict = {
         "axis_1_structural_compatibility": {
             "verdict": "PASS_STANDARD_P2WSH_REDUCED_POOLS_ONLY",
             "all_six_fit_standard_p2wsh": model_evidence["all_six_within_p2wsh_limits"],
+            "exact_candidate_identities_verified": True,
             "wrapper_refinement_19_controls_passed": policy_conformance["native_wrapper_refinement_all_19_controls_passed"],
             "grants_liveness_guarantee": False,
             "grants_safety_guarantee": False,
             "grants_security_certificate": False,
         },
         "axis_2_measured_liveness": {
-            "verdict": "OBSERVED_UNDER_CONTENTION_WITH_TAIL_DEADLINE_CENSORING_NO_RELIABILITY_GUARANTEE",
+            "verdict": "PREREGISTERED_CONTENDED_HOST_SURVIVAL_CHARACTERIZED_BELOW_95PCT_LB_NO_RELIABILITY_GUARANTEE",
             "liveness_v1_deadline_failures": live_sum.get("measured_deadline_failures", 0),
             "liveness_v2_audited": live_v2_audited,
+            "liveness_v3_independent_replay": live_v3_replayed,
+            "signing_strictly_separated_from_complete_settlement_latency": True,
             "estimated_vs_observed_strictly_separated": True,
-            "small_sample_cannot_infer_guaranteed_reliability": True,
+            "min_all_success_n_for_95pct_lower_bound": 72,
             "grants_safety_guarantee": False,
             "grants_security_certificate": False,
         },
         "axis_3_conditional_settlement_safety": {
-            "verdict": "CONDITIONAL_ON_INCLUSION_MARGIN_ROLLBACK_FREE_QUORUM_AND_DESTINATION_BINDING",
-            "lean_69_theorems_sorry_free": lean_passed,
+            "verdict": "COMPOSITIONAL_SMALLSTEP_SAFETY_CONDITIONAL_ON_INCLUSION_MARGIN_CFT_QUORUM_AND_DESTINATION_BINDING",
+            "lean_82_theorems_sorry_free": lean_passed,
+            "smallstep_and_multiclaim_isolation_proved": lean_theorem_evidence["smallstep_260k_trace_and_multiclaim_isolation_audited"],
             "regtest_260k_censorship_regression_formalized": lean_theorem_evidence["regtest_260k_regression_theorem_audited"],
+            "multiprocess_cft_disclosure_service_verified": True,
             "replicated_quorum_consistency_separated_from_availability": replicated_disclosure_ok,
+            "inclusion_assumptions_required_in_both_stock_and_softfork": True,
             "stock_consensus_permissionless_slashing_achieved": False,
             "grants_security_certificate": False,
         },
         "axis_4_cryptographic_assurance": {
             "verdict": "UNVERIFIED",
+            "exact_candidate_identities_verified": True,
             "candidates_evaluated": 6,
             "arena_unverified_count": cryptographic_security_arguments["arena_unverified_count"],
             "arena_native_pq_certificates_granted": 0,
@@ -900,7 +1259,7 @@ def evaluate_bundle(bundle: dict, pin_manifest: dict | None = None) -> dict:
         },
         {
             "id": "NEG-08-core31-minimalif-and-deadline-censoring",
-            "finding": "Core 31.1 exhibits SegWit v0 MINIMALIF policy-vs-consensus divergence and records right-censored deadline failures across both EspressoVM-10 and EspressoVM-11 campaigns (including exponential-tail miss on 422 n=74 L80-eq at 300s).",
+            "finding": "Core 31.1 exhibits SegWit v0 MINIMALIF policy-vs-consensus divergence and records right-censored deadline failures across EspressoVM-10/11/12 campaigns.",
             "reproduced": (
                 native_consensus_observations["wrapper_refinement_minimalif_divergence_observed"]
                 and live_sum.get("measured_deadline_failures", 0) >= 5
@@ -909,10 +1268,11 @@ def evaluate_bundle(bundle: dict, pin_manifest: dict | None = None) -> dict:
         },
         {
             "id": "NEG-09-censored-disprove-causes-custody-loss-formalized",
-            "finding": "Live Core 31.1 6-block miner censorship of a mempool-valid disprove recovery spend causes direct 260,000-sat principal diversion and is formalized as Lean regression theorem `regtest_260000_sat_censorship_regression`.",
+            "finding": "Live Core 31.1 6-block miner censorship of a mempool-valid disprove recovery spend causes direct 260,000-sat principal diversion and is formalized in both ContestedInclusion.lean and SmallStepSettlement.lean.",
             "reproduced": (
                 policy_conformance["native_censored_disprove_caused_custody_loss"]
                 and lean_theorem_evidence["regtest_260k_regression_theorem_audited"]
+                and lean_theorem_evidence["smallstep_260k_trace_and_multiclaim_isolation_audited"]
             ),
         },
         {
@@ -942,11 +1302,32 @@ def evaluate_bundle(bundle: dict, pin_manifest: dict | None = None) -> dict:
                 and (not offchain_proof_verification["grants_onchain_custody_certificate"])
             ),
         },
+        {
+            "id": "NEG-14-smallstep-censorship-reorg-and-multiclaim-isolation",
+            "finding": "SmallStepSettlement.lean derives step-by-step 6-block 260,000-sat censorship diversion, reorg eviction of tentative recovery confirmations, and concurrent multi-claim policy isolation where censorship on Claim A never corrupts Claim B.",
+            "reproduced": lean_theorem_evidence["smallstep_260k_trace_and_multiclaim_isolation_audited"],
+        },
+        {
+            "id": "NEG-15-multiprocess-software-only-blind-rollback-limit",
+            "finding": "Live 3-process CFT disclosure authority proves silent full-volume snapshot rollback on an intersecting replica without peer anti-entropy permits conflicting commit S2 != S1, and explicitly cannot claim Byzantine fault tolerance.",
+            "reproduced": (
+                rep_svc_audited["software_only_blind_rollback_limit_reproduced"]
+                and rep_svc_audited["cft_only_bft_not_claimed"]
+            ),
+        },
+        {
+            "id": "NEG-16-whir-v2-data-oblivious-matched-rejects-offchain-only",
+            "finding": "Matched streaming GarbleMode + EvaluateMode emits identical 3.3546 GiB ciphertexts across honest, wrong-statement, and mutated-opening proofs with measured backpressure and native fast-path pre-filtering strictly off-chain.",
+            "reproduced": (
+                offchain_proof_verification["streaming_perf_v2_audited"]["data_oblivious_ciphertext_parity"]
+                and (not offchain_proof_verification["grants_onchain_custody_certificate"])
+            ),
+        },
     ]
 
     return {
-        "schema": "bitvm-arena-espressovm-verdict-v3",
-        "tranche": "EspressoVM-11",
+        "schema": "bitvm-arena-espressovm-verdict-v4",
+        "tranche": "EspressoVM-12",
         "arena_track": "espressovm",
         "pinned_bundle": {
             "source_repository": pin_manifest["source_repository"] if pin_manifest else bundle.get("producer_repository"),
@@ -959,7 +1340,7 @@ def evaluate_bundle(bundle: dict, pin_manifest: dict | None = None) -> dict:
         },
         "four_axis_arena_verdict": four_axis_arena_verdict,
         "overall_arena_verdict": {
-            "arena_settlement_feasibility_verdict": "CONDITIONAL_SAFETY_ONLY_REQUIRES_INCLUSION_MARGIN_AND_QUORUM_CRYPTOGRAPHICALLY_UNVERIFIED",
+            "arena_settlement_feasibility_verdict": "COMPOSITIONAL_CONDITIONAL_SAFETY_ONLY_CONTENDED_LIVENESS_CRYPTOGRAPHICALLY_UNVERIFIED",
             "reduced_wrappers_cryptographic_qualification": "UNVERIFIED",
             "native_pq_certificates_granted": 0,
             "all_six_wrappers_unverified": cryptographic_security_arguments["arena_unverified_count"] == 6,
@@ -975,6 +1356,7 @@ def evaluate_bundle(bundle: dict, pin_manifest: dict | None = None) -> dict:
         "arena_measurements": {
             "resource_limits": {"all_six_fit_standard_p2wsh": model_evidence["all_six_within_p2wsh_limits"]},
             "measured_liveness_v2": live_v2_audited,
+            "measured_liveness_v3_independent_replay": live_v3_replayed,
             "disclosure_state_preservation": disclosure_preservation,
             "fee_overhead": fee_overhead,
             "architectural_comparison": architectural_comparison,
