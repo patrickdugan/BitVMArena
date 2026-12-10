@@ -1,21 +1,40 @@
 {
   "arena_measurements": {
     "architectural_comparison": {
-      "architectures_compared": 5,
+      "architectures_compared": 6,
       "decoupled_blocked_by_frontrunning_gap": true,
       "in_script_multi_watcher_p2wsh_infeasible": true,
+      "segregated_recovery_blocked_without_covenant_or_relay": true,
       "segregated_watchers_capital_multiplier": 3.0,
+      "softfork_comparator_explicitly_separate_architecture": true,
+      "stock_consensus_frontier_matrix": {
+        "permitted_under_stock_consensus": [
+          "Quantum-keypath-free standalone P2WSH vaults (published n=113 L64-L80 solving in seconds on CPU/GPU).",
+          "Syntactically standard dual-pool P2WSH wrappers at reduced pools (n=74 for 8-pos 422/224, n=56/48 for 9-pos 424).",
+          "Relative CSV dispute delays and 32-byte SHA256(reject_label) off-chain WHIR disprove hash-locks.",
+          "Off-chain replicated quorum disclosure authorities (N=3, Q=2) providing global consistency under rollback-free persistence.",
+          "Segregated watcher bounty/reimbursement vaults at linear M*x capital and fee overhead."
+        ],
+        "requires_additional_consensus_primitives": [
+          "Permissionless destination-bound disprove slashing (eliminating zero-delay mempool front-running) -> requires CTV or TXHASH keyless covenant.",
+          "Multi-watcher in-script MAST leaves without a quantum-vulnerable NUMS key path -> requires P2MR soft fork.",
+          "Eliminating probabilistic trial-search grinding, one-time pool exhaustion, and the 80-bit OP_HASH160 Grover preimage ceiling -> requires native >= 128-bit PQ signature opcodes & 256-bit witness commitments."
+        ]
+      },
       "stock_consensus_permissionless_pq_slashing_achieved": false,
       "taproot_keypath_quantum_safe": false
     },
     "disclosure_state_preservation": {
+      "consistency_and_availability_strictly_separated": true,
       "finite_model_zero_violations": true,
-      "global_linearizable_authority_established": false,
       "native_conflicting_reservation_rejected": true,
       "native_reorg_exact_reconfirm": true,
       "native_reorg_reservation_retained": true,
       "negative_result_assertion_shares_recovery_pool": true,
-      "negative_result_split_brain_allows_conflict": true
+      "negative_result_rollback_breaks_quorum_safety": true,
+      "negative_result_split_brain_allows_conflict": true,
+      "physical_global_linearizable_authority_deployed": false,
+      "replicated_quorum_audit_passed": true
     },
     "fee_overhead": {
       "espressovm_n48_honest_vb": 3927,
@@ -34,19 +53,46 @@
       ],
       "vanilla_bitvm3_honest_vb": 494
     },
-    "legitimate_settlement_completion": {
-      "censored_honest_control_separated_from_custody_safety": true,
-      "live_censored_disprove_recovery_bypassed": true,
-      "live_censored_honest_release_custody_safe": true,
-      "published_standalone_n113_controls_confirmed": 9,
-      "reduced_wrapper_measured_deadline_failures": 5,
-      "reduced_wrapper_real_length_confirmed": 4,
-      "standalone_l64_regtest_controls": {
-        "arm1_completed": true,
-        "arm1_solve_seconds": 0.468,
-        "arm2_completed": true,
-        "arm2_solve_seconds": 0.719
-      }
+    "measured_liveness_v2": {
+      "anchors_confirmed": 2,
+      "cohorts": {
+        "reduced_224_n74_L79eq_gpu_300s": {
+          "confirmed_k": 4,
+          "contended_shared_host_trials": 4,
+          "dedicated_unloaded_host_trials": 0,
+          "estimated_unloaded_expected_seconds": 11.81,
+          "independent_clopper_pearson_95_ci": [
+            0.3976,
+            1.0
+          ],
+          "observed_completion_rate": 1.0,
+          "observed_max_confirmed_seconds": 17.719,
+          "observed_median_confirmed_seconds": 12.844,
+          "right_censored_count": 0,
+          "supports_guaranteed_reliability_claim": false,
+          "trials_n": 4
+        },
+        "reduced_422_n74_L80eq_gpu_300s": {
+          "confirmed_k": 3,
+          "contended_shared_host_trials": 4,
+          "dedicated_unloaded_host_trials": 0,
+          "estimated_unloaded_expected_seconds": 18.85,
+          "independent_clopper_pearson_95_ci": [
+            0.1941,
+            0.9937
+          ],
+          "observed_completion_rate": 0.75,
+          "observed_max_confirmed_seconds": 67.969,
+          "observed_median_confirmed_seconds": 17.25,
+          "right_censored_count": 1,
+          "supports_guaranteed_reliability_claim": false,
+          "trials_n": 4
+        }
+      },
+      "contended_host_trials": 15,
+      "dedicated_host_trials": 0,
+      "total_right_censored_deadline_trials": 4,
+      "total_trials": 15
     },
     "policy_conformance": {
       "holding_32_matrix_exact": true,
@@ -264,7 +310,7 @@
           "wrapper": "reserve"
         },
         {
-          "arena_legitimate_completion": "MEASURED_CONDITIONAL_LIVENESS_WITH_DEADLINE_FAILURES",
+          "arena_legitimate_completion": "MEASURED_CONDITIONAL_LIVENESS_WITH_DEADLINE_CENSORING",
           "arena_native_pq_certificate": false,
           "arena_verdict": "UNVERIFIED",
           "candidate_id": "assertion_reduced_422_n74",
@@ -273,7 +319,7 @@
           "layout": "reduced_422_n74",
           "open_obstacle_count": 6,
           "pq_race_details": {
-            "arena_legitimate_completion": "MEASURED_CONDITIONAL_LIVENESS_WITH_DEADLINE_FAILURES",
+            "arena_legitimate_completion": "MEASURED_CONDITIONAL_LIVENESS_WITH_DEADLINE_CENSORING",
             "arena_native_pq_certificate": false,
             "arena_pq_race_authorization": "UNVERIFIED",
             "arena_route_states": [
@@ -327,7 +373,7 @@
           "wrapper": "assertion"
         },
         {
-          "arena_legitimate_completion": "MEASURED_DEADLINE_FAILURE",
+          "arena_legitimate_completion": "MEASURED_CONDITIONAL_LIVENESS_WITH_DEADLINE_CENSORING",
           "arena_native_pq_certificate": false,
           "arena_verdict": "UNVERIFIED",
           "candidate_id": "assertion_reduced_224_n74",
@@ -336,7 +382,7 @@
           "layout": "reduced_224_n74",
           "open_obstacle_count": 6,
           "pq_race_details": {
-            "arena_legitimate_completion": "MEASURED_DEADLINE_FAILURE",
+            "arena_legitimate_completion": "MEASURED_CONDITIONAL_LIVENESS_WITH_DEADLINE_CENSORING",
             "arena_native_pq_certificate": false,
             "arena_pq_race_authorization": "UNVERIFIED",
             "arena_route_states": [
@@ -455,15 +501,16 @@
       ]
     },
     "lean_theorem_evidence": {
-      "arrangement_bounds_and_script_refinement_present": true,
       "arrangement_bounds_conditional_only": true,
-      "audited_theorem_count": 57,
+      "audited_theorem_count": 69,
       "discharges_concrete_quantum_security": false,
       "discharges_native_core_refinement": false,
+      "espressovm11_safety_and_replicated_modules_present": true,
       "evidence_layer": "lean_4_19_0_theorems",
       "forbidden_axioms_found": [],
       "grants_security_certificate": false,
-      "lean_files_hashed": 11,
+      "lean_files_hashed": 13,
+      "regtest_260k_regression_theorem_audited": true,
       "sorry_free_and_axiom_clean": true,
       "toolchain": "leanprover/lean4:v4.19.0"
     },
@@ -480,6 +527,7 @@
       "numeric_encodings_checked": 65793,
       "published_profiles_checked": 20,
       "published_wrapper_substitutions_fit": 0,
+      "replicated_disclosure_audit_passed": true,
       "resource_checks": [
         {
           "byte_headroom": 27,
@@ -556,16 +604,54 @@
       "evidence_layer": "native_core_31_1_regtest",
       "grants_security_certificate": false,
       "isolated_core31_verified": true,
-      "l64_control_scope_warning": "Published standalone L64/L72/L80 and reduced-wrapper T=59/L64-eq/L72-eq executions do NOT cryptographically qualify any candidate.",
-      "liveness_campaign_total_trials": 20,
-      "liveness_censored_disprove_custody_loss_sats": 260000,
-      "liveness_censored_runs_recorded": 2,
-      "liveness_measured_deadline_failures": 5,
-      "liveness_published_standalone_confirmed": 9,
-      "liveness_reduced_wrapper_confirmed": 4,
+      "liveness_v1_censored_disprove_custody_loss_sats": 260000,
+      "liveness_v1_measured_deadline_failures": 5,
+      "liveness_v1_published_standalone_confirmed": 9,
+      "liveness_v1_reduced_wrapper_confirmed": 4,
+      "liveness_v1_total_trials": 20,
+      "liveness_v2_audited": {
+        "anchors_confirmed": 2,
+        "cohorts": {
+          "reduced_224_n74_L79eq_gpu_300s": {
+            "confirmed_k": 4,
+            "contended_shared_host_trials": 4,
+            "dedicated_unloaded_host_trials": 0,
+            "estimated_unloaded_expected_seconds": 11.81,
+            "independent_clopper_pearson_95_ci": [
+              0.3976,
+              1.0
+            ],
+            "observed_completion_rate": 1.0,
+            "observed_max_confirmed_seconds": 17.719,
+            "observed_median_confirmed_seconds": 12.844,
+            "right_censored_count": 0,
+            "supports_guaranteed_reliability_claim": false,
+            "trials_n": 4
+          },
+          "reduced_422_n74_L80eq_gpu_300s": {
+            "confirmed_k": 3,
+            "contended_shared_host_trials": 4,
+            "dedicated_unloaded_host_trials": 0,
+            "estimated_unloaded_expected_seconds": 18.85,
+            "independent_clopper_pearson_95_ci": [
+              0.1941,
+              0.9937
+            ],
+            "observed_completion_rate": 0.75,
+            "observed_max_confirmed_seconds": 67.969,
+            "observed_median_confirmed_seconds": 17.25,
+            "right_censored_count": 1,
+            "supports_guaranteed_reliability_claim": false,
+            "trials_n": 4
+          }
+        },
+        "contended_host_trials": 15,
+        "dedicated_host_trials": 0,
+        "total_right_censored_deadline_trials": 4,
+        "total_trials": 15
+      },
       "model_vs_core_consensus_disagreements": 4,
       "policy_vs_consensus_disagreements": 1,
-      "reduced_dual_pool_native_confirmations": 14,
       "wrapper_refinement_controls_total": 19,
       "wrapper_refinement_minimalif_divergence_observed": true,
       "wrapper_refinement_negative_rejected": 8,
@@ -580,31 +666,116 @@
       "evidence_layer": "offchain_spartan_whir_proof_verification",
       "grants_onchain_custody_certificate": false,
       "license": "GPL-3.0-only",
-      "multiround_execute_seconds": 224.52,
-      "multiround_implied_ciphertext_gib": 3.3477,
+      "multiround_execute_nonfree_gates": 224662387,
       "multiround_mutations_rejected": 7,
-      "multiround_nonfree_gates": 224662387,
+      "multiround_streaming_garble_and_evaluate": {
+        "ciphertext_traffic_bytes": 3602019248,
+        "ciphertext_traffic_gib": 3.3546,
+        "constant_folded_nonfree_gates": 248,
+        "garbled_ciphertexts_exact": 225126203,
+        "honest_accepted": true,
+        "honest_elapsed_seconds": 547.92,
+        "mutated_round0_opening_garbled_rejected": true,
+        "nonfree_gates": 225126451,
+        "overall_peak_rss_kib": 360864,
+        "statement_digest_binding_enabled": true,
+        "wrong_statement_digest_garbled_rejected": true
+      },
       "offchain_vs_onchain_scope_separated": true,
-      "peak_rss_kib": 1224636,
       "pinned_whir_commit": "c206024010dd04d505f89e2802d5b4b87a0e8574",
       "tests_failed": 0,
       "tests_passed": 4,
       "total_adversarial_mutations_rejected": 25
     }
   },
+  "four_axis_arena_verdict": {
+    "axis_1_structural_compatibility": {
+      "all_six_fit_standard_p2wsh": true,
+      "grants_liveness_guarantee": false,
+      "grants_safety_guarantee": false,
+      "grants_security_certificate": false,
+      "verdict": "PASS_STANDARD_P2WSH_REDUCED_POOLS_ONLY",
+      "wrapper_refinement_19_controls_passed": true
+    },
+    "axis_2_measured_liveness": {
+      "estimated_vs_observed_strictly_separated": true,
+      "grants_safety_guarantee": false,
+      "grants_security_certificate": false,
+      "liveness_v1_deadline_failures": 5,
+      "liveness_v2_audited": {
+        "anchors_confirmed": 2,
+        "cohorts": {
+          "reduced_224_n74_L79eq_gpu_300s": {
+            "confirmed_k": 4,
+            "contended_shared_host_trials": 4,
+            "dedicated_unloaded_host_trials": 0,
+            "estimated_unloaded_expected_seconds": 11.81,
+            "independent_clopper_pearson_95_ci": [
+              0.3976,
+              1.0
+            ],
+            "observed_completion_rate": 1.0,
+            "observed_max_confirmed_seconds": 17.719,
+            "observed_median_confirmed_seconds": 12.844,
+            "right_censored_count": 0,
+            "supports_guaranteed_reliability_claim": false,
+            "trials_n": 4
+          },
+          "reduced_422_n74_L80eq_gpu_300s": {
+            "confirmed_k": 3,
+            "contended_shared_host_trials": 4,
+            "dedicated_unloaded_host_trials": 0,
+            "estimated_unloaded_expected_seconds": 18.85,
+            "independent_clopper_pearson_95_ci": [
+              0.1941,
+              0.9937
+            ],
+            "observed_completion_rate": 0.75,
+            "observed_max_confirmed_seconds": 67.969,
+            "observed_median_confirmed_seconds": 17.25,
+            "right_censored_count": 1,
+            "supports_guaranteed_reliability_claim": false,
+            "trials_n": 4
+          }
+        },
+        "contended_host_trials": 15,
+        "dedicated_host_trials": 0,
+        "total_right_censored_deadline_trials": 4,
+        "total_trials": 15
+      },
+      "small_sample_cannot_infer_guaranteed_reliability": true,
+      "verdict": "OBSERVED_UNDER_CONTENTION_WITH_TAIL_DEADLINE_CENSORING_NO_RELIABILITY_GUARANTEE"
+    },
+    "axis_3_conditional_settlement_safety": {
+      "grants_security_certificate": false,
+      "lean_69_theorems_sorry_free": true,
+      "regtest_260k_censorship_regression_formalized": true,
+      "replicated_quorum_consistency_separated_from_availability": true,
+      "stock_consensus_permissionless_slashing_achieved": false,
+      "verdict": "CONDITIONAL_ON_INCLUSION_MARGIN_ROLLBACK_FREE_QUORUM_AND_DESTINATION_BINDING"
+    },
+    "axis_4_cryptographic_assurance": {
+      "arena_native_pq_certificates_granted": 0,
+      "arena_unverified_count": 6,
+      "candidates_evaluated": 6,
+      "offchain_whir_streaming_does_not_certify_onchain_custody": true,
+      "quantum_claim_hygiene_verified": true,
+      "verdict": "UNVERIFIED"
+    }
+  },
   "overall_arena_verdict": {
     "all_six_wrappers_unverified": true,
     "anti_self_certification_control_passed": true,
-    "arena_settlement_feasibility_verdict": "CONDITIONALLY_FEASIBLE_AT_L80_EQ_GPU_ONLY_CRYPTOGRAPHICALLY_UNVERIFIED",
+    "arena_settlement_feasibility_verdict": "CONDITIONAL_SAFETY_ONLY_REQUIRES_INCLUSION_MARGIN_AND_QUORUM_CRYPTOGRAPHICALLY_UNVERIFIED",
     "native_pq_certificates_granted": 0,
     "reduced_wrappers_cryptographic_qualification": "UNVERIFIED"
   },
   "pinned_bundle": {
-    "bundle_content_sha256": "f3f66c0b63f6037bd22315144e12766bdcdb88722472c40c01407f5b3d2d37f7",
-    "file_sha256": "fbb386d0642d12489f20378a3fd519c90b22027c1fae5eb2691edbb3c0f6268f",
+    "bundle_content_sha256": "16d96a69ad93dc24c70034566548467d57f1ebc39dd3acc12fd04d191de134a3",
+    "file_sha256": "c15abaa151bafa520a476b4d576eade353e5aff53154a03eecf3c200bd381366",
     "pinned_whir_commit": "c206024010dd04d505f89e2802d5b4b87a0e8574",
-    "producer_code_commit": "4a2d930270fad8577289069ed0c5dc9f1f1a8ae0",
-    "source_commit": "b679cf62373b7aa4ffd25f5bcffbe6a4d8c5aac9",
+    "producer_code_commit": "e77e8673fd0199b3a68bbb40dba86163224f52d1",
+    "source_commit": "259ed99c5f00f38f35aea2b41fd63b4460b96099",
     "source_repository": "https://github.com/patrickdugan/EspressoVM",
     "upstream_pqsb_commit": "3580b122962cca4089b92ae11cbd0ab1791682c5"
   },
@@ -645,21 +816,36 @@
       "reproduced": true
     },
     {
-      "finding": "Core 31.1 exhibits SegWit v0 MINIMALIF policy-vs-consensus divergence on full-size dual-pool wrappers and records 5 measured DEADLINE_FAILURE runs across n=74 (L79/L80-eq/L88-eq) and n=48 (L85-eq).",
-      "id": "NEG-08-core31-minimalif-and-deadline-failures",
+      "finding": "Core 31.1 exhibits SegWit v0 MINIMALIF policy-vs-consensus divergence and records right-censored deadline failures across both EspressoVM-10 and EspressoVM-11 campaigns (including exponential-tail miss on 422 n=74 L80-eq at 300s).",
+      "id": "NEG-08-core31-minimalif-and-deadline-censoring",
       "reproduced": true
     },
     {
-      "finding": "Live Core 31.1 6-block miner censorship of a mempool-valid disprove recovery spend allows a competing CSV sweep and direct 260,000-sat principal diversion.",
-      "id": "NEG-09-censored-disprove-causes-custody-loss",
+      "finding": "Live Core 31.1 6-block miner censorship of a mempool-valid disprove recovery spend causes direct 260,000-sat principal diversion and is formalized as Lean regression theorem `regtest_260000_sat_censorship_regression`.",
+      "id": "NEG-09-censored-disprove-causes-custody-loss-formalized",
       "reproduced": true
     },
     {
       "finding": "In-script 1-of-3 P2WSH watchers overflow stock limits (8,066 B / 609 ops), while Taproot/Tapscript NUMS key paths remain vulnerable to quantum ECDLP.",
       "id": "NEG-10-inscript-multiwatcher-and-taproot-nums-blocked",
       "reproduced": true
+    },
+    {
+      "finding": "Silent storage rollback on 1 intersecting replica (N=3, Q=2) and non-intersecting partitioned quorums (N=4, Q=2) both permit conflicting spends on the same domain (proved in ReplicatedDisclosure.lean and Python audit).",
+      "id": "NEG-11-replicated-rollback-and-split-brain-break-consistency",
+      "reproduced": true
+    },
+    {
+      "finding": "Segregated standalone n=113 recovery custody removes reduced-pool grinding and shared recovery pools, yet remains blocked at the assertion handoff under stock consensus without CTV/TXHASH or a trusted non-front-running relay.",
+      "id": "NEG-12-segregated-recovery-blocked-without-covenant",
+      "reproduced": true
+    },
+    {
+      "finding": "End-to-end streaming GarbleMode + EvaluateMode on the pinned multi-round Spartan-WHIR verifier rejects both wrong statement-digest bindings and mutated round0 openings with garbled reject_label, strictly off-chain.",
+      "id": "NEG-13-whir-multiround-streaming-statement-and-mutation-rejected",
+      "reproduced": true
     }
   ],
-  "schema": "bitvm-arena-espressovm-verdict-v2",
-  "tranche": "EspressoVM-10"
+  "schema": "bitvm-arena-espressovm-verdict-v3",
+  "tranche": "EspressoVM-11"
 }

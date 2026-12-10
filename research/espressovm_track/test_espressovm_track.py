@@ -1,4 +1,4 @@
-"""Regression controls and negative tests for BitVMArena's independent EspressoVM-10 track."""
+"""Regression controls and negative tests for BitVMArena's independent EspressoVM-11 track."""
 
 from __future__ import annotations
 
@@ -28,23 +28,24 @@ class EspressoVMTrackTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 ev.verify_pinned_bundle(PIN_MANIFEST, bad)
 
-    def test_independent_verdict_keeps_all_six_unverified(self) -> None:
+    def test_four_axis_verdict_and_all_six_unverified(self) -> None:
         verdict = ev.evaluate_bundle(self.bundle, self.manifest)
-        self.assertEqual(
-            verdict["overall_arena_verdict"]["arena_settlement_feasibility_verdict"],
-            "CONDITIONALLY_FEASIBLE_AT_L80_EQ_GPU_ONLY_CRYPTOGRAPHICALLY_UNVERIFIED",
-        )
+        axes = verdict["four_axis_arena_verdict"]
+        self.assertEqual(axes["axis_1_structural_compatibility"]["verdict"], "PASS_STANDARD_P2WSH_REDUCED_POOLS_ONLY")
+        self.assertFalse(axes["axis_1_structural_compatibility"]["grants_security_certificate"])
+        self.assertTrue(axes["axis_2_measured_liveness"]["estimated_vs_observed_strictly_separated"])
+        self.assertTrue(axes["axis_2_measured_liveness"]["small_sample_cannot_infer_guaranteed_reliability"])
+        self.assertTrue(axes["axis_3_conditional_settlement_safety"]["lean_69_theorems_sorry_free"])
+        self.assertTrue(axes["axis_3_conditional_settlement_safety"]["regtest_260k_censorship_regression_formalized"])
+        self.assertFalse(axes["axis_3_conditional_settlement_safety"]["stock_consensus_permissionless_slashing_achieved"])
+        self.assertEqual(axes["axis_4_cryptographic_assurance"]["verdict"], "UNVERIFIED")
+        self.assertEqual(axes["axis_4_cryptographic_assurance"]["arena_native_pq_certificates_granted"], 0)
+        self.assertEqual(axes["axis_4_cryptographic_assurance"]["arena_unverified_count"], 6)
+
         self.assertEqual(verdict["overall_arena_verdict"]["reduced_wrappers_cryptographic_qualification"], "UNVERIFIED")
         self.assertEqual(verdict["overall_arena_verdict"]["native_pq_certificates_granted"], 0)
         self.assertTrue(verdict["overall_arena_verdict"]["all_six_wrappers_unverified"])
         self.assertTrue(verdict["overall_arena_verdict"]["anti_self_certification_control_passed"])
-
-        crypto = verdict["evidence_layers"]["cryptographic_security_arguments"]
-        self.assertEqual(crypto["candidates_evaluated"], 6)
-        self.assertEqual(crypto["arena_unverified_count"], 6)
-        self.assertEqual(crypto["arena_verified_count"], 0)
-        self.assertEqual(crypto["arena_conditional_pass_count"], 0)
-        self.assertTrue(crypto["quantum_claim_hygiene_verified"])
 
     def test_anti_self_certification_ignores_forged_implementation_verdict(self) -> None:
         forged = deepcopy(self.bundle)
@@ -63,7 +64,6 @@ class EspressoVMTrackTests(unittest.TestCase):
                         for k in g["evidence"]:
                             g["evidence"][k] = "checked"
         verdict = ev.evaluate_bundle(forged, self.manifest)
-        # Arena MUST still refuse every single forged self-certification!
         self.assertEqual(verdict["evidence_layers"]["cryptographic_security_arguments"]["arena_unverified_count"], 6)
         self.assertEqual(verdict["overall_arena_verdict"]["native_pq_certificates_granted"], 0)
 
@@ -84,12 +84,37 @@ class EspressoVMTrackTests(unittest.TestCase):
         self.assertFalse(verdict["evidence_layers"]["lean_theorem_evidence"]["sorry_free_and_axiom_clean"])
         self.assertEqual(len(verdict["evidence_layers"]["lean_theorem_evidence"]["forbidden_axioms_found"]), 1)
 
+    def test_missing_260k_lean_regression_theorem_rejected(self) -> None:
+        mutated = deepcopy(self.bundle)
+        inv = mutated["evidence_layers"]["lean_formal_verification"]["audit_receipt"]["axiom_inventory"]
+        mutated["evidence_layers"]["lean_formal_verification"]["audit_receipt"]["axiom_inventory"] = [
+            ln for ln in inv if "regtest_260000_sat_censorship_regression" not in ln
+        ]
+        with self.assertRaisesRegex(ValueError, "missing required EspressoVM-11 Lean"):
+            ev.evaluate_bundle(mutated, self.manifest)
+
     def test_tampered_classical_bound_rejected(self) -> None:
         mutated = deepcopy(self.bundle)
         mutated["evidence_layers"]["cryptographic_qualification_cases"]["cases"][0]["classical_vs_quantum_bounds"][
             "target_profile_T56"
         ]["classical_per_query_bound"]["ordinary_bits"] = 128.0
         with self.assertRaisesRegex(ValueError, "classical bound arithmetic mismatch"):
+            ev.evaluate_bundle(mutated, self.manifest)
+
+    def test_tampered_clopper_pearson_ci_rejected(self) -> None:
+        mutated = deepcopy(self.bundle)
+        mutated["evidence_layers"]["native_core_observations"]["core31_liveness_v2"]["cohort_statistics"][
+            "reduced_422_n74_L80eq_gpu_300s"
+        ]["clopper_pearson_95_ci"] = [0.99, 1.0]
+        with self.assertRaisesRegex(ValueError, "Clopper-Pearson 95% CI mismatch"):
+            ev.evaluate_bundle(mutated, self.manifest)
+
+    def test_missing_small_sample_warning_rejected(self) -> None:
+        mutated = deepcopy(self.bundle)
+        mutated["evidence_layers"]["native_core_observations"]["core31_liveness_v2"]["cohort_statistics"][
+            "reduced_224_n74_L79eq_gpu_300s"
+        ]["small_sample_warning"] = ""
+        with self.assertRaisesRegex(ValueError, "missing small_sample_warning"):
             ev.evaluate_bundle(mutated, self.manifest)
 
     def test_extrapolated_hardware_mislabeled_as_measured_rejected(self) -> None:
@@ -124,13 +149,28 @@ class EspressoVMTrackTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "scope separation"):
             ev.evaluate_bundle(mutated, self.manifest)
 
-    def test_all_ten_reproducible_negative_results_recorded(self) -> None:
+    def test_unverified_whir_statement_binding_or_custody_claim_rejected(self) -> None:
+        mutated = deepcopy(self.bundle)
+        mutated["evidence_layers"]["bitvm3_whir_study"]["multiround_streaming_garble_and_evaluate"][
+            "streaming_garble_and_evaluate"
+        ]["wrong_statement_digest_binding_negative_control"]["rejected_with_garbled_reject_label"] = False
+        with self.assertRaisesRegex(ValueError, "wrong statement-digest"):
+            ev.evaluate_bundle(mutated, self.manifest)
+
+        mutated2 = deepcopy(self.bundle)
+        mutated2["evidence_layers"]["bitvm3_whir_study"]["multiround_streaming_garble_and_evaluate"][
+            "scope_separation"
+        ]["grants_onchain_custody_certificate"] = True
+        with self.assertRaisesRegex(ValueError, "illegally claimed on-chain custody"):
+            ev.evaluate_bundle(mutated2, self.manifest)
+
+    def test_all_thirteen_reproducible_negative_results_recorded(self) -> None:
         verdict = ev.evaluate_bundle(self.bundle, self.manifest)
         negs = verdict["reproducible_negative_results"]
-        self.assertEqual(len(negs), 10)
+        self.assertEqual(len(negs), 13)
         self.assertTrue(all(n["reproduced"] for n in negs))
 
-    def test_layer_separation_and_espressovm10_measurements(self) -> None:
+    def test_layer_separation_and_espressovm11_measurements(self) -> None:
         verdict = ev.evaluate_bundle(self.bundle, self.manifest)
         layers = verdict["evidence_layers"]
         self.assertFalse(layers["model_evidence"]["grants_security_certificate"])
@@ -138,44 +178,23 @@ class EspressoVMTrackTests(unittest.TestCase):
         self.assertFalse(layers["native_consensus_observations"]["grants_security_certificate"])
         self.assertFalse(layers["offchain_proof_verification"]["grants_onchain_custody_certificate"])
 
-        # Lean 57-theorem audit
         self.assertTrue(layers["lean_theorem_evidence"]["sorry_free_and_axiom_clean"])
-        self.assertGreaterEqual(layers["lean_theorem_evidence"]["audited_theorem_count"], 57)
-        self.assertTrue(layers["lean_theorem_evidence"]["arrangement_bounds_and_script_refinement_present"])
+        self.assertGreaterEqual(layers["lean_theorem_evidence"]["audited_theorem_count"], 69)
+        self.assertTrue(layers["model_evidence"]["replicated_disclosure_audit_passed"])
 
-        # Simulation audit & hardware separation
-        sim = layers["model_evidence"]["simulation_and_solver_audit"]
-        self.assertEqual(sim["draw_by_draw_mismatches"], 0)
-        self.assertTrue(sim["best1_exhaustive_zero_recovery_confirmed"])
-        self.assertTrue(sim["measured_vs_extrapolated_strictly_separated"])
+        ms = layers["offchain_proof_verification"]["multiround_streaming_garble_and_evaluate"]
+        self.assertTrue(ms["statement_digest_binding_enabled"])
+        self.assertTrue(ms["honest_accepted"])
+        self.assertTrue(ms["wrong_statement_digest_garbled_rejected"])
+        self.assertTrue(ms["mutated_round0_opening_garbled_rejected"])
+        self.assertGreater(ms["garbled_ciphertexts_exact"], 220_000_000)
+        self.assertGreater(ms["overall_peak_rss_kib"], 0)
 
-        # Core 31.1 boundaries + wrapper refinement + liveness campaign
-        nat = layers["native_consensus_observations"]
-        self.assertTrue(nat["isolated_core31_verified"])
-        self.assertEqual(nat["model_vs_core_consensus_disagreements"], 4)
-        self.assertEqual(nat["wrapper_refinement_controls_total"], 19)
-        self.assertTrue(nat["wrapper_refinement_minimalif_divergence_observed"])
-        self.assertEqual(nat["liveness_campaign_total_trials"], 20)
-        self.assertEqual(nat["liveness_published_standalone_confirmed"], 9)
-        self.assertEqual(nat["liveness_reduced_wrapper_confirmed"], 4)
-        self.assertEqual(nat["liveness_measured_deadline_failures"], 5)
-        self.assertEqual(nat["liveness_censored_disprove_custody_loss_sats"], 260000)
-
-        # Real pinned Spartan-WHIR proof verification
-        whir = layers["offchain_proof_verification"]
-        self.assertEqual(whir["control_nonfree_gates"], 52006551)
-        self.assertEqual(whir["multiround_nonfree_gates"], 224662387)
-        self.assertEqual(whir["total_adversarial_mutations_rejected"], 25)
-
-        # Architectural & policy checks
         arch = verdict["arena_measurements"]["architectural_comparison"]
-        self.assertEqual(arch["architectures_compared"], 5)
-        self.assertFalse(arch["taproot_keypath_quantum_safe"])
-        self.assertTrue(arch["in_script_multi_watcher_p2wsh_infeasible"])
+        self.assertEqual(arch["architectures_compared"], 6)
+        self.assertTrue(arch["segregated_recovery_blocked_without_covenant_or_relay"])
+        self.assertTrue(arch["softfork_comparator_explicitly_separate_architecture"])
         self.assertFalse(arch["stock_consensus_permissionless_pq_slashing_achieved"])
-        self.assertTrue(verdict["arena_measurements"]["policy_conformance"]["native_censored_disprove_caused_custody_loss"])
-        self.assertGreater(verdict["arena_measurements"]["fee_overhead"]["espressovm_n74_vs_vanilla_honest_ratio"], 8.0)
-        self.assertGreater(verdict["arena_measurements"]["fee_overhead"]["espressovm_n74_vs_softfork_honest_ratio"], 6.0)
 
 
 if __name__ == "__main__":

@@ -1,5 +1,5 @@
 {
-  "bundle_content_sha256": "f3f66c0b63f6037bd22315144e12766bdcdb88722472c40c01407f5b3d2d37f7",
+  "bundle_content_sha256": "16d96a69ad93dc24c70034566548467d57f1ebc39dd3acc12fd04d191de134a3",
   "evidence_layers": {
     "bitvm3_whir_study": {
       "architecture_comparison_detailed": {
@@ -7,36 +7,61 @@
           {
             "architecture_id": "monolithic_dual_pool_n74",
             "availability_assumptions": [
-              "Signer must remain online with GPU/multi-core SHA-256 hardware capable of solving ~45x-68x harder n=74 pools before CSV expiry.",
-              "Must survive fee spikes and miner censorship via CPFP/RBF without disclosing a second conflicting PQSB spend."
+              "Dedicated uncontended GPU hardware required to keep L79/L80-eq solving inside tight deadlines (shared-GPU contention causes deadline misses).",
+              "Replicated disclosure quorum (at least Q of N replicas online) must be reachable before CSV expiry."
             ],
             "blocking_limitations": [
-              "Remains UNVERIFIED: no full Bitcoin Core EvalScript refinement or concrete quantum QROM bound.",
+              "Remains UNVERIFIED: no full Bitcoin Core EvalScript refinement or concrete quantum QROM bound (HASH160 <= 80-bit preimage ceiling).",
               "Shared recovery pool across assertion cases lacks multi-disclosure security proof.",
               "Permissioned slashing (not permissionless disprove)."
             ],
             "capital_and_fee_tradeoffs": [
               "Minimal principal lockup (1.0x principal + dispute bond).",
-              "Large on-chain footprint (~4,200+ vB honest path, ~6.4x soft-fork comparator).",
-              "High signing work penalty (~5.5-6.1 bits / ~45-68x vs published n=113)."
+              "Large on-chain footprint (4,287 vB honest / 4,507 vB dispute; ~6.4x-7.1x soft-fork comparator).",
+              "High signing work penalty (+5.72 to +6.09 bits / 52.6x-68.2x vs published n=113)."
             ],
             "capital_lockup_multiplier": 1.0,
+            "capital_requirement_detail": "1.0x principal + claimant/disprove fee bond (~0.002-0.01 BTC for 4.5k vB CPFP spikes)",
             "custody_qualification_status": "UNVERIFIED",
             "disclosure_assumptions": [
               "Assertion wrapper shares ONE recovery commitment pool across case 0 and case 1; requires globally linearizable one-time disclosure.",
-              "Local SQLite reservation alone is insufficient under cross-host failover or storage rollback.",
-              "Multi-block BitVM dispute windows (24-144 blocks) expose disclosed openings longer than 1-block mempool windows."
+              "Requires strict quorum intersection (2*Q > N) with zero silent storage rollback (ReplicatedDisclosure.lean).",
+              "Multi-block BitVM dispute windows (24-144 blocks) widen disclosure exposure beyond 1-block mempool windows."
+            ],
+            "dispute_fee_sats_10_50_100": [
+              45070,
+              225350,
+              450700
             ],
             "dispute_graph_vbytes": 4507,
             "fits_p2wsh_limits": true,
+            "honest_fee_sats_10_50_100": [
+              42870,
+              214350,
+              428700
+            ],
             "honest_graph_vbytes": 4287,
+            "is_separate_softfork_architecture": false,
             "min_dispute_window_blocks": 24,
+            "operating_cost_profile": {
+              "estimated_monthly_usd_band": "$450-$900 / month per operator",
+              "hardware_tier": "Dedicated RTX-class CUDA GPU (uncontended) + 3-replica rollback-resistant disclosure quorum (N=3, Q=2)",
+              "onchain_dispute_fee_band_sats": "45,070-450,700 sats (10-100 sat/vB)",
+              "signing_compute_driver": "52.6x-68.2x reduced-pool penalty (~7.0B-12.6B trials at L79/L80-eq)"
+            },
             "p2wsh_counted_ops_max": 199,
             "p2wsh_script_bytes_max": 3578,
             "permissionless_disprove_safe": false,
+            "policy_preservation_conditions": [
+              "Contested inclusion bound holds strictly: watcherSolveLatency + inclusionDelay + reorgDepth < Delta_CSV (ContestedInclusion.lean).",
+              "Recovery-branch opening holder remains online with dedicated GPU capacity and commits exact spend bytes via intersecting rollback-free quorum (2*Q > N).",
+              "Output destination bound by PQSB recovery spend (no unauthenticated hash-lock theft).",
+              "Cryptographic assumptions (HASH160 preimage resistance, BIP-143 RO independence, concrete multi-block QROM bound) hold."
+            ],
             "pqsb_pool_size_n": 74,
             "quantum_keypath_free": true,
             "recommended_dispute_window_blocks": 144,
+            "required_consensus_primitives": [],
             "stock_consensus_deployable": true,
             "title": "Monolithic Dual-Pool Wrapper (422 / 224 at n=74 + L80 Holding)",
             "trust_assumptions": [
@@ -48,40 +73,129 @@
           {
             "architecture_id": "decoupled_two_stage_recovery",
             "availability_assumptions": [
-              "Published n=113 solving is ~45-68x faster than n=74, substantially easing signing liveness once funds reach the standalone holding vault.",
+              "Published n=113 solving is ~52-68x faster than n=74, easing signing liveness once funds reach the standalone holding vault.",
               "Adds an extra confirmation hop (assertion -> holding -> terminal), increasing mempool pinning exposure."
             ],
             "blocking_limitations": [
-              "Unauthenticated SHA256(reject_label) disprove leaf is front-runnable by any mempool observer or dishonest claimant under stock consensus.",
+              "Unauthenticated SHA256(reject_label) disprove leaf is front-runnable at zero delay under stock consensus.",
               "Adding ECC presigning to bind assertion outputs forfeits post-ECC-loss safety."
             ],
             "capital_and_fee_tradeoffs": [
               "Lower on-chain footprint (1,567 vB honest path, ~2.7x smaller than monolithic n=74).",
-              "Avoids the 45-68x reduced-pool signing work blowup.",
-              "Security fails closed on the unauthenticated assertion UTXO under adversarial mempool front-running."
+              "Avoids reduced-pool signing blowup.",
+              "Fails closed under adversarial mempool front-running (zero-delay principal theft proved in ContestedInclusion.lean)."
             ],
             "capital_lockup_multiplier": 1.0,
+            "capital_requirement_detail": "1.0x principal + modest fee bond (~1.6k-1.8k vB graph)",
             "custody_qualification_status": "BLOCKED_COVENANT_FRONT_RUNNING_GAP",
             "disclosure_assumptions": [
-              "Cleanly separates honest and recovery holding vaults into disjoint standalone n=113 commitment pools (no shared recovery pool across assertion subcases).",
-              "Each standalone holding vault still requires globally linearizable one-time disclosure and rollback-resistant reservation."
+              "Cleanly separates honest and recovery holding vaults into disjoint standalone n=113 commitment pools.",
+              "Each standalone holding vault still requires intersecting rollback-free quorum disclosure."
+            ],
+            "dispute_fee_sats_10_50_100": [
+              17870,
+              89350,
+              178700
             ],
             "dispute_graph_vbytes": 1787,
             "fits_p2wsh_limits": true,
+            "honest_fee_sats_10_50_100": [
+              15670,
+              78350,
+              156700
+            ],
             "honest_graph_vbytes": 1567,
+            "is_separate_softfork_architecture": false,
             "min_dispute_window_blocks": 12,
+            "operating_cost_profile": {
+              "estimated_monthly_usd_band": "$120-$280 / month",
+              "hardware_tier": "CPU-only SHA-NI host (published n=113 solves in ~2-5 s) + 3-replica disclosure quorum",
+              "onchain_dispute_fee_band_sats": "17,870-178,700 sats (10-100 sat/vB)",
+              "signing_compute_driver": "Avoids 52.6x-68.2x reduced-pool penalty (uses published n=113)"
+            },
             "p2wsh_counted_ops_max": 201,
             "p2wsh_script_bytes_max": 2686,
             "permissionless_disprove_safe": false,
+            "policy_preservation_conditions": [
+              "IMPOSSIBLE without extra trust under stock consensus: intermediate SHA256(reject_label) assertion UTXO cannot bind its output scriptPubKey.",
+              "Preserves policy ONLY under an explicit non-front-running miner/private-relay trust assumption OR a soft-fork covenant."
+            ],
             "pqsb_pool_size_n": 113,
             "quantum_keypath_free": true,
             "recommended_dispute_window_blocks": 72,
+            "required_consensus_primitives": [
+              "CTV or TXHASH required to close mempool front-running gap"
+            ],
             "stock_consensus_deployable": true,
             "title": "Decoupled Two-Stage Recovery (Hash-Lock/CSV Assertion -> Standalone Published n=113 Vault)",
             "trust_assumptions": [
               "Eliminates reduced-pool shrinkage: holding/recovery vaults use published n=113 (422) layout.",
               "CRITICAL TRUST GAP: without keyless covenants (CTV/TXHASH), the intermediate hash-lock disprove script CANNOT constrain its output scriptPubKey.",
-              "To prevent mempool front-running theft of the revealed WHIR reject_label, either (a) an ECC presigned tx gates the assertion (breaks under ECC loss), or (b) a trusted miner/private relay mines the disprove tx without stealing it, or (c) PQSB gates the assertion (collapsing back into the monolithic 201-op frontier)."
+              "Preventing mempool front-running theft requires either ECC presigning (breaks under ECC loss), a trusted non-MEV miner/private relay, or collapsing back into monolithic PQSB wrappers."
+            ]
+          },
+          {
+            "architecture_id": "segregated_recovery_custody_p2wsh",
+            "availability_assumptions": [
+              "Recovery custodian can sign standalone n=113 spends on commodity SHA-NI CPU in seconds.",
+              "Requires an additional on-chain transition hop (disprove -> recovery vault -> terminal payout)."
+            ],
+            "blocking_limitations": [
+              "Assertion-to-recovery-vault handoff hits the exact stock-consensus keyless-covenant gap (front-runnable without private relay or soft fork).",
+              "Standalone n=113 vaults remain unproved against concrete multi-block quantum attacks (HASH160 <= 80-bit preimage ceiling)."
+            ],
+            "capital_and_fee_tradeoffs": [
+              "Low capital overhead (1.1x vs 3.0x for segregated multi-watcher reimbursement vaults).",
+              "~2.5x smaller dispute graph than monolithic n=74 (1,787 vs 4,507 vB).",
+              "Cannot enforce trustless destination binding at the assertion hop under stock Bitcoin consensus."
+            ],
+            "capital_lockup_multiplier": 1.1,
+            "capital_requirement_detail": "1.0x principal + 0.1x segregated recovery fee/CPFP liquidity reserve",
+            "custody_qualification_status": "BLOCKED_WITHOUT_COVENANT_OR_TRUSTED_RELAY",
+            "disclosure_assumptions": [
+              "Strict cryptographic & operational isolation between honest and recovery commitment pools (zero shared recovery pool).",
+              "Each custody domain still requires rollback-free quorum persistence (N=3, Q=2)."
+            ],
+            "dispute_fee_sats_10_50_100": [
+              17870,
+              89350,
+              178700
+            ],
+            "dispute_graph_vbytes": 1787,
+            "fits_p2wsh_limits": true,
+            "honest_fee_sats_10_50_100": [
+              15670,
+              78350,
+              156700
+            ],
+            "honest_graph_vbytes": 1567,
+            "is_separate_softfork_architecture": false,
+            "min_dispute_window_blocks": 12,
+            "operating_cost_profile": {
+              "estimated_monthly_usd_band": "$240-$500 / month (2 isolated disclosure clusters, no heavy GPU required)",
+              "hardware_tier": "Two independent CPU SHA-NI clusters (separate honest & recovery N=3, Q=2 disclosure authorities)",
+              "onchain_dispute_fee_band_sats": "17,870-178,700 sats (10-100 sat/vB)",
+              "signing_compute_driver": "Standalone published n=113 (<5 s CPU solving, eliminating reduced-pool penalty)"
+            },
+            "p2wsh_counted_ops_max": 201,
+            "p2wsh_script_bytes_max": 2686,
+            "permissionless_disprove_safe": false,
+            "policy_preservation_conditions": [
+              "Eliminates BOTH the 68x reduced-pool penalty AND the shared recovery pool across assertion cases 0 and 1.",
+              "HOWEVER, preserving original funded policy from assertion into the segregated recovery vault still requires either: (a) a keyless covenant (soft fork), OR (b) an explicit trusted miner/private-relay preventing disprove front-running, OR (c) a post-quantum-federated custodial intermediary.",
+              "Contested inclusion bound (`delay + reorgDepth < Delta_CSV`) and rollback-free quorum disclosure remain mandatory."
+            ],
+            "pqsb_pool_size_n": 113,
+            "quantum_keypath_free": true,
+            "recommended_dispute_window_blocks": 72,
+            "required_consensus_primitives": [
+              "CTV or TXHASH required to bind assertion -> segregated recovery vault transition without ECC or trusted relay"
+            ],
+            "stock_consensus_deployable": true,
+            "title": "Segregated Recovery Custody (Dedicated Standalone n=113 Recovery Vault + Separated Honest Vault)",
+            "trust_assumptions": [
+              "Separates honest-operator custody from recovery-guardian custody across disjoint P2WSH UTXOs and disclosure logs.",
+              "Still CANNOT bind the assertion-to-recovery-vault output destination under stock consensus without introducing a trusted relay or re-entering ECC/monolithic limits."
             ]
           },
           {
@@ -91,27 +205,52 @@
             ],
             "blocking_limitations": [
               "Exceeds stock P2WSH 3,600 B limit (8066 B) and 201-op consensus limit (609 ops).",
-              "Taproot/Tapscript alternative is NOT quantum-keypath-free under secp256k1 ECDLP compromise (requires P2MR soft fork)."
+              "Taproot/Tapscript alternative is NOT quantum-keypath-free under secp256k1 ECDLP compromise."
             ],
             "capital_and_fee_tradeoffs": [
-              "Requires >= 8066 B and >= 609 counted ops for M=3 standalone pools.",
-              "Moving multi-watcher leaves into Tapscript (BIP 342) lifts op/byte limits ONLY by introducing a Taproot key path whose NUMS internal key is vulnerable to quantum ECDLP."
+              "Requires >= 8,066 B and >= 609 counted ops for M=3 standalone pools.",
+              "Tapscript alternative is NOT quantum-keypath-free under secp256k1 ECDLP compromise (requires P2MR soft fork)."
             ],
             "capital_lockup_multiplier": 1.0,
+            "capital_requirement_detail": "N/A \u2014 unspendable under stock P2WSH limits",
             "custody_qualification_status": "INFEASIBLE_STOCK_P2WSH_LIMITS",
             "disclosure_assumptions": [
               "Would isolate each watcher into its own independent PQSB commitment pool if consensus allowed larger scripts."
             ],
+            "dispute_fee_sats_10_50_100": [
+              0,
+              0,
+              0
+            ],
             "dispute_graph_vbytes": 0,
             "fits_p2wsh_limits": false,
+            "honest_fee_sats_10_50_100": [
+              0,
+              0,
+              0
+            ],
             "honest_graph_vbytes": 0,
+            "is_separate_softfork_architecture": false,
             "min_dispute_window_blocks": 24,
+            "operating_cost_profile": {
+              "estimated_monthly_usd_band": "Infeasible under stock P2WSH",
+              "hardware_tier": "N/A (consensus-invalid under stock Bitcoin Core 31.1)",
+              "onchain_dispute_fee_band_sats": "Infeasible (exceeds 201 ops and 3,600 B)",
+              "signing_compute_driver": "Blocked at script validation"
+            },
             "p2wsh_counted_ops_max": 609,
             "p2wsh_script_bytes_max": 8066,
             "permissionless_disprove_safe": false,
+            "policy_preservation_conditions": [
+              "Cannot execute under stock Bitcoin Core 31.1 P2WSH consensus (201-op ceiling) or standard policy (3,600 B ceiling).",
+              "Porting multi-watcher leaves into Tapscript (BIP 342) breaks post-ECC-loss safety because Taproot NUMS key paths remain forgeable under quantum ECDLP."
+            ],
             "pqsb_pool_size_n": 113,
             "quantum_keypath_free": true,
             "recommended_dispute_window_blocks": 144,
+            "required_consensus_primitives": [
+              "P2MR (quantum-keypath-free MAST) or raised P2WSH op/byte limits"
+            ],
             "stock_consensus_deployable": false,
             "title": "In-Script 1-of-3 Independent PQSB Watchers (Single P2WSH UTXO)",
             "trust_assumptions": [
@@ -127,33 +266,56 @@
             ],
             "blocking_limitations": [
               "Does not provide trustless single-principal multi-watcher slashing under stock consensus (reimbursement/bond model only).",
-              "Each standalone n=113 vault still lacks a concrete quantum security proof (HASH160 <= 80-bit preimage ceiling) and global rollback-resistant egress proof."
+              "Each standalone n=113 vault still lacks a concrete quantum security proof (HASH160 <= 80-bit preimage ceiling)."
             ],
             "capital_and_fee_tradeoffs": [
               "Linear capital lockup overhead: 3.0x locked collateral/reimbursement liquidity compared to monolithic principal custody.",
-              "Linear on-chain funding/reclaim footprint: 3x standalone P2WSH lifecycle transactions.",
-              "Preserves full published n=113 signing speed (no 45-68x reduced-pool penalty)."
+              "Linear on-chain funding/reclaim footprint: 3x standalone P2WSH lifecycle transactions (4,116 / 4,776 vB).",
+              "Preserves full published n=113 signing speed (no 52.6x-68.2x reduced-pool penalty)."
             ],
             "capital_lockup_multiplier": 3.0,
+            "capital_requirement_detail": "3.0x linear locked collateral/bounty liquidity across 3 independent P2WSH vaults",
             "custody_qualification_status": "UNVERIFIED",
             "disclosure_assumptions": [
-              "Each of the 3 watchers maintains its own isolated one-time disclosure ledger; compromise or rollback of one watcher's storage does NOT leak another watcher's commitment pool.",
+              "Each of the 3 watchers maintains its own isolated one-time disclosure ledger; rollback on one watcher does NOT compromise another watcher's commitment pool.",
               "Wait-time disclosure exposure remains bounded by dispute window length for whichever watcher broadcasts."
+            ],
+            "dispute_fee_sats_10_50_100": [
+              47760,
+              238800,
+              477600
             ],
             "dispute_graph_vbytes": 4776,
             "fits_p2wsh_limits": true,
+            "honest_fee_sats_10_50_100": [
+              41160,
+              205800,
+              411600
+            ],
             "honest_graph_vbytes": 4116,
+            "is_separate_softfork_architecture": false,
             "min_dispute_window_blocks": 12,
+            "operating_cost_profile": {
+              "estimated_monthly_usd_band": "$360-$900 / month aggregate (3x linear scaling)",
+              "hardware_tier": "3 independent SHA-NI CPU watcher operators, each running an N=3, Q=2 disclosure quorum",
+              "onchain_dispute_fee_band_sats": "47,760-477,600 sats aggregate (10-100 sat/vB)",
+              "signing_compute_driver": "Standalone published n=113 (<5 s CPU solving per watcher)"
+            },
             "p2wsh_counted_ops_max": 201,
             "p2wsh_script_bytes_max": 2686,
             "permissionless_disprove_safe": false,
+            "policy_preservation_conditions": [
+              "Provides 1-of-3 independent watcher liveness ONLY for pre-funded watcher reimbursement/bounty vaults \u2014 does NOT grant trustless multi-watcher slashing of a single shared principal UTXO.",
+              "Preserves per-vault policy only when each vault's watcher satisfies `delay + reorgDepth < Delta_CSV` and rollback-free quorum persistence."
+            ],
             "pqsb_pool_size_n": 113,
             "quantum_keypath_free": true,
             "recommended_dispute_window_blocks": 72,
+            "required_consensus_primitives": [],
             "stock_consensus_deployable": true,
             "title": "Independently Authorized Watchers via 3 Segregated Pre-Funded P2WSH Vaults",
             "trust_assumptions": [
-              "Distributes liveness across 3 independent watcher operators (each controlling a distinct standalone n=113 PQSB vault or reimbursement bond).",
+              "Distributes liveness across 3 independent watcher operators (each controlling a distinct standalone n=113 PQSB vault).",
               "Eliminates single-host availability failure for watcher reimbursement/bounty vaults.",
               "Still CANNOT enforce permissionless covenant-bound slashing of a single shared principal UTXO without either a monolithic wrapper or trusted federation."
             ]
@@ -161,41 +323,83 @@
           {
             "architecture_id": "softfork_comparator_p2mr_shrincs_ctv",
             "availability_assumptions": [
-              "Deterministic stateless/hybrid PQ signing eliminates probabilistic PQSB trial-search latency.",
+              "Deterministic stateless/hybrid PQ signing eliminates probabilistic PQSB trial-search latency and GPU contention risk.",
               "Any 1-of-N permissionless watcher can broadcast the covenant-bound disprove transaction."
             ],
             "blocking_limitations": [
-              "Requires Bitcoin consensus soft fork (research comparator only; out of scope for stock-consensus deployment)."
+              "Requires Bitcoin consensus soft fork (out of scope for stock-consensus deployment; analyzed strictly as a separate comparator architecture)."
             ],
             "capital_and_fee_tradeoffs": [
-              "1.0x capital lockup; ~674 vB honest graph (~6.4x smaller than monolithic n=74).",
-              "Requires a Bitcoin consensus soft fork (not deployable on stock Bitcoin Core 31.1)."
+              "1.0x capital lockup; 674 vB honest / 634 vB dispute (~6.4x-7.1x smaller than monolithic n=74).",
+              "Not deployable on unmodified Bitcoin Core 31.1 (separate soft-fork architecture)."
             ],
             "capital_lockup_multiplier": 1.0,
-            "custody_qualification_status": "OUT_OF_STOCK_CONSENSUS_COMPARATOR",
+            "capital_requirement_detail": "1.0x principal + minimal fee bond (~634-674 vB full graph; ~6.4x-7.1x smaller than monolithic n=74)",
+            "custody_qualification_status": "OUT_OF_STOCK_CONSENSUS_SEPARATE_ARCHITECTURE",
             "disclosure_assumptions": [
-              "Eliminates PQSB commitment-pool disclosure exhaustion.",
-              "Compact stateful SHRINCS mode still requires monotonic signing state + stateless fallback verification (PQ-RACE-03)."
+              "Eliminates PQSB commitment-pool disclosure exhaustion and shared-recovery-pool hazards.",
+              "Compact stateful SHRINCS mode still requires monotonic signing state + stateless fallback audit (PQ-RACE-03)."
+            ],
+            "dispute_fee_sats_10_50_100": [
+              6340,
+              31700,
+              63400
             ],
             "dispute_graph_vbytes": 634,
             "fits_p2wsh_limits": true,
+            "honest_fee_sats_10_50_100": [
+              6740,
+              33700,
+              67400
+            ],
             "honest_graph_vbytes": 674,
+            "is_separate_softfork_architecture": true,
             "min_dispute_window_blocks": 6,
+            "operating_cost_profile": {
+              "estimated_monthly_usd_band": "$30-$100 / month per watcher (any 1-of-N observer can slash)",
+              "hardware_tier": "Commodity CPU watcher (no GPU grinding; stateless/permissionless disprove submission)",
+              "onchain_dispute_fee_band_sats": "6,340-63,400 sats (10-100 sat/vB)",
+              "signing_compute_driver": "Deterministic ms-scale hash-based signatures (zero trial search)"
+            },
             "p2wsh_counted_ops_max": 6,
             "p2wsh_script_bytes_max": 96,
             "permissionless_disprove_safe": true,
+            "policy_preservation_conditions": [
+              "Requires Bitcoin consensus soft fork activating P2MR + CTV/TXHASH + native PQ signatures.",
+              "At least 1-of-N permissionless watchers evaluates off-chain Spartan-WHIR garbled verifier and broadcasts the covenant-bound disprove tx with `watcherSolveLatency + inclusionDelay + reorgDepth < Delta_CSV`.",
+              "If compact stateful SHRINCS mode is used for cooperative/honest payout, monotonic signing state + stateless fallback verification (PQ-RACE-03) remain mandatory."
+            ],
             "pqsb_pool_size_n": null,
             "quantum_keypath_free": true,
             "recommended_dispute_window_blocks": 24,
+            "required_consensus_primitives": [
+              "P2MR (Pay-to-Merkle-Root: MAST script trees with NO quantum-vulnerable Taproot key path)",
+              "CTV or TXHASH (keyless covenant binding disprove output destination & amount permissionlessly)",
+              "Native post-quantum signature opcode (e.g. SHRINCS / SPHINCS+ with >= 128-bit PQ security)"
+            ],
             "stock_consensus_deployable": false,
-            "title": "Soft-Fork Research Comparator (P2MR + SHRINCS + Keyless Covenant CTV/TXHASH)",
+            "title": "Separate Soft-Fork Architecture \u2014 Minimal Keyless Covenant Comparator (P2MR + CTV/TXHASH + SHRINCS)",
             "trust_assumptions": [
-              "Keyless covenant (CTV/TXHASH) binds disprove output destination permissionlessly: ANY observer who evaluates the garbled WHIR circuit and obtains reject_label can slash without holding signing secrets.",
-              "P2MR removes the quantum-vulnerable Taproot key path while keeping MAST script trees."
+              "Keyless covenant (CTV/TXHASH) binds disprove output destination permissionlessly: ANY observer who obtains reject_label can slash without holding signing secrets.",
+              "P2MR removes the quantum-vulnerable Taproot key path while keeping MAST multi-leaf script trees."
             ]
           }
         ],
-        "schema": "espressovm-architecture-comparison-v1",
+        "schema": "espressovm-architecture-comparison-v2",
+        "stock_consensus_frontier_matrix": {
+          "permitted_under_stock_consensus": [
+            "Quantum-keypath-free standalone P2WSH vaults (published n=113 L64-L80 solving in seconds on CPU/GPU).",
+            "Syntactically standard dual-pool P2WSH wrappers at reduced pools (n=74 for 8-pos 422/224, n=56/48 for 9-pos 424).",
+            "Relative CSV dispute delays and 32-byte SHA256(reject_label) off-chain WHIR disprove hash-locks.",
+            "Off-chain replicated quorum disclosure authorities (N=3, Q=2) providing global consistency under rollback-free persistence.",
+            "Segregated watcher bounty/reimbursement vaults at linear M*x capital and fee overhead."
+          ],
+          "requires_additional_consensus_primitives": [
+            "Permissionless destination-bound disprove slashing (eliminating zero-delay mempool front-running) -> requires CTV or TXHASH keyless covenant.",
+            "Multi-watcher in-script MAST leaves without a quantum-vulnerable NUMS key path -> requires P2MR soft fork.",
+            "Eliminating probabilistic trial-search grinding, one-time pool exhaustion, and the 80-bit OP_HASH160 Grover preimage ceiling -> requires native >= 128-bit PQ signature opcodes & 256-bit witness commitments."
+          ]
+        },
         "stock_consensus_limits": {
           "max_p2wsh_script_bytes": 3600,
           "max_script_ops_consensus": 201,
@@ -205,10 +409,13 @@
         "summary_findings": {
           "decoupled_eliminates_pool_shrinkage_but_opens_frontrunning_gap": true,
           "in_script_multi_watcher_p2wsh_infeasible": true,
+          "minimal_keyless_covenant_comparator_kept_separate_architecture": true,
           "monolithic_fits_stock_p2wsh_only_with_reduced_pools": true,
+          "segregated_recovery_still_requires_covenant_or_trusted_relay": true,
           "segregated_watcher_vaults_trade_linear_capital_for_liveness_isolation": true,
           "stock_consensus_permissionless_pq_slashing_achieved": false
         },
+        "tranche": "EspressoVM-11",
         "watcher_count_parameter": 3
       },
       "architectures": [
@@ -353,6 +560,83 @@
           ]
         }
       ],
+      "multiround_streaming_garble_and_evaluate": {
+        "pinned_verifier": {
+          "commit": "c206024010dd04d505f89e2802d5b4b87a0e8574",
+          "crate_path": "integrations/bitvm3-nova/whir-bitvm",
+          "invocation_mode": "external_standalone_rust_harness_never_vendored",
+          "license": "GPL-3.0-only",
+          "profile": "release_opt_level_3",
+          "repository": "https://github.com/patrickdugan/zk-rusto-no-bitcoino"
+        },
+        "proof_statement_binding": {
+          "check_statement_digest_enabled": true,
+          "intermediate_whir_rounds": 1,
+          "num_variables": 9,
+          "proof_framed_words": 2706,
+          "proof_raw_bytes": 9352,
+          "proof_raw_words": 2338,
+          "proof_sha256": "2c94cb0aaec4637f28f83ce6d4d6ceb4b79c702ff0523ba53282e2966bccfc81",
+          "public_inputs": [
+            1281903037,
+            1778996845
+          ],
+          "round0_domain_size": 32768,
+          "round0_pow_bits": 5,
+          "round0_queries": 13,
+          "statement_digest_koalabear8": [
+            1202319870,
+            971681753,
+            1250511970,
+            483551758,
+            512606676,
+            552921440,
+            364524741,
+            1203733260
+          ],
+          "vk_id_sha256": "5dec5394764cc67987b4dc80bfdb8e33566b3cb7a71c17675122ca8cc34d49ad"
+        },
+        "schema": "espressovm-whir-multiround-streaming-v1",
+        "scope_separation": {
+          "grants_onchain_custody_certificate": false,
+          "offchain_execution": "Complete multi-round + PoW Spartan-WHIR proof verification, statement-digest binding, and concurrent streaming GarbleMode + EvaluateMode execute strictly off-chain in external Rust over ~3.35 GiB half-gate ciphertext traffic.",
+          "onchain_enforcement": "Bitcoin Core 31.1 verifies ONLY the 32-byte SHA256(reject_label) hash-lock, CSV timelock, and custody script; off-chain streaming garbled verification NEVER grants on-chain PQ custody qualification."
+        },
+        "streaming_garble_and_evaluate": {
+          "honest_dynamic_statement_bound": {
+            "accepted": true,
+            "ciphertext_traffic_bytes": 3602019248,
+            "ciphertext_traffic_gib": 3.3546,
+            "constant_folded_nonfree_gates": 248,
+            "elapsed_seconds": 547.92,
+            "free_gates": 586679612,
+            "garbled_ciphertexts_exact": 225126203,
+            "nonfree_gates": 225126451,
+            "peak_rss_kib": 360864,
+            "rejected": false,
+            "throughput_nonfree_gates_per_sec": 410872.8
+          },
+          "mutated_round0_opening_negative_control": {
+            "accepted": false,
+            "ciphertext_traffic_bytes": 3602019248,
+            "elapsed_seconds": 60.39,
+            "garbled_ciphertexts_exact": 225126203,
+            "peak_rss_kib": 360864,
+            "rejected_with_garbled_reject_label": true
+          },
+          "overall_peak_rss_kib": 360864,
+          "total_elapsed_seconds": 758.46,
+          "wrong_statement_digest_binding_negative_control": {
+            "accepted": false,
+            "ciphertext_traffic_bytes": 3602019248,
+            "elapsed_seconds": 149.52,
+            "garbled_ciphertexts_exact": 225126203,
+            "peak_rss_kib": 360864,
+            "rejected_with_garbled_reject_label": true
+          }
+        },
+        "tranche": "EspressoVM-11"
+      },
       "offchain_vs_onchain_boundary": {
         "offchain_execution": "Fresh Spartan-WHIR proof generation, native verification, ExecuteMode circuit verification, and streaming GarbleMode+EvaluateMode executed in Rust against pinned whir-bitvm (GPL-3.0-only, invoked externally via subprocess; not vendored).",
         "onchain_enforcement": "Bitcoin Core 31.1 enforces ONLY the on-chain P2WSH disprove hash-lock SHA256(reject_label) EQUALVERIFY, CSV dispute delay, and PQSB/custody authorization. Off-chain WHIR verification passing does NOT by itself establish on-chain covenant output binding or post-quantum custody qualification."
@@ -597,8 +881,8 @@
           "onchain_enforcement": "Bitcoin Core 31.1 enforces ONLY the on-chain P2WSH disprove hash-lock SHA256(reject_label) EQUALVERIFY, CSV dispute delay, and PQSB/custody authorization. Off-chain WHIR verification passing does NOT by itself establish on-chain covenant output binding or post-quantum custody qualification."
         }
       },
-      "schema": "espressovm-bitvm3-whir-study-v2",
-      "scope": "EspressoVM-10 BitVM3 + WHIR study grounded in actual generated Spartan-WHIR proof verification against pinned whir-bitvm@c2060240 (GPL-3.0-only, invoked externally), strictly distinguishing off-chain proof verification from on-chain Bitcoin Core 31.1 settlement enforcement.",
+      "schema": "espressovm-bitvm3-whir-study-v3",
+      "scope": "EspressoVM-11 BitVM3 + WHIR study grounded in actual generated Spartan-WHIR proof verification AND end-to-end streaming GarbleMode + EvaluateMode on the multi-round + PoW verifier against pinned whir-bitvm@c2060240 (GPL-3.0-only, invoked externally), strictly distinguishing off-chain proof verification from on-chain Bitcoin Core 31.1 settlement enforcement.",
       "stock_consensus_dilemma": {
         "name": "Permissionless-Disprove vs Post-Quantum Covenant Binding Dilemma",
         "statement": "Under stock Bitcoin consensus without covenants (CTV/TXHASH), a BitVM3 disprove leaf using only SHA256(reject_label) EQUALVERIFY allows any mempool observer or the malicious claimant to front-run and steal the recovery output. Gating the disprove leaf with PQSB restores output binding without ECC, but makes slashing permissioned to the secret opening holder and requires squeezing a dual-pool wrapper under the 201-op / 3,600-byte frontier."
@@ -672,6 +956,7 @@
           "unauthorized_release": false
         }
       },
+      "tranche": "EspressoVM-11",
       "verifier_zoo_historical_comparator": {
         "hosted_run_id": 48227378334,
         "measured_shared_macro_ciphertext_bytes": [
@@ -1102,6 +1387,7 @@
             "legitimate_completion": {
               "details": {
                 "censored_controls_executed": 0,
+                "liveness_v2_cohort_statistics": null,
                 "locally_measured_rtx5080_laptop_expected_seconds": 18.8457,
                 "locally_measured_ryzen_cpu_expected_seconds": 331.6295,
                 "measured_deadline_failures": 0,
@@ -1207,7 +1493,7 @@
           },
           "qualification_verdict": "UNVERIFIED",
           "scope_bound_certificate": {
-            "certificate_digest": "56f9030d639f1df1ee2c6d6826a1fae824ba4eddc4a4ef47d191f7526bd53ad8",
+            "certificate_digest": "78b12c6c925df6d9b497084f26765a613deb047d658e3b18fb3aae2db24ed869",
             "crypto_qualification_gate_passed": false,
             "crypto_qualification_rejections": [
               "evidence_scope_mismatch:native_regtest!=cryptographic_qualification",
@@ -1584,6 +1870,7 @@
             "legitimate_completion": {
               "details": {
                 "censored_controls_executed": 0,
+                "liveness_v2_cohort_statistics": null,
                 "locally_measured_rtx5080_laptop_expected_seconds": 11.808,
                 "locally_measured_ryzen_cpu_expected_seconds": 142.3745,
                 "measured_deadline_failures": 0,
@@ -1689,7 +1976,7 @@
           },
           "qualification_verdict": "UNVERIFIED",
           "scope_bound_certificate": {
-            "certificate_digest": "44e8e84fe655d713b33d4acfdb37e1ff857509f6f6d56202de34b4efb4add357",
+            "certificate_digest": "3a1cf1ea7ab3299f419fad693311da768fa4a9aa84b4ff4059ff2bb5695d8e80",
             "crypto_qualification_gate_passed": false,
             "crypto_qualification_rejections": [
               "evidence_scope_mismatch:native_regtest!=cryptographic_qualification",
@@ -2070,6 +2357,7 @@
             "legitimate_completion": {
               "details": {
                 "censored_controls_executed": 0,
+                "liveness_v2_cohort_statistics": null,
                 "locally_measured_rtx5080_laptop_expected_seconds": null,
                 "locally_measured_ryzen_cpu_expected_seconds": 47441.827,
                 "measured_deadline_failures": 0,
@@ -2175,7 +2463,7 @@
           },
           "qualification_verdict": "UNVERIFIED",
           "scope_bound_certificate": {
-            "certificate_digest": "f88d4e4756d8ff252ec020dd1c681ba6cd679b70e6d708700a44c9c5febe66c3",
+            "certificate_digest": "080eaa0e4a2b07b8b0e1dbcf781f4bd43c53db37b584385f38047cb06fa6a674",
             "crypto_qualification_gate_passed": false,
             "crypto_qualification_rejections": [
               "evidence_scope_mismatch:static_structure!=cryptographic_qualification",
@@ -2551,11 +2839,36 @@
             "legitimate_completion": {
               "details": {
                 "censored_controls_executed": 2,
+                "liveness_v2_cohort_statistics": {
+                  "clopper_pearson_95_ci": [
+                    0.1941,
+                    0.9937
+                  ],
+                  "cohort": "reduced_422_n74_L80eq_gpu_300s",
+                  "confirmed_k": 3,
+                  "contended_shared_host_trials": 4,
+                  "deadline_budget_seconds": 300.0,
+                  "dedicated_unloaded_host_trials": 0,
+                  "estimated_unloaded_expected_seconds": 18.85,
+                  "observed_completion_rate": 0.75,
+                  "observed_confirmed_seconds_sorted": [
+                    10.657,
+                    17.25,
+                    67.969
+                  ],
+                  "observed_max_confirmed_seconds": 67.969,
+                  "observed_mean_confirmed_seconds": 31.9587,
+                  "observed_median_confirmed_seconds": 17.25,
+                  "profile": "assertion_422_n74",
+                  "right_censored_count": 1,
+                  "small_sample_warning": "Exact Clopper-Pearson 95% CI [0.1941, 0.9937] over n=4 trials does NOT justify claiming guaranteed reliability; exponential tail variance and host contention remain material.",
+                  "trials_n": 4
+                },
                 "locally_measured_rtx5080_laptop_expected_seconds": 18.8457,
                 "locally_measured_ryzen_cpu_expected_seconds": 331.6295,
-                "measured_deadline_failures": 3,
-                "native_candidate_executions": 7,
-                "native_real_length_confirmations": 4,
+                "measured_deadline_failures": 6,
+                "native_candidate_executions": 11,
+                "native_real_length_confirmations": 8,
                 "native_test_length_confirmations": 3,
                 "signer_work_penalty_factor_vs_published": 68.191,
                 "target_log2_expected_trials": 33.5518,
@@ -2569,7 +2882,7 @@
             "resource_constraints": {
               "details": {
                 "byte_headroom": 22,
-                "core31_exact_size_spends_confirmed": 7,
+                "core31_exact_size_spends_confirmed": 11,
                 "estimated_vsize_by_branch": {
                   "recovery": 1458,
                   "release": 1441
@@ -2656,7 +2969,7 @@
           },
           "qualification_verdict": "UNVERIFIED",
           "scope_bound_certificate": {
-            "certificate_digest": "e8d1a46b500974996807625376bc79d08e3ba405750765d6c044cedbe7f64844",
+            "certificate_digest": "600bf02bef55f98473a575e737870f6162f675f94e777ff97e6bcbd8c08fd91b",
             "crypto_qualification_gate_passed": false,
             "crypto_qualification_rejections": [
               "evidence_scope_mismatch:native_regtest!=cryptographic_qualification",
@@ -2865,7 +3178,7 @@
             }
           },
           "layout": "reduced_224_n74",
-          "legitimate_completion_verdict": "MEASURED_DEADLINE_FAILURE",
+          "legitimate_completion_verdict": "MEASURED_CONDITIONAL_LIVENESS",
           "mathematical_obstacles": [
             {
               "obligation": "complete_route_coverage",
@@ -2895,7 +3208,7 @@
             {
               "obligation": "legitimate_completion",
               "obstacle": "Shrinking pool n=113->74 multiplies expected signing trials by ~52.52x (+5.7148 bits). Unloaded local RTX 5080 Laptop GPU throughput (~594-668M tries/s) implies ~12-19 s expected for L79/L80-eq n=74 (2.4-5.5 min on 20-thread SHA-NI CPU), and Core 31.1 confirmed n=74 at L64-eq/L72-eq (0.66-1.58 s); however, live end-to-end L79/L80-eq trials hit DEADLINE_FAILURE under 120 s budgets during real GPU contention/throttling (and 20 s CPU / 25 s L88-eq GPU budgets), while 6-block miner censorship of disprove recovery caused direct 260,000-sat principal diversion on Core 31.1.",
-              "status": "measured_deadline_failure"
+              "status": "measured_with_deadline_and_censorship_limits"
             }
           ],
           "native_pq_certificate": false,
@@ -3033,11 +3346,37 @@
             "legitimate_completion": {
               "details": {
                 "censored_controls_executed": 0,
+                "liveness_v2_cohort_statistics": {
+                  "clopper_pearson_95_ci": [
+                    0.3976,
+                    1.0
+                  ],
+                  "cohort": "reduced_224_n74_L79eq_gpu_300s",
+                  "confirmed_k": 4,
+                  "contended_shared_host_trials": 4,
+                  "deadline_budget_seconds": 300.0,
+                  "dedicated_unloaded_host_trials": 0,
+                  "estimated_unloaded_expected_seconds": 11.81,
+                  "observed_completion_rate": 1.0,
+                  "observed_confirmed_seconds_sorted": [
+                    5.766,
+                    6.359,
+                    12.844,
+                    17.719
+                  ],
+                  "observed_max_confirmed_seconds": 17.719,
+                  "observed_mean_confirmed_seconds": 10.672,
+                  "observed_median_confirmed_seconds": 12.844,
+                  "profile": "assertion_224_n74",
+                  "right_censored_count": 0,
+                  "small_sample_warning": "Exact Clopper-Pearson 95% CI [0.3976, 1.0000] over n=4 trials does NOT justify claiming guaranteed reliability; exponential tail variance and host contention remain material.",
+                  "trials_n": 4
+                },
                 "locally_measured_rtx5080_laptop_expected_seconds": 11.808,
                 "locally_measured_ryzen_cpu_expected_seconds": 142.3745,
                 "measured_deadline_failures": 1,
-                "native_candidate_executions": 3,
-                "native_real_length_confirmations": 0,
+                "native_candidate_executions": 8,
+                "native_real_length_confirmations": 5,
                 "native_test_length_confirmations": 3,
                 "signer_work_penalty_factor_vs_published": 52.52,
                 "target_log2_expected_trials": 32.7066,
@@ -3046,12 +3385,12 @@
               },
               "evidence_layer": "native_core31_measured_liveness",
               "obstacle": "Shrinking pool n=113->74 multiplies expected signing trials by ~52.52x (+5.7148 bits). Unloaded local RTX 5080 Laptop GPU throughput (~594-668M tries/s) implies ~12-19 s expected for L79/L80-eq n=74 (2.4-5.5 min on 20-thread SHA-NI CPU), and Core 31.1 confirmed n=74 at L64-eq/L72-eq (0.66-1.58 s); however, live end-to-end L79/L80-eq trials hit DEADLINE_FAILURE under 120 s budgets during real GPU contention/throttling (and 20 s CPU / 25 s L88-eq GPU budgets), while 6-block miner censorship of disprove recovery caused direct 260,000-sat principal diversion on Core 31.1.",
-              "status": "measured_deadline_failure"
+              "status": "measured_with_deadline_and_censorship_limits"
             },
             "resource_constraints": {
               "details": {
                 "byte_headroom": 22,
-                "core31_exact_size_spends_confirmed": 3,
+                "core31_exact_size_spends_confirmed": 8,
                 "estimated_vsize_by_branch": {
                   "recovery": 1458,
                   "release": 1441
@@ -3138,7 +3477,7 @@
           },
           "qualification_verdict": "UNVERIFIED",
           "scope_bound_certificate": {
-            "certificate_digest": "32afdd06d9f0c631099cc2bd1c027fa673932a0ea97c8674251a9d93c8328558",
+            "certificate_digest": "dd04fac3c4facefb303d16f3a67f86787ca3eaa988e7ab8d6c3f9209c375c5bd",
             "crypto_qualification_gate_passed": false,
             "crypto_qualification_rejections": [
               "evidence_scope_mismatch:native_regtest!=cryptographic_qualification",
@@ -3519,9 +3858,10 @@
             "legitimate_completion": {
               "details": {
                 "censored_controls_executed": 0,
+                "liveness_v2_cohort_statistics": null,
                 "locally_measured_rtx5080_laptop_expected_seconds": null,
                 "locally_measured_ryzen_cpu_expected_seconds": 485936.6653,
-                "measured_deadline_failures": 1,
+                "measured_deadline_failures": 2,
                 "native_candidate_executions": 0,
                 "native_real_length_confirmations": 0,
                 "native_test_length_confirmations": 0,
@@ -3624,7 +3964,7 @@
           },
           "qualification_verdict": "UNVERIFIED",
           "scope_bound_certificate": {
-            "certificate_digest": "cc14be7dc40a18eb594f8fb3a2ff7b29d9c09033bbd29e910d1cd8539c30eafd",
+            "certificate_digest": "743af940dd8cf86c623ba48c01345248663f6f1283483010753f2e4517f03ad9",
             "crypto_qualification_gate_passed": false,
             "crypto_qualification_rejections": [
               "evidence_scope_mismatch:static_structure!=cryptographic_qualification",
@@ -3635,23 +3975,110 @@
           "wrapper": "assertion"
         }
       ],
+      "four_axis_verdict": {
+        "conditional_settlement_safety": {
+          "lean_theorems_total": 69,
+          "verdict": "CONDITIONAL_ON_CONTESTED_INCLUSION_ROLLBACK_FREE_QUORUM_AND_DESTINATION_BINDING",
+          "weakest_assumptions_lean_proved": [
+            "watcherSolveLatency + inclusionDelay + reorgDepth < Delta_CSV (tight: equality permits CSV diversion; 260,000-sat Core 31.1 censorship trace encoded as Lean regression obligation)",
+            "recoveryAvailable = true (online watcher with valid witness & signing capacity before expiry)",
+            "destinationBound = true (output scriptPubKey bound to recovery beneficiary; dropping it admits zero-delay front-run theft under stock consensus)",
+            "replicated disclosure quorum intersection (2*Q > N) with zero silent storage rollback (global consistency strictly separated from service availability)"
+          ]
+        },
+        "cryptographic_assurance": {
+          "native_pq_certificates_granted": 0,
+          "unverified_candidates": 6,
+          "verdict": "UNVERIFIED"
+        },
+        "measured_liveness": {
+          "liveness_v2_cohorts": {
+            "reduced_224_n74_L79eq_gpu_300s": {
+              "clopper_pearson_95_ci": [
+                0.3976,
+                1.0
+              ],
+              "confirmed_k": 4,
+              "contended_shared_host_trials": 4,
+              "deadline_budget_seconds": 300.0,
+              "dedicated_unloaded_host_trials": 0,
+              "estimated_unloaded_expected_seconds": 11.81,
+              "observed_completion_rate": 1.0,
+              "observed_confirmed_seconds_sorted": [
+                5.766,
+                6.359,
+                12.844,
+                17.719
+              ],
+              "observed_max_confirmed_seconds": 17.719,
+              "observed_mean_confirmed_seconds": 10.672,
+              "observed_median_confirmed_seconds": 12.844,
+              "profile": "assertion_224_n74",
+              "right_censored_count": 0,
+              "small_sample_warning": "Exact Clopper-Pearson 95% CI [0.3976, 1.0000] over n=4 trials does NOT justify claiming guaranteed reliability; exponential tail variance and host contention remain material.",
+              "trials_n": 4
+            },
+            "reduced_422_n74_L80eq_gpu_300s": {
+              "clopper_pearson_95_ci": [
+                0.1941,
+                0.9937
+              ],
+              "confirmed_k": 3,
+              "contended_shared_host_trials": 4,
+              "deadline_budget_seconds": 300.0,
+              "dedicated_unloaded_host_trials": 0,
+              "estimated_unloaded_expected_seconds": 18.85,
+              "observed_completion_rate": 0.75,
+              "observed_confirmed_seconds_sorted": [
+                10.657,
+                17.25,
+                67.969
+              ],
+              "observed_max_confirmed_seconds": 67.969,
+              "observed_mean_confirmed_seconds": 31.9587,
+              "observed_median_confirmed_seconds": 17.25,
+              "profile": "assertion_422_n74",
+              "right_censored_count": 1,
+              "small_sample_warning": "Exact Clopper-Pearson 95% CI [0.1941, 0.9937] over n=4 trials does NOT justify claiming guaranteed reliability; exponential tail variance and host contention remain material.",
+              "trials_n": 4
+            }
+          },
+          "liveness_v2_summary": {
+            "anchors_confirmed": 2,
+            "contended_host_trials": 15,
+            "dedicated_host_trials": 0,
+            "reduced_224_n74_L79eq_confirmed": 4,
+            "reduced_224_n74_L79eq_trials": 4,
+            "reduced_422_n74_L80eq_confirmed": 3,
+            "reduced_422_n74_L80eq_trials": 4,
+            "total_right_censored_deadline_trials": 4,
+            "total_trials": 15
+          },
+          "summary": "Published standalone n=113 (L64-L80) confirms in seconds. For reduced 8-pos n=74 at L79/L80-eq, unloaded local GPU throughput implies 11.8-18.9 s expected, whereas real shared-host GPU P-state throttling/contention and exponential tail variance cause material latency expansion and deadline censoring; small-sample Clopper-Pearson 95% CIs do NOT support claiming guaranteed reliability.",
+          "verdict": "ESTIMATED_VS_OBSERVED_GAP_UNDER_CONTENTION_UNQUALIFIED_RELIABILITY"
+        },
+        "structural_compatibility": {
+          "summary": "All 6 reduced dual-pool wrappers fit stock Bitcoin Core 31.1 P2WSH limits (<= 3,600 B, <= 201 ops) and 19/19 full-size wrapper refinement controls passed; 0/40 published profiles fit directly.",
+          "verdict": "PASS_STANDARD_P2WSH_REDUCED_POOLS_ONLY"
+        }
+      },
       "schema": "espressovm09-qualification-v1",
-      "scope_note": "Explicit EspressoVM-09/10 assurance cases for all six reduced dual-pool wrappers. Classical per-query bounds, idealized QROM query-complexity envelopes, locally measured hardware rates, and upstream hardware extrapolations are reported strictly separately. All six candidates retain UNVERIFIED status until every documented mathematical obstacle is discharged.",
+      "scope_note": "Explicit EspressoVM-09/10/11 assurance cases for all six reduced dual-pool wrappers. Strictly separates structural compatibility, measured liveness (estimated vs observed with CIs and contention), conditional settlement safety (weakest inclusion/availability/quorum assumptions), and cryptographic assurance. All six candidates retain UNVERIFIED status until every documented mathematical obstacle is discharged.",
       "settlement_feasibility_verdict": {
         "cryptographic_qualification": "UNVERIFIED",
         "measured_liveness_frontier": {
-          "published_standalone_n113_L64_L72_L80": "9/9 live Core 31.1 confirmations across L64, L72, and L80 in 0.64-4.45 s on local Ryzen AI 9 365 SHA-NI CPU and RTX 5080 Laptop GPU.",
-          "reduced_8pos_n74_L64_to_L88eq": "4/4 live Core 31.1 confirmations for assertion_422_n74 at L64-eq and L72-eq (0.66-1.58 s) plus 10/10 full-size T=59 wrapper confirmations. Unloaded GPU rate implies ~12-19 s expected at L79/L80-eq (2.4-5.5 min CPU), but live end-to-end L79/L80-eq trials hit DEADLINE_FAILURE under 120 s budgets during GPU contention (and under 20 s CPU / 25 s L88-eq GPU budgets), and 6-block disprove censorship resulted in 260,000-sat custody loss on Core 31.1.",
-          "reduced_9pos_n56_n48_L85eq": "Impractical on measured local CPU hardware (~13.2 hours expected for n=56, ~5.62 days for n=48) with measured DEADLINE_FAILURE on n=48; 9-pos CUDA sm_120 kernel timed out."
+          "published_standalone_n113_L64_L72_L80": "Consistently confirms within seconds on isolated Core 31.1 on both local Ryzen AI 9 365 SHA-NI CPU and RTX 5080 Laptop GPU.",
+          "reduced_8pos_n74_L64_to_L88eq": "Confirmed at L64-eq/L72-eq (0.66-1.58 s) and assessed at real L79/L80-eq across EspressoVM-10/11 campaigns; unloaded GPU rate implies 11.8-18.9 s expected, but observed completion is acutely sensitive to GPU P-state throttling/contention and tight deadlines, while 6-block disprove censorship causes direct 260,000-sat principal diversion on Core 31.1.",
+          "reduced_9pos_n56_n48_L85eq": "Impractical on measured local CPU hardware (~13.2 hours expected for n=56, ~5.62 days for n=48) with measured deadline failures; 9-pos CUDA sm_120 kernel timed out."
         },
         "remaining_open_obligations": [
           "Concrete quantum security proof (distinct from idealized QROM query complexity) and HASH160 <= 80-bit preimage ceiling.",
-          "Global linearizable, rollback-resistant one-time disclosure authority across hosts and shared recovery subcases.",
-          "Stock-consensus permissionless-disprove covenant gap (absent CTV/TXHASH + P2MR soft fork).",
+          "Physical rollback-free hardware/HSM quorum deployment and complete egress mediation across hosts and shared recovery subcases.",
+          "Stock-consensus permissionless-disprove covenant gap (requires CTV/TXHASH + P2MR soft fork).",
           "Full machine-checked Bitcoin Core 31.1 EvalScript + BIP-143 transaction-binding refinement."
         ],
-        "research_question": "Can EspressoVM provide sufficiently reliable settlement completion within realistic dispute deadlines while preserving a defensible authorization and disclosure policy under stock consensus?",
-        "verdict": "CONDITIONALLY_FEASIBLE_AT_L80_EQ_GPU_ONLY_CRYPTOGRAPHICALLY_UNVERIFIED"
+        "research_question": "Determine the weakest transaction-inclusion and recovery-availability assumptions under which EspressoVM can guarantee settlement safety, and establish the architectural feasibility frontier under stock Bitcoin consensus.",
+        "verdict": "CONDITIONAL_SAFETY_ONLY_REQUIRES_INCLUSION_MARGIN_AND_QUORUM_CRYPTOGRAPHICALLY_UNVERIFIED"
       },
       "source_lineage": "jurassic-bitcoin@c6cdc2d0c8ae67547c4bc0e99cd1a7ca900b27ea (EspressoVM-03 through EspressoVM-08)",
       "summary": {
@@ -3659,11 +4086,11 @@
         "candidates_evaluated": 6,
         "conditional_pass_count": 0,
         "cryptographic_qualifications": 0,
-        "native_candidate_executions": 14,
+        "native_candidate_executions": 23,
         "unverified_count": 6,
         "verified_count": 0
       },
-      "tranche": "EspressoVM-10",
+      "tranche": "EspressoVM-11",
       "upstream_pqsb_commit": "3580b122962cca4089b92ae11cbd0ab1791682c5"
     },
     "finite_models": {
@@ -3774,6 +4201,47 @@
         "nonminimal": 258,
         "operand_bytes": 4,
         "raw_encodings": 65793
+      },
+      "replicated_disclosure_audit": {
+        "scenarios": {
+          "crash_and_exact_byte_recovery_N3_Q2": {
+            "conflicting_spend_rejected_under_1_crash": true,
+            "exact_byte_recovery_after_restart": true,
+            "exact_byte_recovery_under_1_crash": true,
+            "global_consistency_preserved_during_outage": true,
+            "initial_commit_ok": true,
+            "unavailable_under_2_crashes": true
+          },
+          "negative_control_nonintersecting_split_brain_N4_Q2": {
+            "global_consistency_holds": false,
+            "split_brain_induced_conflicting_commit": true,
+            "strict_quorum_intersection": false
+          },
+          "negative_control_silent_storage_rollback_N3_Q2": {
+            "global_consistency_holds": false,
+            "rollback_induced_conflicting_commit": true
+          },
+          "network_partition_N3_Q2": {
+            "global_consistency_preserved": true,
+            "majority_partition_allows_exact_replay": true,
+            "majority_partition_rejects_conflict": true,
+            "minority_partition_unavailable": true
+          }
+        },
+        "schema": "espressovm-replicated-disclosure-audit-v1",
+        "separated_obligations": {
+          "consistency_and_availability_are_distinct": true,
+          "global_consistency_requires": [
+            "strict quorum intersection (2*Q > N)",
+            "write-ahead persistence before any PQSB spend bytes leave the authority",
+            "zero silent storage rollback on quorum-intersecting replicas (monotonic hardware/NVMe/HSM counters)",
+            "complete egress mediation preventing out-of-band opening disclosure"
+          ],
+          "service_availability_requires": [
+            "at least Q non-crashed mutually reachable replicas inside the caller's network partition",
+            "timely quorum round-trip + signing completion strictly before dispute window expiry (delay + reorg < Delta)"
+          ]
+        }
       },
       "simulation_and_solver_audit": {
         "conclusions": {
@@ -4629,7 +5097,7 @@
           "Quot.sound",
           "Classical.choice"
         ],
-        "audited_theorem_count": 57,
+        "audited_theorem_count": 69,
         "axiom_inventory": [
           "'EspressoVM.conforms_implies_zero_diversion' depends on axioms: [propext]",
           "'EspressoVM.conforms_implies_conservation' depends on axioms: [propext]",
@@ -4687,25 +5155,39 @@
           "'EspressoVM.canonical_zero_and_one_accepted' depends on axioms: [propext, Quot.sound]",
           "'EspressoVM.stepOp_altfree_preserves_alt' depends on axioms: [propext]",
           "'EspressoVM.altfree_program_preserves_altstack' depends on axioms: [propext]",
-          "'EspressoVM.smallstep_dual_pool_refinement' depends on axioms: [propext]"
+          "'EspressoVM.smallstep_dual_pool_refinement' depends on axioms: [propext]",
+          "'EspressoVM.contested_recovery_preserves_principal' depends on axioms: [propext]",
+          "'EspressoVM.inclusion_bound_is_tight' depends on axioms: [propext, Quot.sound]",
+          "'EspressoVM.reorg_erodes_effective_dispute_window' depends on axioms: [propext, Quot.sound]",
+          "'EspressoVM.missing_destination_binding_permits_zero_delay_frontrun' depends on axioms: [propext]",
+          "'EspressoVM.unavailability_permits_csv_diversion' depends on axioms: [propext]",
+          "'EspressoVM.regtest_260000_sat_censorship_regression' depends on axioms: [propext]",
+          "'EspressoVM.quorum_intersection' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'EspressoVM.replicated_quorum_consistency' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'EspressoVM.exact_byte_recovery_unique' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'EspressoVM.partition_unavailability_preserves_consistency' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'EspressoVM.rollback_violates_replicated_consistency' depends on axioms: [propext, Quot.sound]",
+          "'EspressoVM.split_brain_nonintersecting_violates_consistency' depends on axioms: [propext, Quot.sound]"
         ],
         "custom_axioms_found": 0,
         "lake_build_ok": true,
-        "lean_version": "Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)",
+        "lean_version": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
         "schema": "espressovm-lean-audit-v1",
         "scope": "Machine-checked Lean 4.19.0 compositional assurance modules; native Core semantics and crypto primitives remain explicit external assumptions in Assumptions.lean.",
         "sorryAx_detected": false,
         "sorry_tokens_found": 0
       },
       "lean_file_digests": {
-        "lean/EspressoVM.lean": "9cad38b8d8f4e95191bc1d35f83c244d7e943fc4139f3b14396ea3fdef3ad47a",
+        "lean/EspressoVM.lean": "0f1c9c2535cfc0a63169e561f2681c75d4946341c3df84621f0d99d9ec00ff75",
         "lean/EspressoVM/ArrangementBounds.lean": "b2abdb74b00652686d2b6f937ee0c03ea0f63f3ab4b9db242d1227bf10e1d23c",
         "lean/EspressoVM/Assumptions.lean": "85c7886d3e2da8986a8b2899e939dc89a7760d675ee5e5a110186985ef4308dc",
-        "lean/EspressoVM/AxiomAudit.lean": "08c5e657d86451331391a839388db903acf4e3a15cd7b9ee33605de30749f177",
+        "lean/EspressoVM/AxiomAudit.lean": "2646c7272f4ec589fb61cc90cde7df6298adb0c425913828d585df9ea57df722",
         "lean/EspressoVM/Certificate.lean": "8a9c24c04553f5ebf395e2d485b219b3a9f85b383992d62e7f09685ff0a11b9e",
+        "lean/EspressoVM/ContestedInclusion.lean": "9acd131d65bc561a14f2786dc3b6966cdb8a537334554151fd0aad78e365b5a3",
         "lean/EspressoVM/Disclosure.lean": "8daca16a7ccf422a5a2f0d22f1b592c981c466cbeba8a0db2413041d0cbb3a08",
         "lean/EspressoVM/Policy.lean": "589bca19a7ac180570f507e237270a4e768655c68d73e2766398639a2ec14550",
         "lean/EspressoVM/Provenance.lean": "954daf26afc384ff34101ab8951a459539ade455c7298e2607c3b04ac9271ac3",
+        "lean/EspressoVM/ReplicatedDisclosure.lean": "c59932ad80b1cfc4e0912c5e71cd5ce3a6ff6c72ec7a4087e01c4ebbeb0d83da",
         "lean/EspressoVM/ScriptRefinement.lean": "d89a04607fc266000721ebbf79eff9ae6d61df4c373a3c48c2442477fec5ecdc",
         "lean/EspressoVM/StateMachine.lean": "0b0c168023d83e9dab1c7d571e93203ad0d219e4e3081e3bef4b985b0c4c667e",
         "lean/EspressoVM/WrapperInterface.lean": "89ddc238343a215ecfb0633249b205f139da6c3151f29263e1efd4700b8c72a7"
@@ -5605,6 +6087,933 @@
         ],
         "upstream_commit": "3580b122962cca4089b92ae11cbd0ab1791682c5"
       },
+      "core31_liveness_v2": {
+        "cohort_statistics": {
+          "reduced_224_n74_L79eq_gpu_300s": {
+            "clopper_pearson_95_ci": [
+              0.3976,
+              1.0
+            ],
+            "confirmed_k": 4,
+            "contended_shared_host_trials": 4,
+            "deadline_budget_seconds": 300.0,
+            "dedicated_unloaded_host_trials": 0,
+            "estimated_unloaded_expected_seconds": 11.81,
+            "observed_completion_rate": 1.0,
+            "observed_confirmed_seconds_sorted": [
+              5.766,
+              6.359,
+              12.844,
+              17.719
+            ],
+            "observed_max_confirmed_seconds": 17.719,
+            "observed_mean_confirmed_seconds": 10.672,
+            "observed_median_confirmed_seconds": 12.844,
+            "profile": "assertion_224_n74",
+            "right_censored_count": 0,
+            "small_sample_warning": "Exact Clopper-Pearson 95% CI [0.3976, 1.0000] over n=4 trials does NOT justify claiming guaranteed reliability; exponential tail variance and host contention remain material.",
+            "trials_n": 4
+          },
+          "reduced_422_n74_L80eq_gpu_300s": {
+            "clopper_pearson_95_ci": [
+              0.1941,
+              0.9937
+            ],
+            "confirmed_k": 3,
+            "contended_shared_host_trials": 4,
+            "deadline_budget_seconds": 300.0,
+            "dedicated_unloaded_host_trials": 0,
+            "estimated_unloaded_expected_seconds": 18.85,
+            "observed_completion_rate": 0.75,
+            "observed_confirmed_seconds_sorted": [
+              10.657,
+              17.25,
+              67.969
+            ],
+            "observed_max_confirmed_seconds": 67.969,
+            "observed_mean_confirmed_seconds": 31.9587,
+            "observed_median_confirmed_seconds": 17.25,
+            "profile": "assertion_422_n74",
+            "right_censored_count": 1,
+            "small_sample_warning": "Exact Clopper-Pearson 95% CI [0.1941, 0.9937] over n=4 trials does NOT justify claiming guaranteed reliability; exponential tail variance and host contention remain material.",
+            "trials_n": 4
+          }
+        },
+        "core": {
+          "binary_sha256": "f79eeb94e1379986df9f7be4c78c8fc8e18dc9be64a31cbaa8acad249d3db77a",
+          "chain": "regtest",
+          "connections": 0,
+          "network_active": false,
+          "platform": "windows",
+          "source_commit": "9be056a8a72b624dae9623b2f7bded92c2a21c91",
+          "standard_policy_enforced": true,
+          "standardness_probe_reason": "scriptpubkey",
+          "version": 310100
+        },
+        "cryptographic_qualification": "UNVERIFIED",
+        "hardware_environment": {
+          "cpu": "AMD Ryzen AI 9 365 (10 cores / 20 threads, x86-64 SHA-NI, search_shani_cpu)",
+          "gpu": "NVIDIA GeForce RTX 5080 Laptop GPU (16,303 MiB VRAM, sm_120, search_cuda grouped 16-seq launches)"
+        },
+        "schema": "espressovm-core31-liveness-v2",
+        "scope_boundaries": "Measured EspressoVM-11 honest completion campaign on isolated Core 31.1 using grouped 16-sequence search_cuda launches with per-trial nvidia-smi/loadavg contention telemetry, right-censored deadline probes, and exact Clopper-Pearson 95% CIs. Strictly distinguishes estimated unloaded solve times from observed end-to-end completion times and never infers guaranteed reliability from small samples. All reduced dual-pool wrappers retain UNVERIFIED cryptographic status.",
+        "summary": {
+          "anchors_confirmed": 2,
+          "contended_host_trials": 15,
+          "dedicated_host_trials": 0,
+          "reduced_224_n74_L79eq_confirmed": 4,
+          "reduced_224_n74_L79eq_trials": 4,
+          "reduced_422_n74_L80eq_confirmed": 3,
+          "reduced_422_n74_L80eq_trials": 4,
+          "total_right_censored_deadline_trials": 4,
+          "total_trials": 15
+        },
+        "tranche": "EspressoVM-11",
+        "trials": [
+          {
+            "arrangements_left": 1,
+            "cohort": "published_L80_standalone_anchor",
+            "contention_post": {
+              "cpu_load1": 16.1,
+              "cpu_load5": 14.43,
+              "gpu_clock_mhz": 1500.0,
+              "gpu_clock_throttled": true,
+              "gpu_max_clock_mhz": 3090.0,
+              "gpu_power_w": 26.54,
+              "gpu_pstate": "P4",
+              "gpu_temp_c": 73.0,
+              "gpu_util_pct": 0.0,
+              "gpu_vram_used_mib": 2275.0,
+              "host_state": "CONTENDED_SHARED_HOST"
+            },
+            "contention_pre": {
+              "cpu_load1": 16.22,
+              "cpu_load5": 14.4,
+              "gpu_clock_mhz": 180.0,
+              "gpu_clock_throttled": true,
+              "gpu_max_clock_mhz": 3090.0,
+              "gpu_power_w": 17.44,
+              "gpu_pstate": "P8",
+              "gpu_temp_c": 72.0,
+              "gpu_util_pct": 2.0,
+              "gpu_vram_used_mib": 2275.0,
+              "host_state": "CONTENDED_SHARED_HOST"
+            },
+            "core_block_confirmed": true,
+            "core_mempool_accepted": true,
+            "deadline_budget_seconds": 60.0,
+            "estimated_unloaded_expected_seconds": 0.29,
+            "hardware": "rtx5080_laptop_sm120_cuda",
+            "hits_checked": 6,
+            "legitimate_completion": true,
+            "peak_rss_kib": null,
+            "profile": "published_L80_422_n113",
+            "right_censored": false,
+            "script_bytes": 2686,
+            "script_ops": 201,
+            "solve_seconds": 6.078,
+            "status": "CONFIRMED",
+            "t_lengths": [
+              56,
+              59,
+              59,
+              59,
+              59,
+              59,
+              59,
+              59
+            ],
+            "trial_id": "anchor_published_L80_422_n113_gpu",
+            "tries_searched": 452984832
+          },
+          {
+            "arrangements_left": 1,
+            "cohort": "published_L80_standalone_anchor",
+            "contention_post": {
+              "cpu_load1": 17.62,
+              "cpu_load5": 14.88,
+              "gpu_clock_mhz": 180.0,
+              "gpu_clock_throttled": true,
+              "gpu_max_clock_mhz": 3090.0,
+              "gpu_power_w": 17.66,
+              "gpu_pstate": "P8",
+              "gpu_temp_c": 72.0,
+              "gpu_util_pct": 2.0,
+              "gpu_vram_used_mib": 2275.0,
+              "host_state": "CONTENDED_SHARED_HOST"
+            },
+            "contention_pre": {
+              "cpu_load1": 16.1,
+              "cpu_load5": 14.43,
+              "gpu_clock_mhz": 1500.0,
+              "gpu_clock_throttled": true,
+              "gpu_max_clock_mhz": 3090.0,
+              "gpu_power_w": 26.56,
+              "gpu_pstate": "P4",
+              "gpu_temp_c": 73.0,
+              "gpu_util_pct": 0.0,
+              "gpu_vram_used_mib": 2275.0,
+              "host_state": "CONTENDED_SHARED_HOST"
+            },
+            "core_block_confirmed": true,
+            "core_mempool_accepted": true,
+            "deadline_budget_seconds": 60.0,
+            "estimated_unloaded_expected_seconds": 2.39,
+            "hardware": "ryzen_ai9_365_shani_cpu",
+            "hits_checked": 3,
+            "legitimate_completion": true,
+            "peak_rss_kib": 4120,
+            "profile": "published_L80_422_n113",
+            "right_censored": false,
+            "script_bytes": 2686,
+            "script_ops": 201,
+            "solve_seconds": 15.156,
+            "status": "CONFIRMED",
+            "t_lengths": [
+              56,
+              59,
+              59,
+              59,
+              59,
+              59,
+              59,
+              59
+            ],
+            "trial_id": "anchor_published_L80_422_n113_cpu",
+            "tries_searched": 297795584
+          },
+          {
+            "arrangements_left": 1,
+            "cohort": "reduced_422_n74_L80eq_gpu_300s",
+            "contention_post": {
+              "cpu_load1": 10.9,
+              "cpu_load5": 13.44,
+              "gpu_clock_mhz": 180.0,
+              "gpu_clock_throttled": true,
+              "gpu_max_clock_mhz": 3090.0,
+              "gpu_power_w": 19.57,
+              "gpu_pstate": "P8",
+              "gpu_temp_c": 76.0,
+              "gpu_util_pct": 0.0,
+              "gpu_vram_used_mib": 2275.0,
+              "host_state": "CONTENDED_SHARED_HOST"
+            },
+            "contention_pre": {
+              "cpu_load1": 17.09,
+              "cpu_load5": 14.82,
+              "gpu_clock_mhz": 180.0,
+              "gpu_clock_throttled": true,
+              "gpu_max_clock_mhz": 3090.0,
+              "gpu_power_w": 17.6,
+              "gpu_pstate": "P8",
+              "gpu_temp_c": 72.0,
+              "gpu_util_pct": 0.0,
+              "gpu_vram_used_mib": 2275.0,
+              "host_state": "CONTENDED_SHARED_HOST"
+            },
+            "core_block_confirmed": true,
+            "core_mempool_accepted": true,
+            "deadline_budget_seconds": 300.0,
+            "estimated_unloaded_expected_seconds": 18.85,
+            "hardware": "rtx5080_laptop_sm120_cuda",
+            "hits_checked": 7,
+            "legitimate_completion": true,
+            "peak_rss_kib": 120068,
+            "profile": "assertion_422_n74",
+            "right_censored": false,
+            "script_bytes": 3578,
+            "script_ops": 199,
+            "solve_seconds": 67.969,
+            "status": "CONFIRMED",
+            "t_lengths": [
+              56,
+              59,
+              59,
+              59,
+              59,
+              59,
+              59,
+              59
+            ],
+            "trial_id": "reduced_422_n74_L80eq_gpu_300s_r1",
+            "tries_searched": 17616076800
+          },
+          {
+            "arrangements_left": 1,
+            "cohort": "reduced_422_n74_L80eq_gpu_300s",
+            "contention_post": {
+              "cpu_load1": 10.4,
+              "cpu_load5": 13.21,
+              "gpu_clock_mhz": 180.0,
+              "gpu_clock_throttled": true,
+              "gpu_max_clock_mhz": 3090.0,
+              "gpu_power_w": 19.53,
+              "gpu_pstate": "P8",
+              "gpu_temp_c": 76.0,
+              "gpu_util_pct": 0.0,
+              "gpu_vram_used_mib": 2275.0,
+              "host_state": "CONTENDED_SHARED_HOST"
+            },
+            "contention_pre": {
+              "cpu_load1": 10.75,
+              "cpu_load5": 13.37,
+              "gpu_clock_mhz": 180.0,
+              "gpu_clock_throttled": true,
+              "gpu_max_clock_mhz": 3090.0,
+              "gpu_power_w": 18.65,
+              "gpu_pstate": "P8",
+              "gpu_temp_c": 76.0,
+              "gpu_util_pct": 0.0,
+              "gpu_vram_used_mib": 2275.0,
+              "host_state": "CONTENDED_SHARED_HOST"
+            },
+            "core_block_confirmed": true,
+            "core_mempool_accepted": true,
+            "deadline_budget_seconds": 300.0,
+            "estimated_unloaded_expected_seconds": 18.85,
+            "hardware": "rtx5080_laptop_sm120_cuda",
+            "hits_checked": 3,
+            "legitimate_completion": true,
+            "peak_rss_kib": null,
+            "profile": "assertion_422_n74",
+            "right_censored": false,
+            "script_bytes": 3578,
+            "script_ops": 199,
+            "solve_seconds": 10.657,
+            "status": "CONFIRMED",
+            "t_lengths": [
+              56,
+              59,
+              59,
+              59,
+              59,
+              59,
+              59,
+              59
+            ],
+            "trial_id": "reduced_422_n74_L80eq_gpu_300s_r2",
+            "tries_searched": 218103808
+          },
+          {
+            "arrangements_left": null,
+            "cohort": "reduced_422_n74_L80eq_gpu_300s",
+            "contention_post": {
+              "cpu_load1": 15.71,
+              "cpu_load5": 13.98,
+              "gpu_clock_mhz": 180.0,
+              "gpu_clock_throttled": true,
+              "gpu_max_clock_mhz": 3090.0,
+              "gpu_power_w": 14.84,
+              "gpu_pstate": "P8",
+              "gpu_temp_c": 53.0,
+              "gpu_util_pct": 0.0,
+              "gpu_vram_used_mib": 2275.0,
+              "host_state": "CONTENDED_SHARED_HOST"
+            },
+            "contention_pre": {
+              "cpu_load1": 10.21,
+              "cpu_load5": 13.12,
+              "gpu_clock_mhz": 180.0,
+              "gpu_clock_throttled": true,
+              "gpu_max_clock_mhz": 3090.0,
+              "gpu_power_w": 18.97,
+              "gpu_pstate": "P8",
+              "gpu_temp_c": 76.0,
+              "gpu_util_pct": 0.0,
+              "gpu_vram_used_mib": 2275.0,
+              "host_state": "CONTENDED_SHARED_HOST"
+            },
+            "core_block_confirmed": false,
+            "core_mempool_accepted": false,
+            "deadline_budget_seconds": 300.0,
+            "estimated_unloaded_expected_seconds": 18.85,
+            "hardware": "rtx5080_laptop_sm120_cuda",
+            "hits_checked": 19,
+            "legitimate_completion": false,
+            "peak_rss_kib": 120196,
+            "profile": "assertion_422_n74",
+            "right_censored": true,
+            "script_bytes": 3578,
+            "script_ops": 199,
+            "solve_seconds": 300.422,
+            "status": "RIGHT_CENSORED_DEADLINE",
+            "t_lengths": [
+              56,
+              59,
+              59,
+              59,
+              59,
+              59,
+              59,
+              59
+            ],
+            "trial_id": "reduced_422_n74_L80eq_gpu_300s_r3",
+            "tries_searched": 42949672960
+          },
+          {
+            "arrangements_left": 1,
+            "cohort": "reduced_422_n74_L80eq_gpu_300s",
+            "contention_post": {
+              "cpu_load1": 14.93,
+              "cpu_load5": 13.92,
+              "gpu_clock_mhz": 1500.0,
+              "gpu_clock_throttled": true,
+              "gpu_max_clock_mhz": 3090.0,
+              "gpu_power_w": 26.39,
+              "gpu_pstate": "P4",
+              "gpu_temp_c": 56.0,
+              "gpu_util_pct": 0.0,
+              "gpu_vram_used_mib": 2275.0,
+              "host_state": "CONTENDED_SHARED_HOST"
+            },
+            "contention_pre": {
+              "cpu_load1": 15.71,
+              "cpu_load5": 13.98,
+              "gpu_clock_mhz": 180.0,
+              "gpu_clock_throttled": true,
+              "gpu_max_clock_mhz": 3090.0,
+              "gpu_power_w": 14.72,
+              "gpu_pstate": "P8",
+              "gpu_temp_c": 53.0,
+              "gpu_util_pct": 0.0,
+              "gpu_vram_used_mib": 2275.0,
+              "host_state": "CONTENDED_SHARED_HOST"
+            },
+            "core_block_confirmed": true,
+            "core_mempool_accepted": true,
+            "deadline_budget_seconds": 300.0,
+            "estimated_unloaded_expected_seconds": 18.85,
+            "hardware": "rtx5080_laptop_sm120_cuda",
+            "hits_checked": 3,
+            "legitimate_completion": true,
+            "peak_rss_kib": 119896,
+            "profile": "assertion_422_n74",
+            "right_censored": false,
+            "script_bytes": 3578,
+            "script_ops": 199,
+            "solve_seconds": 17.25,
+            "status": "CONFIRMED",
+            "t_lengths": [
+              56,
+              59,
+              59,
+              59,
+              59,
+              59,
+              59,
+              59
+            ],
+            "trial_id": "reduced_422_n74_L80eq_gpu_300s_r4",
+            "tries_searched": 4798283776
+          },
+          {
+            "arrangements_left": 2,
+            "cohort": "reduced_224_n74_L79eq_gpu_300s",
+            "contention_post": {
+              "cpu_load1": 13.75,
+              "cpu_load5": 13.71,
+              "gpu_clock_mhz": 1500.0,
+              "gpu_clock_throttled": true,
+              "gpu_max_clock_mhz": 3090.0,
+              "gpu_power_w": 40.9,
+              "gpu_pstate": "P4",
+              "gpu_temp_c": 61.0,
+              "gpu_util_pct": 12.0,
+              "gpu_vram_used_mib": 2275.0,
+              "host_state": "CONTENDED_SHARED_HOST"
+            },
+            "contention_pre": {
+              "cpu_load1": 14.93,
+              "cpu_load5": 13.92,
+              "gpu_clock_mhz": 1500.0,
+              "gpu_clock_throttled": true,
+              "gpu_max_clock_mhz": 3090.0,
+              "gpu_power_w": 22.38,
+              "gpu_pstate": "P4",
+              "gpu_temp_c": 56.0,
+              "gpu_util_pct": 0.0,
+              "gpu_vram_used_mib": 2275.0,
+              "host_state": "CONTENDED_SHARED_HOST"
+            },
+            "core_block_confirmed": true,
+            "core_mempool_accepted": true,
+            "deadline_budget_seconds": 300.0,
+            "estimated_unloaded_expected_seconds": 11.81,
+            "hardware": "rtx5080_laptop_sm120_cuda",
+            "hits_checked": 2,
+            "legitimate_completion": true,
+            "peak_rss_kib": 119764,
+            "profile": "assertion_224_n74",
+            "right_censored": false,
+            "script_bytes": 3578,
+            "script_ops": 199,
+            "solve_seconds": 17.719,
+            "status": "CONFIRMED",
+            "t_lengths": [
+              56,
+              59,
+              59,
+              59,
+              59,
+              59,
+              59,
+              59
+            ],
+            "trial_id": "reduced_224_n74_L79eq_gpu_300s_r1",
+            "tries_searched": 9093251072
+          },
+          {
+            "arrangements_left": 2,
+            "cohort": "reduced_224_n74_L79eq_gpu_300s",
+            "contention_post": {
+              "cpu_load1": 12.79,
+              "cpu_load5": 13.5,
+              "gpu_clock_mhz": 1500.0,
+              "gpu_clock_throttled": true,
+              "gpu_max_clock_mhz": 3090.0,
+              "gpu_power_w": 35.83,
+              "gpu_pstate": "P4",
+              "gpu_temp_c": 63.0,
+              "gpu_util_pct": 0.0,
+              "gpu_vram_used_mib": 2275.0,
+              "host_state": "CONTENDED_SHARED_HOST"
+            },
+            "contention_pre": {
+              "cpu_load1": 13.75,
+              "cpu_load5": 13.71,
+              "gpu_clock_mhz": 1500.0,
+              "gpu_clock_throttled": true,
+              "gpu_max_clock_mhz": 3090.0,
+              "gpu_power_w": 25.91,
+              "gpu_pstate": "P4",
+              "gpu_temp_c": 60.0,
+              "gpu_util_pct": 6.0,
+              "gpu_vram_used_mib": 2275.0,
+              "host_state": "CONTENDED_SHARED_HOST"
+            },
+            "core_block_confirmed": true,
+            "core_mempool_accepted": true,
+            "deadline_budget_seconds": 300.0,
+            "estimated_unloaded_expected_seconds": 11.81,
+            "hardware": "rtx5080_laptop_sm120_cuda",
+            "hits_checked": 2,
+            "legitimate_completion": true,
+            "peak_rss_kib": 119900,
+            "profile": "assertion_224_n74",
+            "right_censored": false,
+            "script_bytes": 3578,
+            "script_ops": 199,
+            "solve_seconds": 12.844,
+            "status": "CONFIRMED",
+            "t_lengths": [
+              56,
+              59,
+              59,
+              59,
+              59,
+              59,
+              59,
+              59
+            ],
+            "trial_id": "reduced_224_n74_L79eq_gpu_300s_r2",
+            "tries_searched": 4714397696
+          },
+          {
+            "arrangements_left": 2,
+            "cohort": "reduced_224_n74_L79eq_gpu_300s",
+            "contention_post": {
+              "cpu_load1": 12.4,
+              "cpu_load5": 13.41,
+              "gpu_clock_mhz": 1500.0,
+              "gpu_clock_throttled": true,
+              "gpu_max_clock_mhz": 3090.0,
+              "gpu_power_w": 43.37,
+              "gpu_pstate": "P4",
+              "gpu_temp_c": 65.0,
+              "gpu_util_pct": 0.0,
+              "gpu_vram_used_mib": 2275.0,
+              "host_state": "CONTENDED_SHARED_HOST"
+            },
+            "contention_pre": {
+              "cpu_load1": 12.79,
+              "cpu_load5": 13.5,
+              "gpu_clock_mhz": 1500.0,
+              "gpu_clock_throttled": true,
+              "gpu_max_clock_mhz": 3090.0,
+              "gpu_power_w": 23.92,
+              "gpu_pstate": "P4",
+              "gpu_temp_c": 63.0,
+              "gpu_util_pct": 0.0,
+              "gpu_vram_used_mib": 2275.0,
+              "host_state": "CONTENDED_SHARED_HOST"
+            },
+            "core_block_confirmed": true,
+            "core_mempool_accepted": true,
+            "deadline_budget_seconds": 300.0,
+            "estimated_unloaded_expected_seconds": 11.81,
+            "hardware": "rtx5080_laptop_sm120_cuda",
+            "hits_checked": 1,
+            "legitimate_completion": true,
+            "peak_rss_kib": null,
+            "profile": "assertion_224_n74",
+            "right_censored": false,
+            "script_bytes": 3578,
+            "script_ops": 199,
+            "solve_seconds": 6.359,
+            "status": "CONFIRMED",
+            "t_lengths": [
+              56,
+              59,
+              59,
+              59,
+              59,
+              59,
+              59,
+              59
+            ],
+            "trial_id": "reduced_224_n74_L79eq_gpu_300s_r3",
+            "tries_searched": 318767104
+          },
+          {
+            "arrangements_left": 2,
+            "cohort": "reduced_224_n74_L79eq_gpu_300s",
+            "contention_post": {
+              "cpu_load1": 12.03,
+              "cpu_load5": 13.29,
+              "gpu_clock_mhz": 1500.0,
+              "gpu_clock_throttled": true,
+              "gpu_max_clock_mhz": 3090.0,
+              "gpu_power_w": 24.63,
+              "gpu_pstate": "P4",
+              "gpu_temp_c": 65.0,
+              "gpu_util_pct": 0.0,
+              "gpu_vram_used_mib": 2275.0,
+              "host_state": "CONTENDED_SHARED_HOST"
+            },
+            "contention_pre": {
+              "cpu_load1": 12.21,
+              "cpu_load5": 13.35,
+              "gpu_clock_mhz": 1500.0,
+              "gpu_clock_throttled": true,
+              "gpu_max_clock_mhz": 3090.0,
+              "gpu_power_w": 24.57,
+              "gpu_pstate": "P4",
+              "gpu_temp_c": 64.0,
+              "gpu_util_pct": 1.0,
+              "gpu_vram_used_mib": 2275.0,
+              "host_state": "CONTENDED_SHARED_HOST"
+            },
+            "core_block_confirmed": true,
+            "core_mempool_accepted": true,
+            "deadline_budget_seconds": 300.0,
+            "estimated_unloaded_expected_seconds": 11.81,
+            "hardware": "rtx5080_laptop_sm120_cuda",
+            "hits_checked": 1,
+            "legitimate_completion": true,
+            "peak_rss_kib": null,
+            "profile": "assertion_224_n74",
+            "right_censored": false,
+            "script_bytes": 3578,
+            "script_ops": 199,
+            "solve_seconds": 5.766,
+            "status": "CONFIRMED",
+            "t_lengths": [
+              56,
+              59,
+              59,
+              59,
+              59,
+              59,
+              59,
+              59
+            ],
+            "trial_id": "reduced_224_n74_L79eq_gpu_300s_r4",
+            "tries_searched": 503316480
+          },
+          {
+            "arrangements_left": 1,
+            "cohort": "stress_422_n74_L80eq_gpu_tight30s",
+            "contention_post": {
+              "cpu_load1": 11.3,
+              "cpu_load5": 13.03,
+              "gpu_clock_mhz": 1500.0,
+              "gpu_clock_throttled": true,
+              "gpu_max_clock_mhz": 3090.0,
+              "gpu_power_w": 25.64,
+              "gpu_pstate": "P4",
+              "gpu_temp_c": 69.0,
+              "gpu_util_pct": 1.0,
+              "gpu_vram_used_mib": 2275.0,
+              "host_state": "CONTENDED_SHARED_HOST"
+            },
+            "contention_pre": {
+              "cpu_load1": 12.03,
+              "cpu_load5": 13.29,
+              "gpu_clock_mhz": 1500.0,
+              "gpu_clock_throttled": true,
+              "gpu_max_clock_mhz": 3090.0,
+              "gpu_power_w": 24.28,
+              "gpu_pstate": "P4",
+              "gpu_temp_c": 65.0,
+              "gpu_util_pct": 0.0,
+              "gpu_vram_used_mib": 2275.0,
+              "host_state": "CONTENDED_SHARED_HOST"
+            },
+            "core_block_confirmed": true,
+            "core_mempool_accepted": true,
+            "deadline_budget_seconds": 30.0,
+            "estimated_unloaded_expected_seconds": 18.85,
+            "hardware": "rtx5080_laptop_sm120_cuda",
+            "hits_checked": 3,
+            "legitimate_completion": true,
+            "peak_rss_kib": 120124,
+            "profile": "assertion_422_n74",
+            "right_censored": false,
+            "script_bytes": 3578,
+            "script_ops": 199,
+            "solve_seconds": 24.344,
+            "status": "CONFIRMED",
+            "t_lengths": [
+              56,
+              59,
+              59,
+              59,
+              59,
+              59,
+              59,
+              59
+            ],
+            "trial_id": "stress_422_n74_L80eq_gpu_tight30s_r1",
+            "tries_searched": 9093251072
+          },
+          {
+            "arrangements_left": 1,
+            "cohort": "stress_224_n74_L79eq_gpu_tight30s",
+            "contention_post": {
+              "cpu_load1": 10.59,
+              "cpu_load5": 12.75,
+              "gpu_clock_mhz": 1500.0,
+              "gpu_clock_throttled": true,
+              "gpu_max_clock_mhz": 3090.0,
+              "gpu_power_w": 46.68,
+              "gpu_pstate": "P4",
+              "gpu_temp_c": 72.0,
+              "gpu_util_pct": 1.0,
+              "gpu_vram_used_mib": 1740.0,
+              "host_state": "CONTENDED_SHARED_HOST"
+            },
+            "contention_pre": {
+              "cpu_load1": 11.3,
+              "cpu_load5": 13.03,
+              "gpu_clock_mhz": 180.0,
+              "gpu_clock_throttled": true,
+              "gpu_max_clock_mhz": 3090.0,
+              "gpu_power_w": 24.21,
+              "gpu_pstate": "P5",
+              "gpu_temp_c": 68.0,
+              "gpu_util_pct": 1.0,
+              "gpu_vram_used_mib": 2275.0,
+              "host_state": "CONTENDED_SHARED_HOST"
+            },
+            "core_block_confirmed": true,
+            "core_mempool_accepted": true,
+            "deadline_budget_seconds": 30.0,
+            "estimated_unloaded_expected_seconds": 11.81,
+            "hardware": "rtx5080_laptop_sm120_cuda",
+            "hits_checked": 3,
+            "legitimate_completion": true,
+            "peak_rss_kib": 119612,
+            "profile": "assertion_224_n74",
+            "right_censored": false,
+            "script_bytes": 3578,
+            "script_ops": 199,
+            "solve_seconds": 15.141,
+            "status": "CONFIRMED",
+            "t_lengths": [
+              56,
+              59,
+              59,
+              59,
+              59,
+              59,
+              59,
+              59
+            ],
+            "trial_id": "stress_224_n74_L79eq_gpu_tight30s_r1",
+            "tries_searched": 4731174912
+          },
+          {
+            "arrangements_left": null,
+            "cohort": "stress_422_n74_L80eq_cpu_tight30s",
+            "contention_post": {
+              "cpu_load1": 13.74,
+              "cpu_load5": 13.29,
+              "gpu_clock_mhz": 202.0,
+              "gpu_clock_throttled": true,
+              "gpu_max_clock_mhz": 3090.0,
+              "gpu_power_w": 69.18,
+              "gpu_pstate": "P4",
+              "gpu_temp_c": 78.0,
+              "gpu_util_pct": 21.0,
+              "gpu_vram_used_mib": 1286.0,
+              "host_state": "CONTENDED_SHARED_HOST"
+            },
+            "contention_pre": {
+              "cpu_load1": 10.59,
+              "cpu_load5": 12.75,
+              "gpu_clock_mhz": 202.0,
+              "gpu_clock_throttled": true,
+              "gpu_max_clock_mhz": 3090.0,
+              "gpu_power_w": 39.0,
+              "gpu_pstate": "P5",
+              "gpu_temp_c": 72.0,
+              "gpu_util_pct": 2.0,
+              "gpu_vram_used_mib": 1740.0,
+              "host_state": "CONTENDED_SHARED_HOST"
+            },
+            "core_block_confirmed": false,
+            "core_mempool_accepted": false,
+            "deadline_budget_seconds": 30.0,
+            "estimated_unloaded_expected_seconds": 331.63,
+            "hardware": "ryzen_ai9_365_shani_cpu",
+            "hits_checked": 1,
+            "legitimate_completion": false,
+            "peak_rss_kib": 4188,
+            "profile": "assertion_422_n74",
+            "right_censored": true,
+            "script_bytes": 3578,
+            "script_ops": 199,
+            "solve_seconds": 29.953,
+            "status": "RIGHT_CENSORED_DEADLINE",
+            "t_lengths": [
+              56,
+              59,
+              59,
+              59,
+              59,
+              59,
+              59,
+              59
+            ],
+            "trial_id": "stress_422_n74_L80eq_cpu_tight30s_r1",
+            "tries_searched": 872415232
+          },
+          {
+            "arrangements_left": null,
+            "cohort": "stress_422_n74_L88eq_gpu_tight45s",
+            "contention_post": {
+              "cpu_load1": 11.39,
+              "cpu_load5": 12.74,
+              "gpu_clock_mhz": 202.0,
+              "gpu_clock_throttled": true,
+              "gpu_max_clock_mhz": 3090.0,
+              "gpu_power_w": 65.67,
+              "gpu_pstate": "P4",
+              "gpu_temp_c": 83.0,
+              "gpu_util_pct": 16.0,
+              "gpu_vram_used_mib": 1659.0,
+              "host_state": "CONTENDED_SHARED_HOST"
+            },
+            "contention_pre": {
+              "cpu_load1": 13.74,
+              "cpu_load5": 13.29,
+              "gpu_clock_mhz": 202.0,
+              "gpu_clock_throttled": true,
+              "gpu_max_clock_mhz": 3090.0,
+              "gpu_power_w": 70.49,
+              "gpu_pstate": "P4",
+              "gpu_temp_c": 78.0,
+              "gpu_util_pct": 15.0,
+              "gpu_vram_used_mib": 1286.0,
+              "host_state": "CONTENDED_SHARED_HOST"
+            },
+            "core_block_confirmed": false,
+            "core_mempool_accepted": false,
+            "deadline_budget_seconds": 45.0,
+            "estimated_unloaded_expected_seconds": 4824.5,
+            "hardware": "rtx5080_laptop_sm120_cuda",
+            "hits_checked": 0,
+            "legitimate_completion": false,
+            "peak_rss_kib": 120512,
+            "profile": "assertion_422_n74",
+            "right_censored": true,
+            "script_bytes": 3578,
+            "script_ops": 199,
+            "solve_seconds": 45.187,
+            "status": "RIGHT_CENSORED_DEADLINE",
+            "t_lengths": [
+              55,
+              59,
+              59,
+              59,
+              59,
+              59,
+              59,
+              59
+            ],
+            "trial_id": "stress_422_n74_L88eq_gpu_tight45s_r1",
+            "tries_searched": 21474836480
+          },
+          {
+            "arrangements_left": null,
+            "cohort": "stress_424_n48_L85eq_cpu_tight30s",
+            "contention_post": {
+              "cpu_load1": 13.79,
+              "cpu_load5": 13.2,
+              "gpu_clock_mhz": 180.0,
+              "gpu_clock_throttled": true,
+              "gpu_max_clock_mhz": 3090.0,
+              "gpu_power_w": 21.94,
+              "gpu_pstate": "P8",
+              "gpu_temp_c": 77.0,
+              "gpu_util_pct": 88.0,
+              "gpu_vram_used_mib": 8554.0,
+              "host_state": "CONTENDED_SHARED_HOST"
+            },
+            "contention_pre": {
+              "cpu_load1": 11.39,
+              "cpu_load5": 12.74,
+              "gpu_clock_mhz": 202.0,
+              "gpu_clock_throttled": true,
+              "gpu_max_clock_mhz": 3090.0,
+              "gpu_power_w": 61.04,
+              "gpu_pstate": "P4",
+              "gpu_temp_c": 83.0,
+              "gpu_util_pct": 25.0,
+              "gpu_vram_used_mib": 1659.0,
+              "host_state": "CONTENDED_SHARED_HOST"
+            },
+            "core_block_confirmed": false,
+            "core_mempool_accepted": false,
+            "deadline_budget_seconds": 30.0,
+            "estimated_unloaded_expected_seconds": 485936.67,
+            "hardware": "ryzen_ai9_365_shani_cpu",
+            "hits_checked": 0,
+            "legitimate_completion": false,
+            "peak_rss_kib": 4192,
+            "profile": "assertion_424_n48",
+            "right_censored": true,
+            "script_bytes": 2496,
+            "script_ops": 201,
+            "solve_seconds": 30.234,
+            "status": "RIGHT_CENSORED_DEADLINE",
+            "t_lengths": [
+              56,
+              59,
+              59,
+              59,
+              59,
+              59,
+              59,
+              59,
+              59
+            ],
+            "trial_id": "stress_424_n48_L85eq_cpu_tight30s_r1",
+            "tries_searched": 536870912
+          }
+        ],
+        "upstream_commit": "3580b122962cca4089b92ae11cbd0ab1791682c5"
+      },
       "core31_wrapper_refinement": {
         "controls": [
           {
@@ -6062,10 +7471,10 @@
     "manifests/imported_inventory.json": "2b274c57001a86d115ddaf48ff8ebcda239a49f2e5fce9bae38b275c62500633"
   },
   "pinned_whir_commit": "c206024010dd04d505f89e2802d5b4b87a0e8574",
-  "producer_commit": "4a2d930270fad8577289069ed0c5dc9f1f1a8ae0",
+  "producer_commit": "e77e8673fd0199b3a68bbb40dba86163224f52d1",
   "producer_repository": "https://github.com/patrickdugan/EspressoVM",
   "schema": "espressovm-evidence-bundle-v1",
   "self_report_warning": "Produced by the EspressoVM implementation repository. Passing implementation tests do NOT grant a security certificate; independent qualification verdicts must be computed externally.",
-  "tranche": "EspressoVM-10",
+  "tranche": "EspressoVM-11",
   "upstream_pqsb_commit": "3580b122962cca4089b92ae11cbd0ab1791682c5"
 }
