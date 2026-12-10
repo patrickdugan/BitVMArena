@@ -1,0 +1,1297 @@
+{
+  "corpus_baseline": {
+    "arena_parent_commit": "a0b49d413fd3df33f8a7aa3c705461f8d12c7e29",
+    "hf_dataset_repo": "AlephFunk/whir-gpu-zoo-01-corpus",
+    "hf_revision": "1f625b0a6cf1dc548b831c59beb82bfb605e6738",
+    "shz_parent_commit": "db3711d4cc9410136116bd3f227ce93f725898bc",
+    "zk_parent_commit": "5b5480ec369af9284cad2b7ab029567cbe53225b",
+    "zoo01_manifest_schema": "whir-gpu-zoo-01/public-corpus-manifest/v1"
+  },
+  "funded_verdict_binding": false,
+  "measured_garbling_throughput_bytes_per_sec": 59069470.6,
+  "measured_garbling_throughput_mib_per_sec": 56.33,
+  "open_zoo_cells_closed": 0,
+  "production_ready": false,
+  "schema": "bitvm-arena/whir-gpu-zoo-02-variant-registry/v1",
+  "variant_count": 11,
+  "variants": [
+    {
+      "architecture_family": "flat_1step",
+      "availability_requirements": [
+        "Operator must publish/deliver full pre-garbled tables & commitments before funding",
+        "At least one honest watcher online within CSV challenge window"
+      ],
+      "classical_security_bits": 116,
+      "cost_breakdown": {
+        "bisection_rounds": 23,
+        "bitcoin_dispute_weight_units": 20553,
+        "bitcoin_honest_weight_units": 1440,
+        "dispute_leaves": 7198227,
+        "marginal_cost_additional_settlement_bytes": 366586370797111,
+        "peak_cpu_rss_mib": 1725.9,
+        "peak_gpu_vram_mib": 290.9,
+        "per_operator_static_bytes": 535568120,
+        "per_proof_shard_bytes": 2121943,
+        "per_settlement_offline_setup_bytes": 366586368675168,
+        "per_settlement_offline_setup_generation_seconds_est": 6206020.9,
+        "per_settlement_offline_setup_gib": 341410.1607,
+        "per_settlement_offline_setup_tib": 333.40836,
+        "per_verification_key_bytes": 73143974,
+        "per_verifier_architecture_ir_bytes": 570872823,
+        "persistent_storage_challenger_bytes_per_settlement": 2384087,
+        "persistent_storage_operator_bytes_per_settlement": 366586370797111,
+        "worst_case_dispute_bandwidth_bytes": 51918432,
+        "worst_case_dispute_bandwidth_mib": 49.513
+      },
+      "deployment_economics_by_settlement_count": {
+        "1": {
+          "aggregate_bitcoin_weight_units": 21993,
+          "aggregate_dispute_bandwidth_bytes": 51918432,
+          "amortized_bytes_per_settlement": 366587550382028,
+          "amortized_gib_per_settlement": 341411.2612,
+          "assumed_disputes": 1,
+          "marginal_bytes_per_additional_settlement": 366586370797111,
+          "settlements": 1,
+          "total_system_storage_bytes": 366587550382028,
+          "total_system_storage_tib": 333.409435
+        },
+        "10": {
+          "aggregate_bitcoin_weight_units": 34953,
+          "aggregate_dispute_bandwidth_bytes": 51918432,
+          "amortized_bytes_per_settlement": 366586488755602,
+          "amortized_gib_per_settlement": 341410.2725,
+          "assumed_disputes": 1,
+          "marginal_bytes_per_additional_settlement": 366586370797111,
+          "settlements": 10,
+          "total_system_storage_bytes": 3665864887556027,
+          "total_system_storage_tib": 3334.084693
+        },
+        "100": {
+          "aggregate_bitcoin_weight_units": 164553,
+          "aggregate_dispute_bandwidth_bytes": 51918432,
+          "amortized_bytes_per_settlement": 366586382592960,
+          "amortized_gib_per_settlement": 341410.1737,
+          "assumed_disputes": 1,
+          "marginal_bytes_per_additional_settlement": 366586370797111,
+          "settlements": 100,
+          "total_system_storage_bytes": 36658638259296017,
+          "total_system_storage_tib": 33340.837271
+        },
+        "1000": {
+          "aggregate_bitcoin_weight_units": 1645530,
+          "aggregate_dispute_bandwidth_bytes": 519184320,
+          "amortized_bytes_per_settlement": 366586371976695,
+          "amortized_gib_per_settlement": 341410.1638,
+          "assumed_disputes": 10,
+          "marginal_bytes_per_additional_settlement": 366586370797111,
+          "settlements": 1000,
+          "total_system_storage_bytes": 366586371976695917,
+          "total_system_storage_tib": 333408.363055
+        },
+        "10000": {
+          "aggregate_bitcoin_weight_units": 16455300,
+          "aggregate_dispute_bandwidth_bytes": 5191843200,
+          "amortized_bytes_per_settlement": 366586370915069,
+          "amortized_gib_per_settlement": 341410.1628,
+          "assumed_disputes": 100,
+          "marginal_bytes_per_additional_settlement": 366586370797111,
+          "settlements": 10000,
+          "total_system_storage_bytes": 3665863709150694917,
+          "total_system_storage_tib": 3334083.620894
+        }
+      },
+      "evidence_class": "extrapolated",
+      "failure_conditions": [
+        "333.41 TiB per-settlement garbled setup is economically infeasible on single-operator storage",
+        "Seed reuse across settlements leaks Half-Gates Delta and allows honest claim slashing"
+      ],
+      "funded_verdict_binding": false,
+      "name": "Naive Flat 1-Step Generic Trace-VM V2 (ZOO-01 Baseline)",
+      "notes": "Exact ZOO-01 unspecialized generic baseline (7,198,227 steps x measured generic leaf sizes).",
+      "pareto_objectives": {
+        "bitcoin_dispute_weight_units": 20553,
+        "offline_setup_bytes_per_settlement": 366586368675168,
+        "security_tier_rank": 2,
+        "worst_case_dispute_bandwidth_bytes": 51918432
+      },
+      "production_ready": false,
+      "quantum_collision_bits_bht": 82.65,
+      "reduction_vs_naive_333tib_x": 1.0,
+      "requires_additional_crypto_assumptions": false,
+      "requires_bitcoin_consensus_extension": false,
+      "security_assumptions": [
+        "116-bit classical JohnsonBound WHIR soundness + 116-bit Poseidon2-8 Merkle binding",
+        "1-of-N honest setup presigning + cut-and-choose for pre-garbled tables",
+        "Stock Bitcoin Core Taproot + CSV + SHA256 hashlock consensus"
+      ],
+      "soundness_assumption": "JohnsonBound",
+      "thresholds_met": {
+        "1000x": false,
+        "100x": false,
+        "10x": false
+      },
+      "variant_id": "V0_naive_flat_1step_generic",
+      "whir_profile": "r1_f6_4_p16"
+    },
+    {
+      "architecture_family": "flat_1step",
+      "availability_requirements": [
+        "Pre-garbled tables for all 7.2M leaves must be committed before funding"
+      ],
+      "classical_security_bits": 116,
+      "cost_breakdown": {
+        "bisection_rounds": 23,
+        "bitcoin_dispute_weight_units": 20553,
+        "bitcoin_honest_weight_units": 1440,
+        "dispute_leaves": 7198227,
+        "marginal_cost_additional_settlement_bytes": 146452823704904,
+        "peak_cpu_rss_mib": 1725.9,
+        "peak_gpu_vram_mib": 290.9,
+        "per_operator_static_bytes": 535568120,
+        "per_proof_shard_bytes": 2121943,
+        "per_settlement_offline_setup_bytes": 146452821582961,
+        "per_settlement_offline_setup_generation_seconds_est": 2479331.88,
+        "per_settlement_offline_setup_gib": 136394.8189,
+        "per_settlement_offline_setup_tib": 133.198065,
+        "per_verification_key_bytes": 73143974,
+        "per_verifier_architecture_ir_bytes": 1141745646,
+        "persistent_storage_challenger_bytes_per_settlement": 2384087,
+        "persistent_storage_operator_bytes_per_settlement": 146452823704904,
+        "worst_case_dispute_bandwidth_bytes": 50452528,
+        "worst_case_dispute_bandwidth_mib": 48.115
+      },
+      "deployment_economics_by_settlement_count": {
+        "1": {
+          "aggregate_bitcoin_weight_units": 21993,
+          "aggregate_dispute_bandwidth_bytes": 50452528,
+          "amortized_bytes_per_settlement": 146454574162644,
+          "amortized_gib_per_settlement": 136396.4511,
+          "assumed_disputes": 1,
+          "marginal_bytes_per_additional_settlement": 146452823704904,
+          "settlements": 1,
+          "total_system_storage_bytes": 146454574162644,
+          "total_system_storage_tib": 133.199659
+        },
+        "10": {
+          "aggregate_bitcoin_weight_units": 34953,
+          "aggregate_dispute_bandwidth_bytes": 50452528,
+          "amortized_bytes_per_settlement": 146452998750678,
+          "amortized_gib_per_settlement": 136394.9839,
+          "assumed_disputes": 1,
+          "marginal_bytes_per_additional_settlement": 146452823704904,
+          "settlements": 10,
+          "total_system_storage_bytes": 1464529987506780,
+          "total_system_storage_tib": 1331.982264
+        },
+        "100": {
+          "aggregate_bitcoin_weight_units": 164553,
+          "aggregate_dispute_bandwidth_bytes": 50452528,
+          "amortized_bytes_per_settlement": 146452841209481,
+          "amortized_gib_per_settlement": 136394.8371,
+          "assumed_disputes": 1,
+          "marginal_bytes_per_additional_settlement": 146452823704904,
+          "settlements": 100,
+          "total_system_storage_bytes": 14645284120948140,
+          "total_system_storage_tib": 13319.808314
+        },
+        "1000": {
+          "aggregate_bitcoin_weight_units": 1645530,
+          "aggregate_dispute_bandwidth_bytes": 504525280,
+          "amortized_bytes_per_settlement": 146452825455361,
+          "amortized_gib_per_settlement": 136394.8225,
+          "assumed_disputes": 10,
+          "marginal_bytes_per_additional_settlement": 146452823704904,
+          "settlements": 1000,
+          "total_system_storage_bytes": 146452825455361740,
+          "total_system_storage_tib": 133198.068811
+        },
+        "10000": {
+          "aggregate_bitcoin_weight_units": 16455300,
+          "aggregate_dispute_bandwidth_bytes": 5045252800,
+          "amortized_bytes_per_settlement": 146452823879949,
+          "amortized_gib_per_settlement": 136394.821,
+          "assumed_disputes": 100,
+          "marginal_bytes_per_additional_settlement": 146452823704904,
+          "settlements": 10000,
+          "total_system_storage_bytes": 1464528238799497740,
+          "total_system_storage_tib": 1331980.673785
+        }
+      },
+      "evidence_class": "extrapolated",
+      "failure_conditions": [
+        "Still pays 2x SHA-256 checkpoint + regs + tr hashes on every single step (~143 TiB/settlement)"
+      ],
+      "funded_verdict_binding": false,
+      "name": "Flat 1-Step ROM-Pinned + Specialized Local Circuits (TRACE-08G)",
+      "notes": "Applies ZOO-01 / TRACE-08D/G local opcode specializations without cross-step macro fusion.",
+      "pareto_objectives": {
+        "bitcoin_dispute_weight_units": 20553,
+        "offline_setup_bytes_per_settlement": 146452821582961,
+        "security_tier_rank": 2,
+        "worst_case_dispute_bandwidth_bytes": 50452528
+      },
+      "production_ready": false,
+      "quantum_collision_bits_bht": 82.65,
+      "reduction_vs_naive_333tib_x": 2.5,
+      "requires_additional_crypto_assumptions": false,
+      "requires_bitcoin_consensus_extension": false,
+      "security_assumptions": [
+        "116-bit classical JohnsonBound WHIR + independent ROM descriptor commitment per PC",
+        "Stock Bitcoin Core consensus + 1-of-N presigning"
+      ],
+      "soundness_assumption": "JohnsonBound",
+      "thresholds_met": {
+        "1000x": false,
+        "100x": false,
+        "10x": false
+      },
+      "variant_id": "V1_flat_1step_specialized_zoo01",
+      "whir_profile": "r1_f6_4_p16"
+    },
+    {
+      "architecture_family": "flat_macro",
+      "availability_requirements": [
+        "Pre-garbled tables for all ~1.0M 8-step blocks committed before funding"
+      ],
+      "classical_security_bits": 116,
+      "cost_breakdown": {
+        "bisection_rounds": 21,
+        "bitcoin_dispute_weight_units": 18174,
+        "bitcoin_honest_weight_units": 1440,
+        "dispute_leaves": 1272609,
+        "marginal_cost_additional_settlement_bytes": 126095852298391,
+        "peak_cpu_rss_mib": 1725.9,
+        "peak_gpu_vram_mib": 290.9,
+        "per_operator_static_bytes": 535568120,
+        "per_proof_shard_bytes": 2121943,
+        "per_settlement_offline_setup_bytes": 126095850176448,
+        "per_settlement_offline_setup_generation_seconds_est": 2134704.26,
+        "per_settlement_offline_setup_gib": 117435.9118,
+        "per_settlement_offline_setup_tib": 114.683508,
+        "per_verification_key_bytes": 73143974,
+        "per_verifier_architecture_ir_bytes": 2283491292,
+        "persistent_storage_challenger_bytes_per_settlement": 2384087,
+        "persistent_storage_operator_bytes_per_settlement": 126095852298391,
+        "worst_case_dispute_bandwidth_bytes": 52314224,
+        "worst_case_dispute_bandwidth_mib": 49.891
+      },
+      "deployment_economics_by_settlement_count": {
+        "1": {
+          "aggregate_bitcoin_weight_units": 19614,
+          "aggregate_dispute_bandwidth_bytes": 52314224,
+          "amortized_bytes_per_settlement": 126098744501777,
+          "amortized_gib_per_settlement": 117438.6074,
+          "assumed_disputes": 1,
+          "marginal_bytes_per_additional_settlement": 126095852298391,
+          "settlements": 1,
+          "total_system_storage_bytes": 126098744501777,
+          "total_system_storage_tib": 114.68614
+        },
+        "10": {
+          "aggregate_bitcoin_weight_units": 32574,
+          "aggregate_dispute_bandwidth_bytes": 52314224,
+          "amortized_bytes_per_settlement": 126096141518729,
+          "amortized_gib_per_settlement": 117436.1832,
+          "assumed_disputes": 1,
+          "marginal_bytes_per_additional_settlement": 126095852298391,
+          "settlements": 10,
+          "total_system_storage_bytes": 1260961415187296,
+          "total_system_storage_tib": 1146.837726
+        },
+        "100": {
+          "aggregate_bitcoin_weight_units": 162174,
+          "aggregate_dispute_bandwidth_bytes": 52314224,
+          "amortized_bytes_per_settlement": 126095881220424,
+          "amortized_gib_per_settlement": 117435.9407,
+          "assumed_disputes": 1,
+          "marginal_bytes_per_additional_settlement": 126095852298391,
+          "settlements": 100,
+          "total_system_storage_bytes": 12609588122042486,
+          "total_system_storage_tib": 11468.353589
+        },
+        "1000": {
+          "aggregate_bitcoin_weight_units": 1621740,
+          "aggregate_dispute_bandwidth_bytes": 523142240,
+          "amortized_bytes_per_settlement": 126095855190594,
+          "amortized_gib_per_settlement": 117435.9165,
+          "assumed_disputes": 10,
+          "marginal_bytes_per_additional_settlement": 126095852298391,
+          "settlements": 1000,
+          "total_system_storage_bytes": 126095855190594386,
+          "total_system_storage_tib": 114683.512211
+        },
+        "10000": {
+          "aggregate_bitcoin_weight_units": 16217400,
+          "aggregate_dispute_bandwidth_bytes": 5231422400,
+          "amortized_bytes_per_settlement": 126095852587611,
+          "amortized_gib_per_settlement": 117435.9141,
+          "assumed_disputes": 100,
+          "marginal_bytes_per_additional_settlement": 126095852298391,
+          "settlements": 10000,
+          "total_system_storage_bytes": 1260958525876113386,
+          "total_system_storage_tib": 1146835.09844
+        }
+      },
+      "evidence_class": "extrapolated",
+      "failure_conditions": [
+        "Retains per-step successor SHA-256 hashing inside 8-step block; falls short of 10x threshold"
+      ],
+      "funded_verdict_binding": false,
+      "name": "Flat 8-Step Linked Macro Partition (TRACE-08E Shared Boundary)",
+      "notes": "Existing TRACE-08E linked macro baseline (52.31 MiB on start=0, ~118 MiB mean 8-step block).",
+      "pareto_objectives": {
+        "bitcoin_dispute_weight_units": 18174,
+        "offline_setup_bytes_per_settlement": 126095850176448,
+        "security_tier_rank": 2,
+        "worst_case_dispute_bandwidth_bytes": 52314224
+      },
+      "production_ready": false,
+      "quantum_collision_bits_bht": 82.65,
+      "reduction_vs_naive_333tib_x": 2.91,
+      "requires_additional_crypto_assumptions": false,
+      "requires_bitcoin_consensus_extension": false,
+      "security_assumptions": [
+        "116-bit classical JohnsonBound WHIR + independent CheckedV2MemPath descriptor commitment",
+        "Stock Bitcoin Core consensus + 1-of-N presigning"
+      ],
+      "soundness_assumption": "JohnsonBound",
+      "thresholds_met": {
+        "1000x": false,
+        "100x": false,
+        "10x": false
+      },
+      "variant_id": "V2_flat_macro_8step_trace08e",
+      "whir_profile": "r1_f6_4_p16"
+    },
+    {
+      "architecture_family": "fused_macro",
+      "availability_requirements": [
+        "Pre-garbled fused-16 tables committed prior to funding; reusable IR stored once"
+      ],
+      "classical_security_bits": 116,
+      "cost_breakdown": {
+        "bisection_rounds": 20,
+        "bitcoin_dispute_weight_units": 18174,
+        "bitcoin_honest_weight_units": 1440,
+        "dispute_leaves": 848914,
+        "marginal_cost_additional_settlement_bytes": 24977604295319,
+        "peak_cpu_rss_mib": 1725.9,
+        "peak_gpu_vram_mib": 290.9,
+        "per_operator_static_bytes": 535568120,
+        "per_proof_shard_bytes": 2121943,
+        "per_settlement_offline_setup_bytes": 24977602173376,
+        "per_settlement_offline_setup_generation_seconds_est": 422851.3,
+        "per_settlement_offline_setup_gib": 23262.2048,
+        "per_settlement_offline_setup_tib": 22.716997,
+        "per_verification_key_bytes": 73143974,
+        "per_verifier_architecture_ir_bytes": 3919719006,
+        "persistent_storage_challenger_bytes_per_settlement": 2384087,
+        "persistent_storage_operator_bytes_per_settlement": 24977604295319,
+        "worst_case_dispute_bandwidth_bytes": 60809072,
+        "worst_case_dispute_bandwidth_mib": 57.992
+      },
+      "deployment_economics_by_settlement_count": {
+        "1": {
+          "aggregate_bitcoin_weight_units": 19614,
+          "aggregate_dispute_bandwidth_bytes": 60809072,
+          "amortized_bytes_per_settlement": 24982132726419,
+          "amortized_gib_per_settlement": 23266.4242,
+          "assumed_disputes": 1,
+          "marginal_bytes_per_additional_settlement": 24977604295319,
+          "settlements": 1,
+          "total_system_storage_bytes": 24982132726419,
+          "total_system_storage_tib": 22.721117
+        },
+        "10": {
+          "aggregate_bitcoin_weight_units": 32574,
+          "aggregate_dispute_bandwidth_bytes": 60809072,
+          "amortized_bytes_per_settlement": 24978057138429,
+          "amortized_gib_per_settlement": 23262.6285,
+          "assumed_disputes": 1,
+          "marginal_bytes_per_additional_settlement": 24977604295319,
+          "settlements": 10,
+          "total_system_storage_bytes": 249780571384290,
+          "total_system_storage_tib": 227.174106
+        },
+        "100": {
+          "aggregate_bitcoin_weight_units": 162174,
+          "aggregate_dispute_bandwidth_bytes": 60809072,
+          "amortized_bytes_per_settlement": 24977649579630,
+          "amortized_gib_per_settlement": 23262.2489,
+          "assumed_disputes": 1,
+          "marginal_bytes_per_additional_settlement": 24977604295319,
+          "settlements": 100,
+          "total_system_storage_bytes": 2497764957963000,
+          "total_system_storage_tib": 2271.703996
+        },
+        "1000": {
+          "aggregate_bitcoin_weight_units": 1621740,
+          "aggregate_dispute_bandwidth_bytes": 608090720,
+          "amortized_bytes_per_settlement": 24977608823750,
+          "amortized_gib_per_settlement": 23262.211,
+          "assumed_disputes": 10,
+          "marginal_bytes_per_additional_settlement": 24977604295319,
+          "settlements": 1000,
+          "total_system_storage_bytes": 24977608823750100,
+          "total_system_storage_tib": 22717.002888
+        },
+        "10000": {
+          "aggregate_bitcoin_weight_units": 16217400,
+          "aggregate_dispute_bandwidth_bytes": 6080907200,
+          "amortized_bytes_per_settlement": 24977604748162,
+          "amortized_gib_per_settlement": 23262.2072,
+          "assumed_disputes": 100,
+          "marginal_bytes_per_additional_settlement": 24977604295319,
+          "settlements": 10000,
+          "total_system_storage_bytes": 249776047481621100,
+          "total_system_storage_tib": 227169.991814
+        }
+      },
+      "evidence_class": "extrapolated",
+      "failure_conditions": [
+        "Crosses 10x reduction threshold via compiler alone, but flat pre-garbling still needs tens of TiB/settlement"
+      ],
+      "funded_verdict_binding": false,
+      "name": "ZOO-02 Fused 16-Step Macro Compiler (Boundary CSE + MemAgg + ProofBatch)",
+      "notes": "Eliminates 15 interior SHA-256 checkpoint hashes + redundant static memory & sequential proof-tape Merkle proofs per 16-step window.",
+      "pareto_objectives": {
+        "bitcoin_dispute_weight_units": 18174,
+        "offline_setup_bytes_per_settlement": 24977602173376,
+        "security_tier_rank": 2,
+        "worst_case_dispute_bandwidth_bytes": 60809072
+      },
+      "production_ready": false,
+      "quantum_collision_bits_bht": 82.65,
+      "reduction_vs_naive_333tib_x": 14.68,
+      "requires_additional_crypto_assumptions": false,
+      "requires_bitcoin_consensus_extension": false,
+      "security_assumptions": [
+        "116-bit classical JohnsonBound WHIR + host-checked FusedMemPathV2 descriptor binding",
+        "Zero omitted semantic, bounds, or Merkle checks; dynamic-address flush barriers prevent aliasing",
+        "Stock Bitcoin Core consensus + 1-of-N presigning"
+      ],
+      "soundness_assumption": "JohnsonBound",
+      "thresholds_met": {
+        "1000x": false,
+        "100x": false,
+        "10x": true
+      },
+      "variant_id": "V3_fused_macro_16step_zoo02",
+      "whir_profile": "r1_f6_4_p16"
+    },
+    {
+      "architecture_family": "fused_macro",
+      "availability_requirements": [
+        "Pre-garbled fused-64 tables committed prior to funding; reusable IR stored once per VK"
+      ],
+      "classical_security_bits": 116,
+      "cost_breakdown": {
+        "bisection_rounds": 20,
+        "bitcoin_dispute_weight_units": 18174,
+        "bitcoin_honest_weight_units": 1440,
+        "dispute_leaves": 586674,
+        "marginal_cost_additional_settlement_bytes": 22540983612439,
+        "peak_cpu_rss_mib": 1725.9,
+        "peak_gpu_vram_mib": 290.9,
+        "per_operator_static_bytes": 535568120,
+        "per_proof_shard_bytes": 2121943,
+        "per_settlement_offline_setup_bytes": 22540981490496,
+        "per_settlement_offline_setup_generation_seconds_est": 381601.21,
+        "per_settlement_offline_setup_gib": 20992.9249,
+        "per_settlement_offline_setup_tib": 20.500903,
+        "per_verification_key_bytes": 73143974,
+        "per_verifier_architecture_ir_bytes": 7839438013,
+        "persistent_storage_challenger_bytes_per_settlement": 2384087,
+        "persistent_storage_operator_bytes_per_settlement": 22540983612439,
+        "worst_case_dispute_bandwidth_bytes": 174093232,
+        "worst_case_dispute_bandwidth_mib": 166.028
+      },
+      "deployment_economics_by_settlement_count": {
+        "1": {
+          "aggregate_bitcoin_weight_units": 19614,
+          "aggregate_dispute_bandwidth_bytes": 174093232,
+          "amortized_bytes_per_settlement": 22549431762546,
+          "amortized_gib_per_settlement": 21000.7948,
+          "assumed_disputes": 1,
+          "marginal_bytes_per_additional_settlement": 22540983612439,
+          "settlements": 1,
+          "total_system_storage_bytes": 22549431762546,
+          "total_system_storage_tib": 20.508589
+        },
+        "10": {
+          "aggregate_bitcoin_weight_units": 32574,
+          "aggregate_dispute_bandwidth_bytes": 174093232,
+          "amortized_bytes_per_settlement": 22541828427449,
+          "amortized_gib_per_settlement": 20993.7137,
+          "assumed_disputes": 1,
+          "marginal_bytes_per_additional_settlement": 22540983612439,
+          "settlements": 10,
+          "total_system_storage_bytes": 225418284274497,
+          "total_system_storage_tib": 205.016735
+        },
+        "100": {
+          "aggregate_bitcoin_weight_units": 162174,
+          "aggregate_dispute_bandwidth_bytes": 174093232,
+          "amortized_bytes_per_settlement": 22541068093940,
+          "amortized_gib_per_settlement": 20993.0056,
+          "assumed_disputes": 1,
+          "marginal_bytes_per_additional_settlement": 22540983612439,
+          "settlements": 100,
+          "total_system_storage_bytes": 2254106809394007,
+          "total_system_storage_tib": 2050.0982
+        },
+        "1000": {
+          "aggregate_bitcoin_weight_units": 1621740,
+          "aggregate_dispute_bandwidth_bytes": 1740932320,
+          "amortized_bytes_per_settlement": 22540992060589,
+          "amortized_gib_per_settlement": 20992.9348,
+          "assumed_disputes": 10,
+          "marginal_bytes_per_additional_settlement": 22540983612439,
+          "settlements": 1000,
+          "total_system_storage_bytes": 22540992060589107,
+          "total_system_storage_tib": 20500.912852
+        },
+        "10000": {
+          "aggregate_bitcoin_weight_units": 16217400,
+          "aggregate_dispute_bandwidth_bytes": 17409323200,
+          "amortized_bytes_per_settlement": 22540984457254,
+          "amortized_gib_per_settlement": 20992.9277,
+          "assumed_disputes": 100,
+          "marginal_bytes_per_additional_settlement": 22540983612439,
+          "settlements": 10000,
+          "total_system_storage_bytes": 225409844572540107,
+          "total_system_storage_tib": 205009.059366
+        }
+      },
+      "evidence_class": "extrapolated",
+      "failure_conditions": [
+        "Hits the flat-compiler ceiling (~15-25x): remaining bottleneck is irreducible Merkle authentication for dynamic RAM/proof reads & non-mem Poseidon/Quintic/Merkle leaves (~20 TiB/settlement)"
+      ],
+      "funded_verdict_binding": false,
+      "name": "ZOO-02 Fused 64-Step Macro Compiler (Full 4-Pass Optimization)",
+      "notes": "Best pure-compiler stock-Bitcoin architecture under pinned 116-bit JohnsonBound `r1_f6_4_p16`.",
+      "pareto_objectives": {
+        "bitcoin_dispute_weight_units": 18174,
+        "offline_setup_bytes_per_settlement": 22540981490496,
+        "security_tier_rank": 2,
+        "worst_case_dispute_bandwidth_bytes": 174093232
+      },
+      "production_ready": false,
+      "quantum_collision_bits_bht": 82.65,
+      "reduction_vs_naive_333tib_x": 16.26,
+      "requires_additional_crypto_assumptions": false,
+      "requires_bitcoin_consensus_extension": false,
+      "security_assumptions": [
+        "116-bit classical JohnsonBound WHIR + FusedMemPathV2 descriptor binding",
+        "Exact cryptographic equivalence to 64 native Trace-VM V2 steps verified by parity + streaming garbling",
+        "Stock Bitcoin Core consensus + 1-of-N presigning"
+      ],
+      "soundness_assumption": "JohnsonBound",
+      "thresholds_met": {
+        "1000x": false,
+        "100x": false,
+        "10x": true
+      },
+      "variant_id": "V4_fused_macro_64step_zoo02",
+      "whir_profile": "r1_f6_4_p16"
+    },
+    {
+      "architecture_family": "hierarchical_2level",
+      "availability_requirements": [
+        "Preserves negative result: WITHOUT trusted/committee deferred garbling, static pre-garbling of all leaves is still required so a malicious operator cannot withhold/corrupt the disputed leaf"
+      ],
+      "classical_security_bits": 116,
+      "cost_breakdown": {
+        "bisection_rounds": 4,
+        "bitcoin_dispute_weight_units": 5486,
+        "bitcoin_honest_weight_units": 1440,
+        "dispute_leaves": 586674,
+        "marginal_cost_additional_settlement_bytes": 22540983743511,
+        "peak_cpu_rss_mib": 1725.9,
+        "peak_gpu_vram_mib": 290.9,
+        "per_operator_static_bytes": 535568120,
+        "per_proof_shard_bytes": 2121943,
+        "per_settlement_offline_setup_bytes": 22540981621568,
+        "per_settlement_offline_setup_generation_seconds_est": 381601.21,
+        "per_settlement_offline_setup_gib": 20992.925,
+        "per_settlement_offline_setup_tib": 20.500903,
+        "per_verification_key_bytes": 73143974,
+        "per_verifier_architecture_ir_bytes": 7839438013,
+        "persistent_storage_challenger_bytes_per_settlement": 2646231,
+        "persistent_storage_operator_bytes_per_settlement": 22540983743511,
+        "worst_case_dispute_bandwidth_bytes": 174100208,
+        "worst_case_dispute_bandwidth_mib": 166.035
+      },
+      "deployment_economics_by_settlement_count": {
+        "1": {
+          "aggregate_bitcoin_weight_units": 6926,
+          "aggregate_dispute_bandwidth_bytes": 174100208,
+          "amortized_bytes_per_settlement": 22549431893618,
+          "amortized_gib_per_settlement": 21000.795,
+          "assumed_disputes": 1,
+          "marginal_bytes_per_additional_settlement": 22540983743511,
+          "settlements": 1,
+          "total_system_storage_bytes": 22549431893618,
+          "total_system_storage_tib": 20.508589
+        },
+        "10": {
+          "aggregate_bitcoin_weight_units": 19886,
+          "aggregate_dispute_bandwidth_bytes": 174100208,
+          "amortized_bytes_per_settlement": 22541828558521,
+          "amortized_gib_per_settlement": 20993.7138,
+          "assumed_disputes": 1,
+          "marginal_bytes_per_additional_settlement": 22540983743511,
+          "settlements": 10,
+          "total_system_storage_bytes": 225418285585217,
+          "total_system_storage_tib": 205.016736
+        },
+        "100": {
+          "aggregate_bitcoin_weight_units": 149486,
+          "aggregate_dispute_bandwidth_bytes": 174100208,
+          "amortized_bytes_per_settlement": 22541068225012,
+          "amortized_gib_per_settlement": 20993.0057,
+          "assumed_disputes": 1,
+          "marginal_bytes_per_additional_settlement": 22540983743511,
+          "settlements": 100,
+          "total_system_storage_bytes": 2254106822501207,
+          "total_system_storage_tib": 2050.098212
+        },
+        "1000": {
+          "aggregate_bitcoin_weight_units": 1494860,
+          "aggregate_dispute_bandwidth_bytes": 1741002080,
+          "amortized_bytes_per_settlement": 22540992191661,
+          "amortized_gib_per_settlement": 20992.9349,
+          "assumed_disputes": 10,
+          "marginal_bytes_per_additional_settlement": 22540983743511,
+          "settlements": 1000,
+          "total_system_storage_bytes": 22540992191661107,
+          "total_system_storage_tib": 20500.912971
+        },
+        "10000": {
+          "aggregate_bitcoin_weight_units": 14948600,
+          "aggregate_dispute_bandwidth_bytes": 17410020800,
+          "amortized_bytes_per_settlement": 22540984588326,
+          "amortized_gib_per_settlement": 20992.9278,
+          "assumed_disputes": 100,
+          "marginal_bytes_per_additional_settlement": 22540983743511,
+          "settlements": 10000,
+          "total_system_storage_bytes": 225409845883260107,
+          "total_system_storage_tib": 205009.060558
+        }
+      },
+      "evidence_class": "extrapolated",
+      "failure_conditions": [
+        "Slashes on-chain Bitcoin dispute weight by ~4.3x (4 rounds vs 19 rounds), but does NOT reduce offline garbling setup without a deferred/reusable garbling trust model"
+      ],
+      "funded_verdict_binding": false,
+      "name": "Two-Level Hierarchical Authenticated Tree (Coarse 4096-Block + Fused-64 Leaf, Static Setup)",
+      "notes": "Quantifies the exact separation between on-chain dispute rounds (reduced 4.3x) vs offline setup storage (unchanged without deferred/reusable garbling).",
+      "pareto_objectives": {
+        "bitcoin_dispute_weight_units": 5486,
+        "offline_setup_bytes_per_settlement": 22540981621568,
+        "security_tier_rank": 2,
+        "worst_case_dispute_bandwidth_bytes": 174100208
+      },
+      "production_ready": false,
+      "quantum_collision_bits_bht": 82.65,
+      "reduction_vs_naive_333tib_x": 16.26,
+      "requires_additional_crypto_assumptions": false,
+      "requires_bitcoin_consensus_extension": false,
+      "security_assumptions": [
+        "116-bit classical JohnsonBound WHIR + two-level SHA-256 checkpoint tree",
+        "Stock Bitcoin Core Taproot + presigned 4-round dispute graph (no consensus extensions)"
+      ],
+      "soundness_assumption": "JohnsonBound",
+      "thresholds_met": {
+        "1000x": false,
+        "100x": false,
+        "10x": true
+      },
+      "variant_id": "V5_two_level_hierarchical_stock_btc",
+      "whir_profile": "r1_f6_4_p16"
+    },
+    {
+      "architecture_family": "hierarchical_deferred_conditional",
+      "availability_requirements": [
+        "Committee quorum must be online during dispute window to co-sign leaf-specific disprove adaptor",
+        "Operator must post checkpoint tree + open 39/40 garblings within response timeout or forfeit bond"
+      ],
+      "classical_security_bits": 116,
+      "cost_breakdown": {
+        "bisection_rounds": 5,
+        "bitcoin_dispute_weight_units": 6279,
+        "bitcoin_honest_weight_units": 1440,
+        "dispute_leaves": 586674,
+        "marginal_cost_additional_settlement_bytes": 6978385495,
+        "peak_cpu_rss_mib": 1725.9,
+        "peak_gpu_vram_mib": 290.9,
+        "per_operator_static_bytes": 535568120,
+        "per_proof_shard_bytes": 2121943,
+        "per_settlement_offline_setup_bytes": 6976263552,
+        "per_settlement_offline_setup_generation_seconds_est": 118.1,
+        "per_settlement_offline_setup_gib": 6.4972,
+        "per_settlement_offline_setup_tib": 0.006345,
+        "per_verification_key_bytes": 73143974,
+        "per_verifier_architecture_ir_bytes": 7839438013,
+        "persistent_storage_challenger_bytes_per_settlement": 14704855,
+        "persistent_storage_operator_bytes_per_settlement": 6978385495,
+        "worst_case_dispute_bandwidth_bytes": 6963680640,
+        "worst_case_dispute_bandwidth_mib": 6641.083
+      },
+      "deployment_economics_by_settlement_count": {
+        "1": {
+          "aggregate_bitcoin_weight_units": 7719,
+          "aggregate_dispute_bandwidth_bytes": 6963680640,
+          "amortized_bytes_per_settlement": 15426535602,
+          "amortized_gib_per_settlement": 14.3671,
+          "assumed_disputes": 1,
+          "marginal_bytes_per_additional_settlement": 6978385495,
+          "settlements": 1,
+          "total_system_storage_bytes": 15426535602,
+          "total_system_storage_tib": 0.01403
+        },
+        "10": {
+          "aggregate_bitcoin_weight_units": 20679,
+          "aggregate_dispute_bandwidth_bytes": 6963680640,
+          "amortized_bytes_per_settlement": 7823200505,
+          "amortized_gib_per_settlement": 7.2859,
+          "assumed_disputes": 1,
+          "marginal_bytes_per_additional_settlement": 6978385495,
+          "settlements": 10,
+          "total_system_storage_bytes": 78232005057,
+          "total_system_storage_tib": 0.071152
+        },
+        "100": {
+          "aggregate_bitcoin_weight_units": 150279,
+          "aggregate_dispute_bandwidth_bytes": 6963680640,
+          "amortized_bytes_per_settlement": 7062866996,
+          "amortized_gib_per_settlement": 6.5778,
+          "assumed_disputes": 1,
+          "marginal_bytes_per_additional_settlement": 6978385495,
+          "settlements": 100,
+          "total_system_storage_bytes": 706286699607,
+          "total_system_storage_tib": 0.642364
+        },
+        "1000": {
+          "aggregate_bitcoin_weight_units": 1502790,
+          "aggregate_dispute_bandwidth_bytes": 69636806400,
+          "amortized_bytes_per_settlement": 6986833645,
+          "amortized_gib_per_settlement": 6.507,
+          "assumed_disputes": 10,
+          "marginal_bytes_per_additional_settlement": 6978385495,
+          "settlements": 1000,
+          "total_system_storage_bytes": 6986833645107,
+          "total_system_storage_tib": 6.354488
+        },
+        "10000": {
+          "aggregate_bitcoin_weight_units": 15027900,
+          "aggregate_dispute_bandwidth_bytes": 696368064000,
+          "amortized_bytes_per_settlement": 6979230310,
+          "amortized_gib_per_settlement": 6.4999,
+          "assumed_disputes": 100,
+          "marginal_bytes_per_additional_settlement": 6978385495,
+          "settlements": 10000,
+          "total_system_storage_bytes": 69792303100107,
+          "total_system_storage_tib": 63.47573
+        }
+      },
+      "evidence_class": "conditional_unproven_or_consensus",
+      "failure_conditions": [
+        "Fails closed (reverts to bond slash) on operator withholding/abort ONLY if challenger bond & committee liveness hold",
+        "Breaks if all committee signers collude with malicious operator or go offline during dispute",
+        "NOT implemented in stock single-operator BitVM3"
+      ],
+      "funded_verdict_binding": false,
+      "name": "Multilevel 16-ary Tree + 1-of-N Committee Deferred Cut-and-Choose Garbling",
+      "notes": "Crosses 10x, 100x, AND 1,000x thresholds (>100,000x vs 333 TiB naive!), strictly conditional on committee-backed deferred cut-and-choose + withholding slash.",
+      "pareto_objectives": {
+        "bitcoin_dispute_weight_units": 6279,
+        "offline_setup_bytes_per_settlement": 6976263552,
+        "security_tier_rank": 3,
+        "worst_case_dispute_bandwidth_bytes": 6963680640
+      },
+      "production_ready": false,
+      "quantum_collision_bits_bht": 82.65,
+      "reduction_vs_naive_333tib_x": 52547.67,
+      "requires_additional_crypto_assumptions": true,
+      "requires_bitcoin_consensus_extension": false,
+      "security_assumptions": [
+        "CONDITIONAL: Requires 1-of-N honest presigning committee active at dispute time to bind deferred cut-and-choose garbling to the bisected leaf",
+        "Requires economic bond slashing for operator abort/withholding before cut-and-choose opening",
+        "s=40 cut-and-choose yields 2^-40 single-dispute cheating bound (needs s=80..128 for cryptographic soundness)"
+      ],
+      "soundness_assumption": "JohnsonBound",
+      "thresholds_met": {
+        "1000x": true,
+        "100x": true,
+        "10x": true
+      },
+      "variant_id": "V6_multilevel_deferred_cut_and_choose_conditional",
+      "whir_profile": "r1_f6_4_p16"
+    },
+    {
+      "architecture_family": "codesign_rate2_pow24_fused64",
+      "availability_requirements": [
+        "Higher prove latency (101.3s due to CPU pow_bits=24 grinding) in exchange for 2.10x shorter verifier trace & 39.6% smaller proof"
+      ],
+      "classical_security_bits": 116,
+      "cost_breakdown": {
+        "bisection_rounds": 19,
+        "bitcoin_dispute_weight_units": 17381,
+        "bitcoin_honest_weight_units": 1440,
+        "dispute_leaves": 312279,
+        "marginal_cost_additional_settlement_bytes": 11540417351999,
+        "peak_cpu_rss_mib": 2059.7,
+        "peak_gpu_vram_mib": 579.9,
+        "per_operator_static_bytes": 1071136240,
+        "per_proof_shard_bytes": 1686543,
+        "per_settlement_offline_setup_bytes": 11540415665456,
+        "per_settlement_offline_setup_generation_seconds_est": 195370.22,
+        "per_settlement_offline_setup_gib": 10747.8496,
+        "per_settlement_offline_setup_tib": 10.495947,
+        "per_verification_key_bytes": 73143974,
+        "per_verifier_architecture_ir_bytes": 7839438013,
+        "persistent_storage_challenger_bytes_per_settlement": 1948687,
+        "persistent_storage_operator_bytes_per_settlement": 11540417351999,
+        "worst_case_dispute_bandwidth_bytes": 209436320,
+        "worst_case_dispute_bandwidth_mib": 199.734
+      },
+      "deployment_economics_by_settlement_count": {
+        "1": {
+          "aggregate_bitcoin_weight_units": 18821,
+          "aggregate_dispute_bandwidth_bytes": 209436320,
+          "amortized_bytes_per_settlement": 11549401070226,
+          "amortized_gib_per_settlement": 10756.2179,
+          "assumed_disputes": 1,
+          "marginal_bytes_per_additional_settlement": 11540417351999,
+          "settlements": 1,
+          "total_system_storage_bytes": 11549401070226,
+          "total_system_storage_tib": 10.504119
+        },
+        "10": {
+          "aggregate_bitcoin_weight_units": 31781,
+          "aggregate_dispute_bandwidth_bytes": 209436320,
+          "amortized_bytes_per_settlement": 11541315723821,
+          "amortized_gib_per_settlement": 10748.6879,
+          "assumed_disputes": 1,
+          "marginal_bytes_per_additional_settlement": 11540417351999,
+          "settlements": 10,
+          "total_system_storage_bytes": 115413157238217,
+          "total_system_storage_tib": 104.967655
+        },
+        "100": {
+          "aggregate_bitcoin_weight_units": 161381,
+          "aggregate_dispute_bandwidth_bytes": 209436320,
+          "amortized_bytes_per_settlement": 11540507189181,
+          "amortized_gib_per_settlement": 10747.9349,
+          "assumed_disputes": 1,
+          "marginal_bytes_per_additional_settlement": 11540417351999,
+          "settlements": 100,
+          "total_system_storage_bytes": 1154050718918127,
+          "total_system_storage_tib": 1049.603014
+        },
+        "1000": {
+          "aggregate_bitcoin_weight_units": 1613810,
+          "aggregate_dispute_bandwidth_bytes": 2094363200,
+          "amortized_bytes_per_settlement": 11540426335717,
+          "amortized_gib_per_settlement": 10747.8596,
+          "assumed_disputes": 10,
+          "marginal_bytes_per_additional_settlement": 11540417351999,
+          "settlements": 1000,
+          "total_system_storage_bytes": 11540426335717227,
+          "total_system_storage_tib": 10495.956609
+        },
+        "10000": {
+          "aggregate_bitcoin_weight_units": 16138100,
+          "aggregate_dispute_bandwidth_bytes": 20943632000,
+          "amortized_bytes_per_settlement": 11540418250370,
+          "amortized_gib_per_settlement": 10747.852,
+          "assumed_disputes": 100,
+          "marginal_bytes_per_additional_settlement": 11540417351999,
+          "settlements": 10000,
+          "total_system_storage_bytes": 115404182503708227,
+          "total_system_storage_tib": 104959.49255
+        }
+      },
+      "evidence_class": "extrapolated",
+      "failure_conditions": [
+        "Reaches 31.77x reduction vs 333.41 TiB naive (10.50 TiB/settlement) on stock Bitcoin Core, still short of 100x (<= 3.33 TiB) due to one-time Half-Gates pre-garbling",
+        "Aggressive rate=6 blowup (r6_f7_4_p24) violates the 6 GiB host RSS envelope on SHZ k=1 (6,187.3 MiB) and hits a GPU backend TranscriptMismatch on experimental_micro (pure CPU succeeds at 1,531 MiB RSS / 292 KiB proof)"
+      ],
+      "funded_verdict_binding": false,
+      "name": "Proof-System + Compiler Co-Design: WHIR r2_f6_4_p24 + Fused-64",
+      "notes": "Best stock-Bitcoin pure proof-system + compiler co-design within the 6 GiB RSS / 12 GiB VRAM envelope (31.77x total reduction; 10.50 TiB/settlement).",
+      "pareto_objectives": {
+        "bitcoin_dispute_weight_units": 17381,
+        "offline_setup_bytes_per_settlement": 11540415665456,
+        "security_tier_rank": 2,
+        "worst_case_dispute_bandwidth_bytes": 209436320
+      },
+      "production_ready": false,
+      "quantum_collision_bits_bht": 82.65,
+      "reduction_vs_naive_333tib_x": 31.77,
+      "requires_additional_crypto_assumptions": false,
+      "requires_bitcoin_consensus_extension": false,
+      "security_assumptions": [
+        "116-bit classical JohnsonBound WHIR + stronger PoW grinding (pow_bits=24 -> 12-bit quantum PoW vs 8-bit)",
+        "Fits comfortably inside 6 GiB host RSS (2.01 GiB) and 12 GiB GPU VRAM (579.9 MiB), unlike r6_f7_4_p24 which exceeded 6 GiB RSS (6,187.3 MiB) on SHZ k=1",
+        "Stock Bitcoin Core consensus + 1-of-N presigning"
+      ],
+      "soundness_assumption": "JohnsonBound",
+      "thresholds_met": {
+        "1000x": false,
+        "100x": false,
+        "10x": true
+      },
+      "variant_id": "V7_whir_r2_f6_4_p24_plus_fused64",
+      "whir_profile": "r2_f6_4_p24"
+    },
+    {
+      "architecture_family": "security_hardened_fused64",
+      "availability_requirements": [
+        "Higher prove latency (533.4s from pow_bits=24 grinding), yet SMALLER proof (1.07 MB vs 1.10 MB) and SHORTER verifier trace (6.02M vs 7.20M steps; 17.27 TiB = 19.31x) than baseline r1_f6_4_p16 JohnsonBound"
+      ],
+      "classical_security_bits": 116,
+      "cost_breakdown": {
+        "bisection_rounds": 19,
+        "bitcoin_dispute_weight_units": 17381,
+        "bitcoin_honest_weight_units": 1440,
+        "dispute_leaves": 486288,
+        "marginal_cost_additional_settlement_bytes": 18983691717799,
+        "peak_cpu_rss_mib": 2059.6,
+        "peak_gpu_vram_mib": 579.9,
+        "per_operator_static_bytes": 1071136240,
+        "per_proof_shard_bytes": 2096407,
+        "per_settlement_offline_setup_bytes": 18983689621392,
+        "per_settlement_offline_setup_generation_seconds_est": 321379.04,
+        "per_settlement_offline_setup_gib": 17679.9387,
+        "per_settlement_offline_setup_tib": 17.265565,
+        "per_verification_key_bytes": 73143974,
+        "per_verifier_architecture_ir_bytes": 7839438013,
+        "persistent_storage_challenger_bytes_per_settlement": 2358551,
+        "persistent_storage_operator_bytes_per_settlement": 18983691717799,
+        "worst_case_dispute_bandwidth_bytes": 368522896,
+        "worst_case_dispute_bandwidth_mib": 351.451
+      },
+      "deployment_economics_by_settlement_count": {
+        "1": {
+          "aggregate_bitcoin_weight_units": 18821,
+          "aggregate_dispute_bandwidth_bytes": 368522896,
+          "amortized_bytes_per_settlement": 18992675436026,
+          "amortized_gib_per_settlement": 17688.3074,
+          "assumed_disputes": 1,
+          "marginal_bytes_per_additional_settlement": 18983691717799,
+          "settlements": 1,
+          "total_system_storage_bytes": 18992675436026,
+          "total_system_storage_tib": 17.273738
+        },
+        "10": {
+          "aggregate_bitcoin_weight_units": 31781,
+          "aggregate_dispute_bandwidth_bytes": 368522896,
+          "amortized_bytes_per_settlement": 18984590089621,
+          "amortized_gib_per_settlement": 17680.7773,
+          "assumed_disputes": 1,
+          "marginal_bytes_per_additional_settlement": 18983691717799,
+          "settlements": 10,
+          "total_system_storage_bytes": 189845900896217,
+          "total_system_storage_tib": 172.663841
+        },
+        "100": {
+          "aggregate_bitcoin_weight_units": 161381,
+          "aggregate_dispute_bandwidth_bytes": 368522896,
+          "amortized_bytes_per_settlement": 18983781554981,
+          "amortized_gib_per_settlement": 17680.0243,
+          "assumed_disputes": 1,
+          "marginal_bytes_per_additional_settlement": 18983691717799,
+          "settlements": 100,
+          "total_system_storage_bytes": 1898378155498127,
+          "total_system_storage_tib": 1726.564874
+        },
+        "1000": {
+          "aggregate_bitcoin_weight_units": 1613810,
+          "aggregate_dispute_bandwidth_bytes": 3685228960,
+          "amortized_bytes_per_settlement": 18983700701517,
+          "amortized_gib_per_settlement": 17679.949,
+          "assumed_disputes": 10,
+          "marginal_bytes_per_additional_settlement": 18983691717799,
+          "settlements": 1000,
+          "total_system_storage_bytes": 18983700701517227,
+          "total_system_storage_tib": 17265.575208
+        },
+        "10000": {
+          "aggregate_bitcoin_weight_units": 16138100,
+          "aggregate_dispute_bandwidth_bytes": 36852289600,
+          "amortized_bytes_per_settlement": 18983692616170,
+          "amortized_gib_per_settlement": 17679.9415,
+          "assumed_disputes": 100,
+          "marginal_bytes_per_additional_settlement": 18983691717799,
+          "settlements": 10000,
+          "total_system_storage_bytes": 189836926161708227,
+          "total_system_storage_tib": 172655.678545
+        }
+      },
+      "evidence_class": "extrapolated",
+      "failure_conditions": [
+        "128-bit classical and 128-bit post-quantum collision security remain unattainable until spartan-whir widens Poseidon2 Merkle digests from 8 to >=10 (classical) or >=13 (quantum BHT) KoalaBear elements"
+      ],
+      "funded_verdict_binding": false,
+      "name": "Security-Hardened UniqueDecoding (r2_f6_4_p24_unique) + Fused-64",
+      "notes": "Strongest provable proximity-soundness parameterization supported by pinned spartan-whir, achieving strictly better verifier cost (17.27 TiB = 19.31x) than baseline JohnsonBound r1_f6_4_p16 (20.50 TiB).",
+      "pareto_objectives": {
+        "bitcoin_dispute_weight_units": 17381,
+        "offline_setup_bytes_per_settlement": 18983689621392,
+        "security_tier_rank": 1,
+        "worst_case_dispute_bandwidth_bytes": 368522896
+      },
+      "production_ready": false,
+      "quantum_collision_bits_bht": 82.65,
+      "reduction_vs_naive_333tib_x": 19.31,
+      "requires_additional_crypto_assumptions": false,
+      "requires_bitcoin_consensus_extension": false,
+      "security_assumptions": [
+        "STRONGER PROXIMITY SOUNDNESS: Provable UniqueDecoding up to (1-rho)/2 (eliminates Johnson list-decoding overhead) + pow_bits=24",
+        "Still capped at 117-bit composed classical / 82.65-bit BHT quantum collision bound by 8-element KoalaBear Poseidon2 digest (MAX_SECURITY_BITS=123)",
+        "Stock Bitcoin Core consensus + 1-of-N presigning"
+      ],
+      "soundness_assumption": "UniqueDecoding",
+      "thresholds_met": {
+        "1000x": false,
+        "100x": false,
+        "10x": true
+      },
+      "variant_id": "V8_unique_decoding_r2_f6_4_p24_unique_plus_fused64",
+      "whir_profile": "r2_f6_4_p24_unique"
+    },
+    {
+      "architecture_family": "security_hardened_fast_prove_fused64",
+      "availability_requirements": [
+        "27.9% larger proof (1.41 MB) and 27.6% longer verifier trace (9.19M steps) than r1_f6_4_p16 JohnsonBound, still crossing 10x (13.10x; 25.45 TiB) via Fused-64 compilation"
+      ],
+      "classical_security_bits": 116,
+      "cost_breakdown": {
+        "bisection_rounds": 20,
+        "bitcoin_dispute_weight_units": 18174,
+        "bitcoin_honest_weight_units": 1440,
+        "dispute_leaves": 708942,
+        "marginal_cost_additional_settlement_bytes": 27985955618311,
+        "peak_cpu_rss_mib": 1695.5,
+        "peak_gpu_vram_mib": 290.9,
+        "per_operator_static_bytes": 535568120,
+        "per_proof_shard_bytes": 2429239,
+        "per_settlement_offline_setup_bytes": 27985953189072,
+        "per_settlement_offline_setup_generation_seconds_est": 473780.33,
+        "per_settlement_offline_setup_gib": 26063.95,
+        "per_settlement_offline_setup_tib": 25.453076,
+        "per_verification_key_bytes": 73143974,
+        "per_verifier_architecture_ir_bytes": 7839438013,
+        "persistent_storage_challenger_bytes_per_settlement": 2691383,
+        "persistent_storage_operator_bytes_per_settlement": 27985955618311,
+        "worst_case_dispute_bandwidth_bytes": 174093296,
+        "worst_case_dispute_bandwidth_mib": 166.028
+      },
+      "deployment_economics_by_settlement_count": {
+        "1": {
+          "aggregate_bitcoin_weight_units": 19614,
+          "aggregate_dispute_bandwidth_bytes": 174093296,
+          "amortized_bytes_per_settlement": 27994403768418,
+          "amortized_gib_per_settlement": 26071.8202,
+          "assumed_disputes": 1,
+          "marginal_bytes_per_additional_settlement": 27985955618311,
+          "settlements": 1,
+          "total_system_storage_bytes": 27994403768418,
+          "total_system_storage_tib": 25.460762
+        },
+        "10": {
+          "aggregate_bitcoin_weight_units": 32574,
+          "aggregate_dispute_bandwidth_bytes": 174093296,
+          "amortized_bytes_per_settlement": 27986800433321,
+          "amortized_gib_per_settlement": 26064.739,
+          "assumed_disputes": 1,
+          "marginal_bytes_per_additional_settlement": 27985955618311,
+          "settlements": 10,
+          "total_system_storage_bytes": 279868004333217,
+          "total_system_storage_tib": 254.538467
+        },
+        "100": {
+          "aggregate_bitcoin_weight_units": 162174,
+          "aggregate_dispute_bandwidth_bytes": 174093296,
+          "amortized_bytes_per_settlement": 27986040099812,
+          "amortized_gib_per_settlement": 26064.0309,
+          "assumed_disputes": 1,
+          "marginal_bytes_per_additional_settlement": 27985955618311,
+          "settlements": 100,
+          "total_system_storage_bytes": 2798604009981207,
+          "total_system_storage_tib": 2545.315519
+        },
+        "1000": {
+          "aggregate_bitcoin_weight_units": 1621740,
+          "aggregate_dispute_bandwidth_bytes": 1740932960,
+          "amortized_bytes_per_settlement": 27985964066461,
+          "amortized_gib_per_settlement": 26063.9601,
+          "assumed_disputes": 10,
+          "marginal_bytes_per_additional_settlement": 27985955618311,
+          "settlements": 1000,
+          "total_system_storage_bytes": 27985964066461107,
+          "total_system_storage_tib": 25453.086042
+        },
+        "10000": {
+          "aggregate_bitcoin_weight_units": 16217400,
+          "aggregate_dispute_bandwidth_bytes": 17409329600,
+          "amortized_bytes_per_settlement": 27985956463126,
+          "amortized_gib_per_settlement": 26063.953,
+          "assumed_disputes": 100,
+          "marginal_bytes_per_additional_settlement": 27985955618311,
+          "settlements": 10000,
+          "total_system_storage_bytes": 279859564631260107,
+          "total_system_storage_tib": 254530.791273
+        }
+      },
+      "evidence_class": "extrapolated",
+      "failure_conditions": [
+        "Higher offline garbling cost than V8 (25.45 TiB vs 17.27 TiB) in exchange for 70x faster GPU proving (7.61s vs 533.4s) and smaller dispute leaf"
+      ],
+      "funded_verdict_binding": false,
+      "name": "Fast-Prove UniqueDecoding (r1_f6_4_p16_unique) + Fused-64",
+      "notes": "Fast-proving UniqueDecoding companion to V8 showing the prover-time vs verifier-setup tradeoff under provable UniqueDecoding.",
+      "pareto_objectives": {
+        "bitcoin_dispute_weight_units": 18174,
+        "offline_setup_bytes_per_settlement": 27985953189072,
+        "security_tier_rank": 1,
+        "worst_case_dispute_bandwidth_bytes": 174093296
+      },
+      "production_ready": false,
+      "quantum_collision_bits_bht": 82.65,
+      "reduction_vs_naive_333tib_x": 13.1,
+      "requires_additional_crypto_assumptions": false,
+      "requires_bitcoin_consensus_extension": false,
+      "security_assumptions": [
+        "STRONGER PROXIMITY SOUNDNESS: Provable UniqueDecoding at low-RAM rate=1 and fast 7.61s GPU proving (1,695.5 MiB RSS, 290.9 MiB VRAM)",
+        "Still capped at 117-bit composed classical / 82.65-bit BHT quantum collision bound by 8-element KoalaBear Poseidon2 digest",
+        "Stock Bitcoin Core consensus + 1-of-N presigning"
+      ],
+      "soundness_assumption": "UniqueDecoding",
+      "thresholds_met": {
+        "1000x": false,
+        "100x": false,
+        "10x": true
+      },
+      "variant_id": "V8b_unique_decoding_r1_f6_4_p16_unique_plus_fused64",
+      "whir_profile": "r1_f6_4_p16_unique"
+    },
+    {
+      "architecture_family": "consensus_extension_conditional",
+      "availability_requirements": [
+        "Covenant enforces dispute state transitions on-chain without N-round presigning"
+      ],
+      "classical_security_bits": 116,
+      "cost_breakdown": {
+        "bisection_rounds": 1,
+        "bitcoin_dispute_weight_units": 2314,
+        "bitcoin_honest_weight_units": 1440,
+        "dispute_leaves": 1,
+        "marginal_cost_additional_settlement_bytes": 264265943,
+        "peak_cpu_rss_mib": 4096.0,
+        "peak_gpu_vram_mib": 8192.0,
+        "per_operator_static_bytes": 535568120,
+        "per_proof_shard_bytes": 2121943,
+        "per_settlement_offline_setup_bytes": 262144000,
+        "per_settlement_offline_setup_generation_seconds_est": 4.44,
+        "per_settlement_offline_setup_gib": 0.2441,
+        "per_settlement_offline_setup_tib": 0.000238,
+        "per_verification_key_bytes": 73143974,
+        "per_verifier_architecture_ir_bytes": 7839438013,
+        "persistent_storage_challenger_bytes_per_settlement": 2187479,
+        "persistent_storage_operator_bytes_per_settlement": 264265943,
+        "worst_case_dispute_bandwidth_bytes": 262144000,
+        "worst_case_dispute_bandwidth_mib": 250.0
+      },
+      "deployment_economics_by_settlement_count": {
+        "1": {
+          "aggregate_bitcoin_weight_units": 3754,
+          "aggregate_dispute_bandwidth_bytes": 262144000,
+          "amortized_bytes_per_settlement": 8712416050,
+          "amortized_gib_per_settlement": 8.1141,
+          "assumed_disputes": 1,
+          "marginal_bytes_per_additional_settlement": 264265943,
+          "settlements": 1,
+          "total_system_storage_bytes": 8712416050,
+          "total_system_storage_tib": 0.007924
+        },
+        "10": {
+          "aggregate_bitcoin_weight_units": 16714,
+          "aggregate_dispute_bandwidth_bytes": 262144000,
+          "amortized_bytes_per_settlement": 1109080953,
+          "amortized_gib_per_settlement": 1.0329,
+          "assumed_disputes": 1,
+          "marginal_bytes_per_additional_settlement": 264265943,
+          "settlements": 10,
+          "total_system_storage_bytes": 11090809537,
+          "total_system_storage_tib": 0.010087
+        },
+        "100": {
+          "aggregate_bitcoin_weight_units": 146314,
+          "aggregate_dispute_bandwidth_bytes": 262144000,
+          "amortized_bytes_per_settlement": 348747444,
+          "amortized_gib_per_settlement": 0.3248,
+          "assumed_disputes": 1,
+          "marginal_bytes_per_additional_settlement": 264265943,
+          "settlements": 100,
+          "total_system_storage_bytes": 34874744407,
+          "total_system_storage_tib": 0.031718
+        },
+        "1000": {
+          "aggregate_bitcoin_weight_units": 1463140,
+          "aggregate_dispute_bandwidth_bytes": 2621440000,
+          "amortized_bytes_per_settlement": 272714093,
+          "amortized_gib_per_settlement": 0.254,
+          "assumed_disputes": 10,
+          "marginal_bytes_per_additional_settlement": 264265943,
+          "settlements": 1000,
+          "total_system_storage_bytes": 272714093107,
+          "total_system_storage_tib": 0.248032
+        },
+        "10000": {
+          "aggregate_bitcoin_weight_units": 14631400,
+          "aggregate_dispute_bandwidth_bytes": 26214400000,
+          "amortized_bytes_per_settlement": 265110758,
+          "amortized_gib_per_settlement": 0.2469,
+          "assumed_disputes": 100,
+          "marginal_bytes_per_additional_settlement": 264265943,
+          "settlements": 10000,
+          "total_system_storage_bytes": 2651107580107,
+          "total_system_storage_tib": 2.411168
+        }
+      },
+      "evidence_class": "conditional_unproven_or_consensus",
+      "failure_conditions": [
+        "NOT deployable on stock Bitcoin Core today; outer elliptic-curve wrapper sacrifices WHIR's post-quantum transparency"
+      ],
+      "funded_verdict_binding": false,
+      "name": "Covenant-Assisted (OP_CAT/CTV) + Reusable DV-SNARK Wrapper (Conditional)",
+      "notes": "Upper-bound architectural reference showing what requires Bitcoin consensus extensions or non-transparent outer recursion.",
+      "pareto_objectives": {
+        "bitcoin_dispute_weight_units": 2314,
+        "offline_setup_bytes_per_settlement": 262144000,
+        "security_tier_rank": 4,
+        "worst_case_dispute_bandwidth_bytes": 262144000
+      },
+      "production_ready": false,
+      "quantum_collision_bits_bht": 82.65,
+      "reduction_vs_naive_333tib_x": 1398416.02,
+      "requires_additional_crypto_assumptions": true,
+      "requires_bitcoin_consensus_extension": true,
+      "security_assumptions": [
+        "CONDITIONAL: Requires Bitcoin soft-fork consensus extensions (OP_CAT / OP_CTV / OP_CSFS) for covenant state-machine enforcement",
+        "CONDITIONAL: Requires an outer SNARK/DV-SNARK wrapper (potentially re-introducing elliptic-curve/pairing quantum assumptions unless lattice-based) or reusable garbling"
+      ],
+      "soundness_assumption": "JohnsonBound + Outer SNARK / Covenant",
+      "thresholds_met": {
+        "1000x": true,
+        "100x": true,
+        "10x": true
+      },
+      "variant_id": "V9_covenant_opcat_dvsnark_amortized_conditional",
+      "whir_profile": "r1_f6_4_p16 + outer_dvsnark_or_covenant"
+    }
+  ]
+}

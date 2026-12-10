@@ -1,0 +1,111 @@
+{
+  "bitcoin_core_provenance": {
+    "binary_sha256": "986e63b3c8770f08d0059820ad3dd085d1ab9e1bea23946c243f858a06888a08",
+    "chain": "regtest",
+    "p2p_network_active": false,
+    "subversion": "/Satoshi:31.1.0/",
+    "version": 310100
+  },
+  "bitcoin_core_subversion": "/Satoshi:31.1.0/",
+  "bitcoin_core_version": 310100,
+  "bound_zoo01_fixture": {
+    "batch_commitment_root_hex": "8821e30b85c75cf27231133d309c6a2a3946d914b852990f3f07bad1c3967777",
+    "run_name": "zoo_1r_05",
+    "semantic_family": "F06_heldout_stress_fees",
+    "shard0_trace_root_hex": "42a0c31e3fa749a8b5f7dd14ef4546710084b4993e51710d6c77fc8dbc7e09f6",
+    "shard0_vk_sha256": "2c63be2e270271ccb9383ee405a85de095d2f6d381e964d9c54ab24316703271",
+    "split": "held_out",
+    "statement_anchor_sha256": "ee0591696cd8e73abaa80854f451ae945b5f259016804e7ef3866c60dbf33ba2"
+  },
+  "chain": "regtest",
+  "consensus_gaps_preventing_production": [
+    "Stock Bitcoin Script enforces SHA256 reject-label and equivocation hashlocks, CSV timelocks, and Taproot script-path spends, NOT in-Script WHIR/Poseidon2 or Trace-VM V2 evaluation.",
+    "Binding the reject-label hashlock H(reject_label) to an honest garbling of the specific WHIR-ZOO-02 circuit requires a pre-funding 1-of-N presigning + cut-and-choose / DV-SNARK setup ceremony.",
+    "Off-chain garbled-table and input-label data availability (withholding by a malicious operator) is NOT enforceable by stock Bitcoin consensus alone.",
+    "Dynamic on-chain bisection across arbitrary trace lengths requires either pre-signed fixed-topology transaction trees (N-round presigning) or covenant opcodes (OP_CAT / OP_CTV / OP_CSFS), which are not active on stock Bitcoin."
+  ],
+  "funded_verdict_binding": false,
+  "hypothetical_opcodes_used": [],
+  "negative_consensus_controls": {
+    "premature_csv_error": "sendrawtransaction: {'code': -26, 'message': 'non-BIP68-final'}",
+    "premature_csv_payout_rejected": true,
+    "wrong_reject_preimage_error": "sendrawtransaction: {'code': -26, 'message': 'mempool-script-verify-flag-failed (Script failed an OP_EQUALVERIFY operation), input 0 of 0d35208e428f79b3a141b53afcdcf7a2e990822f1ad95c340f497ef7f5572096 (wtxid 8a75da522ede107ff647acafd45c476f462008280cb57e2a660a03e45e66cf14), spending 8f1cc037daaf9af70a633a5f8d7cdf8caf18e1e86000dd7b0f79d0bd8824017b:0'}",
+    "wrong_reject_preimage_rejected": true
+  },
+  "production_ready": false,
+  "scenarios": {
+    "equivocation_slash": {
+      "equivocation_slash_tx": {
+        "block_hash": "7d5f3e0c5b65f016b6e14abfbd8cacc165ded6f000983915c7bbd18ef8383556",
+        "confirmations": 1,
+        "size_bytes": 367,
+        "txid": "311e5c0a69c79f6ed9f734ace6396c4219af49e89355f04c72b9c0a84b81530c",
+        "vsize": 163,
+        "weight_units": 649,
+        "witness_bytes": 273,
+        "wtxid": "e7820caac1f02748aad149c488881bb7bd24075fd0e38c32871642acdce3ac27"
+      }
+    },
+    "fraud_dispute_reject_label_slash": {
+      "disprove_slash_tx": {
+        "block_hash": "2aedcc2e088ed8d1573bc5a246b76147fedd8f94e19c5a5a00d84fb8fec15ac5",
+        "confirmations": 1,
+        "size_bytes": 347,
+        "txid": "0d35208e428f79b3a141b53afcdcf7a2e990822f1ad95c340f497ef7f5572096",
+        "vsize": 158,
+        "weight_units": 629,
+        "witness_bytes": 253,
+        "wtxid": "b5b597543089db87698a9ce64138cb3d9eae1ed9200d2a45f1c4f7995d79ee22"
+      },
+      "dispute_kickoff_tx": {
+        "block_hash": "03be6082620eb407ffc29acea5d71d24142e1d6f686e6d853472f158a6c1ce9e",
+        "confirmations": 1,
+        "size_bytes": 325,
+        "txid": "8f1cc037daaf9af70a633a5f8d7cdf8caf18e1e86000dd7b0f79d0bd8824017b",
+        "vsize": 199,
+        "weight_units": 793,
+        "witness_bytes": 169,
+        "wtxid": "13445a6a55fa2d2b528a5f989a0965c9812fb15f941ee7ab0513bb9fae99cac4"
+      },
+      "fraud_assert_tx": {
+        "block_hash": "0c3f1ce9e1e144597638976a4c46b88d852a7a48a2239177cae4e731256f4585",
+        "confirmations": 1,
+        "size_bytes": 424,
+        "txid": "2860b17c70b76c22c82d8192ed2b7e1c897d787f5562d545eecf497cb15b1db2",
+        "vsize": 223,
+        "weight_units": 892,
+        "witness_bytes": 268,
+        "wtxid": "ca6e3ce212b73505181e0b4cf989e001918c8f4bd81ed30dd9e45ae91db575b1"
+      },
+      "per_onchain_bisection_round_weight_units": 793,
+      "total_vsize": 580,
+      "total_weight_units": 2314
+    },
+    "honest_settlement": {
+      "assert_tx": {
+        "block_hash": "1c4acd4605387d425f143a94388dc7d41b5afe2328f72fc08a37127df7f4422b",
+        "confirmations": 1,
+        "size_bytes": 424,
+        "txid": "60c8948121c4b8a5dcab7a8847a61f2278d6c4c4734189fd4bcb6b82f070d314",
+        "vsize": 223,
+        "weight_units": 892,
+        "witness_bytes": 268,
+        "wtxid": "1b3a00a59f6df85dce8a95a76d6da310f23ec58cb131e3ab8cf55d29b2d8df51"
+      },
+      "payout_tx": {
+        "block_hash": "0767a6b4aa21b0f0371c7eb41341872962a5f341bf294bb20e726635f0ad37cd",
+        "confirmations": 1,
+        "size_bytes": 266,
+        "txid": "4e40f418c685978a18f480304df5f2c8c83b6a160b5822632aa9357b458db4ae",
+        "vsize": 137,
+        "weight_units": 548,
+        "witness_bytes": 172,
+        "wtxid": "7d241af1d9ac1198be9f51400036d310c7adb469117bb392c7e14f8dccbc177b"
+      },
+      "total_vsize": 360,
+      "total_weight_units": 1440
+    }
+  },
+  "schema": "whir-gpu-zoo-02/stock-bitcoin-core-regtest-dispute/v1",
+  "stock_consensus_only": true
+}
