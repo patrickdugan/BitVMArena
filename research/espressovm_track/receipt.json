@@ -1,5 +1,13 @@
 {
   "arena_measurements": {
+    "architectural_comparison": {
+      "architectures_compared": 5,
+      "decoupled_blocked_by_frontrunning_gap": true,
+      "in_script_multi_watcher_p2wsh_infeasible": true,
+      "segregated_watchers_capital_multiplier": 3.0,
+      "stock_consensus_permissionless_pq_slashing_achieved": false,
+      "taproot_keypath_quantum_safe": false
+    },
     "disclosure_state_preservation": {
       "finite_model_zero_violations": true,
       "global_linearizable_authority_established": false,
@@ -28,7 +36,11 @@
     },
     "legitimate_settlement_completion": {
       "censored_honest_control_separated_from_custody_safety": true,
-      "reduced_dual_pool_wrappers": "UNMEASURED",
+      "live_censored_disprove_recovery_bypassed": true,
+      "live_censored_honest_release_custody_safe": true,
+      "published_standalone_n113_controls_confirmed": 9,
+      "reduced_wrapper_measured_deadline_failures": 5,
+      "reduced_wrapper_real_length_confirmed": 4,
       "standalone_l64_regtest_controls": {
         "arm1_completed": true,
         "arm1_solve_seconds": 0.468,
@@ -40,6 +52,8 @@
       "holding_32_matrix_exact": true,
       "native_arm1_conforms_zero_diversion": true,
       "native_arm2_conforms_zero_diversion": true,
+      "native_censored_disprove_caused_custody_loss": true,
+      "native_wrapper_refinement_all_19_controls_passed": true,
       "synthetic_diverted_rejected_with_nonzero_diversion": true,
       "synthetic_honest_conforms": true,
       "synthetic_recovery_conforms": true
@@ -58,9 +72,10 @@
       "arena_verified_count": 0,
       "candidates_evaluated": 6,
       "evidence_layer": "independent_pq_race_cryptographic_qualification",
+      "quantum_claim_hygiene_verified": true,
       "wrapper_verdicts": [
         {
-          "arena_legitimate_completion": "UNMEASURED",
+          "arena_legitimate_completion": "TEST_LENGTH_ONLY",
           "arena_native_pq_certificate": false,
           "arena_verdict": "UNVERIFIED",
           "candidate_id": "reserve_reduced_422_n74",
@@ -69,7 +84,7 @@
           "layout": "reduced_422_n74",
           "open_obstacle_count": 6,
           "pq_race_details": {
-            "arena_legitimate_completion": "UNMEASURED",
+            "arena_legitimate_completion": "TEST_LENGTH_ONLY",
             "arena_native_pq_certificate": false,
             "arena_pq_race_authorization": "UNVERIFIED",
             "arena_route_states": [
@@ -119,11 +134,11 @@
               }
             ]
           },
-          "signer_work_penalty_factor": 68.875,
+          "signer_work_penalty_factor": 68.191,
           "wrapper": "reserve"
         },
         {
-          "arena_legitimate_completion": "UNMEASURED",
+          "arena_legitimate_completion": "TEST_LENGTH_ONLY",
           "arena_native_pq_certificate": false,
           "arena_verdict": "UNVERIFIED",
           "candidate_id": "reserve_reduced_224_n74",
@@ -132,7 +147,7 @@
           "layout": "reduced_224_n74",
           "open_obstacle_count": 6,
           "pq_race_details": {
-            "arena_legitimate_completion": "UNMEASURED",
+            "arena_legitimate_completion": "TEST_LENGTH_ONLY",
             "arena_native_pq_certificate": false,
             "arena_pq_race_authorization": "UNVERIFIED",
             "arena_route_states": [
@@ -182,7 +197,7 @@
               }
             ]
           },
-          "signer_work_penalty_factor": 52.611,
+          "signer_work_penalty_factor": 52.52,
           "wrapper": "reserve"
         },
         {
@@ -245,11 +260,11 @@
               }
             ]
           },
-          "signer_work_penalty_factor": 183.737,
+          "signer_work_penalty_factor": 187.858,
           "wrapper": "reserve"
         },
         {
-          "arena_legitimate_completion": "UNMEASURED",
+          "arena_legitimate_completion": "MEASURED_CONDITIONAL_LIVENESS_WITH_DEADLINE_FAILURES",
           "arena_native_pq_certificate": false,
           "arena_verdict": "UNVERIFIED",
           "candidate_id": "assertion_reduced_422_n74",
@@ -258,7 +273,7 @@
           "layout": "reduced_422_n74",
           "open_obstacle_count": 6,
           "pq_race_details": {
-            "arena_legitimate_completion": "UNMEASURED",
+            "arena_legitimate_completion": "MEASURED_CONDITIONAL_LIVENESS_WITH_DEADLINE_FAILURES",
             "arena_native_pq_certificate": false,
             "arena_pq_race_authorization": "UNVERIFIED",
             "arena_route_states": [
@@ -308,11 +323,11 @@
               }
             ]
           },
-          "signer_work_penalty_factor": 68.875,
+          "signer_work_penalty_factor": 68.191,
           "wrapper": "assertion"
         },
         {
-          "arena_legitimate_completion": "UNMEASURED",
+          "arena_legitimate_completion": "MEASURED_DEADLINE_FAILURE",
           "arena_native_pq_certificate": false,
           "arena_verdict": "UNVERIFIED",
           "candidate_id": "assertion_reduced_224_n74",
@@ -321,7 +336,7 @@
           "layout": "reduced_224_n74",
           "open_obstacle_count": 6,
           "pq_race_details": {
-            "arena_legitimate_completion": "UNMEASURED",
+            "arena_legitimate_completion": "MEASURED_DEADLINE_FAILURE",
             "arena_native_pq_certificate": false,
             "arena_pq_race_authorization": "UNVERIFIED",
             "arena_route_states": [
@@ -371,11 +386,11 @@
               }
             ]
           },
-          "signer_work_penalty_factor": 52.611,
+          "signer_work_penalty_factor": 52.52,
           "wrapper": "assertion"
         },
         {
-          "arena_legitimate_completion": "UNMEASURED",
+          "arena_legitimate_completion": "MEASURED_DEADLINE_FAILURE",
           "arena_native_pq_certificate": false,
           "arena_verdict": "UNVERIFIED",
           "candidate_id": "assertion_reduced_424_n48",
@@ -384,7 +399,7 @@
           "layout": "reduced_424_n48",
           "open_obstacle_count": 6,
           "pq_race_details": {
-            "arena_legitimate_completion": "UNMEASURED",
+            "arena_legitimate_completion": "MEASURED_DEADLINE_FAILURE",
             "arena_native_pq_certificate": false,
             "arena_pq_race_authorization": "UNVERIFIED",
             "arena_route_states": [
@@ -440,13 +455,15 @@
       ]
     },
     "lean_theorem_evidence": {
-      "audited_theorem_count": 38,
-      "discharges_cryptographic_qrom_bounds": false,
+      "arrangement_bounds_and_script_refinement_present": true,
+      "arrangement_bounds_conditional_only": true,
+      "audited_theorem_count": 57,
+      "discharges_concrete_quantum_security": false,
       "discharges_native_core_refinement": false,
       "evidence_layer": "lean_4_19_0_theorems",
       "forbidden_axioms_found": [],
       "grants_security_certificate": false,
-      "lean_files_hashed": 9,
+      "lean_files_hashed": 11,
       "sorry_free_and_axiom_clean": true,
       "toolchain": "leanprover/lean4:v4.19.0"
     },
@@ -518,7 +535,18 @@
           "wrapped_ops": 201,
           "wrapper": "assertion"
         }
-      ]
+      ],
+      "simulation_and_solver_audit": {
+        "all_sampling_variances_binomial_consistent": true,
+        "best1_exhaustive_zero_recovery_confirmed": true,
+        "draw_by_draw_checked": 104,
+        "draw_by_draw_mismatches": 0,
+        "exact_upstream_422_and_224_reproduced": true,
+        "layouts_audited": 7,
+        "local_cpu_profiles_measured": 7,
+        "local_gpu_8pos_profiles_measured": 5,
+        "measured_vs_extrapolated_strictly_separated": true
+      }
     },
     "native_consensus_observations": {
       "bitvm3_whir_l64_arm1_honest_reorg_passed": true,
@@ -528,22 +556,55 @@
       "evidence_layer": "native_core_31_1_regtest",
       "grants_security_certificate": false,
       "isolated_core31_verified": true,
-      "l64_control_scope_warning": "L64 is a low-cost positive control only; does not qualify L64 or reduced wrappers for deployment.",
+      "l64_control_scope_warning": "Published standalone L64/L72/L80 and reduced-wrapper T=59/L64-eq/L72-eq executions do NOT cryptographically qualify any candidate.",
+      "liveness_campaign_total_trials": 20,
+      "liveness_censored_disprove_custody_loss_sats": 260000,
+      "liveness_censored_runs_recorded": 2,
+      "liveness_measured_deadline_failures": 5,
+      "liveness_published_standalone_confirmed": 9,
+      "liveness_reduced_wrapper_confirmed": 4,
       "model_vs_core_consensus_disagreements": 4,
       "policy_vs_consensus_disagreements": 1,
-      "reduced_dual_pool_native_candidate_executions": 0
+      "reduced_dual_pool_native_confirmations": 14,
+      "wrapper_refinement_controls_total": 19,
+      "wrapper_refinement_minimalif_divergence_observed": true,
+      "wrapper_refinement_negative_rejected": 8,
+      "wrapper_refinement_positive_confirmed": 10,
+      "wrapper_refinement_unexpected_outcomes": 0
+    },
+    "offchain_proof_verification": {
+      "control_ciphertext_mib": 793.56,
+      "control_garble_and_eval_seconds": 85.137,
+      "control_mutations_rejected": 18,
+      "control_nonfree_gates": 52006551,
+      "evidence_layer": "offchain_spartan_whir_proof_verification",
+      "grants_onchain_custody_certificate": false,
+      "license": "GPL-3.0-only",
+      "multiround_execute_seconds": 224.52,
+      "multiround_implied_ciphertext_gib": 3.3477,
+      "multiround_mutations_rejected": 7,
+      "multiround_nonfree_gates": 224662387,
+      "offchain_vs_onchain_scope_separated": true,
+      "peak_rss_kib": 1224636,
+      "pinned_whir_commit": "c206024010dd04d505f89e2802d5b4b87a0e8574",
+      "tests_failed": 0,
+      "tests_passed": 4,
+      "total_adversarial_mutations_rejected": 25
     }
   },
   "overall_arena_verdict": {
     "all_six_wrappers_unverified": true,
     "anti_self_certification_control_passed": true,
+    "arena_settlement_feasibility_verdict": "CONDITIONALLY_FEASIBLE_AT_L80_EQ_GPU_ONLY_CRYPTOGRAPHICALLY_UNVERIFIED",
     "native_pq_certificates_granted": 0,
     "reduced_wrappers_cryptographic_qualification": "UNVERIFIED"
   },
   "pinned_bundle": {
-    "bundle_content_sha256": "affa2ca35819e8ba7850ea8fe634f51ff6f97d108db81e876591805729bf6cc5",
-    "file_sha256": "dc1b3dbc74a9667e6822ef09c78e618d1b30c260e40d1798e7d753e990ae56a1",
-    "source_commit": "620c991d54798b39541ce3eee33a6beaf76696b7",
+    "bundle_content_sha256": "f3f66c0b63f6037bd22315144e12766bdcdb88722472c40c01407f5b3d2d37f7",
+    "file_sha256": "fbb386d0642d12489f20378a3fd519c90b22027c1fae5eb2691edbb3c0f6268f",
+    "pinned_whir_commit": "c206024010dd04d505f89e2802d5b4b87a0e8574",
+    "producer_code_commit": "4a2d930270fad8577289069ed0c5dc9f1f1a8ae0",
+    "source_commit": "b679cf62373b7aa4ffd25f5bcffbe6a4d8c5aac9",
     "source_repository": "https://github.com/patrickdugan/EspressoVM",
     "upstream_pqsb_commit": "3580b122962cca4089b92ae11cbd0ab1791682c5"
   },
@@ -554,7 +615,7 @@
       "reproduced": true
     },
     {
-      "finding": "Upstream qsb2/model.py accepts 4 five-byte numeric operand scripts that Bitcoin Core 31.1 consensus rejects; negative-zero OP_PICK fails mempool policy but passes block consensus.",
+      "finding": "Upstream qsb2/model.py accepts 4 five-byte numeric operand scripts that Bitcoin Core 31.1 consensus rejects, and fails to model wrapper OP_IF (`opcode 63 not modelled`); negative-zero OP_PICK fails mempool policy but passes block consensus.",
       "id": "NEG-02-python-model-vs-core31-consensus-divergence",
       "reproduced": true
     },
@@ -564,7 +625,7 @@
       "reproduced": true
     },
     {
-      "finding": "Shrinking 9-position 424 layout to n=48 for assertion wrapper collapses kept survival to 1.43% and multiplies expected signing trials by 2,292.6x (+11.16 bits).",
+      "finding": "Shrinking 9-position 424 layout to n=48 for assertion wrapper collapses 3-seed count.cc kept survival to 1.43% and multiplies expected signing trials by 2,292.6x (+11.16 bits).",
       "id": "NEG-04-reduced-pool-n48-signing-blowup",
       "reproduced": true
     },
@@ -574,10 +635,31 @@
       "reproduced": true
     },
     {
-      "finding": "Planted bundle asserting VERIFIED + all-checked PQ-RACE claims without discharged underlying Lean/Core/QROM obligations is downgraded to UNVERIFIED by BitVMArena.",
+      "finding": "Planted bundle asserting VERIFIED + all-checked PQ-RACE claims + unconditional Lean arrangement without concrete quantum security or full Core EvalScript refinement is downgraded to UNVERIFIED by BitVMArena.",
       "id": "NEG-06-anti-self-certification-rejection",
+      "reproduced": true
+    },
+    {
+      "finding": "Exhaustive BEST=1 tag selection produces 100% identical kept histograms to BEST=0 first-fit across all 7 layouts (zero kept recovery possible).",
+      "id": "NEG-07-best1-exhaustive-zero-recovery",
+      "reproduced": true
+    },
+    {
+      "finding": "Core 31.1 exhibits SegWit v0 MINIMALIF policy-vs-consensus divergence on full-size dual-pool wrappers and records 5 measured DEADLINE_FAILURE runs across n=74 (L79/L80-eq/L88-eq) and n=48 (L85-eq).",
+      "id": "NEG-08-core31-minimalif-and-deadline-failures",
+      "reproduced": true
+    },
+    {
+      "finding": "Live Core 31.1 6-block miner censorship of a mempool-valid disprove recovery spend allows a competing CSV sweep and direct 260,000-sat principal diversion.",
+      "id": "NEG-09-censored-disprove-causes-custody-loss",
+      "reproduced": true
+    },
+    {
+      "finding": "In-script 1-of-3 P2WSH watchers overflow stock limits (8,066 B / 609 ops), while Taproot/Tapscript NUMS key paths remain vulnerable to quantum ECDLP.",
+      "id": "NEG-10-inscript-multiwatcher-and-taproot-nums-blocked",
       "reproduced": true
     }
   ],
-  "schema": "bitvm-arena-espressovm-verdict-v1"
+  "schema": "bitvm-arena-espressovm-verdict-v2",
+  "tranche": "EspressoVM-10"
 }
