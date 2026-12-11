@@ -1,0 +1,216 @@
+{
+  "bitcoin_core_regtest_receipt": {
+    "amount_sat": 10000,
+    "binary_sha256": {
+      "bitcoin-cli": "4e3a0fde23ec768a61cdd193602be937b29b6e8f21bcb614af87a2786bf86034",
+      "bitcoind": "986e63b3c8770f08d0059820ad3dd085d1ab9e1bea23946c243f858a06888a08"
+    },
+    "blockhash": "6dda1d7eed7de2e45488fac045908e207082ef2faee7d79db1867020c45036e3",
+    "confirmations": 6,
+    "core_txoutproof_bytes": 151,
+    "core_version": 310100,
+    "execution_layer": "bitcoin_core_regtest_payment_inclusion",
+    "height": 102,
+    "invoice_script_hex": "001474e3a1da42d2fe9e759967543a2bf687f8a64f06",
+    "txid": "234b893eea8d8db40f8fe469a4068676e721a53ab51b60037b4670a17de3091b",
+    "vout": 1,
+    "zk_proof_executed_by_core": false
+  },
+  "date": "2026-12-11",
+  "pinned_revisions": {
+    "bitvm_arena_base": "a12ac407b268fc09ef9f2f197823b1a0ae9ee379",
+    "plonky3": "458ef546a251ab4d9d73c453d24a414334786ca0",
+    "shz_whir_gpu_bench": "139334fc4d3c3c3cdb1200e24ebabc79b9f915e1",
+    "spartan_whir": "14d6da4211eda59e65cfd0af5e2dcd89d523edc3",
+    "zk_rusto_base": "988e8f964984f9709a384ff2831b4d0cff499519"
+  },
+  "ramfri_coding_research_arm": {
+    "decision": "KEEP_SEPARATE_CODING_RESEARCH_ARM_DO_NOT_REPLACE_WHIR",
+    "execution_layer": "exact_finite_linear_algebra_and_authenticated_merkle_checks",
+    "replaces_whir": false,
+    "rs_quotient_control_exact_mds_gap": true,
+    "separate_from_payment_proof_backend": true,
+    "tester_summary": [
+      {
+        "exact_alpha": "2/43",
+        "merkle_payload_bytes": 832,
+        "min_queries_128bit": 2263,
+        "opened_symbols": 52,
+        "tester": "single_vertex_baseline",
+        "total_symbols": 52
+      },
+      {
+        "exact_alpha": "4/43",
+        "merkle_payload_bytes": 832,
+        "min_queries_128bit": 1109,
+        "opened_symbols": 52,
+        "tester": "edge_pair_2vertex",
+        "total_symbols": 52
+      },
+      {
+        "exact_alpha": "10/43",
+        "merkle_payload_bytes": 832,
+        "min_queries_128bit": 416,
+        "opened_symbols": 52,
+        "tester": "closed_star_5vertex",
+        "total_symbols": 52
+      }
+    ]
+  },
+  "schema": "ramzk04.summary.v1",
+  "whir_payment_proofs": {
+    "circuit_accounting": {
+      "header_sha256_blocks": 3,
+      "max_inputs": 2,
+      "max_merkle_depth": 4,
+      "max_outputs": 4,
+      "max_tx_bytes": 183,
+      "merkle_sha256_blocks": 12,
+      "nnz_a": 1334529,
+      "nnz_b": 993247,
+      "nnz_c": 1109224,
+      "num_cons": 604530,
+      "num_io": 79,
+      "num_vars": 588144,
+      "padded_cons": 1048576,
+      "padded_vars": 1048576,
+      "sha256_compression_blocks": 19,
+      "tx_sha256_blocks": 4
+    },
+    "full_zk_spark_cpu": {
+      "peak_rss_mib": 3260.703125,
+      "proof_bytes": 2223011,
+      "proof_sha256": "c5cb6428ca88732431563e3cb7b93f32f755aea786409c6db715f405570339bb",
+      "prove_ms": 41470.588255,
+      "setup_ms": 42025.275581,
+      "tamper_checks_rejected": 6,
+      "verified": true,
+      "verify_ms": 150.184871,
+      "vk_bytes": 68741022,
+      "vk_sha256": "8493dbc6cc02cb40ea09cdac7273e4d0a258bb997fdde6147e70d82c1307107b",
+      "zero_knowledge": true
+    },
+    "relation_digest_hex": "06ed3d2382780e31f5b0e5fb404244da92ba66a389483848496f56ccb5396f44",
+    "spark_verifier_ops": {
+      "extension_element_bytes": 20,
+      "fixed_audit_columns": 2,
+      "fixed_audit_embedded": true,
+      "fixed_value_columns": 8,
+      "layout": "SharedUnion",
+      "max_matrix_nnz_padded": 2097152,
+      "padded_memory_domain_size": 2097152,
+      "padded_value_domain_size": 4194304,
+      "per_proof_commitments": 2,
+      "proof_mem_layers": 21,
+      "proof_mem_sumcheck_rounds": 210,
+      "proof_ops_layers": 22,
+      "proof_ops_sumcheck_rounds": 231,
+      "proof_time_read_columns": 10,
+      "read_commitment_count": 2,
+      "setup_commitments": 1,
+      "total_product_sumcheck_rounds": 441,
+      "union_nnz": 2537642
+    },
+    "statement_schema": "ramzk04.bitcoin_payment_inclusion.v1",
+    "transparent_spark_cpu": {
+      "cold_cpu_verify_ms": 27.297656,
+      "peak_rss_mib": 3275.34765625,
+      "proof_bytes": 1191872,
+      "proof_sha256": "17f631828b30cd2a58001fe1931f3d560178e70e011c62ee8bbcb2bb53f35889",
+      "prove_ms": 29357.832735,
+      "setup_ms": 11347.094201999998,
+      "verified": true,
+      "verify_ms": 42.608251,
+      "vk_bytes": 68740997,
+      "vk_sha256": "f89648876983ec57e539a2ab0431ec59de3497b55bb3255e17f229c2a3b22d8d",
+      "zero_knowledge": false
+    },
+    "transparent_spark_gpu_rtx5080": {
+      "cold_pure_cpu_verified": true,
+      "cold_pure_cpu_verify_ms": 44.272894,
+      "gpu_d2h_bytes": 569442784,
+      "gpu_d2h_ms": 307.74256187677383,
+      "gpu_full_zk_note": "shz-whir-gpu-bench accelerates non-ZK Spartan-WHIR SPARK commitments/openings; hiding mask-polynomial Full-ZK WHIR currently executes on CPU.",
+      "gpu_full_zk_supported": false,
+      "gpu_h2d_bytes": 817938432,
+      "gpu_h2d_ms": 425.792871241807,
+      "gpu_kernel_ms": 97.69795179367065,
+      "hydration_ms": 5565.082653,
+      "peak_host_rss_mib": 3214.30859375,
+      "peak_vram_mib": 580.87,
+      "proof_bytes": 1193440,
+      "proof_sha256": "58c74ecba15197fe9ca823edf7adc2fda6747e7dfcd56ccfae6d3ad83d178923",
+      "prove_ms": 21782.749803000002,
+      "prove_speedup_vs_cpu": 1.348,
+      "resident_handoff_hits": 3,
+      "verify_ms_in_process_cpu": 43.939303,
+      "vk_matches_cpu": true,
+      "vk_sha256": "f89648876983ec57e539a2ab0431ec59de3497b55bb3255e17f229c2a3b22d8d",
+      "zero_knowledge": false
+    }
+  },
+  "zetaproofs_payment_subrelation": {
+    "all_honest_accepted": true,
+    "cross_backend_linkage": {
+      "analyzed_private_amount_bridge_not_executed": {
+        "engineering_conclusion": "Experimental ZetaProofs is viable for bounded arithmetic subrelations anchored on a public boundary scalar, but CRT residue linkage adds 7.1x-12.6x prover bytes over large-field Freivalds, and hiding the cross-backend boundary scalar adds more R1CS constraints than the entire Bitcoin SHA-256 payment inclusion circuit.",
+        "heterogeneous_fields": {
+          "whir_field": "KoalaBear P = 2^31 - 2^24 + 1 (31-bit)",
+          "zetaproofs_group": "Ristretto255 scalar order L = 2^252 + 27742317777372353535851937790883648493"
+        },
+        "mode": "hidden_cross_field_commitment_bridge",
+        "option_b1_non_native_pedersen_in_r1cs": {
+          "breakdown": {
+            "fp_muls_per_edwards_step": 10,
+            "koalabear_cons_per_non_native_mul_est": 280,
+            "scalar_bits_amount_plus_blinding": 316
+          },
+          "estimated_extra_r1cs_constraints": 884800,
+          "ratio_vs_full_payment_r1cs": 1.464
+        },
+        "option_b2_crt_residue_linkage_only": {
+          "explanation": "Decomposing amount_sat into 11 small-prime residues mod p_s does not eliminate cross-field commitment linkage: proving that hidden R1CS bits match hidden Ristretto255 Pedersen residue commitments still requires non-native group arithmetic or hash-preimage proofs inside the Sigma protocol.",
+          "status": "insufficient_without_cross_field_commitment"
+        }
+      },
+      "executed_public_amount_anchor": {
+        "binding_mechanism": "Both verifiers independently check C[0][0] == amount_sat == u64_le(whir_public_inputs[71..79]) and bind the WHIR vk_sha256 + public_inputs_sha256 in the session anchor metadata.",
+        "extra_r1cs_constraints": 0,
+        "extra_ristretto255_ops": 0,
+        "mode": "public_shared_boundary_scalar",
+        "privacy_scope": "amount_sat is public; private invoice matrices A, B remain HVZK-hidden",
+        "security_ceiling": "Classical discrete-log + interactive HVZK for the ZetaProofs subrelation (strictly weaker than the standalone hash-based WHIR payment inclusion proof).",
+        "shared_public_value_sat": 10000
+      }
+    },
+    "execution_layer": "interactive_Ristretto255_commitment_and_Sigma_protocol",
+    "intra_linkage_deltas": {
+      "n2": {
+        "crt_extra_auxiliary_bit_or_proofs": 1496,
+        "crt_extra_auxiliary_commitments": 106,
+        "crt_extra_prover_bytes": 1006903,
+        "crt_extra_prover_scalar_mults": 8970,
+        "crt_extra_verifier_scalar_mults": 8190,
+        "crt_vs_field_byte_ratio": 12.5753,
+        "field_vs_direct_byte_ratio": 0.9706,
+        "shared_input_bit_or_proofs": 128,
+        "shared_input_commitment_digest": "ed6ed4d48e2b43ce5eb0e0713af205ebcbf725bab49ec0c047e3aa332900aace"
+      },
+      "n4": {
+        "crt_extra_auxiliary_bit_or_proofs": 3080,
+        "crt_extra_auxiliary_commitments": 292,
+        "crt_extra_prover_bytes": 2114911,
+        "crt_extra_prover_scalar_mults": 18776,
+        "crt_extra_verifier_scalar_mults": 17460,
+        "crt_vs_field_byte_ratio": 7.1275,
+        "field_vs_direct_byte_ratio": 0.9221,
+        "shared_input_bit_or_proofs": 512,
+        "shared_input_commitment_digest": "48fd77a9378793b951e87662a43a36c3812544ef16ea7ae000e2d5faadf77a3f"
+      }
+    },
+    "payment_anchor_digest": "ecce27ac63d5031d4656d22a40ba00059e3e85228f52c4ca66ef797e465952e3",
+    "post_quantum": false,
+    "shared_input_commitments_verified": true,
+    "tamper_controls_passed": true
+  }
+}

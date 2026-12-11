@@ -1,0 +1,105 @@
+{
+  "schema": "ramzk04.whir_payment_proof.v1",
+  "execution_layer": "native_whir_full_zk_spark_cpu",
+  "protocol_mode": "spartan_whir_spark_full_zk",
+  "zero_knowledge": true,
+  "backend": "cpu",
+  "security_profile": "116bit_classical_JohnsonBound_KoalaBear_Quintic_Poseidon2_ellzk3_mlr3",
+  "statement_schema": "ramzk04.bitcoin_payment_inclusion.v1",
+  "public_statement": {
+    "blockhash_display_hex": "6dda1d7eed7de2e45488fac045908e207082ef2faee7d79db1867020c45036e3",
+    "blockhash_internal_hex": "e33650c4207086b19dd7e7ae2fef8270208e9045c0fa8854e4e27ded7e1dda6d",
+    "output_index": 1,
+    "recipient_script_len": 22,
+    "recipient_script_hex": "001474e3a1da42d2fe9e759967543a2bf687f8a64f06",
+    "amount_sat": 10000,
+    "public_input_count": 79,
+    "public_inputs_sha256": "c867cad5e508d4dae8e834516b66ecc20f9d175962507c0d2c66a1a7503cf707"
+  },
+  "circuit_accounting": {
+    "num_cons": 604530,
+    "num_vars": 588144,
+    "num_io": 79,
+    "nnz_a": 1334529,
+    "nnz_b": 993247,
+    "nnz_c": 1109224,
+    "padded_cons": 1048576,
+    "padded_vars": 1048576,
+    "sha256_compression_blocks": 19,
+    "header_sha256_blocks": 3,
+    "tx_sha256_blocks": 4,
+    "merkle_sha256_blocks": 12,
+    "max_tx_bytes": 183,
+    "max_inputs": 2,
+    "max_outputs": 4,
+    "max_merkle_depth": 4
+  },
+  "spark_verifier_ops": {
+    "layout": "SharedUnion",
+    "union_nnz": 2537642,
+    "padded_value_domain_size": 4194304,
+    "padded_memory_domain_size": 2097152,
+    "max_matrix_nnz_padded": 2097152,
+    "proof_ops_layers": 22,
+    "proof_mem_layers": 21,
+    "proof_ops_sumcheck_rounds": 231,
+    "proof_mem_sumcheck_rounds": 210,
+    "total_product_sumcheck_rounds": 441,
+    "setup_commitments": 1,
+    "per_proof_commitments": 2,
+    "fixed_value_columns": 8,
+    "fixed_audit_columns": 2,
+    "fixed_audit_embedded": true,
+    "proof_time_read_columns": 10,
+    "read_commitment_count": 2,
+    "extension_element_bytes": 20
+  },
+  "relation_digest_hex": "06ed3d2382780e31f5b0e5fb404244da92ba66a389483848496f56ccb5396f44",
+  "vk_sha256": "8493dbc6cc02cb40ea09cdac7273e4d0a258bb997fdde6147e70d82c1307107b",
+  "vk_bytes": 68741022,
+  "proof_sha256": "c5cb6428ca88732431563e3cb7b93f32f755aea786409c6db715f405570339bb",
+  "proof_bytes": 2223011,
+  "setup_ms": 42025.275581,
+  "hydration_ms": null,
+  "prove_ms": 41470.588255,
+  "verify_ms": 150.184871,
+  "peak_rss_bytes": 3419095040,
+  "peak_rss_mib": 3260.703125,
+  "verified": true,
+  "verifier_backend": "cpu_unmodified_spartan_whir",
+  "tamper_checks": [
+    {
+      "name": "tampered_blockhash_byte0",
+      "rejected": true,
+      "detail": "PublicInputMismatch"
+    },
+    {
+      "name": "tampered_output_index_byte0",
+      "rejected": true,
+      "detail": "PublicInputMismatch"
+    },
+    {
+      "name": "tampered_recipient_script_len",
+      "rejected": true,
+      "detail": "PublicInputMismatch"
+    },
+    {
+      "name": "tampered_recipient_script_byte0",
+      "rejected": true,
+      "detail": "PublicInputMismatch"
+    },
+    {
+      "name": "tampered_amount_sat_byte0",
+      "rejected": true,
+      "detail": "PublicInputMismatch"
+    },
+    {
+      "name": "tampered_proof_midpoint_byte",
+      "rejected": true,
+      "detail": "WhirVerifyFailed"
+    }
+  ],
+  "gpu_hydration_telemetry": null,
+  "gpu_prove_telemetry": null,
+  "external_chain_policy_note": "Header PoW, cumulative work, active-chain selection, and >=6 confirmations are separately attested by Bitcoin Core 31.1 regtest; this ZK proof covers block-anchor binding, structural tx parsing, output extraction, and Merkle inclusion."
+}

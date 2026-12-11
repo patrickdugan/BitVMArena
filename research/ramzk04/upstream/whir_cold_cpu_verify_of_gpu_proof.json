@@ -1,0 +1,40 @@
+{
+  "schema": "ramzk04.independent_cpu_verify.v1",
+  "execution_layer": "independent_pure_cpu_cold_verifier",
+  "vk_sha256": "f89648876983ec57e539a2ab0431ec59de3497b55bb3255e17f229c2a3b22d8d",
+  "proof_sha256": "58c74ecba15197fe9ca823edf7adc2fda6747e7dfcd56ccfae6d3ad83d178923",
+  "proof_bytes": 1193440,
+  "public_inputs_sha256": "c867cad5e508d4dae8e834516b66ecc20f9d175962507c0d2c66a1a7503cf707",
+  "vk_authenticate_ms": 9296.037002000001,
+  "verify_ms": 44.272894,
+  "peak_rss_bytes": 1059966976,
+  "peak_rss_mib": 1010.86328125,
+  "verified": true,
+  "tamper_checks": [
+    {
+      "name": "tampered_blockhash_byte0",
+      "rejected": true,
+      "detail": "PublicInputMismatch"
+    },
+    {
+      "name": "tampered_output_index_byte0",
+      "rejected": true,
+      "detail": "PublicInputMismatch"
+    },
+    {
+      "name": "tampered_recipient_script_len",
+      "rejected": true,
+      "detail": "PublicInputMismatch"
+    },
+    {
+      "name": "tampered_recipient_script_byte0",
+      "rejected": true,
+      "detail": "PublicInputMismatch"
+    },
+    {
+      "name": "tampered_amount_sat_byte0",
+      "rejected": true,
+      "detail": "PublicInputMismatch"
+    }
+  ]
+}
