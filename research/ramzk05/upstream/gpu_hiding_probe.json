@@ -1,0 +1,270 @@
+{
+  "schema": "ramzk05.gpu_hiding_whir_probe.v1",
+  "execution_layer": "native_p3_whir_hiding_pcs_gpu_cuda_vs_cpu",
+  "raw_shz_mmcs_hiding_blocker": "Observed directly: shz_whir_gpu_bench::CudaPoseidon2Mmcs::commit asserts inputs.len()==1 && h.is_power_of_two(), which panics on HVZK-WHIR small/non-pow2 mask commitments; HybridGpuHidingMmcs routes large power-of-two trees to GPU and small mask trees to CPU.",
+  "hybrid_pcs_gpu_hiding_supported": true,
+  "end_to_end_spartan_full_zk_gpu_supported_zero_fork": false,
+  "end_to_end_spartan_visibility_blockers": [
+    "spartan_whir::PoseidonZkVerifyingKeyFor keeps shape_canonical, pcs_config, spark_fixed_commitments, spark_pcs_configs, and spark_table_metadata pub(crate) (unlike non-ZK VerifyingKey which exposes public getters).",
+    "spartan_whir::protocol::PoseidonZkSpartanProtocolFor hardcodes CPU Plonky3WhirPcs (Radix2DFTSmallBatch + CPU MerkleTreeMmcs) and keeps build_poseidon_full_zk_pcs, observe_poseidon_zk_context, sample_inner_masks, sample_outer_masks, prove_outer_zk_base_first_unchecked, application_relation, and combine_application_mask_vectors crate-private.",
+    "Minimal upstream change required in spartan-whir to unlock zero-fork GPU Full-ZK SPARK: expose public getters on PoseidonZkVerifyingKeyFor or parameterize PoseidonZkSpartanProtocolFor over generic Dft: TwoAdicSubgroupDft<F> and MT: Mmcs<F> (plus non-pow2 fallback in CudaPoseidon2Mmcs)."
+  ],
+  "rows": [
+    {
+      "num_variables": 16,
+      "witness_len": 65536,
+      "ell_zk": 3,
+      "mask_log_inv_rate": 3,
+      "security_bits": 116,
+      "cpu_commit_stats": {
+        "samples_ms": [
+          126.769999,
+          164.343558,
+          164.789351
+        ],
+        "min_ms": 126.769999,
+        "median_ms": 164.343558,
+        "mean_ms": 151.967636,
+        "max_ms": 164.789351
+      },
+      "cpu_open_stats": {
+        "samples_ms": [
+          924.984746,
+          1071.593568,
+          724.60064
+        ],
+        "min_ms": 724.60064,
+        "median_ms": 924.984746,
+        "mean_ms": 907.0596513333334,
+        "max_ms": 1071.593568
+      },
+      "cpu_total_prove_stats": {
+        "samples_ms": [
+          1051.754745,
+          1235.937126,
+          889.389991
+        ],
+        "min_ms": 889.389991,
+        "median_ms": 1051.754745,
+        "mean_ms": 1059.0272873333333,
+        "max_ms": 1235.937126
+      },
+      "cpu_verify_ms": 120.712976,
+      "gpu_commit_stats": {
+        "samples_ms": [
+          3403.506788,
+          50.427762,
+          30.417663
+        ],
+        "min_ms": 30.417663,
+        "median_ms": 50.427762,
+        "mean_ms": 1161.4507376666668,
+        "max_ms": 3403.506788
+      },
+      "gpu_open_stats": {
+        "samples_ms": [
+          832.990282,
+          888.898276,
+          590.817958
+        ],
+        "min_ms": 590.817958,
+        "median_ms": 832.990282,
+        "mean_ms": 770.902172,
+        "max_ms": 888.898276
+      },
+      "gpu_total_prove_stats": {
+        "samples_ms": [
+          4236.49707,
+          939.326038,
+          621.2356209999999
+        ],
+        "min_ms": 621.2356209999999,
+        "median_ms": 939.326038,
+        "mean_ms": 1932.3529096666668,
+        "max_ms": 4236.49707
+      },
+      "gpu_commit_speedup": 3.2589897207811838,
+      "gpu_total_speedup": 1.1196908234752883,
+      "gpu_proof_verified_by_unmodified_cpu": true,
+      "gpu_tampered_claim_rejected_by_cpu": true,
+      "commitment_bit_exact_with_cpu_same_seed": true,
+      "proof_bytes": 240228,
+      "peak_vram_mib": 6.031219482421875,
+      "gpu_mmcs_commits": 14,
+      "cpu_mask_fallback_commits": 1,
+      "cpu_fallback_dft_calls": 0,
+      "resident_handoff_hits": 1
+    },
+    {
+      "num_variables": 18,
+      "witness_len": 262144,
+      "ell_zk": 3,
+      "mask_log_inv_rate": 3,
+      "security_bits": 116,
+      "cpu_commit_stats": {
+        "samples_ms": [
+          281.232977,
+          267.09816600000005,
+          518.924878
+        ],
+        "min_ms": 267.09816600000005,
+        "median_ms": 281.232977,
+        "mean_ms": 355.75200700000005,
+        "max_ms": 518.924878
+      },
+      "cpu_open_stats": {
+        "samples_ms": [
+          1459.123899,
+          1453.454139,
+          3183.100972
+        ],
+        "min_ms": 1453.454139,
+        "median_ms": 1459.123899,
+        "mean_ms": 2031.8930033333334,
+        "max_ms": 3183.100972
+      },
+      "cpu_total_prove_stats": {
+        "samples_ms": [
+          1740.3568759999998,
+          1720.552305,
+          3702.02585
+        ],
+        "min_ms": 1720.552305,
+        "median_ms": 1740.3568759999998,
+        "mean_ms": 2387.645010333333,
+        "max_ms": 3702.02585
+      },
+      "cpu_verify_ms": 62.705118000000006,
+      "gpu_commit_stats": {
+        "samples_ms": [
+          246.85738300000003,
+          116.09875799999999,
+          309.007693
+        ],
+        "min_ms": 116.09875799999999,
+        "median_ms": 246.85738300000003,
+        "mean_ms": 223.98794466666666,
+        "max_ms": 309.007693
+      },
+      "gpu_open_stats": {
+        "samples_ms": [
+          2765.3090979999997,
+          2112.1713600000003,
+          2295.107862
+        ],
+        "min_ms": 2112.1713600000003,
+        "median_ms": 2295.107862,
+        "mean_ms": 2390.8627733333333,
+        "max_ms": 2765.3090979999997
+      },
+      "gpu_total_prove_stats": {
+        "samples_ms": [
+          3012.1664809999997,
+          2228.2701180000004,
+          2604.115555
+        ],
+        "min_ms": 2228.2701180000004,
+        "median_ms": 2604.115555,
+        "mean_ms": 2614.850718,
+        "max_ms": 3012.1664809999997
+      },
+      "gpu_commit_speedup": 1.1392528494884027,
+      "gpu_total_speedup": 0.6683101572272586,
+      "gpu_proof_verified_by_unmodified_cpu": true,
+      "gpu_tampered_claim_rejected_by_cpu": true,
+      "commitment_bit_exact_with_cpu_same_seed": true,
+      "proof_bytes": 252980,
+      "peak_vram_mib": 24.124969482421875,
+      "gpu_mmcs_commits": 14,
+      "cpu_mask_fallback_commits": 1,
+      "cpu_fallback_dft_calls": 0,
+      "resident_handoff_hits": 1
+    },
+    {
+      "num_variables": 20,
+      "witness_len": 1048576,
+      "ell_zk": 3,
+      "mask_log_inv_rate": 3,
+      "security_bits": 116,
+      "cpu_commit_stats": {
+        "samples_ms": [
+          2063.796582,
+          2061.718159,
+          1342.252759
+        ],
+        "min_ms": 1342.252759,
+        "median_ms": 2061.718159,
+        "mean_ms": 1822.5891666666666,
+        "max_ms": 2063.796582
+      },
+      "cpu_open_stats": {
+        "samples_ms": [
+          10825.069900999999,
+          8629.278375,
+          6071.832349
+        ],
+        "min_ms": 6071.832349,
+        "median_ms": 8629.278375,
+        "mean_ms": 8508.726875,
+        "max_ms": 10825.069900999999
+      },
+      "cpu_total_prove_stats": {
+        "samples_ms": [
+          12888.866482999998,
+          10690.996534,
+          7414.085108
+        ],
+        "min_ms": 7414.085108,
+        "median_ms": 10690.996534,
+        "mean_ms": 10331.316041666667,
+        "max_ms": 12888.866482999998
+      },
+      "cpu_verify_ms": 180.519767,
+      "gpu_commit_stats": {
+        "samples_ms": [
+          421.599581,
+          451.44960000000003,
+          462.46846200000005
+        ],
+        "min_ms": 421.599581,
+        "median_ms": 451.44960000000003,
+        "mean_ms": 445.17254766666673,
+        "max_ms": 462.46846200000005
+      },
+      "gpu_open_stats": {
+        "samples_ms": [
+          3328.0443699999996,
+          3117.795072,
+          3319.633494
+        ],
+        "min_ms": 3117.795072,
+        "median_ms": 3319.633494,
+        "mean_ms": 3255.157645333333,
+        "max_ms": 3328.0443699999996
+      },
+      "gpu_total_prove_stats": {
+        "samples_ms": [
+          3749.6439509999996,
+          3569.244672,
+          3782.1019560000004
+        ],
+        "min_ms": 3569.244672,
+        "median_ms": 3749.6439509999996,
+        "mean_ms": 3700.330193,
+        "max_ms": 3782.1019560000004
+      },
+      "gpu_commit_speedup": 4.5668844517749045,
+      "gpu_total_speedup": 2.851203120538631,
+      "gpu_proof_verified_by_unmodified_cpu": true,
+      "gpu_tampered_claim_rejected_by_cpu": true,
+      "commitment_bit_exact_with_cpu_same_seed": true,
+      "proof_bytes": 335904,
+      "peak_vram_mib": 96.49996948242188,
+      "gpu_mmcs_commits": 19,
+      "cpu_mask_fallback_commits": 1,
+      "cpu_fallback_dft_calls": 0,
+      "resident_handoff_hits": 1
+    }
+  ],
+  "peak_rss_mib": 312.49609375
+}

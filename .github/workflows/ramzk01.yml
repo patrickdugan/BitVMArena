@@ -1,0 +1,41 @@
+name: RAMZK-01 companion
+
+on:
+  push:
+    paths:
+      - 'research/ramzk01/**'
+      - '.github/workflows/ramzk01.yml'
+  pull_request:
+    paths:
+      - 'research/ramzk01/**'
+      - '.github/workflows/ramzk01.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  companion:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/checkout@v4
+        with:
+          repository: patrickdugan/zk-rusto-no-bitcoino
+          ref: 94be68da3cd901d0ba77fb6eb2e71e4948e70c2c
+          path: _upstream
+      - name: Check source pin and bundle hashes
+        run: python research/ramzk01/verify_upstream.py --upstream _upstream
+      - name: Replay companion Boolean kernels
+        run: |
+          python -m unittest discover -s research/ramzk01 -p 'test_*.py' -v
+          python research/ramzk01/gate_kernels.py --check research/ramzk01/results/gates.json
+          python research/ramzk01/bundle.py --check
+      - name: Replay pinned upstream gym
+        run: |
+          PYTHONPATH=_upstream/research/ramzk01 python -m unittest discover -s _upstream/research/ramzk01/tests -v
+          python _upstream/research/ramzk01/run.py --check _upstream/research/ramzk01/results
+          python _upstream/research/ramzk01/bundle.py --check

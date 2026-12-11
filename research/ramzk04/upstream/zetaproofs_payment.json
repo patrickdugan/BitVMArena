@@ -1,0 +1,365 @@
+{
+  "all_honest_accepted": true,
+  "backend": {
+    "ffi": "ctypes",
+    "group": "Ristretto255",
+    "library": "libsodium",
+    "version": "1.0.18"
+  },
+  "cross_backend_linkage_ledger": {
+    "analyzed_private_amount_bridge_not_executed": {
+      "engineering_conclusion": "Experimental ZetaProofs is viable for bounded arithmetic subrelations anchored on a public boundary scalar, but CRT residue linkage adds 7.1x-12.6x prover bytes over large-field Freivalds, and hiding the cross-backend boundary scalar adds more R1CS constraints than the entire Bitcoin SHA-256 payment inclusion circuit.",
+      "heterogeneous_fields": {
+        "whir_field": "KoalaBear P = 2^31 - 2^24 + 1 (31-bit)",
+        "zetaproofs_group": "Ristretto255 scalar order L = 2^252 + 27742317777372353535851937790883648493"
+      },
+      "mode": "hidden_cross_field_commitment_bridge",
+      "option_b1_non_native_pedersen_in_r1cs": {
+        "breakdown": {
+          "fp_muls_per_edwards_step": 10,
+          "koalabear_cons_per_non_native_mul_est": 280,
+          "scalar_bits_amount_plus_blinding": 316
+        },
+        "estimated_extra_r1cs_constraints": 884800,
+        "ratio_vs_full_payment_r1cs": 1.464
+      },
+      "option_b2_crt_residue_linkage_only": {
+        "explanation": "Decomposing amount_sat into 11 small-prime residues mod p_s does not eliminate cross-field commitment linkage: proving that hidden R1CS bits match hidden Ristretto255 Pedersen residue commitments still requires non-native group arithmetic or hash-preimage proofs inside the Sigma protocol.",
+        "status": "insufficient_without_cross_field_commitment"
+      }
+    },
+    "executed_public_amount_anchor": {
+      "binding_mechanism": "Both verifiers independently check C[0][0] == amount_sat == u64_le(whir_public_inputs[71..79]) and bind the WHIR vk_sha256 + public_inputs_sha256 in the session anchor metadata.",
+      "extra_r1cs_constraints": 0,
+      "extra_ristretto255_ops": 0,
+      "mode": "public_shared_boundary_scalar",
+      "privacy_scope": "amount_sat is public; private invoice matrices A, B remain HVZK-hidden",
+      "security_ceiling": "Classical discrete-log + interactive HVZK for the ZetaProofs subrelation (strictly weaker than the standalone hash-based WHIR payment inclusion proof).",
+      "shared_public_value_sat": 10000
+    }
+  },
+  "execution_layer": "interactive_Ristretto255_commitment_and_Sigma_protocol",
+  "fiat_shamir": false,
+  "intra_zetaproofs_linkage_deltas": {
+    "n2": {
+      "crt_extra_auxiliary_bit_or_proofs": 1496,
+      "crt_extra_auxiliary_commitments": 106,
+      "crt_extra_prover_bytes": 1006903,
+      "crt_extra_prover_scalar_mults": 8970,
+      "crt_extra_verifier_scalar_mults": 8190,
+      "crt_vs_field_byte_ratio": 12.5753,
+      "field_vs_direct_byte_ratio": 0.9706,
+      "shared_input_bit_or_proofs": 128,
+      "shared_input_commitment_digest": "ed6ed4d48e2b43ce5eb0e0713af205ebcbf725bab49ec0c047e3aa332900aace"
+    },
+    "n4": {
+      "crt_extra_auxiliary_bit_or_proofs": 3080,
+      "crt_extra_auxiliary_commitments": 292,
+      "crt_extra_prover_bytes": 2114911,
+      "crt_extra_prover_scalar_mults": 18776,
+      "crt_extra_verifier_scalar_mults": 17460,
+      "crt_vs_field_byte_ratio": 7.1275,
+      "field_vs_direct_byte_ratio": 0.9221,
+      "shared_input_bit_or_proofs": 512,
+      "shared_input_commitment_digest": "48fd77a9378793b951e87662a43a36c3812544ef16ea7ae000e2d5faadf77a3f"
+    }
+  },
+  "malicious_verifier_zero_knowledge_proved": false,
+  "payment_anchor": {
+    "amount_sat": 10000,
+    "blockhash": "6dda1d7eed7de2e45488fac045908e207082ef2faee7d79db1867020c45036e3",
+    "invoice_script_hex": "001474e3a1da42d2fe9e759967543a2bf687f8a64f06",
+    "vout": 1,
+    "whir_public_inputs_sha256": "c867cad5e508d4dae8e834516b66ecc20f9d175962507c0d2c66a1a7503cf707",
+    "whir_vk_sha256": "8493dbc6cc02cb40ea09cdac7273e4d0a258bb997fdde6147e70d82c1307107b"
+  },
+  "payment_anchor_digest": "ecce27ac63d5031d4656d22a40ba00059e3e85228f52c4ca66ef797e465952e3",
+  "peak_rss_bytes": 42041344,
+  "peak_rss_mib": 40.09,
+  "post_quantum": false,
+  "rows": [
+    {
+      "accepted": true,
+      "algebraic_error": {
+        "denominator": "1",
+        "numerator": "0"
+      },
+      "component_counts": {
+        "auxiliary_bit_or_proofs": 0,
+        "auxiliary_commitments": 8,
+        "input_bit_or_proofs": 128,
+        "input_commitments": 8,
+        "linear_proofs": 4,
+        "multiplication_proofs": 8,
+        "total_bit_or_proofs": 128
+      },
+      "dimension": 2,
+      "full_transcript_tagged_json_bytes": 90089,
+      "input_bits": 16,
+      "input_commitment_digest": "ed6ed4d48e2b43ce5eb0e0713af205ebcbf725bab49ec0c047e3aa332900aace",
+      "integer_residual_bound": 2147493648,
+      "linked_amount_sat": 10000,
+      "mode": "direct",
+      "payment_anchor_digest": "ecce27ac63d5031d4656d22a40ba00059e3e85228f52c4ca66ef797e465952e3",
+      "prover_ms": 96.074,
+      "prover_native_calls": {
+        "crypto_core_ristretto255_add": 288,
+        "crypto_core_ristretto255_sub": 256,
+        "crypto_scalarmult_ristretto255": 684,
+        "crypto_scalarmult_ristretto255_base": 82,
+        "native_point_validation": 1780,
+        "sampled_scalars": 548
+      },
+      "prover_scalar_mults": 766,
+      "prover_tagged_json_bytes": 89621,
+      "transcript_sha256": "37efb59f7651cf5d1837227f38f947e952e663aee26741a581e1eee60b003497",
+      "verifier_ms": 80.634,
+      "verifier_native_calls": {
+        "crypto_core_ristretto255_add": 436,
+        "crypto_core_ristretto255_sub": 140,
+        "crypto_scalarmult_ristretto255": 696,
+        "crypto_scalarmult_ristretto255_base": 20,
+        "native_point_validation": 2716
+      },
+      "verifier_point_validations": 2716,
+      "verifier_scalar_mults": 716
+    },
+    {
+      "accepted": true,
+      "algebraic_error": {
+        "denominator": "7237005577332262213973186563042994240857116359379907606001950938285454250989",
+        "numerator": "1"
+      },
+      "component_counts": {
+        "auxiliary_bit_or_proofs": 0,
+        "auxiliary_commitments": 4,
+        "input_bit_or_proofs": 128,
+        "input_commitments": 8,
+        "linear_proofs": 2,
+        "multiplication_proofs": 4,
+        "total_bit_or_proofs": 128
+      },
+      "dimension": 2,
+      "full_transcript_tagged_json_bytes": 87638,
+      "input_bits": 16,
+      "input_commitment_digest": "ed6ed4d48e2b43ce5eb0e0713af205ebcbf725bab49ec0c047e3aa332900aace",
+      "integer_residual_bound": 2147493648,
+      "linked_amount_sat": 10000,
+      "mode": "field",
+      "payment_anchor_digest": "ecce27ac63d5031d4656d22a40ba00059e3e85228f52c4ca66ef797e465952e3",
+      "prover_ms": 73.694,
+      "prover_native_calls": {
+        "crypto_core_ristretto255_add": 280,
+        "crypto_core_ristretto255_sub": 258,
+        "crypto_scalarmult_ristretto255": 670,
+        "crypto_scalarmult_ristretto255_base": 74,
+        "native_point_validation": 1750,
+        "sampled_scalars": 530
+      },
+      "prover_scalar_mults": 744,
+      "prover_tagged_json_bytes": 86987,
+      "transcript_sha256": "0b9126357a1a6ae0eb0fa40d61c22f7fa1191b2255d3f35c2df662a2ff72aca0",
+      "verifier_ms": 76.975,
+      "verifier_native_calls": {
+        "crypto_core_ristretto255_add": 418,
+        "crypto_core_ristretto255_sub": 140,
+        "crypto_scalarmult_ristretto255": 672,
+        "crypto_scalarmult_ristretto255_base": 14,
+        "native_point_validation": 2618
+      },
+      "verifier_point_validations": 2618,
+      "verifier_scalar_mults": 686
+    },
+    {
+      "accepted": true,
+      "algebraic_error": {
+        "denominator": "1442213312476908782419294798564277621179648995989",
+        "numerator": "1"
+      },
+      "component_counts": {
+        "auxiliary_bit_or_proofs": 1496,
+        "auxiliary_commitments": 110,
+        "input_bit_or_proofs": 128,
+        "input_commitments": 8,
+        "linear_proofs": 44,
+        "multiplication_proofs": 44,
+        "total_bit_or_proofs": 1624
+      },
+      "dimension": 2,
+      "full_transcript_tagged_json_bytes": 1094825,
+      "input_bits": 16,
+      "input_commitment_digest": "ed6ed4d48e2b43ce5eb0e0713af205ebcbf725bab49ec0c047e3aa332900aace",
+      "integer_residual_bound": 2147493648,
+      "linked_amount_sat": 10000,
+      "mode": "crt",
+      "payment_anchor_digest": "ecce27ac63d5031d4656d22a40ba00059e3e85228f52c4ca66ef797e465952e3",
+      "prover_ms": 956.011,
+      "prover_native_calls": {
+        "crypto_core_ristretto255_add": 3454,
+        "crypto_core_ristretto255_sub": 3248,
+        "crypto_scalarmult_ristretto255": 8414,
+        "crypto_scalarmult_ristretto255_base": 1300,
+        "native_point_validation": 21862,
+        "sampled_scalars": 6694
+      },
+      "prover_scalar_mults": 9714,
+      "prover_tagged_json_bytes": 1093890,
+      "transcript_sha256": "924fba239748b8d9827fb77aff153fa20b10d848d86eb0a651f741e4230a6f85",
+      "verifier_ms": 1123.715,
+      "verifier_native_calls": {
+        "crypto_core_ristretto255_add": 5430,
+        "crypto_core_ristretto255_sub": 1764,
+        "crypto_scalarmult_ristretto255": 8714,
+        "crypto_scalarmult_ristretto255_base": 162,
+        "native_point_validation": 33552
+      },
+      "verifier_point_validations": 33552,
+      "verifier_scalar_mults": 8876
+    },
+    {
+      "accepted": true,
+      "algebraic_error": {
+        "denominator": "1",
+        "numerator": "0"
+      },
+      "component_counts": {
+        "auxiliary_bit_or_proofs": 0,
+        "auxiliary_commitments": 64,
+        "input_bit_or_proofs": 512,
+        "input_commitments": 32,
+        "linear_proofs": 16,
+        "multiplication_proofs": 64,
+        "total_bit_or_proofs": 512
+      },
+      "dimension": 4,
+      "full_transcript_tagged_json_bytes": 374775,
+      "input_bits": 16,
+      "input_commitment_digest": "48fd77a9378793b951e87662a43a36c3812544ef16ea7ae000e2d5faadf77a3f",
+      "integer_residual_bound": 4294977296,
+      "linked_amount_sat": 10000,
+      "mode": "direct",
+      "payment_anchor_digest": "ecce27ac63d5031d4656d22a40ba00059e3e85228f52c4ca66ef797e465952e3",
+      "prover_ms": 345.46,
+      "prover_native_calls": {
+        "crypto_core_ristretto255_add": 1248,
+        "crypto_core_ristretto255_sub": 1024,
+        "crypto_scalarmult_ristretto255": 2864,
+        "crypto_scalarmult_ristretto255_base": 364,
+        "native_point_validation": 7472,
+        "sampled_scalars": 2320
+      },
+      "prover_scalar_mults": 3228,
+      "prover_tagged_json_bytes": 374308,
+      "transcript_sha256": "528cbac16657063d88a26540a0ab52ac3ad48953e4f9e1456da5455ac4aad107",
+      "verifier_ms": 387.236,
+      "verifier_native_calls": {
+        "crypto_core_ristretto255_add": 1904,
+        "crypto_core_ristretto255_sub": 560,
+        "crypto_scalarmult_ristretto255": 2976,
+        "crypto_scalarmult_ristretto255_base": 112,
+        "native_point_validation": 11632
+      },
+      "verifier_point_validations": 11632,
+      "verifier_scalar_mults": 3088
+    },
+    {
+      "accepted": true,
+      "algebraic_error": {
+        "denominator": "7237005577332262213973186563042994240857116359379907606001950938285454250989",
+        "numerator": "1"
+      },
+      "component_counts": {
+        "auxiliary_bit_or_proofs": 0,
+        "auxiliary_commitments": 16,
+        "input_bit_or_proofs": 512,
+        "input_commitments": 32,
+        "linear_proofs": 4,
+        "multiplication_proofs": 16,
+        "total_bit_or_proofs": 512
+      },
+      "dimension": 4,
+      "full_transcript_tagged_json_bytes": 345975,
+      "input_bits": 16,
+      "input_commitment_digest": "48fd77a9378793b951e87662a43a36c3812544ef16ea7ae000e2d5faadf77a3f",
+      "integer_residual_bound": 4294977296,
+      "linked_amount_sat": 10000,
+      "mode": "field",
+      "payment_anchor_digest": "ecce27ac63d5031d4656d22a40ba00059e3e85228f52c4ca66ef797e465952e3",
+      "prover_ms": 340.687,
+      "prover_native_calls": {
+        "crypto_core_ristretto255_add": 1120,
+        "crypto_core_ristretto255_sub": 1028,
+        "crypto_scalarmult_ristretto255": 2676,
+        "crypto_scalarmult_ristretto255_base": 268,
+        "native_point_validation": 6988,
+        "sampled_scalars": 2116
+      },
+      "prover_scalar_mults": 2944,
+      "prover_tagged_json_bytes": 345151,
+      "transcript_sha256": "333b79c7aaee709e92cd4e4b0acda59325d007320bbd975c07bc008e7904f6b0",
+      "verifier_ms": 331.449,
+      "verifier_native_calls": {
+        "crypto_core_ristretto255_add": 1668,
+        "crypto_core_ristretto255_sub": 552,
+        "crypto_scalarmult_ristretto255": 2680,
+        "crypto_scalarmult_ristretto255_base": 52,
+        "native_point_validation": 10428
+      },
+      "verifier_point_validations": 10428,
+      "verifier_scalar_mults": 2732
+    },
+    {
+      "accepted": true,
+      "algebraic_error": {
+        "denominator": "22012138654083682327558338780571706240627131",
+        "numerator": "1"
+      },
+      "component_counts": {
+        "auxiliary_bit_or_proofs": 3080,
+        "auxiliary_commitments": 308,
+        "input_bit_or_proofs": 512,
+        "input_commitments": 32,
+        "linear_proofs": 88,
+        "multiplication_proofs": 176,
+        "total_bit_or_proofs": 3592
+      },
+      "dimension": 4,
+      "full_transcript_tagged_json_bytes": 2461346,
+      "input_bits": 16,
+      "input_commitment_digest": "48fd77a9378793b951e87662a43a36c3812544ef16ea7ae000e2d5faadf77a3f",
+      "integer_residual_bound": 4294977296,
+      "linked_amount_sat": 10000,
+      "mode": "crt",
+      "payment_anchor_digest": "ecce27ac63d5031d4656d22a40ba00059e3e85228f52c4ca66ef797e465952e3",
+      "prover_ms": 2840.696,
+      "prover_native_calls": {
+        "crypto_core_ristretto255_add": 7876,
+        "crypto_core_ristretto255_sub": 7184,
+        "crypto_scalarmult_ristretto255": 18916,
+        "crypto_scalarmult_ristretto255_base": 2804,
+        "native_point_validation": 49212,
+        "sampled_scalars": 15116
+      },
+      "prover_scalar_mults": 21720,
+      "prover_tagged_json_bytes": 2460062,
+      "transcript_sha256": "ae4c746594033a9c33a0aac73c86a87ad9ca84df619e706e4e1eea04b4ec2777",
+      "verifier_ms": 2907.367,
+      "verifier_native_calls": {
+        "crypto_core_ristretto255_add": 12436,
+        "crypto_core_ristretto255_sub": 3888,
+        "crypto_scalarmult_ristretto255": 19764,
+        "crypto_scalarmult_ristretto255_base": 428,
+        "native_point_validation": 76128
+      },
+      "verifier_point_validations": 76128,
+      "verifier_scalar_mults": 20192
+    }
+  ],
+  "schema": "ramzk04.zetaproofs_payment_subrelation.v1",
+  "shared_input_commitments_verified": true,
+  "tamper_controls": {
+    "tampered_amount_10001_rejected_crt": true,
+    "tampered_amount_10001_rejected_direct": true,
+    "tampered_amount_10001_rejected_field": true
+  }
+}

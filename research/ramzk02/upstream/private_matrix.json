@@ -1,0 +1,293 @@
+{
+  "adversarial_checks": {
+    "altered_context_rejected": true,
+    "altered_input_commitment_rejected": true,
+    "altered_response_scalar_rejected": true,
+    "arithmetic_response_replay_rejected": true,
+    "caller_mutations_after_first_messages_ignored": true,
+    "changed_mode_rejected": true,
+    "changed_prime_schedule_rejected": true,
+    "false_C_rejected_crt": true,
+    "false_C_rejected_direct": true,
+    "false_C_rejected_field": true,
+    "input_response_replay_rejected": true,
+    "missing_crt_aux_rejected": true,
+    "missing_crt_multiplication_rejected": true,
+    "missing_crt_ranges_rejected": true,
+    "missing_input_range_rejected": true,
+    "wrong_stage_rejected": true
+  },
+  "all_honest_accepted": true,
+  "default_randomness": "OS-backed uniform samples; seeds only in reproducibility fixtures",
+  "execution_layer": "interactive_Ristretto255_commitment_and_Sigma_protocol",
+  "fiat_shamir": false,
+  "knowledge_composition_scope": "standard sequential Sigma extraction under discrete-log binding; written analysis, no formal machine proof",
+  "malicious_verifier_zero_knowledge_proved": false,
+  "post_quantum": false,
+  "raw_transcripts_saved": false,
+  "rows": [
+    {
+      "accepted": true,
+      "algebraic_error": {
+        "denominator": "1",
+        "numerator": "0"
+      },
+      "algebraic_error_bits_approx": null,
+      "component_counts": {
+        "auxiliary_bit_or_proofs": 0,
+        "auxiliary_commitments": 8,
+        "input_bit_or_proofs": 128,
+        "input_commitments": 8,
+        "linear_proofs": 4,
+        "multiplication_proofs": 8,
+        "total_bit_or_proofs": 128
+      },
+      "dimension": 2,
+      "fixture_seeded": true,
+      "full_transcript_tagged_json_bytes": 90045,
+      "input_bits": 16,
+      "input_commitment_digest": "94b99fbbe176a188dbaed07b9333b5c9bf8d52b4de0caf14ee9544860601fd98",
+      "integer_residual_bound": 3048407438,
+      "mode": "direct",
+      "prover_native_calls": {
+        "crypto_core_ristretto255_add": 288,
+        "crypto_core_ristretto255_sub": 256,
+        "crypto_scalarmult_ristretto255": 684,
+        "crypto_scalarmult_ristretto255_base": 138,
+        "native_point_validation": 1780,
+        "sampled_scalars": 548
+      },
+      "prover_tagged_json_bytes": 89577,
+      "security_scope": "interactive classical honest-verifier ZK composition; discrete-log binding; no Fiat-Shamir/PQ claim",
+      "transcript_sha256": "6e23b29e95813ded6d3e8a1d422a231f333fed36d7134cbf5201211afd50396c",
+      "verifier_native_calls": {
+        "crypto_core_ristretto255_add": 436,
+        "crypto_core_ristretto255_sub": 140,
+        "crypto_scalarmult_ristretto255": 696,
+        "crypto_scalarmult_ristretto255_base": 20,
+        "native_point_validation": 2716
+      }
+    },
+    {
+      "accepted": true,
+      "algebraic_error": {
+        "denominator": "7237005577332262213973186563042994240857116359379907606001950938285454250989",
+        "numerator": "1"
+      },
+      "algebraic_error_bits_approx": 252.0,
+      "component_counts": {
+        "auxiliary_bit_or_proofs": 0,
+        "auxiliary_commitments": 4,
+        "input_bit_or_proofs": 128,
+        "input_commitments": 8,
+        "linear_proofs": 2,
+        "multiplication_proofs": 4,
+        "total_bit_or_proofs": 128
+      },
+      "dimension": 2,
+      "fixture_seeded": true,
+      "full_transcript_tagged_json_bytes": 87594,
+      "input_bits": 16,
+      "input_commitment_digest": "94b99fbbe176a188dbaed07b9333b5c9bf8d52b4de0caf14ee9544860601fd98",
+      "integer_residual_bound": 3048407438,
+      "mode": "field",
+      "prover_native_calls": {
+        "crypto_core_ristretto255_add": 280,
+        "crypto_core_ristretto255_sub": 258,
+        "crypto_scalarmult_ristretto255": 670,
+        "crypto_scalarmult_ristretto255_base": 130,
+        "native_point_validation": 1750,
+        "sampled_scalars": 530
+      },
+      "prover_tagged_json_bytes": 86943,
+      "security_scope": "interactive classical honest-verifier ZK composition; discrete-log binding; no Fiat-Shamir/PQ claim",
+      "transcript_sha256": "7f2bf28260fb3a228733f8c53573deaaf8a1d31d7c05439db38b66b30465990a",
+      "verifier_native_calls": {
+        "crypto_core_ristretto255_add": 418,
+        "crypto_core_ristretto255_sub": 140,
+        "crypto_scalarmult_ristretto255": 672,
+        "crypto_scalarmult_ristretto255_base": 14,
+        "native_point_validation": 2618
+      }
+    },
+    {
+      "accepted": true,
+      "algebraic_error": {
+        "denominator": "1442213312476908782419294798564277621179648995989",
+        "numerator": "1"
+      },
+      "algebraic_error_bits_approx": 159.980833,
+      "component_counts": {
+        "auxiliary_bit_or_proofs": 1496,
+        "auxiliary_commitments": 110,
+        "input_bit_or_proofs": 128,
+        "input_commitments": 8,
+        "linear_proofs": 44,
+        "multiplication_proofs": 44,
+        "total_bit_or_proofs": 1624
+      },
+      "dimension": 2,
+      "fixture_seeded": true,
+      "full_transcript_tagged_json_bytes": 1094753,
+      "input_bits": 16,
+      "input_commitment_digest": "94b99fbbe176a188dbaed07b9333b5c9bf8d52b4de0caf14ee9544860601fd98",
+      "integer_residual_bound": 3048407438,
+      "mode": "crt",
+      "prover_native_calls": {
+        "crypto_core_ristretto255_add": 3454,
+        "crypto_core_ristretto255_sub": 3248,
+        "crypto_scalarmult_ristretto255": 8414,
+        "crypto_scalarmult_ristretto255_base": 1748,
+        "native_point_validation": 21862,
+        "sampled_scalars": 6694
+      },
+      "prover_tagged_json_bytes": 1093822,
+      "security_scope": "interactive classical honest-verifier ZK composition; discrete-log binding; no Fiat-Shamir/PQ claim",
+      "transcript_sha256": "bd08ea8c762f4210b4918bf64279a83142c245ab881759262d7a0bdad2cca28a",
+      "verifier_native_calls": {
+        "crypto_core_ristretto255_add": 5430,
+        "crypto_core_ristretto255_sub": 1764,
+        "crypto_scalarmult_ristretto255": 8714,
+        "crypto_scalarmult_ristretto255_base": 162,
+        "native_point_validation": 33552
+      }
+    },
+    {
+      "accepted": true,
+      "algebraic_error": {
+        "denominator": "1",
+        "numerator": "0"
+      },
+      "algebraic_error_bits_approx": null,
+      "component_counts": {
+        "auxiliary_bit_or_proofs": 0,
+        "auxiliary_commitments": 64,
+        "input_bit_or_proofs": 512,
+        "input_commitments": 32,
+        "linear_proofs": 16,
+        "multiplication_proofs": 64,
+        "total_bit_or_proofs": 512
+      },
+      "dimension": 4,
+      "fixture_seeded": true,
+      "full_transcript_tagged_json_bytes": 374752,
+      "input_bits": 16,
+      "input_commitment_digest": "930134f82da3b3ada1d27127e555c3ad2ea04eb4cdbeaa3b57cf671440f83183",
+      "integer_residual_bound": 6023849551,
+      "mode": "direct",
+      "prover_native_calls": {
+        "crypto_core_ristretto255_add": 1248,
+        "crypto_core_ristretto255_sub": 1024,
+        "crypto_scalarmult_ristretto255": 2864,
+        "crypto_scalarmult_ristretto255_base": 670,
+        "native_point_validation": 7472,
+        "sampled_scalars": 2320
+      },
+      "prover_tagged_json_bytes": 374284,
+      "security_scope": "interactive classical honest-verifier ZK composition; discrete-log binding; no Fiat-Shamir/PQ claim",
+      "transcript_sha256": "a3423a25aea89e07f7c2848e4975e9da2f1a7ecb8c123adb76008ec141f59e1c",
+      "verifier_native_calls": {
+        "crypto_core_ristretto255_add": 1904,
+        "crypto_core_ristretto255_sub": 560,
+        "crypto_scalarmult_ristretto255": 2976,
+        "crypto_scalarmult_ristretto255_base": 112,
+        "native_point_validation": 11632
+      }
+    },
+    {
+      "accepted": true,
+      "algebraic_error": {
+        "denominator": "7237005577332262213973186563042994240857116359379907606001950938285454250989",
+        "numerator": "1"
+      },
+      "algebraic_error_bits_approx": 252.0,
+      "component_counts": {
+        "auxiliary_bit_or_proofs": 0,
+        "auxiliary_commitments": 16,
+        "input_bit_or_proofs": 512,
+        "input_commitments": 32,
+        "linear_proofs": 4,
+        "multiplication_proofs": 16,
+        "total_bit_or_proofs": 512
+      },
+      "dimension": 4,
+      "fixture_seeded": true,
+      "full_transcript_tagged_json_bytes": 345936,
+      "input_bits": 16,
+      "input_commitment_digest": "930134f82da3b3ada1d27127e555c3ad2ea04eb4cdbeaa3b57cf671440f83183",
+      "integer_residual_bound": 6023849551,
+      "mode": "field",
+      "prover_native_calls": {
+        "crypto_core_ristretto255_add": 1120,
+        "crypto_core_ristretto255_sub": 1028,
+        "crypto_scalarmult_ristretto255": 2676,
+        "crypto_scalarmult_ristretto255_base": 574,
+        "native_point_validation": 6988,
+        "sampled_scalars": 2116
+      },
+      "prover_tagged_json_bytes": 345111,
+      "security_scope": "interactive classical honest-verifier ZK composition; discrete-log binding; no Fiat-Shamir/PQ claim",
+      "transcript_sha256": "d6126bcd0e431c0e199a29c5cd65fb2785aedf747659d2635c218f230f542508",
+      "verifier_native_calls": {
+        "crypto_core_ristretto255_add": 1668,
+        "crypto_core_ristretto255_sub": 552,
+        "crypto_scalarmult_ristretto255": 2680,
+        "crypto_scalarmult_ristretto255_base": 52,
+        "native_point_validation": 10428
+      }
+    },
+    {
+      "accepted": true,
+      "algebraic_error": {
+        "denominator": "22012138654083682327558338780571706240627131",
+        "numerator": "1"
+      },
+      "algebraic_error_bits_approx": 143.981207,
+      "component_counts": {
+        "auxiliary_bit_or_proofs": 3080,
+        "auxiliary_commitments": 308,
+        "input_bit_or_proofs": 512,
+        "input_commitments": 32,
+        "linear_proofs": 88,
+        "multiplication_proofs": 176,
+        "total_bit_or_proofs": 3592
+      },
+      "dimension": 4,
+      "fixture_seeded": true,
+      "full_transcript_tagged_json_bytes": 2461383,
+      "input_bits": 16,
+      "input_commitment_digest": "930134f82da3b3ada1d27127e555c3ad2ea04eb4cdbeaa3b57cf671440f83183",
+      "integer_residual_bound": 6023849551,
+      "mode": "crt",
+      "prover_native_calls": {
+        "crypto_core_ristretto255_add": 7876,
+        "crypto_core_ristretto255_sub": 7184,
+        "crypto_scalarmult_ristretto255": 18916,
+        "crypto_scalarmult_ristretto255_base": 4104,
+        "native_point_validation": 49212,
+        "sampled_scalars": 15116
+      },
+      "prover_tagged_json_bytes": 2460100,
+      "security_scope": "interactive classical honest-verifier ZK composition; discrete-log binding; no Fiat-Shamir/PQ claim",
+      "transcript_sha256": "d9311c02b1405101f987b42e1cc1841e8c96e96f2a4f1e060ea4d18ba645928c",
+      "verifier_native_calls": {
+        "crypto_core_ristretto255_add": 12436,
+        "crypto_core_ristretto255_sub": 3888,
+        "crypto_scalarmult_ristretto255": 19764,
+        "crypto_scalarmult_ristretto255_base": 428,
+        "native_point_validation": 76128
+      }
+    }
+  ],
+  "schema": "ramzk02.private_matrix_execution.v1",
+  "statement_schedule": [
+    "fixed input commitments and signed-range first messages",
+    "fresh verifier range challenge",
+    "verified range responses",
+    "fresh independent Freivalds vectors",
+    "auxiliary commitments and proof first messages",
+    "fresh verifier arithmetic challenge",
+    "verified arithmetic responses"
+  ],
+  "witness_values_in_saved_transcript": false
+}

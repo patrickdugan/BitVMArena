@@ -1,0 +1,14 @@
+{
+  "schema": "bitvmarena.ramzk04.validation.v1",
+  "date": "2026-12-11",
+  "upstream_commit": "9befa8e90c8f7c49d858bf10ff6ffd951aa00262",
+  "checks": {
+    "ramzk03_honest_unit_and_bundle_tests": "5/5 passed",
+    "ramzk03_honest_core_31_1_regtest_reproduction": "verified (10,000 sat, vout=1, 6 confirmations)",
+    "ramzk04_boolean_costs_replay": "9/9 kernels evaluated & matched",
+    "ramzk04_upstream_audit": "verified (WHIR Full-ZK CPU, SPARK CPU/GPU + cold pure-CPU verify, ZetaProofs linkage, RamFRI arm)",
+    "ramzk04_evidence_gate_mutation_tests": "11/11 passed",
+    "ramzk04_arena_bundle_replay": "verified",
+    "frozen_ramzk01_ramzk02_regressions": "16/16 passed"
+  }
+}

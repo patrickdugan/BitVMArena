@@ -1,0 +1,139 @@
+{
+  "bitcoin_script_dispute_executed": false,
+  "excluded_costs": [
+    "full Poseidon2 permutation Boolean circuit for all WHIR Merkle openings",
+    "full garbling table generation and streaming evaluation",
+    "Bitcoin Script / BitVM3 settlement or dispute execution",
+    "Ristretto255 group arithmetic inside Boolean circuits"
+  ],
+  "execution_layer": "evaluated_boolean_circuit",
+  "full_whir_verifier_garbled_here": false,
+  "garbling_executed": false,
+  "reference_whir_bitvm_context": {
+    "koalabear_add_and_gates": 220,
+    "koalabear_mul_and_gates": 5799,
+    "note": "Full monolithic Spartan-WHIR SPARK BitVM3 verifier circuits for 116-bit JohnsonBound r1_f6_4_p16 (nvars=20) are profiled separately in whir-bitvm at ~6.3B-12B non-free gates (depending on blowup profile); this file compiles and evaluates exact self-contained Boolean verifier kernels directly in BitVMArena's unmodified Circuit IR.",
+    "quintic_extension_mul_schoolbook_est_and_gates": 150255,
+    "source_branch": "patrickdugan/zk-rusto-no-bitcoino (research/whir-trace05b-neon / research/whir-gpu-01)"
+  },
+  "rows": [
+    {
+      "AND": 271,
+      "NOT": 366,
+      "XOR": 0,
+      "arm": "whir_payment_statement",
+      "checked_vectors": 4,
+      "conditional_half_gate_table_bytes_128bit_labels": 8672,
+      "inputs_bits": 272,
+      "kernel": "payment_output_statement_equality",
+      "wires": 909
+    },
+    {
+      "AND": 220,
+      "NOT": 135,
+      "XOR": 582,
+      "arm": "whir_verifier_primitive",
+      "checked_vectors": 25,
+      "conditional_half_gate_table_bytes_128bit_labels": 7040,
+      "inputs_bits": 93,
+      "kernel": "koalabear_add_mod_check",
+      "modulus": 2130706433,
+      "wires": 1030
+    },
+    {
+      "AND": 5799,
+      "NOT": 1635,
+      "XOR": 14227,
+      "arm": "whir_verifier_primitive",
+      "checked_vectors": 17,
+      "conditional_half_gate_table_bytes_128bit_labels": 185568,
+      "inputs_bits": 93,
+      "kernel": "koalabear_mul_mod_check",
+      "modulus": 2130706433,
+      "wires": 21754
+    },
+    {
+      "AND": 3157,
+      "NOT": 370,
+      "XOR": 7643,
+      "arm": "zetaproofs_payment_subrelation",
+      "checked_vectors": 11,
+      "conditional_half_gate_table_bytes_128bit_labels": 101024,
+      "inputs_bits": 80,
+      "kernel": "crt_dot_product_p65521_len2",
+      "length": 2,
+      "modulus": 65521,
+      "wires": 11250
+    },
+    {
+      "AND": 6299,
+      "NOT": 718,
+      "XOR": 15289,
+      "arm": "zetaproofs_payment_subrelation",
+      "checked_vectors": 11,
+      "conditional_half_gate_table_bytes_128bit_labels": 201568,
+      "inputs_bits": 144,
+      "kernel": "crt_dot_product_p65521_len4",
+      "length": 4,
+      "modulus": 65521,
+      "wires": 22450
+    },
+    {
+      "AND": 349,
+      "NOT": 184,
+      "XOR": 893,
+      "arm": "ramfri_coding_research",
+      "checked_vectors": 3,
+      "conditional_half_gate_table_bytes_128bit_labels": 11168,
+      "edges": 4,
+      "inputs_bits": 36,
+      "kernel": "ramfri_pg23_single_vertex_4edges",
+      "modulus": 257,
+      "vertices_checked": 1,
+      "wires": 1462
+    },
+    {
+      "AND": 689,
+      "NOT": 358,
+      "XOR": 1761,
+      "arm": "ramfri_coding_research",
+      "checked_vectors": 3,
+      "conditional_half_gate_table_bytes_128bit_labels": 22048,
+      "edges": 7,
+      "inputs_bits": 63,
+      "kernel": "ramfri_pg23_edge_pair_7edges",
+      "modulus": 257,
+      "vertices_checked": 2,
+      "wires": 2871
+    },
+    {
+      "AND": 1709,
+      "NOT": 880,
+      "XOR": 4365,
+      "arm": "ramfri_coding_research",
+      "checked_vectors": 3,
+      "conditional_half_gate_table_bytes_128bit_labels": 54688,
+      "edges": 16,
+      "inputs_bits": 144,
+      "kernel": "ramfri_pg23_closed_star_16edges",
+      "modulus": 257,
+      "vertices_checked": 5,
+      "wires": 7098
+    },
+    {
+      "AND": 1529,
+      "NOT": 571,
+      "XOR": 3612,
+      "arm": "ramfri_coding_research",
+      "checked_vectors": 2,
+      "conditional_half_gate_table_bytes_128bit_labels": 48928,
+      "inputs_bits": 63,
+      "kernel": "ramfri_pg23_dual_eval_bind_3term",
+      "length": 3,
+      "modulus": 257,
+      "wires": 5775
+    }
+  ],
+  "schema": "ramzk04.arena_boolean_costs.v1",
+  "uses_existing_arena_ir": "corpus/bitvm_corpus/gc.py:Circuit"
+}

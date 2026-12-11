@@ -1,0 +1,172 @@
+{
+  "bitcoin_executed": false,
+  "excluded_costs": [
+    "SHA-256 Merkle authentication",
+    "statement commitment",
+    "challenge generation",
+    "range-to-integer linkage",
+    "complete matrix verifier",
+    "garbling setup",
+    "Bitcoin script and dispute authorization"
+  ],
+  "execution_layer": "evaluated_boolean_circuit",
+  "full_verifier_compiled": false,
+  "garbling_executed": false,
+  "pq_security_proved": false,
+  "range_checks_included": true,
+  "rows": [
+    {
+      "AND": 0,
+      "NOT": 1,
+      "XOR": 2,
+      "checked_vectors": 8,
+      "conditional_half_gate_table_bytes_128bit_labels": 0,
+      "degree": 3,
+      "inputs_bits": 3,
+      "kernel": "binary_vertex_parity",
+      "wires": 6
+    },
+    {
+      "AND": 0,
+      "NOT": 1,
+      "XOR": 3,
+      "checked_vectors": 16,
+      "conditional_half_gate_table_bytes_128bit_labels": 0,
+      "degree": 4,
+      "inputs_bits": 4,
+      "kernel": "binary_vertex_parity",
+      "wires": 8
+    },
+    {
+      "AND": 0,
+      "NOT": 1,
+      "XOR": 5,
+      "checked_vectors": 64,
+      "conditional_half_gate_table_bytes_128bit_labels": 0,
+      "degree": 6,
+      "inputs_bits": 6,
+      "kernel": "binary_vertex_parity",
+      "wires": 12
+    },
+    {
+      "AND": 0,
+      "NOT": 1,
+      "XOR": 7,
+      "checked_vectors": 256,
+      "conditional_half_gate_table_bytes_128bit_labels": 0,
+      "degree": 8,
+      "inputs_bits": 8,
+      "kernel": "binary_vertex_parity",
+      "wires": 16
+    },
+    {
+      "AND": 0,
+      "NOT": 1,
+      "XOR": 11,
+      "checked_vectors": 256,
+      "conditional_half_gate_table_bytes_128bit_labels": 0,
+      "degree": 12,
+      "inputs_bits": 12,
+      "kernel": "binary_vertex_parity",
+      "wires": 24
+    },
+    {
+      "AND": 349,
+      "NOT": 184,
+      "XOR": 893,
+      "checked_vectors": 27,
+      "conditional_half_gate_table_bytes_128bit_labels": 11168,
+      "degree": 4,
+      "inputs_bits": 36,
+      "kernel": "local_GRS_parity",
+      "modulus": 257,
+      "wires": 1462
+    },
+    {
+      "AND": 613,
+      "NOT": 306,
+      "XOR": 1625,
+      "checked_vectors": 27,
+      "conditional_half_gate_table_bytes_128bit_labels": 19616,
+      "degree": 6,
+      "inputs_bits": 54,
+      "kernel": "local_GRS_parity",
+      "modulus": 257,
+      "wires": 2598
+    },
+    {
+      "AND": 933,
+      "NOT": 448,
+      "XOR": 2517,
+      "checked_vectors": 27,
+      "conditional_half_gate_table_bytes_128bit_labels": 29856,
+      "degree": 8,
+      "inputs_bits": 72,
+      "kernel": "local_GRS_parity",
+      "modulus": 257,
+      "wires": 3970
+    },
+    {
+      "AND": 1585,
+      "NOT": 744,
+      "XOR": 4337,
+      "checked_vectors": 27,
+      "conditional_half_gate_table_bytes_128bit_labels": 50720,
+      "degree": 12,
+      "inputs_bits": 108,
+      "kernel": "local_GRS_parity",
+      "modulus": 257,
+      "wires": 6774
+    },
+    {
+      "AND": 2036,
+      "NOT": 755,
+      "XOR": 4817,
+      "checked_vectors": 17,
+      "conditional_half_gate_table_bytes_128bit_labels": 65152,
+      "inputs_bits": 81,
+      "kernel": "modular_dot_product",
+      "length": 4,
+      "modulus": 257,
+      "wires": 7689
+    },
+    {
+      "AND": 4064,
+      "NOT": 1491,
+      "XOR": 9637,
+      "checked_vectors": 17,
+      "conditional_half_gate_table_bytes_128bit_labels": 130048,
+      "inputs_bits": 153,
+      "kernel": "modular_dot_product",
+      "length": 8,
+      "modulus": 257,
+      "wires": 15345
+    },
+    {
+      "AND": 6299,
+      "NOT": 718,
+      "XOR": 15289,
+      "checked_vectors": 17,
+      "conditional_half_gate_table_bytes_128bit_labels": 201568,
+      "inputs_bits": 144,
+      "kernel": "modular_dot_product",
+      "length": 4,
+      "modulus": 65521,
+      "wires": 22450
+    },
+    {
+      "AND": 12583,
+      "NOT": 1414,
+      "XOR": 30581,
+      "checked_vectors": 17,
+      "conditional_half_gate_table_bytes_128bit_labels": 402656,
+      "inputs_bits": 272,
+      "kernel": "modular_dot_product",
+      "length": 8,
+      "modulus": 65521,
+      "wires": 44850
+    }
+  ],
+  "schema": "ramzk01.arena_gates.v1",
+  "uses_existing_arena_ir": "corpus/bitvm_corpus/gc.py:Circuit"
+}

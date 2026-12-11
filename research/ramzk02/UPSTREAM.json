@@ -1,0 +1,13 @@
+{
+  "arena_base_commit": "e3b4c09961ab53131abd99b99b075e4be369018c",
+  "commit": "988e8f964984f9709a384ff2831b4d0cff499519",
+  "report_url": "https://github.com/patrickdugan/zk-rusto-no-bitcoino/blob/988e8f964984f9709a384ff2831b4d0cff499519/research/ramzk02/REPORT.md",
+  "repository": "patrickdugan/zk-rusto-no-bitcoino",
+  "schema": "bitvmarena.ramzk02.upstream.v1",
+  "upstream_sha256": {
+    "research/ramzk01/bundle/ramzk01-cpu.tar.gz": "9acdd173ab7b06a1058ae9f1fb5c3931b576337c98e619196d1de30d3b80b3a7",
+    "research/ramzk01/results/manifest.json": "85c3f28deda793685b1248ac1885c3041b6bdd8c1c6663936f15b914ca8e6c3c",
+    "research/ramzk02/bundle/ramzk02-cpu.tar.gz": "9d571baea381d3f3833ed1b5160dcf286b1c410ba2377f487962441a352430a4",
+    "research/ramzk02/results/manifest.json": "c78a91afe28407528bf62c849a38f493cc97d83668b954f3b915442d1e7140ee"
+  }
+}

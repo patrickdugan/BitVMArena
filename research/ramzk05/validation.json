@@ -1,0 +1,13 @@
+{
+  "schema": "bitvmarena.ramzk05.validation.v1",
+  "date": "2026-12-11",
+  "upstream_commit": "0ea8fe07b658c9e29987f812a3fd65d553369b33",
+  "checks": {
+    "ramzk05_boolean_costs_replay": "14/14 kernels evaluated & matched",
+    "ramzk05_upstream_audit": "verified (64 Core 31.1 payments, 36 live WHIR batch proofs + 4 cold CPU GPU verifies, GPU Hiding-WHIR probe, KoalaBear ZetaProofs crossover at n=32 + 3 cold CPU GPU verifies, RamFRI 8-graph & eval-binding study)",
+    "ramzk05_evidence_gate_mutation_tests": "14/14 passed",
+    "ramzk05_arena_bundle_posix_replay": "verified byte-identical across Windows and Linux",
+    "upstream_ramzk05_ramfri_and_manifest_replay": "3/3 unit tests + 24 sources + 113 receipts + POSIX bundle verified",
+    "frozen_ramzk03_ramzk04_regressions": "16/16 passed (5 ramzk03 honest + 11 ramzk04 evidence-gate tests)"
+  }
+}

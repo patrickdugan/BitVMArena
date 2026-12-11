@@ -1,0 +1,260 @@
+{
+  "decision": "KEEP_SEPARATE_CODING_RESEARCH_ARM_DO_NOT_REPLACE_WHIR",
+  "evaluation_binding": {
+    "elapsed_ms": 36.701,
+    "pg23_dual_vector_binding": {
+      "accepts_true_y": true,
+      "dual_support_size": 3,
+      "reason": "A bare dual projection <d, c> = y binds a codeword only AFTER proximity to C is established; PG(2,3) lacks an algebraic vanishing-quotient reduction into a lower-degree code.",
+      "rejects_forged_y": true,
+      "still_requires_full_52_symbol_proximity_check": true
+    },
+    "pg23_query_vec": [
+      1,
+      5,
+      25
+    ],
+    "pg23_root_hex": "f6b736bb80cced59284be652c10ed1459fa3e2d9c43ee33a01a0fae0869007ad",
+    "pg23_y_forged": 27,
+    "pg23_y_true": 26,
+    "rs_quotient_control_F257": {
+      "code": "RS[16, 4, 13] -> quotient RS[16, 3, 14]",
+      "exact_mds_gap_verified": true,
+      "forged_quotient_distance_to_RS16_3": 13,
+      "forged_quotient_relative_distance": 0.8125,
+      "honest_quotient_distance_to_RS16_3": 0,
+      "ood_point_z": 100,
+      "y_forged": 146,
+      "y_true": 145
+    },
+    "unbound_local_tester_equivocation_attack": {
+      "accepts_forged_y_under_same_root": true,
+      "accepts_true_y": true,
+      "attack_succeeded": true
+    }
+  },
+  "execution_layer": "exact_finite_linear_algebra_and_authenticated_merkle_checks",
+  "explicit_requirements_ledger": [
+    {
+      "evidence": "Single-vertex alpha=2/43 (2,263 draws) and closed-star alpha=10/43 (416 draws) both open 52/52 (100%) symbols.",
+      "id": "RAMFRI-REQ-1",
+      "pg23_status": "FAIL",
+      "requirement": "Local proximity soundness constant & sublinear query complexity",
+      "target": "Opened symbols strictly o(N) at 128-bit algebraic soundness error"
+    },
+    {
+      "evidence": "PG(2,q) edge counts (21, 52, 186, 456) do not form a 2-to-1 folding tower.",
+      "id": "RAMFRI-REQ-2",
+      "pg23_status": "FAIL",
+      "requirement": "Self-similar dyadic folding tower with provable correlated agreement",
+      "target": "O(log N)-round folding C_i -> C_{i+1} preserving proximity under random linear combinations"
+    },
+    {
+      "evidence": "Unbound PG(2,3) tester allows equivocation y != y' under same Merkle root; RS[16,4] control achieves exact 13/16 (81.25%) quotient gap.",
+      "id": "RAMFRI-REQ-3",
+      "pg23_status": "FAIL",
+      "requirement": "Algebraic / sumcheck evaluation binding (f(z) = y)",
+      "target": "Out-of-domain claim y' != f(z) induces high relative distance (>= 0.5) in a locally testable quotient or constrained code"
+    },
+    {
+      "evidence": "Not attempted until REQ-1..REQ-3 hold; WHIR already satisfies REQ-1..REQ-4 at 116-bit JohnsonBound.",
+      "id": "RAMFRI-REQ-4",
+      "pg23_status": "OPEN",
+      "requirement": "End-to-end soundness composition & Fiat-Shamir / zero-knowledge hiding",
+      "target": "Composed proximity + folding + evaluation-binding + hash error <= 2^-128 with hiding mask polynomials"
+    },
+    {
+      "evidence": "Local GRS vertex, closed-star, and dual-binding kernels compiled to BitVMArena Circuit IR in companion gate.",
+      "id": "RAMFRI-REQ-5",
+      "pg23_status": "SEPARATE_BENCHMARK",
+      "requirement": "BitVM Boolean verifier cost competitiveness",
+      "target": "Compiled verifier gate count competitive with WHIR SPARK on equal security/statement"
+    }
+  ],
+  "folding_and_correlated_agreement": {
+    "dyadic_folding_tower_available": false,
+    "elapsed_ms": 11281.171,
+    "finding": "Linear combinations of distinct PG(2,3) defects preserve high distance (min sampled distance 29/52, 256/257 scalars fail 2 vertices), but PG(2,q) edge counts (21, 52, 186, 456) lack a dyadic self-similar folding tower needed for logarithmic-round FRI/WHIR.",
+    "pg2q_family_sizes": [
+      {
+        "degree": 3,
+        "edges_n": 21,
+        "is_power_of_two": false,
+        "largest_pow2_divisor": 1,
+        "q": 2,
+        "vertices": 14
+      },
+      {
+        "degree": 4,
+        "edges_n": 52,
+        "is_power_of_two": false,
+        "largest_pow2_divisor": 4,
+        "q": 3,
+        "vertices": 26
+      },
+      {
+        "degree": 6,
+        "edges_n": 186,
+        "is_power_of_two": false,
+        "largest_pow2_divisor": 2,
+        "q": 5,
+        "vertices": 62
+      },
+      {
+        "degree": 8,
+        "edges_n": 456,
+        "is_power_of_two": false,
+        "largest_pow2_divisor": 8,
+        "q": 7,
+        "vertices": 114
+      }
+    ],
+    "two_fold_code_plus_defect_distances": {
+      "0": 1,
+      "43": 256
+    },
+    "two_fold_defect_pair_exact_decoded_samples": [
+      {
+        "alpha": 0,
+        "exact_distance": 43
+      },
+      {
+        "alpha": 1,
+        "exact_distance": 29
+      },
+      {
+        "alpha": 2,
+        "exact_distance": 42
+      },
+      {
+        "alpha": 3,
+        "exact_distance": 44
+      },
+      {
+        "alpha": 5,
+        "exact_distance": 44
+      },
+      {
+        "alpha": 11,
+        "exact_distance": 42
+      },
+      {
+        "alpha": 29,
+        "exact_distance": 44
+      },
+      {
+        "alpha": 64,
+        "exact_distance": 43
+      },
+      {
+        "alpha": 128,
+        "exact_distance": 44
+      },
+      {
+        "alpha": 255,
+        "exact_distance": 44
+      },
+      {
+        "alpha": 256,
+        "exact_distance": 45
+      }
+    ],
+    "two_fold_defect_pair_failed_vertices_all_257": {
+      "1": 1,
+      "2": 256
+    },
+    "two_fold_defect_pair_min_sampled_distance": 29
+  },
+  "peak_rss_bytes": 42041344,
+  "peak_rss_mib": 40.09,
+  "replaces_whir": false,
+  "schema": "ramzk04.ramfri_research_arm.v1",
+  "separate_from_payment_proof_backend": true,
+  "tester_redesign": {
+    "code": {
+      "d": 24,
+      "family": "PG(2,3)_Tanner_GRS",
+      "k": 3,
+      "n": 52,
+      "rank_H": 49
+    },
+    "elapsed_ms": 2951.168,
+    "field": 257,
+    "finding": "Closed-star neighborhoods improve exact global alpha 5x (2/43 -> 10/43) and cut 128-bit query count 5.44x (2,263 -> 416), but 16-edge test views still saturate all 52/52 symbols. Local view expansion on PG(2,3) does not yield sublinear openings.",
+    "testers": [
+      {
+        "b_ge_2_ratio_lower_bound": "4/49",
+        "distinct_tests_hit_in_schedule": 26,
+        "edges_per_test": 4,
+        "exact_alpha": "2/43",
+        "exact_alpha_float": 0.046512,
+        "f257_ops_coalesced_schedule": 208,
+        "f257_ops_per_test": 8,
+        "merkle_payload_bytes": 832,
+        "merkle_sha256_blocks": 267,
+        "merkle_sha256_calls": 106,
+        "merkle_sibling_hashes": 2,
+        "min_queries_128bit_with_replacement": 2263,
+        "min_rejecting_tests_for_1_defect": 1,
+        "min_rejecting_tests_for_2_defects": 2,
+        "num_tests": 26,
+        "opened_fraction": 1.0,
+        "opened_symbols": 52,
+        "sublinear_opening_achieved": false,
+        "tester": "single_vertex_baseline",
+        "total_symbols": 52,
+        "vertices_per_test": 1,
+        "worst_single_query_reject_prob": "1/26"
+      },
+      {
+        "b_ge_2_ratio_lower_bound": "1/7",
+        "distinct_tests_hit_in_schedule": 52,
+        "edges_per_test": 7,
+        "exact_alpha": "4/43",
+        "exact_alpha_float": 0.093023,
+        "f257_ops_coalesced_schedule": 832,
+        "f257_ops_per_test": 16,
+        "merkle_payload_bytes": 832,
+        "merkle_sha256_blocks": 267,
+        "merkle_sha256_calls": 106,
+        "merkle_sibling_hashes": 2,
+        "min_queries_128bit_with_replacement": 1109,
+        "min_rejecting_tests_for_1_defect": 4,
+        "min_rejecting_tests_for_2_defects": 7,
+        "num_tests": 52,
+        "opened_fraction": 1.0,
+        "opened_symbols": 52,
+        "sublinear_opening_achieved": false,
+        "tester": "edge_pair_2vertex",
+        "total_symbols": 52,
+        "vertices_per_test": 2,
+        "worst_single_query_reject_prob": "1/13"
+      },
+      {
+        "b_ge_2_ratio_lower_bound": "16/49",
+        "distinct_tests_hit_in_schedule": 26,
+        "edges_per_test": 16,
+        "exact_alpha": "10/43",
+        "exact_alpha_float": 0.232558,
+        "f257_ops_coalesced_schedule": 1040,
+        "f257_ops_per_test": 40,
+        "merkle_payload_bytes": 832,
+        "merkle_sha256_blocks": 267,
+        "merkle_sha256_calls": 106,
+        "merkle_sibling_hashes": 2,
+        "min_queries_128bit_with_replacement": 416,
+        "min_rejecting_tests_for_1_defect": 5,
+        "min_rejecting_tests_for_2_defects": 8,
+        "num_tests": 26,
+        "opened_fraction": 1.0,
+        "opened_symbols": 52,
+        "sublinear_opening_achieved": false,
+        "tester": "closed_star_5vertex",
+        "total_symbols": 52,
+        "vertices_per_test": 5,
+        "worst_single_query_reject_prob": "5/26"
+      }
+    ]
+  },
+  "total_elapsed_ms": 14280.93
+}

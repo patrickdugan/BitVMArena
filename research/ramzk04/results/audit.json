@@ -1,0 +1,39 @@
+{
+  "bitvm_settlement_executed": false,
+  "boolean_kernels_evaluated": 9,
+  "execution_layer": "pinned_native_whir_zetaproofs_ramfri_and_boolean_audit",
+  "ramfri_research_arm": {
+    "closed_star_alpha": "10/43",
+    "decision": "KEEP_SEPARATE_CODING_RESEARCH_ARM_DO_NOT_REPLACE_WHIR",
+    "edge_pair_alpha": "4/43",
+    "replaces_whir": false,
+    "rs_quotient_control_mds_gap": "13/16",
+    "single_vertex_alpha": "2/43"
+  },
+  "red_team_executed": false,
+  "schema": "bitvmarena.ramzk04.audit.v1",
+  "upstream_commit": "9befa8e90c8f7c49d858bf10ff6ffd951aa00262",
+  "whir_payment_proof": {
+    "full_zk_cpu_verified": true,
+    "full_zk_proof_bytes": 2223011,
+    "gpu_prove_speedup_vs_cpu": 1.348,
+    "num_cons": 604530,
+    "num_io": 79,
+    "num_vars": 588144,
+    "relation_digest_hex": "06ed3d2382780e31f5b0e5fb404244da92ba66a389483848496f56ccb5396f44",
+    "sha256_compression_blocks": 19,
+    "spark_cpu_proof_bytes": 1191872,
+    "spark_cpu_verified": true,
+    "spark_gpu_proof_bytes": 1193440,
+    "spark_gpu_rtx5080_pure_cpu_verified": true,
+    "spark_vk_sha256": "f89648876983ec57e539a2ab0431ec59de3497b55bb3255e17f229c2a3b22d8d",
+    "statement_schema": "ramzk04.bitcoin_payment_inclusion.v1"
+  },
+  "zetaproofs_subrelation": {
+    "honest_executions": 6,
+    "n2_crt_vs_field_byte_ratio": 12.5753,
+    "n4_crt_vs_field_byte_ratio": 7.1275,
+    "post_quantum": false,
+    "tamper_controls_passed": 3
+  }
+}

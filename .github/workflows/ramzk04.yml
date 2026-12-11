@@ -1,0 +1,58 @@
+name: RAMZK-04 companion
+
+on:
+  push:
+    paths:
+      - 'research/ramzk04/**'
+      - '.github/workflows/ramzk04.yml'
+  pull_request:
+    paths:
+      - 'research/ramzk04/**'
+      - '.github/workflows/ramzk04.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  companion:
+    runs-on: ubuntu-latest
+    env:
+      CORE_VERSION: '31.1'
+      CORE_SHA256: b80d9c3e04da78fb6f0569685673418cf686fadba9042d926d13fb87ff503f9e
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/checkout@v4
+        with:
+          repository: patrickdugan/zk-rusto-no-bitcoino
+          ref: 9befa8e90c8f7c49d858bf10ff6ffd951aa00262
+          path: _upstream
+      - name: Install native upstream dependency
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y libsodium23
+      - name: Replay RAMZK-03 honest regtest payment harness with checksum-pinned Core 31.1
+        run: |
+          (cd research/ramzk03/honest && python -m unittest discover -s . -p 'test_honest.py' -v)
+          archive="bitcoin-$CORE_VERSION-x86_64-linux-gnu.tar.gz"
+          curl -sSfL -o "$RUNNER_TEMP/$archive" "https://bitcoincore.org/bin/bitcoin-core-$CORE_VERSION/$archive"
+          echo "$CORE_SHA256  $RUNNER_TEMP/$archive" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP" "bitcoin-$CORE_VERSION/bin/bitcoind" "bitcoin-$CORE_VERSION/bin/bitcoin-cli"
+          python research/ramzk03/honest/native_payment.py \
+            --bitcoind "$RUNNER_TEMP/bitcoin-$CORE_VERSION/bin/bitcoind" \
+            --bitcoin-cli "$RUNNER_TEMP/bitcoin-$CORE_VERSION/bin/bitcoin-cli" \
+            --output "$RUNNER_TEMP/ramzk03-honest-replay.json"
+      - name: Audit pinned RAMZK-04 evidence, Boolean costs, mutation tests, and bundle
+        run: |
+          python research/ramzk04/boolean_costs.py --check research/ramzk04/results/boolean_costs.json
+          python -m unittest discover -s research/ramzk04 -p 'test_*.py' -v
+          python research/ramzk04/audit.py --upstream _upstream --check research/ramzk04/results/audit.json
+          python research/ramzk04/bundle.py --check
+      - name: Replay pinned upstream RAMZK-04 Python arms and archive
+        run: |
+          PYTHONPATH=_upstream/research/ramzk01:_upstream/research/ramzk02:_upstream/research/ramzk04 python -m unittest discover -s _upstream/research/ramzk04/tests -v
+          python _upstream/research/ramzk04/run.py --check _upstream/research/ramzk04/results
+          python _upstream/research/ramzk04/bundle.py --check

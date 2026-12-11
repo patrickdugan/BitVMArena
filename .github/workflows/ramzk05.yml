@@ -1,0 +1,46 @@
+name: RAMZK-05 companion
+
+on:
+  push:
+    paths:
+      - 'research/ramzk05/**'
+      - '.github/workflows/ramzk05.yml'
+  pull_request:
+    paths:
+      - 'research/ramzk05/**'
+      - '.github/workflows/ramzk05.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  companion:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/checkout@v4
+        with:
+          repository: patrickdugan/zk-rusto-no-bitcoino
+          ref: 0ea8fe07b658c9e29987f812a3fd65d553369b33
+          path: _upstream
+      - name: Verify RAMZK-05 Boolean costs, 14 evidence-gate tests, pinned upstream audit, and POSIX bundle
+        run: |
+          python research/ramzk05/boolean_costs.py --check research/ramzk05/results/boolean_costs.json
+          python -m unittest discover -s research/ramzk05 -p 'test_*.py' -v
+          python research/ramzk05/audit.py --upstream _upstream --check research/ramzk05/results/audit.json
+          python research/ramzk05/bundle.py --check
+      - name: Replay pinned upstream RAMZK-05 RamFRI unit tests, manifest/summary check, and POSIX bundle
+        run: |
+          PYTHONPATH=_upstream/research/ramzk01:_upstream/research/ramzk02:_upstream/research/ramzk05 python -m unittest discover -s _upstream/research/ramzk05/tests -v
+          python _upstream/research/ramzk05/summarize.py --check
+          python _upstream/research/ramzk05/bundle.py --check
+      - name: Verify frozen RAMZK-03 and RAMZK-04 companion regressions remain intact
+        run: |
+          (cd research/ramzk03/honest && python -m unittest discover -s . -p 'test_honest.py' -v)
+          python research/ramzk04/boolean_costs.py --check research/ramzk04/results/boolean_costs.json
+          python -m unittest discover -s research/ramzk04 -p 'test_*.py' -v
+          python research/ramzk04/bundle.py --check

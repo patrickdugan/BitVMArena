@@ -1,0 +1,94 @@
+{
+  "bitvm_settlement_executed": false,
+  "boolean_kernels_evaluated": 10,
+  "boolean_security_upgrade_ratios": {
+    "octic_vs_quintic_mul_and_ratio": 2.5564,
+    "poseidon12_vs_poseidon8_digest_eq_and_ratio": 1.5007
+  },
+  "garbling_executed": false,
+  "objective_a_memory_targets_all_proved_live": true,
+  "objective_a_targets": {
+    "multi_block_b16_compact_staged_cpu": {
+      "cold_upstream_verify_ms": 89.282,
+      "num_cons": 4482620,
+      "peak_hwm_mib": 12931.47,
+      "proof_bytes": 2695448,
+      "value_domain_size": 33554432
+    },
+    "multi_block_b32_compact_staged_cpu": {
+      "cold_upstream_verify_ms": 340.361,
+      "num_cons": 7655916,
+      "peak_hwm_mib": 14112.02,
+      "proof_bytes": 2700312,
+      "value_domain_size": 33554432
+    },
+    "same_block_b32_compact_staged_cpu": {
+      "cold_upstream_verify_ms": 114.793,
+      "num_cons": 6852265,
+      "peak_hwm_mib": 13653.29,
+      "proof_bytes": 2700280,
+      "value_domain_size": 33554432
+    },
+    "zeta_n128_crt_compact_staged_cpu": {
+      "cold_upstream_verify_ms": 216.412,
+      "num_cons": 2777203,
+      "peak_hwm_mib": 6704.75,
+      "proof_bytes": 2605187,
+      "value_domain_size": 16777216
+    }
+  },
+  "objective_b_end_to_end_gpu_full_zk_count": 1,
+  "objective_b_gpu_full_zk_cases": {
+    "multi_block_b1_full_zk_gpu_staged": {
+      "cold_upstream_verify_ms": 711.424,
+      "gpu_mmcs_commits": 27,
+      "gpu_peak_vram_mib": 578.0,
+      "gpu_resident_handoff_hits": 4,
+      "proof_bytes": 2183743,
+      "prove_median_ms": 19020.37,
+      "setup_ms": 2989.68
+    }
+  },
+  "objective_c_128bit_classical_profiles_verified": 6,
+  "objective_c_quantum_bht_bits_separate": 123.95,
+  "objective_d_clearing_crossover": {
+    "crt_crossover_dim": 64,
+    "dimensions": {
+      "16": {
+        "crt_cons": 143552,
+        "crt_padded": 262144,
+        "direct_cons": 112736,
+        "direct_padded": 131072,
+        "field_cons": 110686,
+        "field_padded": 131072
+      },
+      "32": {
+        "crt_cons": 487585,
+        "crt_padded": 524288,
+        "direct_cons": 484257,
+        "direct_padded": 524288,
+        "field_cons": 423295,
+        "field_padded": 524288
+      },
+      "64": {
+        "crt_cons": 1784110,
+        "crt_padded": 2097152,
+        "direct_cons": 2313902,
+        "direct_padded": 4194304,
+        "field_cons": 1669708,
+        "field_padded": 2097152
+      },
+      "8": {
+        "crt_cons": 47151,
+        "crt_padded": 65536,
+        "direct_cons": 29391,
+        "direct_padded": 32768,
+        "field_cons": 30877,
+        "field_padded": 32768
+      }
+    },
+    "field_crossover_dim": 16
+  },
+  "red_team_executed": false,
+  "schema": "ramzk06.arena_audit.v1"
+}

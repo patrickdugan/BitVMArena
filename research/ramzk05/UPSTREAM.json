@@ -1,0 +1,19 @@
+{
+  "branch": "research/ramzk01-ramfri-zetaproofs",
+  "commit": "0ea8fe07b658c9e29987f812a3fd65d553369b33",
+  "core_31_1_linux_tarball_sha256": "b80d9c3e04da78fb6f0569685673418cf686fadba9042d926d13fb87ff503f9e",
+  "repository": "patrickdugan/zk-rusto-no-bitcoino",
+  "schema": "bitvmarena.ramzk05.upstream_pin.v1",
+  "upstream_sha256": {
+    "research/ramzk05/RAMFRI_NOTES.md": "5c9dd503fb26fe144d8fa1fa9cc77c9fbfc18d5a312430cb0e683a68ce95ab33",
+    "research/ramzk05/REPORT.md": "21b8b357a85fa9ad66ff95ea6d66e3adb5cc421552877ac976e3397a9e6c0530",
+    "research/ramzk05/ZETAPROOFS_KOALABEAR_NOTES.md": "9236f0cefc7af78f9d09f8b67fbd77dccbc2feeb7839e7862007a3f8067837e2",
+    "research/ramzk05/bundle/ramzk05-primary.tar.gz": "cfb94fc6053181f6600aea23c8d564482bc9333c17b155d6f280eb773aece397",
+    "research/ramzk05/bundle/ramzk05-primary.tar.gz.sha256": "7a4a1d772de2c19736d7d54d297b8522076ff29dc17b5d7eaa372218e9552b87",
+    "research/ramzk05/fixtures/regtest_batch_workload.json": "5373c3ad317486cba62cd0eb92592c972d39052da629c672c82c24866f7c809c",
+    "research/ramzk05/results/gpu_hiding_probe.json": "5d2b8af91c9d057011047a08ae2f0a9e56858735c30dc54c20a463d158853f31",
+    "research/ramzk05/results/manifest.json": "c308eb90759d2b0f215fd6eb6f9016fea0175b28f96c570f6472153a2cd6639b",
+    "research/ramzk05/results/ramfri_study.json": "8be01a05c45a9a5407381e7749abc7d0c6cf45c693dc866733d8b1cb00ee8729",
+    "research/ramzk05/results/summary.json": "21c21a321801ead6a29aabe8af2efd480d396f6430b363f05316da6776f62c32"
+  }
+}
