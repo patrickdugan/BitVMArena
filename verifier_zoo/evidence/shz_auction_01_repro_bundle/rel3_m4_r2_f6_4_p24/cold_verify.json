@@ -1,0 +1,33 @@
+{
+  "current_rss_bytes": 228069376,
+  "decoded_public_state": {
+    "end_chain_hex": "65a060e087f0bfbd6a5a01d9f97c47ade942a5f9a273a6e9e40f081f2cae94f7",
+    "end_totals": [
+      1550162,
+      1550162,
+      0
+    ],
+    "fill_count": 4,
+    "oracle_header_sha_hex": "70ef3a53a85d4848e27d80d95e7e7d69f9ad7a07057d2cddab45d9624b1a5f32",
+    "post_acct_root_hex": "28a252086335f6a11e1bd3cab34de14d6ef49d2c95b8a7807e826bf28d36d146",
+    "pre_acct_root_hex": "470e42becee6ef47b299a12b54af9d3f2f7cef7b9bd9a14889ecd8ca848b2966",
+    "start_chain_hex": "70ef3a53a85d4848e27d80d95e7e7d69f9ad7a07057d2cddab45d9624b1a5f32",
+    "start_totals": [
+      0,
+      0,
+      0
+    ]
+  },
+  "kind": "rel3_account_accum",
+  "peak_rss_bytes": 743718912,
+  "proof_bytes": 664066,
+  "proof_sha256": "77fb3674819c033994d0d373a0ac77e867d9598dbeff281f7293722d88f9f7a4",
+  "public_inputs_sha256": "1fe4df7c4cb5eccc56f111352b32d752bcf391cf07d99834897aa02448a11a55",
+  "schema": "shz-whir-cold-verify/v1",
+  "total_seconds": 41.222777723,
+  "verified": true,
+  "verifier_mode": "isolated-warm-vk",
+  "verify_seconds": 0.168641372,
+  "vk_in_memory_hit": false,
+  "vk_sha256": "4bb4aa6e792c15e2c10bf8c415070623cb38fc7ea1c1b89333292e63e7e43578"
+}

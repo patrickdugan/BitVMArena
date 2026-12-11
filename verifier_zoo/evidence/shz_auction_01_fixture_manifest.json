@@ -1,0 +1,4855 @@
+{
+  "schema": "shz-auction-01/public-fixture-manifest/v1",
+  "campaign_id": "SHZ-AUCTION-01",
+  "provenance": {
+    "shz_parent_commit": "fd9d61b70c84d90b945bc0bc5d94a2f3fd146a58",
+    "zk_parent_commit": "6493936544c882364ae1a47e7de87ec2407be4c8",
+    "arena_parent_commit": "5ce3414559b5b9c9d511068500854d31178565ec",
+    "reconciled_zoo03_commits": "none_present_on_remotes",
+    "binaries_and_lockfiles_sha256": {
+      "cpu_verifier_binary_sha256": "15a58773436849329094d9541ef4c3cf5961151f941fb9afc1ad9b7494f5c8a9",
+      "gpu_prover_binary_sha256": "36cc08f13fade07747ee88fb58027fc94fed4ab40c1f184e489d5c486baa0f01",
+      "cpu_verifier_cuda_linkage_detected": false,
+      "shz_whir_batch_settlement_cargo_lock_sha256": "44d52d5ee82fca88a1b3a7e7027f5bb2925865ff270f1d559110e7552507b1f3",
+      "shz_whir_gpu_bench_cargo_lock_sha256": "363e13fc9faa8758825af6df1b21add80a6b9bf378138e88db085d69d63ba17d",
+      "shz_auction_gym_cargo_lock_sha256": "f75969eb7195123226db5d8a9d2c6b5ff120d831fd1fa5f4dd6ba7b2a765b80c",
+      "whir_bitvm_cargo_lock_sha256": "f7ca01d137ac6b46bf9e01b2dd91d66bed0828725be25e2b5c10d760f47e7ef4"
+    }
+  },
+  "compute_envelope": {
+    "gpu_device": "NVIDIA GeForce RTX 5080 Laptop GPU (sm_120, WSL2 Ubuntu-24.04)",
+    "hard_aggregate_host_rss_cap_mib": 6144,
+    "hard_vram_cap_mib": 12288,
+    "paid_cloud_resources": 0
+  },
+  "safety_and_privacy": {
+    "production_ready": false,
+    "funded_verdict_binding": false,
+    "synthetic_public_fixtures_only": true,
+    "private_keys_and_witnesses_excluded": true,
+    "proving_keys_excluded_from_git": true
+  },
+  "phase_a_summary": {
+    "sessions": [
+      {
+        "session_id": "a01_bal_1k_10ms_2k",
+        "regime": "balanced",
+        "simulated_orders_per_sec": 1000,
+        "auction_interval_ms": 10,
+        "num_accounts": 2000,
+        "actual_matching_orders_per_sec": 3934046.5,
+        "actual_matching_wall_secs": 0.0153,
+        "total_fills": 37227,
+        "simulated_fills_per_sec": 620.45,
+        "total_partial_fills": 35001,
+        "total_stp_prevented": 19,
+        "orders_rejected_collateral": 0,
+        "p50_us": 2.17,
+        "p99_us": 7.67,
+        "real_time_interval_met": true,
+        "collateral_conservation_verified": true
+      },
+      {
+        "session_id": "a02_bal_1k_100ms_2k",
+        "regime": "balanced",
+        "simulated_orders_per_sec": 1000,
+        "auction_interval_ms": 100,
+        "num_accounts": 2000,
+        "actual_matching_orders_per_sec": 6112861.1,
+        "actual_matching_wall_secs": 0.0098,
+        "total_fills": 32757,
+        "simulated_fills_per_sec": 545.95,
+        "total_partial_fills": 31171,
+        "total_stp_prevented": 15,
+        "orders_rejected_collateral": 0,
+        "p50_us": 14.92,
+        "p99_us": 43.28,
+        "real_time_interval_met": true,
+        "collateral_conservation_verified": true
+      },
+      {
+        "session_id": "a03_bal_1k_1000ms_2k",
+        "regime": "balanced",
+        "simulated_orders_per_sec": 1000,
+        "auction_interval_ms": 1000,
+        "num_accounts": 2000,
+        "actual_matching_orders_per_sec": 11682001.9,
+        "actual_matching_wall_secs": 0.0051,
+        "total_fills": 29019,
+        "simulated_fills_per_sec": 483.65,
+        "total_partial_fills": 27822,
+        "total_stp_prevented": 8,
+        "orders_rejected_collateral": 0,
+        "p50_us": 80.17,
+        "p99_us": 126.97,
+        "real_time_interval_met": true,
+        "collateral_conservation_verified": true
+      },
+      {
+        "session_id": "a04_bal_10k_10ms_2k",
+        "regime": "balanced",
+        "simulated_orders_per_sec": 10000,
+        "auction_interval_ms": 10,
+        "num_accounts": 2000,
+        "actual_matching_orders_per_sec": 5591385.0,
+        "actual_matching_wall_secs": 0.1073,
+        "total_fills": 330047,
+        "simulated_fills_per_sec": 5500.78,
+        "total_partial_fills": 313953,
+        "total_stp_prevented": 173,
+        "orders_rejected_collateral": 0,
+        "p50_us": 16.48,
+        "p99_us": 40.61,
+        "real_time_interval_met": true,
+        "collateral_conservation_verified": true
+      },
+      {
+        "session_id": "a05_bal_10k_100ms_2k",
+        "regime": "balanced",
+        "simulated_orders_per_sec": 10000,
+        "auction_interval_ms": 100,
+        "num_accounts": 2000,
+        "actual_matching_orders_per_sec": 7446000.6,
+        "actual_matching_wall_secs": 0.0806,
+        "total_fills": 294983,
+        "simulated_fills_per_sec": 4916.38,
+        "total_partial_fills": 282922,
+        "total_stp_prevented": 148,
+        "orders_rejected_collateral": 1177,
+        "p50_us": 121.17,
+        "p99_us": 372.63,
+        "real_time_interval_met": true,
+        "collateral_conservation_verified": true
+      },
+      {
+        "session_id": "a06_bal_10k_1000ms_2k",
+        "regime": "balanced",
+        "simulated_orders_per_sec": 10000,
+        "auction_interval_ms": 1000,
+        "num_accounts": 2000,
+        "actual_matching_orders_per_sec": 9785652.0,
+        "actual_matching_wall_secs": 0.0613,
+        "total_fills": 241724,
+        "simulated_fills_per_sec": 4028.73,
+        "total_partial_fills": 231836,
+        "total_stp_prevented": 138,
+        "orders_rejected_collateral": 5317,
+        "p50_us": 909.05,
+        "p99_us": 1967.25,
+        "real_time_interval_met": true,
+        "collateral_conservation_verified": true
+      },
+      {
+        "session_id": "a07_bal_10k_100ms_10k",
+        "regime": "balanced",
+        "simulated_orders_per_sec": 10000,
+        "auction_interval_ms": 100,
+        "num_accounts": 10000,
+        "actual_matching_orders_per_sec": 9392540.0,
+        "actual_matching_wall_secs": 0.0639,
+        "total_fills": 299905,
+        "simulated_fills_per_sec": 4998.42,
+        "total_partial_fills": 287473,
+        "total_stp_prevented": 34,
+        "orders_rejected_collateral": 0,
+        "p50_us": 98.45,
+        "p99_us": 232.06,
+        "real_time_interval_met": true,
+        "collateral_conservation_verified": true
+      },
+      {
+        "session_id": "a08_bal_100k_10ms_2k",
+        "regime": "balanced",
+        "simulated_orders_per_sec": 100000,
+        "auction_interval_ms": 10,
+        "num_accounts": 2000,
+        "actual_matching_orders_per_sec": 33853013.0,
+        "actual_matching_wall_secs": 0.1772,
+        "total_fills": 422729,
+        "simulated_fills_per_sec": 7045.48,
+        "total_partial_fills": 405026,
+        "total_stp_prevented": 222,
+        "orders_rejected_collateral": 4033511,
+        "p50_us": 8.92,
+        "p99_us": 170.71,
+        "real_time_interval_met": true,
+        "collateral_conservation_verified": true
+      },
+      {
+        "session_id": "a09_bal_100k_100ms_2k",
+        "regime": "balanced",
+        "simulated_orders_per_sec": 100000,
+        "auction_interval_ms": 100,
+        "num_accounts": 2000,
+        "actual_matching_orders_per_sec": 44311986.1,
+        "actual_matching_wall_secs": 0.1354,
+        "total_fills": 244839,
+        "simulated_fills_per_sec": 4080.65,
+        "total_partial_fills": 234899,
+        "total_stp_prevented": 132,
+        "orders_rejected_collateral": 4194576,
+        "p50_us": 86.5,
+        "p99_us": 1260.82,
+        "real_time_interval_met": true,
+        "collateral_conservation_verified": true
+      },
+      {
+        "session_id": "a10_bal_100k_1000ms_10k",
+        "regime": "balanced",
+        "simulated_orders_per_sec": 100000,
+        "auction_interval_ms": 1000,
+        "num_accounts": 10000,
+        "actual_matching_orders_per_sec": 7842384.5,
+        "actual_matching_wall_secs": 0.7651,
+        "total_fills": 1198293,
+        "simulated_fills_per_sec": 19971.55,
+        "total_partial_fills": 1149714,
+        "total_stp_prevented": 125,
+        "orders_rejected_collateral": 2188526,
+        "p50_us": 12970.53,
+        "p99_us": 27722.03,
+        "real_time_interval_met": true,
+        "collateral_conservation_verified": true
+      },
+      {
+        "session_id": "a11_bal_100k_100ms_10k",
+        "regime": "balanced",
+        "simulated_orders_per_sec": 100000,
+        "auction_interval_ms": 100,
+        "num_accounts": 10000,
+        "actual_matching_orders_per_sec": 7088246.1,
+        "actual_matching_wall_secs": 0.8465,
+        "total_fills": 1702353,
+        "simulated_fills_per_sec": 28372.55,
+        "total_partial_fills": 1633526,
+        "total_stp_prevented": 218,
+        "orders_rejected_collateral": 1622739,
+        "p50_us": 1093.71,
+        "p99_us": 10503.68,
+        "real_time_interval_met": true,
+        "collateral_conservation_verified": true
+      },
+      {
+        "session_id": "a12_imb_10k_100ms_2k",
+        "regime": "directional_imbalance",
+        "simulated_orders_per_sec": 10000,
+        "auction_interval_ms": 100,
+        "num_accounts": 2000,
+        "actual_matching_orders_per_sec": 11277085.4,
+        "actual_matching_wall_secs": 0.0532,
+        "total_fills": 191451,
+        "simulated_fills_per_sec": 3190.85,
+        "total_partial_fills": 183541,
+        "total_stp_prevented": 85,
+        "orders_rejected_collateral": 89674,
+        "p50_us": 91.42,
+        "p99_us": 160.32,
+        "real_time_interval_met": true,
+        "collateral_conservation_verified": true
+      },
+      {
+        "session_id": "a13_imb_100k_100ms_10k",
+        "regime": "directional_imbalance",
+        "simulated_orders_per_sec": 100000,
+        "auction_interval_ms": 100,
+        "num_accounts": 10000,
+        "actual_matching_orders_per_sec": 14641999.0,
+        "actual_matching_wall_secs": 0.4098,
+        "total_fills": 825919,
+        "simulated_fills_per_sec": 13765.32,
+        "total_partial_fills": 792153,
+        "total_stp_prevented": 114,
+        "orders_rejected_collateral": 2766851,
+        "p50_us": 693.71,
+        "p99_us": 1892.12,
+        "real_time_interval_met": true,
+        "collateral_conservation_verified": true
+      },
+      {
+        "session_id": "a14_vol_10k_100ms_2k",
+        "regime": "volatility_shock",
+        "simulated_orders_per_sec": 10000,
+        "auction_interval_ms": 100,
+        "num_accounts": 2000,
+        "actual_matching_orders_per_sec": 7888409.6,
+        "actual_matching_wall_secs": 0.0761,
+        "total_fills": 330166,
+        "simulated_fills_per_sec": 5502.77,
+        "total_partial_fills": 316565,
+        "total_stp_prevented": 168,
+        "orders_rejected_collateral": 0,
+        "p50_us": 120.4,
+        "p99_us": 222.67,
+        "real_time_interval_met": true,
+        "collateral_conservation_verified": true
+      },
+      {
+        "session_id": "a15_vol_100k_100ms_10k",
+        "regime": "volatility_shock",
+        "simulated_orders_per_sec": 100000,
+        "auction_interval_ms": 100,
+        "num_accounts": 10000,
+        "actual_matching_orders_per_sec": 6260815.1,
+        "actual_matching_wall_secs": 0.9583,
+        "total_fills": 2717840,
+        "simulated_fills_per_sec": 45297.33,
+        "total_partial_fills": 2606889,
+        "total_stp_prevented": 259,
+        "orders_rejected_collateral": 0,
+        "p50_us": 1513.83,
+        "p99_us": 3138.54,
+        "real_time_interval_met": true,
+        "collateral_conservation_verified": true
+      },
+      {
+        "session_id": "a16_conc_10k_100ms_2k",
+        "regime": "concentrated_liquidity",
+        "simulated_orders_per_sec": 10000,
+        "auction_interval_ms": 100,
+        "num_accounts": 2000,
+        "actual_matching_orders_per_sec": 15389090.1,
+        "actual_matching_wall_secs": 0.039,
+        "total_fills": 99039,
+        "simulated_fills_per_sec": 1650.65,
+        "total_partial_fills": 94776,
+        "total_stp_prevented": 174,
+        "orders_rejected_collateral": 272068,
+        "p50_us": 59.13,
+        "p99_us": 139.11,
+        "real_time_interval_met": true,
+        "collateral_conservation_verified": true
+      },
+      {
+        "session_id": "a17_conc_100k_100ms_10k",
+        "regime": "concentrated_liquidity",
+        "simulated_orders_per_sec": 100000,
+        "auction_interval_ms": 100,
+        "num_accounts": 10000,
+        "actual_matching_orders_per_sec": 12829829.3,
+        "actual_matching_wall_secs": 0.4677,
+        "total_fills": 679742,
+        "simulated_fills_per_sec": 11329.03,
+        "total_partial_fills": 651978,
+        "total_stp_prevented": 173,
+        "orders_rejected_collateral": 2870766,
+        "p50_us": 717.36,
+        "p99_us": 1451.2,
+        "real_time_interval_met": true,
+        "collateral_conservation_verified": true
+      }
+    ]
+  },
+  "phase_b_summary": {
+    "comparisons": [
+      {
+        "account_level_netting": {
+          "active_account_maturity_pairs": 4084,
+          "bitcoin_block_weight_pct": 41.06415,
+          "clearing_latency_us": 35527.056,
+          "collateral_reduction_pct": 24.211534916178678,
+          "conservation_verified": true,
+          "gross_collateral_sats": 8872626694,
+          "gross_transfers": 16384,
+          "l1_miner_fee_sats": 410642,
+          "maturities_settled": 3,
+          "maturity_isolation_verified": true,
+          "mode": "account_level_netting",
+          "net_collateral_required_sats": 6724427584,
+          "net_settlement_transfers": 4071,
+          "num_fills_settled": 8192,
+          "participant_auth_commit_hex": "1674b30581c2c495b97bc04301911f059564e619bed34c47fc26c552a56a7421",
+          "settlement_inputs": 4084,
+          "settlement_outputs": 4090,
+          "settlement_state_root_hex": "9a16af699b91e7d2853a6ad393d6039e0fac59fe3b7a94889dde31b991abc3f2",
+          "total_payout_sats": 8872626694,
+          "total_tx_vbytes": 410642,
+          "total_tx_weight_wu": 1642566,
+          "transfer_reduction_pct": 75.152587890625,
+          "tx_count": 3
+        },
+        "bilateral": {
+          "active_account_maturity_pairs": 16384,
+          "bitcoin_block_weight_pct": 126.1568,
+          "clearing_latency_us": 440.724,
+          "collateral_reduction_pct": 0.0,
+          "conservation_verified": true,
+          "gross_collateral_sats": 8872626694,
+          "gross_transfers": 16384,
+          "l1_miner_fee_sats": 1261568,
+          "maturities_settled": 3,
+          "maturity_isolation_verified": true,
+          "mode": "bilateral",
+          "net_collateral_required_sats": 8872626694,
+          "net_settlement_transfers": 16384,
+          "num_fills_settled": 8192,
+          "participant_auth_commit_hex": "df99eb7f115886edcc4314d16d6b5851bd72556a9183923fd5defd187e045c6c",
+          "settlement_inputs": 8192,
+          "settlement_outputs": 16384,
+          "settlement_state_root_hex": "07b3caf9c8d4623484df309e18d831b3f5f83387b470855cfd25cba7b233f5b9",
+          "total_payout_sats": 8872626694,
+          "total_tx_vbytes": 1261568,
+          "total_tx_weight_wu": 5046272,
+          "transfer_reduction_pct": 0.0,
+          "tx_count": 8192
+        },
+        "fills_evaluated": 8192,
+        "maturities_present": 3,
+        "negative_controls_passed": {
+          "cross_maturity_netting_rejected": true,
+          "replay_obligation_rejected": true,
+          "spent_outpoint_replay_rejected": true,
+          "unauthorized_payout_script_rejected": true
+        },
+        "per_maturity_verified_batches": [
+          {
+            "active_accounts": 1859,
+            "fills_count": 4930,
+            "gross_collateral_sats": 4391814109,
+            "maturity_id": 0,
+            "maturity_label": "BTCUSD-INV-1H",
+            "net_collateral_required_sats": 3088147674,
+            "oracle_event_id_hex": "7186d28765db105c11c70c11d68e8378683053e2d64c5f2b824826e02b32b90f",
+            "realized_obligations": 1849,
+            "route_allocations": 974,
+            "settlement_price_usd": 101250,
+            "utxoref_accounting_verified": true,
+            "utxoref_next_state_root_hex": "ea4e7bd5162e2aded2e41a60035a212cdc8e63c9e47001ed24972523a85efe51",
+            "utxoref_snapshot_hash_hex": "7fccbcfd975f23e03dd6b0826132f1b7be3485e757d58110af3a7bb8df52885a",
+            "vaults_used": 16
+          },
+          {
+            "active_accounts": 1400,
+            "fills_count": 2267,
+            "gross_collateral_sats": 2571159089,
+            "maturity_id": 1,
+            "maturity_label": "BTCUSD-INV-24H",
+            "net_collateral_required_sats": 2104782860,
+            "oracle_event_id_hex": "24b3c324121d54776a8afd1bab44ef472a697f987e56c52ec2510a7a886c763b",
+            "realized_obligations": 3244,
+            "route_allocations": 699,
+            "settlement_price_usd": 98200,
+            "utxoref_accounting_verified": true,
+            "utxoref_next_state_root_hex": "d33348486c0312ef46da3580909d9136c1973f120567b2b304bdbc2c459b4871",
+            "utxoref_snapshot_hash_hex": "b97183cc788d36763665cfd2ded8e2ef929ad7b2a65fa5b8eceee382a12c11cf",
+            "vaults_used": 16
+          },
+          {
+            "active_accounts": 825,
+            "fills_count": 995,
+            "gross_collateral_sats": 1909653496,
+            "maturity_id": 2,
+            "maturity_label": "BTCUSD-INV-7D",
+            "net_collateral_required_sats": 1531497050,
+            "oracle_event_id_hex": "131d6acf91b09df95765929476e070991a3ccf57da8e0df91ccc161c1958e3fc",
+            "realized_obligations": 4068,
+            "route_allocations": 420,
+            "settlement_price_usd": 104100,
+            "utxoref_accounting_verified": true,
+            "utxoref_next_state_root_hex": "8b998d62df993f5a422d0140f98818c41966aedc46cef2cebe814b498d599dd0",
+            "utxoref_snapshot_hash_hex": "2191a9940a33a705003b847c00f117bbb86de18c4aa9a5a11267292a5548fd2b",
+            "vaults_used": 16
+          }
+        ],
+        "scenario_label": "a05_bal_10k_100ms_2k",
+        "unique_accounts": 1962,
+        "utxoref_multilateral_full_cashout": {
+          "active_account_maturity_pairs": 4084,
+          "bitcoin_block_weight_pct": 9.10235,
+          "clearing_latency_us": 62071.548,
+          "collateral_reduction_pct": 24.211534916178678,
+          "conservation_verified": true,
+          "gross_collateral_sats": 8872626694,
+          "gross_transfers": 16384,
+          "l1_miner_fee_sats": 91024,
+          "maturities_settled": 3,
+          "maturity_isolation_verified": true,
+          "mode": "utxoref_multilateral_full_cashout",
+          "net_collateral_required_sats": 6724427584,
+          "net_settlement_transfers": 2048,
+          "num_fills_settled": 8192,
+          "participant_auth_commit_hex": "17320fe3cb0664b9cae7180166a18348b7befa9e37c8364f2249a95c62d7e46f",
+          "settlement_inputs": 48,
+          "settlement_outputs": 2054,
+          "settlement_state_root_hex": "abd5d81882ed51890b6a61c66071db59aa16769591905913e2ebb8777929d866",
+          "total_payout_sats": 8872626694,
+          "total_tx_vbytes": 91024,
+          "total_tx_weight_wu": 364094,
+          "transfer_reduction_pct": 87.5,
+          "tx_count": 3
+        },
+        "utxoref_multilateral_vault_retained": {
+          "active_account_maturity_pairs": 4084,
+          "bitcoin_block_weight_pct": 0.50235,
+          "clearing_latency_us": 62071.548,
+          "collateral_reduction_pct": 24.211534916178678,
+          "conservation_verified": true,
+          "gross_collateral_sats": 8872626694,
+          "gross_transfers": 16384,
+          "l1_miner_fee_sats": 5024,
+          "maturities_settled": 3,
+          "maturity_isolation_verified": true,
+          "mode": "utxoref_multilateral_vault_retained",
+          "net_collateral_required_sats": 6724427584,
+          "net_settlement_transfers": 48,
+          "num_fills_settled": 8192,
+          "participant_auth_commit_hex": "17320fe3cb0664b9cae7180166a18348b7befa9e37c8364f2249a95c62d7e46f",
+          "settlement_inputs": 48,
+          "settlement_outputs": 54,
+          "settlement_state_root_hex": "abd5d81882ed51890b6a61c66071db59aa16769591905913e2ebb8777929d866",
+          "total_payout_sats": 8872626694,
+          "total_tx_vbytes": 5024,
+          "total_tx_weight_wu": 20094,
+          "transfer_reduction_pct": 99.70703125,
+          "tx_count": 3
+        }
+      },
+      {
+        "account_level_netting": {
+          "active_account_maturity_pairs": 3993,
+          "bitcoin_block_weight_pct": 40.1496,
+          "clearing_latency_us": 29476.109,
+          "collateral_reduction_pct": 24.970515074143396,
+          "conservation_verified": true,
+          "gross_collateral_sats": 8934448446,
+          "gross_transfers": 16384,
+          "l1_miner_fee_sats": 401496,
+          "maturities_settled": 3,
+          "maturity_isolation_verified": true,
+          "mode": "account_level_netting",
+          "net_collateral_required_sats": 6703470650,
+          "net_settlement_transfers": 3982,
+          "num_fills_settled": 8192,
+          "participant_auth_commit_hex": "6534854ba6321ae0340a47f3e4d2f84f0eb031d4d109a5f1b030ea0177b62450",
+          "settlement_inputs": 3993,
+          "settlement_outputs": 3999,
+          "settlement_state_root_hex": "182ea6f8b19eed83a9ecf012e2a4d8a147c9e3ace1e337735952f079f307d4c6",
+          "total_payout_sats": 8934448446,
+          "total_tx_vbytes": 401496,
+          "total_tx_weight_wu": 1605984,
+          "transfer_reduction_pct": 75.69580078125,
+          "tx_count": 3
+        },
+        "bilateral": {
+          "active_account_maturity_pairs": 16384,
+          "bitcoin_block_weight_pct": 126.1568,
+          "clearing_latency_us": 411.689,
+          "collateral_reduction_pct": 0.0,
+          "conservation_verified": true,
+          "gross_collateral_sats": 8934448446,
+          "gross_transfers": 16384,
+          "l1_miner_fee_sats": 1261568,
+          "maturities_settled": 3,
+          "maturity_isolation_verified": true,
+          "mode": "bilateral",
+          "net_collateral_required_sats": 8934448446,
+          "net_settlement_transfers": 16384,
+          "num_fills_settled": 8192,
+          "participant_auth_commit_hex": "4ff7af3528128ae747f610c4742e60fd25f2b9011ff843dfa057e3bbf1633b36",
+          "settlement_inputs": 8192,
+          "settlement_outputs": 16384,
+          "settlement_state_root_hex": "2f13462048dcc634262dcd6dc4cf1f7613f8f359e11efac1074530aab853edf5",
+          "total_payout_sats": 8934448446,
+          "total_tx_vbytes": 1261568,
+          "total_tx_weight_wu": 5046272,
+          "transfer_reduction_pct": 0.0,
+          "tx_count": 8192
+        },
+        "fills_evaluated": 8192,
+        "maturities_present": 3,
+        "negative_controls_passed": {
+          "cross_maturity_netting_rejected": true,
+          "replay_obligation_rejected": true,
+          "spent_outpoint_replay_rejected": true,
+          "unauthorized_payout_script_rejected": true
+        },
+        "per_maturity_verified_batches": [
+          {
+            "active_accounts": 1839,
+            "fills_count": 4966,
+            "gross_collateral_sats": 4388201367,
+            "maturity_id": 0,
+            "maturity_label": "BTCUSD-INV-1H",
+            "net_collateral_required_sats": 3129935073,
+            "oracle_event_id_hex": "5d7d66dce068b876aa22d5b8d4ab48a64d1f4948293656d20e31cc27f0ccaf79",
+            "realized_obligations": 1835,
+            "route_allocations": 937,
+            "settlement_price_usd": 105800,
+            "utxoref_accounting_verified": true,
+            "utxoref_next_state_root_hex": "e69cea9b26cb863459859206e7399498fadfbe53141b22b35ef78fbba854df5c",
+            "utxoref_snapshot_hash_hex": "bca16b1438cb7bc7fa22c9b90986d52cc6be0488b07a7e182c94dd1e75ad7013",
+            "vaults_used": 16
+          },
+          {
+            "active_accounts": 1378,
+            "fills_count": 2300,
+            "gross_collateral_sats": 2687949628,
+            "maturity_id": 1,
+            "maturity_label": "BTCUSD-INV-24H",
+            "net_collateral_required_sats": 2173770341,
+            "oracle_event_id_hex": "d820c47dcab1d08d125f2fcde56cd0b14bd66b29e1de3c520d7844ee7b623742",
+            "realized_obligations": 3204,
+            "route_allocations": 690,
+            "settlement_price_usd": 108400,
+            "utxoref_accounting_verified": true,
+            "utxoref_next_state_root_hex": "98575737cfdc2995b74f23fdc66fd675f131223cb637de9c8f941531dc7379da",
+            "utxoref_snapshot_hash_hex": "ae24a7a5f9ae566986e5d22720330af036e8c005f207ef4e468540beef868e1b",
+            "vaults_used": 16
+          },
+          {
+            "active_accounts": 776,
+            "fills_count": 926,
+            "gross_collateral_sats": 1858297451,
+            "maturity_id": 2,
+            "maturity_label": "BTCUSD-INV-7D",
+            "net_collateral_required_sats": 1399765236,
+            "oracle_event_id_hex": "a2f2f6a2a729b892f9a8ba1e7ab5d6f4b94ecbcc382b6e3ae5ec8ee91528d688",
+            "realized_obligations": 3979,
+            "route_allocations": 409,
+            "settlement_price_usd": 111200,
+            "utxoref_accounting_verified": true,
+            "utxoref_next_state_root_hex": "a91d8e16cf1ea5bad6f4494857f3b98739a427e24ca0d07cf6f28e9de0dd112b",
+            "utxoref_snapshot_hash_hex": "e15c19dc2482b036d2bdcb1e27a7bd8e4ab32ac5ce949473c6956e3f0302e1e9",
+            "vaults_used": 16
+          }
+        ],
+        "scenario_label": "a12_imb_10k_100ms_2k",
+        "unique_accounts": 1972,
+        "utxoref_multilateral_full_cashout": {
+          "active_account_maturity_pairs": 3993,
+          "bitcoin_block_weight_pct": 8.85725,
+          "clearing_latency_us": 62374.421,
+          "collateral_reduction_pct": 24.970515074143396,
+          "conservation_verified": true,
+          "gross_collateral_sats": 8934448446,
+          "gross_transfers": 16384,
+          "l1_miner_fee_sats": 88573,
+          "maturities_settled": 3,
+          "maturity_isolation_verified": true,
+          "mode": "utxoref_multilateral_full_cashout",
+          "net_collateral_required_sats": 6703470650,
+          "net_settlement_transfers": 1991,
+          "num_fills_settled": 8192,
+          "participant_auth_commit_hex": "072019647fb89d2847ca83bbfdd3ab0c5c8dd66d17b34539899c9c5e9a89a7c1",
+          "settlement_inputs": 48,
+          "settlement_outputs": 1997,
+          "settlement_state_root_hex": "a83db215e71f5ce08357a477797ea3d1fddbfca5f2267f89b4b0a650fa2930e1",
+          "total_payout_sats": 8934448446,
+          "total_tx_vbytes": 88573,
+          "total_tx_weight_wu": 354290,
+          "transfer_reduction_pct": 87.847900390625,
+          "tx_count": 3
+        },
+        "utxoref_multilateral_vault_retained": {
+          "active_account_maturity_pairs": 3993,
+          "bitcoin_block_weight_pct": 0.50235,
+          "clearing_latency_us": 62374.421,
+          "collateral_reduction_pct": 24.970515074143396,
+          "conservation_verified": true,
+          "gross_collateral_sats": 8934448446,
+          "gross_transfers": 16384,
+          "l1_miner_fee_sats": 5024,
+          "maturities_settled": 3,
+          "maturity_isolation_verified": true,
+          "mode": "utxoref_multilateral_vault_retained",
+          "net_collateral_required_sats": 6703470650,
+          "net_settlement_transfers": 48,
+          "num_fills_settled": 8192,
+          "participant_auth_commit_hex": "072019647fb89d2847ca83bbfdd3ab0c5c8dd66d17b34539899c9c5e9a89a7c1",
+          "settlement_inputs": 48,
+          "settlement_outputs": 54,
+          "settlement_state_root_hex": "a83db215e71f5ce08357a477797ea3d1fddbfca5f2267f89b4b0a650fa2930e1",
+          "total_payout_sats": 8934448446,
+          "total_tx_vbytes": 5024,
+          "total_tx_weight_wu": 20094,
+          "transfer_reduction_pct": 99.70703125,
+          "tx_count": 3
+        }
+      },
+      {
+        "account_level_netting": {
+          "active_account_maturity_pairs": 4013,
+          "bitcoin_block_weight_pct": 40.3506,
+          "clearing_latency_us": 24645.599,
+          "collateral_reduction_pct": 26.715321802740366,
+          "conservation_verified": true,
+          "gross_collateral_sats": 8987118496,
+          "gross_transfers": 16384,
+          "l1_miner_fee_sats": 403506,
+          "maturities_settled": 3,
+          "maturity_isolation_verified": true,
+          "mode": "account_level_netting",
+          "net_collateral_required_sats": 6586180869,
+          "net_settlement_transfers": 4000,
+          "num_fills_settled": 8192,
+          "participant_auth_commit_hex": "626f5e19f7664be66b7562dd46302e4ebee6d4c4f602b5f1454b88264b256b1f",
+          "settlement_inputs": 4013,
+          "settlement_outputs": 4019,
+          "settlement_state_root_hex": "480bb4025a51f2f44156c4d046dd22bf6df43ba4508a99029b5e16605f63d082",
+          "total_payout_sats": 8987118496,
+          "total_tx_vbytes": 403506,
+          "total_tx_weight_wu": 1614024,
+          "transfer_reduction_pct": 75.5859375,
+          "tx_count": 3
+        },
+        "bilateral": {
+          "active_account_maturity_pairs": 16384,
+          "bitcoin_block_weight_pct": 126.1568,
+          "clearing_latency_us": 417.41,
+          "collateral_reduction_pct": 0.0,
+          "conservation_verified": true,
+          "gross_collateral_sats": 8987118496,
+          "gross_transfers": 16384,
+          "l1_miner_fee_sats": 1261568,
+          "maturities_settled": 3,
+          "maturity_isolation_verified": true,
+          "mode": "bilateral",
+          "net_collateral_required_sats": 8987118496,
+          "net_settlement_transfers": 16384,
+          "num_fills_settled": 8192,
+          "participant_auth_commit_hex": "5409619dd407773ac8ed1281404536ef706e9438130b8f162f38d48623aa96e3",
+          "settlement_inputs": 8192,
+          "settlement_outputs": 16384,
+          "settlement_state_root_hex": "40019a2c1d4078fc06431c34c6344bdc0714a82725a4627a95239a2dd7ddcfe1",
+          "total_payout_sats": 8987118496,
+          "total_tx_vbytes": 1261568,
+          "total_tx_weight_wu": 5046272,
+          "transfer_reduction_pct": 0.0,
+          "tx_count": 8192
+        },
+        "fills_evaluated": 8192,
+        "maturities_present": 3,
+        "negative_controls_passed": {
+          "cross_maturity_netting_rejected": true,
+          "replay_obligation_rejected": true,
+          "spent_outpoint_replay_rejected": true,
+          "unauthorized_payout_script_rejected": true
+        },
+        "per_maturity_verified_batches": [
+          {
+            "active_accounts": 1843,
+            "fills_count": 4906,
+            "gross_collateral_sats": 4306330290,
+            "maturity_id": 0,
+            "maturity_label": "BTCUSD-INV-1H",
+            "net_collateral_required_sats": 2934541852,
+            "oracle_event_id_hex": "830d34a39b747b1f4020e55da19ad2b1151f9e2478466ba1acdad35dc7d62488",
+            "realized_obligations": 1837,
+            "route_allocations": 943,
+            "settlement_price_usd": 88500,
+            "utxoref_accounting_verified": true,
+            "utxoref_next_state_root_hex": "633fbbadf737bd2bc9602f83a1c350b67a7092648ab2b1f1137d5bd10d05114a",
+            "utxoref_snapshot_hash_hex": "5c592047a2f2fb90e7e59e2f7d91e0c50005e8de638e444ffcc56f30435c6398",
+            "vaults_used": 16
+          },
+          {
+            "active_accounts": 1394,
+            "fills_count": 2336,
+            "gross_collateral_sats": 2684575334,
+            "maturity_id": 1,
+            "maturity_label": "BTCUSD-INV-24H",
+            "net_collateral_required_sats": 2158530665,
+            "oracle_event_id_hex": "ebb9f776c76a2b75d111a75d57a7259404dbca84c6e3e8c7ba9a6500027c891f",
+            "realized_obligations": 3227,
+            "route_allocations": 729,
+            "settlement_price_usd": 93800,
+            "utxoref_accounting_verified": true,
+            "utxoref_next_state_root_hex": "d900acc638636c84c97c91e0391468208402bc29120061507135d5ec6cc7b429",
+            "utxoref_snapshot_hash_hex": "ff33d248982b9af8b249eb59ec153da70fd8bf89bfcae9bf42b3cf8e86ee66f9",
+            "vaults_used": 16
+          },
+          {
+            "active_accounts": 776,
+            "fills_count": 950,
+            "gross_collateral_sats": 1996212872,
+            "maturity_id": 2,
+            "maturity_label": "BTCUSD-INV-7D",
+            "net_collateral_required_sats": 1493108352,
+            "oracle_event_id_hex": "6e90d773ddc11bac44a176ccfd8472229efb65062880e61e1644ef2d2df5d95f",
+            "realized_obligations": 3997,
+            "route_allocations": 415,
+            "settlement_price_usd": 107900,
+            "utxoref_accounting_verified": true,
+            "utxoref_next_state_root_hex": "82b5a804ae4fb3fee5ae9d2a7adaa7772f195a2e720dc2b1554e3b7315e09c44",
+            "utxoref_snapshot_hash_hex": "a830912e202dc9b7dbbbad98fa3104aeb38a08f81fcadf835fd3c54237ff25ef",
+            "vaults_used": 16
+          }
+        ],
+        "scenario_label": "a14_vol_10k_100ms_2k",
+        "unique_accounts": 1973,
+        "utxoref_multilateral_full_cashout": {
+          "active_account_maturity_pairs": 4013,
+          "bitcoin_block_weight_pct": 9.07655,
+          "clearing_latency_us": 66727.027,
+          "collateral_reduction_pct": 26.715321802740366,
+          "conservation_verified": true,
+          "gross_collateral_sats": 8987118496,
+          "gross_transfers": 16384,
+          "l1_miner_fee_sats": 90766,
+          "maturities_settled": 3,
+          "maturity_isolation_verified": true,
+          "mode": "utxoref_multilateral_full_cashout",
+          "net_collateral_required_sats": 6586180869,
+          "net_settlement_transfers": 2042,
+          "num_fills_settled": 8192,
+          "participant_auth_commit_hex": "362b5a8407bbf246e00ea38723bbfab4323849b0cfd42affba4049597e8a8e8e",
+          "settlement_inputs": 48,
+          "settlement_outputs": 2048,
+          "settlement_state_root_hex": "62c586c1ae914e9e64a0744e96d83ed898fc99f0fc6644737cc3b1e11333f58f",
+          "total_payout_sats": 8987118496,
+          "total_tx_vbytes": 90766,
+          "total_tx_weight_wu": 363062,
+          "transfer_reduction_pct": 87.53662109375,
+          "tx_count": 3
+        },
+        "utxoref_multilateral_vault_retained": {
+          "active_account_maturity_pairs": 4013,
+          "bitcoin_block_weight_pct": 0.50235,
+          "clearing_latency_us": 66727.027,
+          "collateral_reduction_pct": 26.715321802740366,
+          "conservation_verified": true,
+          "gross_collateral_sats": 8987118496,
+          "gross_transfers": 16384,
+          "l1_miner_fee_sats": 5024,
+          "maturities_settled": 3,
+          "maturity_isolation_verified": true,
+          "mode": "utxoref_multilateral_vault_retained",
+          "net_collateral_required_sats": 6586180869,
+          "net_settlement_transfers": 48,
+          "num_fills_settled": 8192,
+          "participant_auth_commit_hex": "362b5a8407bbf246e00ea38723bbfab4323849b0cfd42affba4049597e8a8e8e",
+          "settlement_inputs": 48,
+          "settlement_outputs": 54,
+          "settlement_state_root_hex": "62c586c1ae914e9e64a0744e96d83ed898fc99f0fc6644737cc3b1e11333f58f",
+          "total_payout_sats": 8987118496,
+          "total_tx_vbytes": 5024,
+          "total_tx_weight_wu": 20094,
+          "transfer_reduction_pct": 99.70703125,
+          "tx_count": 3
+        }
+      },
+      {
+        "account_level_netting": {
+          "active_account_maturity_pairs": 2087,
+          "bitcoin_block_weight_pct": 20.9943,
+          "clearing_latency_us": 11658.658,
+          "collateral_reduction_pct": 61.615370750356746,
+          "conservation_verified": true,
+          "gross_collateral_sats": 9097227133,
+          "gross_transfers": 16384,
+          "l1_miner_fee_sats": 209943,
+          "maturities_settled": 3,
+          "maturity_isolation_verified": true,
+          "mode": "account_level_netting",
+          "net_collateral_required_sats": 3491936907,
+          "net_settlement_transfers": 2072,
+          "num_fills_settled": 8192,
+          "participant_auth_commit_hex": "114132bffe88827e36e81d272e3107c6b5bbcb5406848d406c7f888e75b33f21",
+          "settlement_inputs": 2087,
+          "settlement_outputs": 2093,
+          "settlement_state_root_hex": "30feea3215f89f3e47c2da72d05c19ba44b56cf6ec78ee3bcb8e470e69c37e3b",
+          "total_payout_sats": 9097227133,
+          "total_tx_vbytes": 209943,
+          "total_tx_weight_wu": 839772,
+          "transfer_reduction_pct": 87.353515625,
+          "tx_count": 3
+        },
+        "bilateral": {
+          "active_account_maturity_pairs": 16384,
+          "bitcoin_block_weight_pct": 126.1568,
+          "clearing_latency_us": 410.968,
+          "collateral_reduction_pct": 0.0,
+          "conservation_verified": true,
+          "gross_collateral_sats": 9097227133,
+          "gross_transfers": 16384,
+          "l1_miner_fee_sats": 1261568,
+          "maturities_settled": 3,
+          "maturity_isolation_verified": true,
+          "mode": "bilateral",
+          "net_collateral_required_sats": 9097227133,
+          "net_settlement_transfers": 16384,
+          "num_fills_settled": 8192,
+          "participant_auth_commit_hex": "2ae980a321b7fc927da991772b36230b5b448f1fa29e1eb19a599ac3cf582f43",
+          "settlement_inputs": 8192,
+          "settlement_outputs": 16384,
+          "settlement_state_root_hex": "580f97d21ec970166b496108701166866114f74a0365cc40e1be5d7afb887932",
+          "total_payout_sats": 9097227133,
+          "total_tx_vbytes": 1261568,
+          "total_tx_weight_wu": 5046272,
+          "transfer_reduction_pct": 0.0,
+          "tx_count": 8192
+        },
+        "fills_evaluated": 8192,
+        "maturities_present": 3,
+        "negative_controls_passed": {
+          "cross_maturity_netting_rejected": true,
+          "replay_obligation_rejected": true,
+          "spent_outpoint_replay_rejected": true,
+          "unauthorized_payout_script_rejected": true
+        },
+        "per_maturity_verified_batches": [
+          {
+            "active_accounts": 1126,
+            "fills_count": 4934,
+            "gross_collateral_sats": 4416616726,
+            "maturity_id": 0,
+            "maturity_label": "BTCUSD-INV-1H",
+            "net_collateral_required_sats": 1512138896,
+            "oracle_event_id_hex": "134673955c57e7390c4f1dd565fccc68df9fcb45e3e3748f3b9bf340822e5bf2",
+            "realized_obligations": 1114,
+            "route_allocations": 586,
+            "settlement_price_usd": 102100,
+            "utxoref_accounting_verified": true,
+            "utxoref_next_state_root_hex": "f361aaaac113d5dbb5e0c307014c894ed23cd1fdc001d9a2275a3cb299c1acfd",
+            "utxoref_snapshot_hash_hex": "3f1d6f035e2ada70da168d1594ec14a6896c7bf4ce65885d290cdc8f7c2aeb04",
+            "vaults_used": 16
+          },
+          {
+            "active_accounts": 635,
+            "fills_count": 2244,
+            "gross_collateral_sats": 2651474867,
+            "maturity_id": 1,
+            "maturity_label": "BTCUSD-INV-24H",
+            "net_collateral_required_sats": 1098110404,
+            "oracle_event_id_hex": "39785712c333e350706602e08dbaed29de770b58946180a281ecd711f6ad01ca",
+            "realized_obligations": 1745,
+            "route_allocations": 363,
+            "settlement_price_usd": 97600,
+            "utxoref_accounting_verified": true,
+            "utxoref_next_state_root_hex": "39d457bf04a6d1f76429fca3ca2711629df1fbbc9fd5c06d0391557f2c5f775a",
+            "utxoref_snapshot_hash_hex": "14074d0084ef81cf850283021dee1d79893d768b7505d07e02748f1ccfdaadd1",
+            "vaults_used": 16
+          },
+          {
+            "active_accounts": 326,
+            "fills_count": 1014,
+            "gross_collateral_sats": 2029135540,
+            "maturity_id": 2,
+            "maturity_label": "BTCUSD-INV-7D",
+            "net_collateral_required_sats": 881687607,
+            "oracle_event_id_hex": "07ffac238bf4ee06abdd0783abe0cb4d71521ef9561c23a9903ae6ae7d38aa42",
+            "realized_obligations": 2069,
+            "route_allocations": 186,
+            "settlement_price_usd": 103300,
+            "utxoref_accounting_verified": true,
+            "utxoref_next_state_root_hex": "a5ccc3509414be2fa504d656767154366c420b0491b92157de694ee84c086a63",
+            "utxoref_snapshot_hash_hex": "ebc3948331cf1a72af2bd6af87074e0780ff1c561e1e6f5a3f6698237d6509a6",
+            "vaults_used": 16
+          }
+        ],
+        "scenario_label": "a16_conc_10k_100ms_2k",
+        "unique_accounts": 1477,
+        "utxoref_multilateral_full_cashout": {
+          "active_account_maturity_pairs": 2087,
+          "bitcoin_block_weight_pct": 4.98295,
+          "clearing_latency_us": 25494.115,
+          "collateral_reduction_pct": 61.615370750356746,
+          "conservation_verified": true,
+          "gross_collateral_sats": 9097227133,
+          "gross_transfers": 16384,
+          "l1_miner_fee_sats": 49830,
+          "maturities_settled": 3,
+          "maturity_isolation_verified": true,
+          "mode": "utxoref_multilateral_full_cashout",
+          "net_collateral_required_sats": 3491936907,
+          "net_settlement_transfers": 1090,
+          "num_fills_settled": 8192,
+          "participant_auth_commit_hex": "bece5916b2799c92d227e5a99b6fcecb4995e4070eaa47a68f731804277110b3",
+          "settlement_inputs": 48,
+          "settlement_outputs": 1096,
+          "settlement_state_root_hex": "4354ddfeed370fe4a57c3e8b5817b4f6ab8dea3c715f262b86ba24f5d88a5e14",
+          "total_payout_sats": 9097227133,
+          "total_tx_vbytes": 49830,
+          "total_tx_weight_wu": 199318,
+          "transfer_reduction_pct": 93.34716796875,
+          "tx_count": 3
+        },
+        "utxoref_multilateral_vault_retained": {
+          "active_account_maturity_pairs": 2087,
+          "bitcoin_block_weight_pct": 0.50235,
+          "clearing_latency_us": 25494.115,
+          "collateral_reduction_pct": 61.615370750356746,
+          "conservation_verified": true,
+          "gross_collateral_sats": 9097227133,
+          "gross_transfers": 16384,
+          "l1_miner_fee_sats": 5024,
+          "maturities_settled": 3,
+          "maturity_isolation_verified": true,
+          "mode": "utxoref_multilateral_vault_retained",
+          "net_collateral_required_sats": 3491936907,
+          "net_settlement_transfers": 48,
+          "num_fills_settled": 8192,
+          "participant_auth_commit_hex": "bece5916b2799c92d227e5a99b6fcecb4995e4070eaa47a68f731804277110b3",
+          "settlement_inputs": 48,
+          "settlement_outputs": 54,
+          "settlement_state_root_hex": "4354ddfeed370fe4a57c3e8b5817b4f6ab8dea3c715f262b86ba24f5d88a5e14",
+          "total_payout_sats": 9097227133,
+          "total_tx_vbytes": 5024,
+          "total_tx_weight_wu": 20094,
+          "transfer_reduction_pct": 99.70703125,
+          "tx_count": 3
+        }
+      },
+      {
+        "account_level_netting": {
+          "active_account_maturity_pairs": 2928,
+          "bitcoin_block_weight_pct": 29.44635,
+          "clearing_latency_us": 22691.922,
+          "collateral_reduction_pct": 44.324190300867414,
+          "conservation_verified": true,
+          "gross_collateral_sats": 8886165318,
+          "gross_transfers": 16384,
+          "l1_miner_fee_sats": 294464,
+          "maturities_settled": 3,
+          "maturity_isolation_verified": true,
+          "mode": "account_level_netting",
+          "net_collateral_required_sats": 4947444492,
+          "net_settlement_transfers": 2924,
+          "num_fills_settled": 8192,
+          "participant_auth_commit_hex": "204ec94efa6f8b9b153037d2617e5fd6c80df6a683bc38d3dc2359a7cd853101",
+          "settlement_inputs": 2928,
+          "settlement_outputs": 2934,
+          "settlement_state_root_hex": "98acdd732308beea74d278722edcac7df7547f82e5bc759c30ff7a057cc8be71",
+          "total_payout_sats": 8886165318,
+          "total_tx_vbytes": 294464,
+          "total_tx_weight_wu": 1177854,
+          "transfer_reduction_pct": 82.1533203125,
+          "tx_count": 3
+        },
+        "bilateral": {
+          "active_account_maturity_pairs": 16384,
+          "bitcoin_block_weight_pct": 126.1568,
+          "clearing_latency_us": 441.034,
+          "collateral_reduction_pct": 0.0,
+          "conservation_verified": true,
+          "gross_collateral_sats": 8886165318,
+          "gross_transfers": 16384,
+          "l1_miner_fee_sats": 1261568,
+          "maturities_settled": 3,
+          "maturity_isolation_verified": true,
+          "mode": "bilateral",
+          "net_collateral_required_sats": 8886165318,
+          "net_settlement_transfers": 16384,
+          "num_fills_settled": 8192,
+          "participant_auth_commit_hex": "7ab040d4131ec8392b65af40dcca48738a4eff9df031229342836d603a84ece3",
+          "settlement_inputs": 8192,
+          "settlement_outputs": 16384,
+          "settlement_state_root_hex": "8392530e2059a3c65b08c270d903288255d8a7cf8a427129fea6bc5ed30315a9",
+          "total_payout_sats": 8886165318,
+          "total_tx_vbytes": 1261568,
+          "total_tx_weight_wu": 5046272,
+          "transfer_reduction_pct": 0.0,
+          "tx_count": 8192
+        },
+        "fills_evaluated": 8192,
+        "maturities_present": 3,
+        "negative_controls_passed": {
+          "cross_maturity_netting_rejected": true,
+          "replay_obligation_rejected": true,
+          "spent_outpoint_replay_rejected": true,
+          "unauthorized_payout_script_rejected": true
+        },
+        "per_maturity_verified_batches": [
+          {
+            "active_accounts": 1777,
+            "fills_count": 5553,
+            "gross_collateral_sats": 5070388803,
+            "maturity_id": 0,
+            "maturity_label": "BTCUSD-INV-1H",
+            "net_collateral_required_sats": 2558119955,
+            "oracle_event_id_hex": "e06b96e237239ecbc02c69aac9319488f6fb096a34d58d018c738bd135e706b7",
+            "realized_obligations": 1773,
+            "route_allocations": 915,
+            "settlement_price_usd": 102100,
+            "utxoref_accounting_verified": true,
+            "utxoref_next_state_root_hex": "e502310145ff785440a98a8ed3f7f71354df0c3e8ba0d7ece96b868f4a6553b7",
+            "utxoref_snapshot_hash_hex": "f88ddd69624c57629bbcee13b1048d91f8c90d0afe22e685b9092a245d5107c7",
+            "vaults_used": 16
+          },
+          {
+            "active_accounts": 761,
+            "fills_count": 1929,
+            "gross_collateral_sats": 2287899677,
+            "maturity_id": 1,
+            "maturity_label": "BTCUSD-INV-24H",
+            "net_collateral_required_sats": 1381773183,
+            "oracle_event_id_hex": "50eb609ccd988100cbafa7dfa66fd6503e346d15ceff1df99b98c65170aea25d",
+            "realized_obligations": 2533,
+            "route_allocations": 403,
+            "settlement_price_usd": 97600,
+            "utxoref_accounting_verified": true,
+            "utxoref_next_state_root_hex": "6da86168ff4d4e3f630555ca4c6f13fe545ecc59ba0d3b7a0e94e25813b956c4",
+            "utxoref_snapshot_hash_hex": "5d17a4598820d1f6d87009f9f2fdf359cd4b0619706303c64705de00ced8c695",
+            "vaults_used": 16
+          },
+          {
+            "active_accounts": 390,
+            "fills_count": 710,
+            "gross_collateral_sats": 1527876838,
+            "maturity_id": 2,
+            "maturity_label": "BTCUSD-INV-7D",
+            "net_collateral_required_sats": 1007551354,
+            "oracle_event_id_hex": "145bb699317a94c1d35460d991779e83d31b583aaa78a0a3933d161960cae9ca",
+            "realized_obligations": 2921,
+            "route_allocations": 219,
+            "settlement_price_usd": 103300,
+            "utxoref_accounting_verified": true,
+            "utxoref_next_state_root_hex": "c91d2c599ae3ed33819a565cfea46b3c5037011a31adbcbf8a9183c7aa907970",
+            "utxoref_snapshot_hash_hex": "0f3a081eb13d2f0661d92e42e10f783c1990e6b394f08cd3d2ea78e935e24f01",
+            "vaults_used": 16
+          }
+        ],
+        "scenario_label": "a17_conc_100k_100ms_10k",
+        "unique_accounts": 2417,
+        "utxoref_multilateral_full_cashout": {
+          "active_account_maturity_pairs": 2928,
+          "bitcoin_block_weight_pct": 6.71155,
+          "clearing_latency_us": 45130.25,
+          "collateral_reduction_pct": 44.324190300867414,
+          "conservation_verified": true,
+          "gross_collateral_sats": 8886165318,
+          "gross_transfers": 16384,
+          "l1_miner_fee_sats": 67116,
+          "maturities_settled": 3,
+          "maturity_isolation_verified": true,
+          "mode": "utxoref_multilateral_full_cashout",
+          "net_collateral_required_sats": 4947444492,
+          "net_settlement_transfers": 1492,
+          "num_fills_settled": 8192,
+          "participant_auth_commit_hex": "58a6dda874347bae09e38de82c759be129b24e35b1ce2b5cab7fc5b218405b24",
+          "settlement_inputs": 48,
+          "settlement_outputs": 1498,
+          "settlement_state_root_hex": "ef3bcc03c6c5cc59c2c5c2a01636fcd0b83e3660eaa13b16050a809290bbba2f",
+          "total_payout_sats": 8886165318,
+          "total_tx_vbytes": 67116,
+          "total_tx_weight_wu": 268462,
+          "transfer_reduction_pct": 90.8935546875,
+          "tx_count": 3
+        },
+        "utxoref_multilateral_vault_retained": {
+          "active_account_maturity_pairs": 2928,
+          "bitcoin_block_weight_pct": 0.50235,
+          "clearing_latency_us": 45130.25,
+          "collateral_reduction_pct": 44.324190300867414,
+          "conservation_verified": true,
+          "gross_collateral_sats": 8886165318,
+          "gross_transfers": 16384,
+          "l1_miner_fee_sats": 5024,
+          "maturities_settled": 3,
+          "maturity_isolation_verified": true,
+          "mode": "utxoref_multilateral_vault_retained",
+          "net_collateral_required_sats": 4947444492,
+          "net_settlement_transfers": 48,
+          "num_fills_settled": 8192,
+          "participant_auth_commit_hex": "58a6dda874347bae09e38de82c759be129b24e35b1ce2b5cab7fc5b218405b24",
+          "settlement_inputs": 48,
+          "settlement_outputs": 54,
+          "settlement_state_root_hex": "ef3bcc03c6c5cc59c2c5c2a01636fcd0b83e3660eaa13b16050a809290bbba2f",
+          "total_payout_sats": 8886165318,
+          "total_tx_vbytes": 5024,
+          "total_tx_weight_wu": 20094,
+          "transfer_reduction_pct": 99.70703125,
+          "tx_count": 3
+        }
+      }
+    ]
+  },
+  "phase_c_relations": [
+    {
+      "relation_number": 1,
+      "relation_id": "lnmarkets/sha256-transcript-accounting/v2",
+      "name": "Existing SHZ per-trade 600B transcript baseline (k=1)",
+      "experimental_relation": false,
+      "equivalent_to_shz_v2_600b_transcript": true,
+      "fills_per_shard": 1,
+      "constraints_per_shard": 443699,
+      "constraints_per_fill": 443699.0,
+      "profiles": {
+        "r1_f6_4_p16": {
+          "proof_bytes_per_shard": 1099130,
+          "proof_bytes_per_fill": 1099130,
+          "trace_vm_steps": 7187479,
+          "native_verify_ms": 25.84,
+          "single_shard_fused64_gib": 20972.12,
+          "per_fill_fused64_gib": 20972.12
+        },
+        "r2_f6_4_p24": {
+          "proof_bytes_per_shard": 663730,
+          "proof_bytes_per_fill": 663730,
+          "trace_vm_steps": 3419662,
+          "native_verify_ms": 26.66,
+          "single_shard_fused64_gib": 10719.45,
+          "per_fill_fused64_gib": 10719.45
+        },
+        "r2_f6_4_p24_unique": {
+          "proof_bytes_per_shard": 1077178,
+          "proof_bytes_per_fill": 1077178,
+          "trace_vm_steps": 6021272,
+          "native_verify_ms": 30.46,
+          "single_shard_fused64_gib": 17684.19,
+          "per_fill_fused64_gib": 17684.19
+        }
+      }
+    },
+    {
+      "relation_number": 2,
+      "relation_id": "experimental/shz-auction-shared-oracle-batch/v1",
+      "name": "Batched trade transcripts with shared oracle-event commitment (M=8)",
+      "experimental_relation": true,
+      "equivalent_to_shz_v2_600b_transcript": false,
+      "fills_per_shard": 8,
+      "constraints_per_shard": 355603,
+      "constraints_per_fill": 44450.38,
+      "profiles": {
+        "r1_f6_4_p16": {
+          "proof_bytes_per_shard": 1098506,
+          "proof_bytes_per_fill": 137313.2,
+          "trace_vm_steps": 7133561,
+          "native_verify_ms": 101.61,
+          "single_shard_fused64_gib": 20860.79,
+          "per_fill_fused64_gib": 2607.6
+        },
+        "r2_f6_4_p24": {
+          "proof_bytes_per_shard": 664514,
+          "proof_bytes_per_fill": 83064.2,
+          "trace_vm_steps": 3425736,
+          "native_verify_ms": 23.91,
+          "single_shard_fused64_gib": 10733.07,
+          "per_fill_fused64_gib": 1341.63
+        },
+        "r2_f6_4_p24_unique": {
+          "proof_bytes_per_shard": 1078250,
+          "proof_bytes_per_fill": 134781.2,
+          "trace_vm_steps": 6016010,
+          "native_verify_ms": 30.75,
+          "single_shard_fused64_gib": 17675.89,
+          "per_fill_fused64_gib": 2209.49
+        }
+      }
+    },
+    {
+      "relation_number": 3,
+      "relation_id": "experimental/shz-auction-account-accum-validity/v1",
+      "name": "Authenticated per-account accumulation + complete inverse DLC trade-validity (M=4)",
+      "experimental_relation": true,
+      "equivalent_to_shz_v2_600b_transcript": false,
+      "fills_per_shard": 4,
+      "constraints_per_shard": 441796,
+      "constraints_per_fill": 110449.0,
+      "profiles": {
+        "r2_f6_4_p24": {
+          "proof_bytes_per_shard": 664066,
+          "proof_bytes_per_fill": 166016.5,
+          "trace_vm_steps": 3431909,
+          "native_verify_ms": 19.29,
+          "single_shard_fused64_gib": 10748.17,
+          "per_fill_fused64_gib": 2687.04
+        }
+      }
+    },
+    {
+      "relation_number": 4,
+      "relation_id": "experimental/shz-auction-hierarchical-epoch/v1",
+      "name": "Hierarchical auction leaves (M=8, full trade-validity) + Tier-2 epoch settlement proof",
+      "experimental_relation": true,
+      "equivalent_to_shz_v2_600b_transcript": false,
+      "non_recursive_tier2_obligation": true,
+      "fills_per_shard": 8,
+      "constraints_per_fill_1024_epoch": 58832.44,
+      "profiles": {
+        "r2_f6_4_p24_leaf": {
+          "proof_bytes_per_shard": 664210,
+          "proof_bytes_per_fill": 83026.2,
+          "trace_vm_steps": 3433351,
+          "native_verify_ms": 21.7,
+          "single_shard_fused64_gib": 10736.2,
+          "per_fill_fused64_gib": 1342.03
+        },
+        "r2_f6_4_p24_epoch_1024": {
+          "proof_bytes_per_shard": 722732,
+          "proof_bytes_per_fill": 705.8,
+          "trace_vm_steps": 3636354,
+          "native_verify_ms": 15.61,
+          "single_shard_fused64_gib": 11432.62,
+          "per_fill_fused64_gib": 11.16
+        }
+      }
+    }
+  ],
+  "phase_d_gpu_runs": [
+    {
+      "run_name": "rel1_16_r1p16",
+      "relation": "rel1_shz_v2_baseline",
+      "relation_id": "lnmarkets/sha256-transcript-accounting/v2",
+      "whir_profile": "r1_f6_4_p16",
+      "total_fills": 16,
+      "num_shards": 16,
+      "chunk_size": 1,
+      "parallel": 2,
+      "total_constraints_proved": 7319236,
+      "constraints_per_fill": 457452.25,
+      "total_proof_bytes": 18623997,
+      "proof_bytes_per_fill": 1163999.81,
+      "wall_seconds": 81.25,
+      "effective_trades_per_sec": 0.197,
+      "steady_state_single_worker_tps": 0.172,
+      "peak_aggregate_rss_mib": 3474.6,
+      "peak_gpu_vram_delta_mib": 970,
+      "passed": true,
+      "all_proofs_pure_cpu_cold_verified": true
+    },
+    {
+      "run_name": "rel1_16_r2p24",
+      "relation": "rel1_shz_v2_baseline",
+      "relation_id": "lnmarkets/sha256-transcript-accounting/v2",
+      "whir_profile": "r1_f6_4_p16",
+      "total_fills": 16,
+      "num_shards": 16,
+      "chunk_size": 1,
+      "parallel": 2,
+      "total_constraints_proved": 7319236,
+      "constraints_per_fill": 457452.25,
+      "total_proof_bytes": 11235141,
+      "proof_bytes_per_fill": 702196.31,
+      "wall_seconds": 73.819,
+      "effective_trades_per_sec": 0.217,
+      "steady_state_single_worker_tps": 0.183,
+      "peak_aggregate_rss_mib": 4157.1,
+      "peak_gpu_vram_delta_mib": 1546,
+      "passed": true,
+      "all_proofs_pure_cpu_cold_verified": true
+    },
+    {
+      "run_name": "rel1_16_r2p24_unique",
+      "relation": "rel1_shz_v2_baseline",
+      "relation_id": "lnmarkets/sha256-transcript-accounting/v2",
+      "whir_profile": "r1_f6_4_p16",
+      "total_fills": 16,
+      "num_shards": 16,
+      "chunk_size": 1,
+      "parallel": 1,
+      "total_constraints_proved": 7319236,
+      "constraints_per_fill": 457452.25,
+      "total_proof_bytes": 18212945,
+      "proof_bytes_per_fill": 1138309.06,
+      "wall_seconds": 293.475,
+      "effective_trades_per_sec": 0.055,
+      "steady_state_single_worker_tps": 0.07,
+      "peak_aggregate_rss_mib": 2085.4,
+      "peak_gpu_vram_delta_mib": 2069,
+      "passed": true,
+      "all_proofs_pure_cpu_cold_verified": true
+    },
+    {
+      "run_name": "rel1_64_r1p16",
+      "relation": "rel1_shz_v2_baseline",
+      "relation_id": "lnmarkets/sha256-transcript-accounting/v2",
+      "whir_profile": "r1_f6_4_p16",
+      "total_fills": 64,
+      "num_shards": 64,
+      "chunk_size": 1,
+      "parallel": 2,
+      "total_constraints_proved": 28616788,
+      "constraints_per_fill": 447137.31,
+      "total_proof_bytes": 71450877,
+      "proof_bytes_per_fill": 1116419.95,
+      "wall_seconds": 534.1,
+      "effective_trades_per_sec": 0.12,
+      "steady_state_single_worker_tps": 0.071,
+      "peak_aggregate_rss_mib": 3530.7,
+      "peak_gpu_vram_delta_mib": 7100,
+      "passed": true,
+      "all_proofs_pure_cpu_cold_verified": true
+    },
+    {
+      "run_name": "rel2_1024_r1p16",
+      "relation": "rel2_shared_oracle",
+      "relation_id": "experimental/shz-auction-shared-oracle-batch/v1",
+      "whir_profile": "r1_f6_4_p16",
+      "total_fills": 1024,
+      "num_shards": 128,
+      "chunk_size": 8,
+      "parallel": 2,
+      "total_constraints_proved": 45517184,
+      "constraints_per_fill": 44450.38,
+      "total_proof_bytes": 140850464,
+      "proof_bytes_per_fill": 137549.28,
+      "wall_seconds": 847.053,
+      "resumed_run": false,
+      "effective_trades_per_sec": 1.209,
+      "steady_state_single_worker_tps": 0.641,
+      "mean_shard_cold_verify_ms": 36.19,
+      "epoch_cold_verify_ms": null,
+      "peak_aggregate_rss_mib": 3404.1,
+      "peak_gpu_vram_delta_mib": 970,
+      "passed": true,
+      "all_proofs_pure_cpu_cold_verified": true
+    },
+    {
+      "run_name": "rel2_128_r1_f6_4_p16",
+      "relation": "rel2_shared_oracle",
+      "relation_id": "experimental/shz-auction-shared-oracle-batch/v1",
+      "whir_profile": "r1_f6_4_p16",
+      "total_fills": 128,
+      "num_shards": 16,
+      "chunk_size": 8,
+      "parallel": 2,
+      "total_constraints_proved": 5689648,
+      "constraints_per_fill": 44450.38,
+      "total_proof_bytes": 17607584,
+      "proof_bytes_per_fill": 137559.25,
+      "wall_seconds": 54.878,
+      "resumed_run": false,
+      "effective_trades_per_sec": 2.332,
+      "steady_state_single_worker_tps": 1.565,
+      "mean_shard_cold_verify_ms": 34.47,
+      "epoch_cold_verify_ms": null,
+      "peak_aggregate_rss_mib": 3404.1,
+      "peak_gpu_vram_delta_mib": 3132,
+      "passed": true,
+      "all_proofs_pure_cpu_cold_verified": true
+    },
+    {
+      "run_name": "rel2_128_r2_f6_4_p24",
+      "relation": "rel2_shared_oracle",
+      "relation_id": "experimental/shz-auction-shared-oracle-batch/v1",
+      "whir_profile": "r2_f6_4_p24",
+      "total_fills": 128,
+      "num_shards": 16,
+      "chunk_size": 8,
+      "parallel": 2,
+      "total_constraints_proved": 5689648,
+      "constraints_per_fill": 44450.38,
+      "total_proof_bytes": 10616096,
+      "proof_bytes_per_fill": 82938.25,
+      "wall_seconds": 65.967,
+      "resumed_run": false,
+      "effective_trades_per_sec": 1.94,
+      "steady_state_single_worker_tps": 1.312,
+      "mean_shard_cold_verify_ms": 19.67,
+      "epoch_cold_verify_ms": null,
+      "peak_aggregate_rss_mib": 4118.4,
+      "peak_gpu_vram_delta_mib": 1546,
+      "passed": true,
+      "all_proofs_pure_cpu_cold_verified": true
+    },
+    {
+      "run_name": "rel2_128_r2_f6_4_p24_unique",
+      "relation": "rel2_shared_oracle",
+      "relation_id": "experimental/shz-auction-shared-oracle-batch/v1",
+      "whir_profile": "r2_f6_4_p24_unique",
+      "total_fills": 128,
+      "num_shards": 16,
+      "chunk_size": 8,
+      "parallel": 2,
+      "total_constraints_proved": 5689648,
+      "constraints_per_fill": 44450.38,
+      "total_proof_bytes": 17247232,
+      "proof_bytes_per_fill": 134744.0,
+      "wall_seconds": 378.484,
+      "resumed_run": false,
+      "effective_trades_per_sec": 0.338,
+      "steady_state_single_worker_tps": 0.224,
+      "mean_shard_cold_verify_ms": 305.0,
+      "epoch_cold_verify_ms": null,
+      "peak_aggregate_rss_mib": 4092.1,
+      "peak_gpu_vram_delta_mib": 1546,
+      "passed": true,
+      "all_proofs_pure_cpu_cold_verified": true
+    },
+    {
+      "run_name": "rel2_16_r1_f6_4_p16",
+      "relation": "rel2_shared_oracle",
+      "relation_id": "experimental/shz-auction-shared-oracle-batch/v1",
+      "whir_profile": "r1_f6_4_p16",
+      "total_fills": 16,
+      "num_shards": 2,
+      "chunk_size": 8,
+      "parallel": 2,
+      "total_constraints_proved": 711206,
+      "constraints_per_fill": 44450.38,
+      "total_proof_bytes": 2197108,
+      "proof_bytes_per_fill": 137319.25,
+      "wall_seconds": 107.562,
+      "resumed_run": false,
+      "effective_trades_per_sec": 0.149,
+      "steady_state_single_worker_tps": 0.473,
+      "mean_shard_cold_verify_ms": 32.92,
+      "epoch_cold_verify_ms": null,
+      "peak_aggregate_rss_mib": 1680.1,
+      "peak_gpu_vram_delta_mib": 2229,
+      "passed": true,
+      "all_proofs_pure_cpu_cold_verified": true
+    },
+    {
+      "run_name": "rel2_16_r2_f6_4_p24",
+      "relation": "rel2_shared_oracle",
+      "relation_id": "experimental/shz-auction-shared-oracle-batch/v1",
+      "whir_profile": "r2_f6_4_p24",
+      "total_fills": 16,
+      "num_shards": 2,
+      "chunk_size": 8,
+      "parallel": 2,
+      "total_constraints_proved": 711206,
+      "constraints_per_fill": 44450.38,
+      "total_proof_bytes": 1327492,
+      "proof_bytes_per_fill": 82968.25,
+      "wall_seconds": 57.555,
+      "resumed_run": false,
+      "effective_trades_per_sec": 0.278,
+      "steady_state_single_worker_tps": 0.89,
+      "mean_shard_cold_verify_ms": 32.19,
+      "epoch_cold_verify_ms": null,
+      "peak_aggregate_rss_mib": 2039.7,
+      "peak_gpu_vram_delta_mib": 773,
+      "passed": true,
+      "all_proofs_pure_cpu_cold_verified": true
+    },
+    {
+      "run_name": "rel2_16_r2_f6_4_p24_unique",
+      "relation": "rel2_shared_oracle",
+      "relation_id": "experimental/shz-auction-shared-oracle-batch/v1",
+      "whir_profile": "r2_f6_4_p24_unique",
+      "total_fills": 16,
+      "num_shards": 2,
+      "chunk_size": 8,
+      "parallel": 2,
+      "total_constraints_proved": 711206,
+      "constraints_per_fill": 44450.38,
+      "total_proof_bytes": 2155828,
+      "proof_bytes_per_fill": 134739.25,
+      "wall_seconds": 40.583,
+      "resumed_run": false,
+      "effective_trades_per_sec": 0.394,
+      "steady_state_single_worker_tps": 1.32,
+      "mean_shard_cold_verify_ms": 43.75,
+      "epoch_cold_verify_ms": null,
+      "peak_aggregate_rss_mib": 2039.7,
+      "peak_gpu_vram_delta_mib": 773,
+      "passed": true,
+      "all_proofs_pure_cpu_cold_verified": true
+    },
+    {
+      "run_name": "rel2_64_r1_f6_4_p16",
+      "relation": "rel2_shared_oracle",
+      "relation_id": "experimental/shz-auction-shared-oracle-batch/v1",
+      "whir_profile": "r1_f6_4_p16",
+      "total_fills": 64,
+      "num_shards": 8,
+      "chunk_size": 8,
+      "parallel": 2,
+      "total_constraints_proved": 2844824,
+      "constraints_per_fill": 44450.38,
+      "total_proof_bytes": 8808144,
+      "proof_bytes_per_fill": 137627.25,
+      "wall_seconds": 189.999,
+      "resumed_run": false,
+      "effective_trades_per_sec": 0.337,
+      "steady_state_single_worker_tps": 0.261,
+      "mean_shard_cold_verify_ms": 132.15,
+      "epoch_cold_verify_ms": null,
+      "peak_aggregate_rss_mib": 3013.1,
+      "peak_gpu_vram_delta_mib": 970,
+      "passed": true,
+      "all_proofs_pure_cpu_cold_verified": true
+    },
+    {
+      "run_name": "rel2_64_r2_f6_4_p24",
+      "relation": "rel2_shared_oracle",
+      "relation_id": "experimental/shz-auction-shared-oracle-batch/v1",
+      "whir_profile": "r2_f6_4_p24",
+      "total_fills": 64,
+      "num_shards": 8,
+      "chunk_size": 8,
+      "parallel": 2,
+      "total_constraints_proved": 2844824,
+      "constraints_per_fill": 44450.38,
+      "total_proof_bytes": 5317264,
+      "proof_bytes_per_fill": 83082.25,
+      "wall_seconds": 60.989,
+      "resumed_run": false,
+      "effective_trades_per_sec": 1.049,
+      "steady_state_single_worker_tps": 0.87,
+      "mean_shard_cold_verify_ms": 34.74,
+      "epoch_cold_verify_ms": null,
+      "peak_aggregate_rss_mib": 3985.0,
+      "peak_gpu_vram_delta_mib": 2321,
+      "passed": true,
+      "all_proofs_pure_cpu_cold_verified": true
+    },
+    {
+      "run_name": "rel2_64_r2_f6_4_p24_unique",
+      "relation": "rel2_shared_oracle",
+      "relation_id": "experimental/shz-auction-shared-oracle-batch/v1",
+      "whir_profile": "r2_f6_4_p24_unique",
+      "total_fills": 64,
+      "num_shards": 8,
+      "chunk_size": 8,
+      "parallel": 2,
+      "total_constraints_proved": 2844824,
+      "constraints_per_fill": 44450.38,
+      "total_proof_bytes": 8622672,
+      "proof_bytes_per_fill": 134729.25,
+      "wall_seconds": 51.781,
+      "resumed_run": false,
+      "effective_trades_per_sec": 1.236,
+      "steady_state_single_worker_tps": 1.164,
+      "mean_shard_cold_verify_ms": 28.21,
+      "epoch_cold_verify_ms": null,
+      "peak_aggregate_rss_mib": 4003.3,
+      "peak_gpu_vram_delta_mib": 1546,
+      "passed": true,
+      "all_proofs_pure_cpu_cold_verified": true
+    },
+    {
+      "run_name": "rel2_volshock_heldout_64_r2p24",
+      "relation": "rel2_shared_oracle",
+      "relation_id": "experimental/shz-auction-shared-oracle-batch/v1",
+      "whir_profile": "r2_f6_4_p24",
+      "total_fills": 64,
+      "num_shards": 8,
+      "chunk_size": 8,
+      "parallel": 2,
+      "total_constraints_proved": 2844824,
+      "constraints_per_fill": 44450.38,
+      "total_proof_bytes": 5311088,
+      "proof_bytes_per_fill": 82985.75,
+      "wall_seconds": 386.436,
+      "resumed_run": false,
+      "effective_trades_per_sec": 0.166,
+      "steady_state_single_worker_tps": 0.097,
+      "mean_shard_cold_verify_ms": 18.82,
+      "epoch_cold_verify_ms": null,
+      "peak_aggregate_rss_mib": 4079.1,
+      "peak_gpu_vram_delta_mib": 1546,
+      "passed": true,
+      "all_proofs_pure_cpu_cold_verified": true
+    },
+    {
+      "run_name": "rel3_16_r1_f6_4_p16",
+      "relation": "rel3_account_accum",
+      "relation_id": "experimental/shz-auction-account-accum-validity/v1",
+      "whir_profile": "r1_f6_4_p16",
+      "total_fills": 16,
+      "num_shards": 4,
+      "chunk_size": 4,
+      "parallel": 2,
+      "total_constraints_proved": 1767184,
+      "constraints_per_fill": 110449.0,
+      "total_proof_bytes": 4399208,
+      "proof_bytes_per_fill": 274950.5,
+      "wall_seconds": 37.735,
+      "resumed_run": false,
+      "effective_trades_per_sec": 0.424,
+      "steady_state_single_worker_tps": 0.741,
+      "mean_shard_cold_verify_ms": 40.37,
+      "epoch_cold_verify_ms": null,
+      "peak_aggregate_rss_mib": 3392.4,
+      "peak_gpu_vram_delta_mib": 970,
+      "passed": true,
+      "all_proofs_pure_cpu_cold_verified": true
+    },
+    {
+      "run_name": "rel3_16_r2_f6_4_p24",
+      "relation": "rel3_account_accum",
+      "relation_id": "experimental/shz-auction-account-accum-validity/v1",
+      "whir_profile": "r2_f6_4_p24",
+      "total_fills": 16,
+      "num_shards": 4,
+      "chunk_size": 4,
+      "parallel": 2,
+      "total_constraints_proved": 1767184,
+      "constraints_per_fill": 110449.0,
+      "total_proof_bytes": 2657032,
+      "proof_bytes_per_fill": 166064.5,
+      "wall_seconds": 111.282,
+      "resumed_run": false,
+      "effective_trades_per_sec": 0.144,
+      "steady_state_single_worker_tps": 0.342,
+      "mean_shard_cold_verify_ms": 100.01,
+      "epoch_cold_verify_ms": null,
+      "peak_aggregate_rss_mib": 3992.5,
+      "peak_gpu_vram_delta_mib": 1546,
+      "passed": true,
+      "all_proofs_pure_cpu_cold_verified": true
+    },
+    {
+      "run_name": "rel3_16_r2_f6_4_p24_unique",
+      "relation": "rel3_account_accum",
+      "relation_id": "experimental/shz-auction-account-accum-validity/v1",
+      "whir_profile": "r2_f6_4_p24_unique",
+      "total_fills": 16,
+      "num_shards": 4,
+      "chunk_size": 4,
+      "parallel": 2,
+      "total_constraints_proved": 1767184,
+      "constraints_per_fill": 110449.0,
+      "total_proof_bytes": 4315976,
+      "proof_bytes_per_fill": 269748.5,
+      "wall_seconds": 88.216,
+      "resumed_run": false,
+      "effective_trades_per_sec": 0.181,
+      "steady_state_single_worker_tps": 0.474,
+      "mean_shard_cold_verify_ms": 182.12,
+      "epoch_cold_verify_ms": null,
+      "peak_aggregate_rss_mib": 4117.5,
+      "peak_gpu_vram_delta_mib": 5522,
+      "passed": true,
+      "all_proofs_pure_cpu_cold_verified": true
+    },
+    {
+      "run_name": "rel3_64_r2p24",
+      "relation": "rel3_account_accum",
+      "relation_id": "experimental/shz-auction-account-accum-validity/v1",
+      "whir_profile": "r2_f6_4_p24",
+      "total_fills": 64,
+      "num_shards": 16,
+      "chunk_size": 4,
+      "parallel": 2,
+      "total_constraints_proved": 7068736,
+      "constraints_per_fill": 110449.0,
+      "total_proof_bytes": 10623008,
+      "proof_bytes_per_fill": 165984.5,
+      "wall_seconds": 660.827,
+      "resumed_run": false,
+      "effective_trades_per_sec": 0.097,
+      "steady_state_single_worker_tps": 0.062,
+      "mean_shard_cold_verify_ms": 88.54,
+      "epoch_cold_verify_ms": null,
+      "peak_aggregate_rss_mib": 3872.5,
+      "peak_gpu_vram_delta_mib": 1546,
+      "passed": true,
+      "all_proofs_pure_cpu_cold_verified": true
+    },
+    {
+      "run_name": "rel4_1024_r2p24",
+      "relation": "rel4_hierarchical",
+      "relation_id": "experimental/shz-auction-hierarchical-epoch/v1",
+      "whir_profile": "r2_f6_4_p24",
+      "total_fills": 1024,
+      "num_shards": 128,
+      "chunk_size": 8,
+      "parallel": 2,
+      "total_constraints_proved": 60244416,
+      "constraints_per_fill": 58832.44,
+      "total_proof_bytes": 85660588,
+      "proof_bytes_per_fill": 83652.92,
+      "wall_seconds": 460.968,
+      "resumed_run": true,
+      "effective_trades_per_sec": 2.221,
+      "steady_state_single_worker_tps": 0.69,
+      "mean_shard_cold_verify_ms": 18.51,
+      "epoch_cold_verify_ms": 20.06,
+      "peak_aggregate_rss_mib": 4202.2,
+      "peak_gpu_vram_delta_mib": 1672,
+      "passed": true,
+      "all_proofs_pure_cpu_cold_verified": true
+    },
+    {
+      "run_name": "rel4_128_r2p24",
+      "relation": "rel4_hierarchical",
+      "relation_id": "experimental/shz-auction-hierarchical-epoch/v1",
+      "whir_profile": "r2_f6_4_p24",
+      "total_fills": 128,
+      "num_shards": 16,
+      "chunk_size": 8,
+      "parallel": 2,
+      "total_constraints_proved": 8089712,
+      "constraints_per_fill": 63200.88,
+      "total_proof_bytes": 11335500,
+      "proof_bytes_per_fill": 88558.59,
+      "wall_seconds": 127.307,
+      "resumed_run": false,
+      "effective_trades_per_sec": 1.005,
+      "steady_state_single_worker_tps": 1.331,
+      "mean_shard_cold_verify_ms": 20.7,
+      "epoch_cold_verify_ms": 24.68,
+      "peak_aggregate_rss_mib": 4166.2,
+      "peak_gpu_vram_delta_mib": 1546,
+      "passed": true,
+      "all_proofs_pure_cpu_cold_verified": true
+    },
+    {
+      "run_name": "rel4_128_r2p24_unique",
+      "relation": "rel4_hierarchical",
+      "relation_id": "experimental/shz-auction-hierarchical-epoch/v1",
+      "whir_profile": "r2_f6_4_p24_unique",
+      "total_fills": 128,
+      "num_shards": 16,
+      "chunk_size": 8,
+      "parallel": 1,
+      "total_constraints_proved": 8089712,
+      "constraints_per_fill": 63200.88,
+      "total_proof_bytes": 18496764,
+      "proof_bytes_per_fill": 144505.97,
+      "wall_seconds": 119.107,
+      "resumed_run": false,
+      "effective_trades_per_sec": 1.075,
+      "steady_state_single_worker_tps": 1.64,
+      "mean_shard_cold_verify_ms": 29.86,
+      "epoch_cold_verify_ms": 32.44,
+      "peak_aggregate_rss_mib": 3787.6,
+      "peak_gpu_vram_delta_mib": 2129,
+      "passed": true,
+      "all_proofs_pure_cpu_cold_verified": true
+    },
+    {
+      "run_name": "rel4_16_r1_f6_4_p16",
+      "relation": "rel4_hierarchical",
+      "relation_id": "experimental/shz-auction-hierarchical-epoch/v1",
+      "whir_profile": "r1_f6_4_p16",
+      "total_fills": 16,
+      "num_shards": 2,
+      "chunk_size": 8,
+      "parallel": 2,
+      "total_constraints_proved": 1119938,
+      "constraints_per_fill": 69996.12,
+      "total_proof_bytes": 3218609,
+      "proof_bytes_per_fill": 201163.06,
+      "wall_seconds": 45.109,
+      "resumed_run": false,
+      "effective_trades_per_sec": 0.355,
+      "steady_state_single_worker_tps": 1.145,
+      "mean_shard_cold_verify_ms": 43.13,
+      "epoch_cold_verify_ms": 26.92,
+      "peak_aggregate_rss_mib": 1699.9,
+      "peak_gpu_vram_delta_mib": 485,
+      "passed": true,
+      "all_proofs_pure_cpu_cold_verified": true
+    },
+    {
+      "run_name": "rel4_16_r2_f6_4_p24",
+      "relation": "rel4_hierarchical",
+      "relation_id": "experimental/shz-auction-hierarchical-epoch/v1",
+      "whir_profile": "r2_f6_4_p24",
+      "total_fills": 16,
+      "num_shards": 2,
+      "chunk_size": 8,
+      "parallel": 2,
+      "total_constraints_proved": 1119938,
+      "constraints_per_fill": 69996.12,
+      "total_proof_bytes": 1941161,
+      "proof_bytes_per_fill": 121322.56,
+      "wall_seconds": 60.075,
+      "resumed_run": false,
+      "effective_trades_per_sec": 0.266,
+      "steady_state_single_worker_tps": 0.851,
+      "mean_shard_cold_verify_ms": 23.75,
+      "epoch_cold_verify_ms": 18.87,
+      "peak_aggregate_rss_mib": 2063.4,
+      "peak_gpu_vram_delta_mib": 2684,
+      "passed": true,
+      "all_proofs_pure_cpu_cold_verified": true
+    },
+    {
+      "run_name": "rel4_16_r2_f6_4_p24_unique",
+      "relation": "rel4_hierarchical",
+      "relation_id": "experimental/shz-auction-hierarchical-epoch/v1",
+      "whir_profile": "r2_f6_4_p24_unique",
+      "total_fills": 16,
+      "num_shards": 2,
+      "chunk_size": 8,
+      "parallel": 2,
+      "total_constraints_proved": 1119938,
+      "constraints_per_fill": 69996.12,
+      "total_proof_bytes": 3132773,
+      "proof_bytes_per_fill": 195798.31,
+      "wall_seconds": 330.217,
+      "resumed_run": false,
+      "effective_trades_per_sec": 0.048,
+      "steady_state_single_worker_tps": 0.095,
+      "mean_shard_cold_verify_ms": 42.31,
+      "epoch_cold_verify_ms": 43.87,
+      "peak_aggregate_rss_mib": 2063.2,
+      "peak_gpu_vram_delta_mib": 0,
+      "passed": true,
+      "all_proofs_pure_cpu_cold_verified": true
+    },
+    {
+      "run_name": "rel4_64_r1_f6_4_p16",
+      "relation": "rel4_hierarchical",
+      "relation_id": "experimental/shz-auction-hierarchical-epoch/v1",
+      "whir_profile": "r1_f6_4_p16",
+      "total_fills": 64,
+      "num_shards": 8,
+      "chunk_size": 8,
+      "parallel": 2,
+      "total_constraints_proved": 4106984,
+      "constraints_per_fill": 64171.62,
+      "total_proof_bytes": 9914218,
+      "proof_bytes_per_fill": 154909.66,
+      "wall_seconds": 115.748,
+      "resumed_run": false,
+      "effective_trades_per_sec": 0.553,
+      "steady_state_single_worker_tps": 0.668,
+      "mean_shard_cold_verify_ms": 47.64,
+      "epoch_cold_verify_ms": 35.97,
+      "peak_aggregate_rss_mib": 3261.0,
+      "peak_gpu_vram_delta_mib": 970,
+      "passed": true,
+      "all_proofs_pure_cpu_cold_verified": true
+    },
+    {
+      "run_name": "rel4_64_r2_f6_4_p24",
+      "relation": "rel4_hierarchical",
+      "relation_id": "experimental/shz-auction-hierarchical-epoch/v1",
+      "whir_profile": "r2_f6_4_p24",
+      "total_fills": 64,
+      "num_shards": 8,
+      "chunk_size": 8,
+      "parallel": 2,
+      "total_constraints_proved": 4106984,
+      "constraints_per_fill": 64171.62,
+      "total_proof_bytes": 5972130,
+      "proof_bytes_per_fill": 93314.53,
+      "wall_seconds": 172.048,
+      "resumed_run": false,
+      "effective_trades_per_sec": 0.372,
+      "steady_state_single_worker_tps": 0.87,
+      "mean_shard_cold_verify_ms": 139.26,
+      "epoch_cold_verify_ms": 46.34,
+      "peak_aggregate_rss_mib": 4026.8,
+      "peak_gpu_vram_delta_mib": 2234,
+      "passed": true,
+      "all_proofs_pure_cpu_cold_verified": true
+    },
+    {
+      "run_name": "rel4_64_r2_f6_4_p24_unique",
+      "relation": "rel4_hierarchical",
+      "relation_id": "experimental/shz-auction-hierarchical-epoch/v1",
+      "whir_profile": "r2_f6_4_p24_unique",
+      "total_fills": 64,
+      "num_shards": 8,
+      "chunk_size": 8,
+      "parallel": 2,
+      "total_constraints_proved": 4106984,
+      "constraints_per_fill": 64171.62,
+      "total_proof_bytes": 9700650,
+      "proof_bytes_per_fill": 151572.66,
+      "wall_seconds": 76.643,
+      "resumed_run": false,
+      "effective_trades_per_sec": 0.835,
+      "steady_state_single_worker_tps": 0.933,
+      "mean_shard_cold_verify_ms": 34.12,
+      "epoch_cold_verify_ms": 188.37,
+      "peak_aggregate_rss_mib": 4177.8,
+      "peak_gpu_vram_delta_mib": 1546,
+      "passed": true,
+      "all_proofs_pure_cpu_cold_verified": true
+    },
+    {
+      "run_name": "rel4_volshock_heldout_64_r2p24",
+      "relation": "rel4_hierarchical",
+      "relation_id": "experimental/shz-auction-hierarchical-epoch/v1",
+      "whir_profile": "r2_f6_4_p24",
+      "total_fills": 64,
+      "num_shards": 8,
+      "chunk_size": 8,
+      "parallel": 2,
+      "total_constraints_proved": 4106984,
+      "constraints_per_fill": 64171.62,
+      "total_proof_bytes": 5965378,
+      "proof_bytes_per_fill": 93209.03,
+      "wall_seconds": 61.598,
+      "resumed_run": false,
+      "effective_trades_per_sec": 1.039,
+      "steady_state_single_worker_tps": 1.093,
+      "mean_shard_cold_verify_ms": 22.58,
+      "epoch_cold_verify_ms": 19.46,
+      "peak_aggregate_rss_mib": 4172.3,
+      "peak_gpu_vram_delta_mib": 1546,
+      "passed": true,
+      "all_proofs_pure_cpu_cold_verified": true
+    }
+  ],
+  "phase_d_backlog_model": [
+    {
+      "session_id": "a02_bal_1k_100ms_2k",
+      "regime": "balanced",
+      "simulated_orders_per_sec": 1000,
+      "simulated_fills_per_sec": 545.95,
+      "total_fills_60s": 32757,
+      "architectures": {
+        "rel1_k1_r1p16": {
+          "single_rtx5080_trades_per_sec": 0.12,
+          "backlog_after_60s_trades": 32750,
+          "settlement_drain_lag_seconds": 272916.67,
+          "rtx5080_gpus_for_zero_backlog": 4550
+        },
+        "rel1_k1_r2p24": {
+          "single_rtx5080_trades_per_sec": 0.217,
+          "backlog_after_60s_trades": 32744,
+          "settlement_drain_lag_seconds": 150894.01,
+          "rtx5080_gpus_for_zero_backlog": 2516
+        },
+        "rel2_m8_r1p16_peak128": {
+          "single_rtx5080_trades_per_sec": 2.332,
+          "backlog_after_60s_trades": 32618,
+          "settlement_drain_lag_seconds": 13987.14,
+          "rtx5080_gpus_for_zero_backlog": 235
+        },
+        "rel2_m8_r1p16_scale1024": {
+          "single_rtx5080_trades_per_sec": 1.209,
+          "backlog_after_60s_trades": 32685,
+          "settlement_drain_lag_seconds": 27034.74,
+          "rtx5080_gpus_for_zero_backlog": 452
+        },
+        "rel2_m8_r2p24": {
+          "single_rtx5080_trades_per_sec": 1.94,
+          "backlog_after_60s_trades": 32641,
+          "settlement_drain_lag_seconds": 16825.26,
+          "rtx5080_gpus_for_zero_backlog": 282
+        },
+        "rel2_m8_r2p24_unique": {
+          "single_rtx5080_trades_per_sec": 1.236,
+          "backlog_after_60s_trades": 32683,
+          "settlement_drain_lag_seconds": 26442.56,
+          "rtx5080_gpus_for_zero_backlog": 442
+        },
+        "rel3_m4_r1p16": {
+          "single_rtx5080_trades_per_sec": 0.424,
+          "backlog_after_60s_trades": 32732,
+          "settlement_drain_lag_seconds": 77198.11,
+          "rtx5080_gpus_for_zero_backlog": 1288
+        },
+        "rel4_hier_m8_r2p24": {
+          "single_rtx5080_trades_per_sec": 1.005,
+          "backlog_after_60s_trades": 32697,
+          "settlement_drain_lag_seconds": 32534.33,
+          "rtx5080_gpus_for_zero_backlog": 544
+        },
+        "rel4_hier_m8_r2p24_unique": {
+          "single_rtx5080_trades_per_sec": 1.075,
+          "backlog_after_60s_trades": 32693,
+          "settlement_drain_lag_seconds": 30412.09,
+          "rtx5080_gpus_for_zero_backlog": 508
+        }
+      }
+    },
+    {
+      "session_id": "a05_bal_10k_100ms_2k",
+      "regime": "balanced",
+      "simulated_orders_per_sec": 10000,
+      "simulated_fills_per_sec": 4916.38,
+      "total_fills_60s": 294983,
+      "architectures": {
+        "rel1_k1_r1p16": {
+          "single_rtx5080_trades_per_sec": 0.12,
+          "backlog_after_60s_trades": 294976,
+          "settlement_drain_lag_seconds": 2458133.33,
+          "rtx5080_gpus_for_zero_backlog": 40970
+        },
+        "rel1_k1_r2p24": {
+          "single_rtx5080_trades_per_sec": 0.217,
+          "backlog_after_60s_trades": 294970,
+          "settlement_drain_lag_seconds": 1359308.76,
+          "rtx5080_gpus_for_zero_backlog": 22657
+        },
+        "rel2_m8_r1p16_peak128": {
+          "single_rtx5080_trades_per_sec": 2.332,
+          "backlog_after_60s_trades": 294844,
+          "settlement_drain_lag_seconds": 126433.96,
+          "rtx5080_gpus_for_zero_backlog": 2109
+        },
+        "rel2_m8_r1p16_scale1024": {
+          "single_rtx5080_trades_per_sec": 1.209,
+          "backlog_after_60s_trades": 294911,
+          "settlement_drain_lag_seconds": 243929.69,
+          "rtx5080_gpus_for_zero_backlog": 4067
+        },
+        "rel2_m8_r2p24": {
+          "single_rtx5080_trades_per_sec": 1.94,
+          "backlog_after_60s_trades": 294867,
+          "settlement_drain_lag_seconds": 151993.3,
+          "rtx5080_gpus_for_zero_backlog": 2535
+        },
+        "rel2_m8_r2p24_unique": {
+          "single_rtx5080_trades_per_sec": 1.236,
+          "backlog_after_60s_trades": 294909,
+          "settlement_drain_lag_seconds": 238599.51,
+          "rtx5080_gpus_for_zero_backlog": 3978
+        },
+        "rel3_m4_r1p16": {
+          "single_rtx5080_trades_per_sec": 0.424,
+          "backlog_after_60s_trades": 294958,
+          "settlement_drain_lag_seconds": 695655.66,
+          "rtx5080_gpus_for_zero_backlog": 11596
+        },
+        "rel4_hier_m8_r2p24": {
+          "single_rtx5080_trades_per_sec": 1.005,
+          "backlog_after_60s_trades": 294923,
+          "settlement_drain_lag_seconds": 293455.72,
+          "rtx5080_gpus_for_zero_backlog": 4892
+        },
+        "rel4_hier_m8_r2p24_unique": {
+          "single_rtx5080_trades_per_sec": 1.075,
+          "backlog_after_60s_trades": 294919,
+          "settlement_drain_lag_seconds": 274343.26,
+          "rtx5080_gpus_for_zero_backlog": 4574
+        }
+      }
+    },
+    {
+      "session_id": "a12_imb_10k_100ms_2k",
+      "regime": "directional_imbalance",
+      "simulated_orders_per_sec": 10000,
+      "simulated_fills_per_sec": 3190.85,
+      "total_fills_60s": 191451,
+      "architectures": {
+        "rel1_k1_r1p16": {
+          "single_rtx5080_trades_per_sec": 0.12,
+          "backlog_after_60s_trades": 191444,
+          "settlement_drain_lag_seconds": 1595366.67,
+          "rtx5080_gpus_for_zero_backlog": 26591
+        },
+        "rel1_k1_r2p24": {
+          "single_rtx5080_trades_per_sec": 0.217,
+          "backlog_after_60s_trades": 191438,
+          "settlement_drain_lag_seconds": 882202.76,
+          "rtx5080_gpus_for_zero_backlog": 14705
+        },
+        "rel2_m8_r1p16_peak128": {
+          "single_rtx5080_trades_per_sec": 2.332,
+          "backlog_after_60s_trades": 191312,
+          "settlement_drain_lag_seconds": 82037.74,
+          "rtx5080_gpus_for_zero_backlog": 1369
+        },
+        "rel2_m8_r1p16_scale1024": {
+          "single_rtx5080_trades_per_sec": 1.209,
+          "backlog_after_60s_trades": 191379,
+          "settlement_drain_lag_seconds": 158295.29,
+          "rtx5080_gpus_for_zero_backlog": 2640
+        },
+        "rel2_m8_r2p24": {
+          "single_rtx5080_trades_per_sec": 1.94,
+          "backlog_after_60s_trades": 191335,
+          "settlement_drain_lag_seconds": 98626.29,
+          "rtx5080_gpus_for_zero_backlog": 1645
+        },
+        "rel2_m8_r2p24_unique": {
+          "single_rtx5080_trades_per_sec": 1.236,
+          "backlog_after_60s_trades": 191377,
+          "settlement_drain_lag_seconds": 154835.76,
+          "rtx5080_gpus_for_zero_backlog": 2582
+        },
+        "rel3_m4_r1p16": {
+          "single_rtx5080_trades_per_sec": 0.424,
+          "backlog_after_60s_trades": 191426,
+          "settlement_drain_lag_seconds": 451476.42,
+          "rtx5080_gpus_for_zero_backlog": 7526
+        },
+        "rel4_hier_m8_r2p24": {
+          "single_rtx5080_trades_per_sec": 1.005,
+          "backlog_after_60s_trades": 191391,
+          "settlement_drain_lag_seconds": 190438.81,
+          "rtx5080_gpus_for_zero_backlog": 3175
+        },
+        "rel4_hier_m8_r2p24_unique": {
+          "single_rtx5080_trades_per_sec": 1.075,
+          "backlog_after_60s_trades": 191387,
+          "settlement_drain_lag_seconds": 178034.42,
+          "rtx5080_gpus_for_zero_backlog": 2969
+        }
+      }
+    },
+    {
+      "session_id": "a14_vol_10k_100ms_2k",
+      "regime": "volatility_shock",
+      "simulated_orders_per_sec": 10000,
+      "simulated_fills_per_sec": 5502.77,
+      "total_fills_60s": 330166,
+      "architectures": {
+        "rel1_k1_r1p16": {
+          "single_rtx5080_trades_per_sec": 0.12,
+          "backlog_after_60s_trades": 330159,
+          "settlement_drain_lag_seconds": 2751325.0,
+          "rtx5080_gpus_for_zero_backlog": 45857
+        },
+        "rel1_k1_r2p24": {
+          "single_rtx5080_trades_per_sec": 0.217,
+          "backlog_after_60s_trades": 330153,
+          "settlement_drain_lag_seconds": 1521442.4,
+          "rtx5080_gpus_for_zero_backlog": 25359
+        },
+        "rel2_m8_r1p16_peak128": {
+          "single_rtx5080_trades_per_sec": 2.332,
+          "backlog_after_60s_trades": 330027,
+          "settlement_drain_lag_seconds": 141521.01,
+          "rtx5080_gpus_for_zero_backlog": 2360
+        },
+        "rel2_m8_r1p16_scale1024": {
+          "single_rtx5080_trades_per_sec": 1.209,
+          "backlog_after_60s_trades": 330094,
+          "settlement_drain_lag_seconds": 273030.6,
+          "rtx5080_gpus_for_zero_backlog": 4552
+        },
+        "rel2_m8_r2p24": {
+          "single_rtx5080_trades_per_sec": 1.94,
+          "backlog_after_60s_trades": 330050,
+          "settlement_drain_lag_seconds": 170128.87,
+          "rtx5080_gpus_for_zero_backlog": 2837
+        },
+        "rel2_m8_r2p24_unique": {
+          "single_rtx5080_trades_per_sec": 1.236,
+          "backlog_after_60s_trades": 330092,
+          "settlement_drain_lag_seconds": 267064.72,
+          "rtx5080_gpus_for_zero_backlog": 4453
+        },
+        "rel3_m4_r1p16": {
+          "single_rtx5080_trades_per_sec": 0.424,
+          "backlog_after_60s_trades": 330141,
+          "settlement_drain_lag_seconds": 778634.43,
+          "rtx5080_gpus_for_zero_backlog": 12979
+        },
+        "rel4_hier_m8_r2p24": {
+          "single_rtx5080_trades_per_sec": 1.005,
+          "backlog_after_60s_trades": 330106,
+          "settlement_drain_lag_seconds": 328463.68,
+          "rtx5080_gpus_for_zero_backlog": 5476
+        },
+        "rel4_hier_m8_r2p24_unique": {
+          "single_rtx5080_trades_per_sec": 1.075,
+          "backlog_after_60s_trades": 330102,
+          "settlement_drain_lag_seconds": 307071.63,
+          "rtx5080_gpus_for_zero_backlog": 5119
+        }
+      }
+    },
+    {
+      "session_id": "a16_conc_10k_100ms_2k",
+      "regime": "concentrated_liquidity",
+      "simulated_orders_per_sec": 10000,
+      "simulated_fills_per_sec": 1650.65,
+      "total_fills_60s": 99039,
+      "architectures": {
+        "rel1_k1_r1p16": {
+          "single_rtx5080_trades_per_sec": 0.12,
+          "backlog_after_60s_trades": 99032,
+          "settlement_drain_lag_seconds": 825266.67,
+          "rtx5080_gpus_for_zero_backlog": 13756
+        },
+        "rel1_k1_r2p24": {
+          "single_rtx5080_trades_per_sec": 0.217,
+          "backlog_after_60s_trades": 99026,
+          "settlement_drain_lag_seconds": 456341.01,
+          "rtx5080_gpus_for_zero_backlog": 7607
+        },
+        "rel2_m8_r1p16_peak128": {
+          "single_rtx5080_trades_per_sec": 2.332,
+          "backlog_after_60s_trades": 98900,
+          "settlement_drain_lag_seconds": 42409.95,
+          "rtx5080_gpus_for_zero_backlog": 708
+        },
+        "rel2_m8_r1p16_scale1024": {
+          "single_rtx5080_trades_per_sec": 1.209,
+          "backlog_after_60s_trades": 98967,
+          "settlement_drain_lag_seconds": 81858.56,
+          "rtx5080_gpus_for_zero_backlog": 1366
+        },
+        "rel2_m8_r2p24": {
+          "single_rtx5080_trades_per_sec": 1.94,
+          "backlog_after_60s_trades": 98923,
+          "settlement_drain_lag_seconds": 50991.24,
+          "rtx5080_gpus_for_zero_backlog": 851
+        },
+        "rel2_m8_r2p24_unique": {
+          "single_rtx5080_trades_per_sec": 1.236,
+          "backlog_after_60s_trades": 98965,
+          "settlement_drain_lag_seconds": 80068.77,
+          "rtx5080_gpus_for_zero_backlog": 1336
+        },
+        "rel3_m4_r1p16": {
+          "single_rtx5080_trades_per_sec": 0.424,
+          "backlog_after_60s_trades": 99014,
+          "settlement_drain_lag_seconds": 233523.58,
+          "rtx5080_gpus_for_zero_backlog": 3894
+        },
+        "rel4_hier_m8_r2p24": {
+          "single_rtx5080_trades_per_sec": 1.005,
+          "backlog_after_60s_trades": 98979,
+          "settlement_drain_lag_seconds": 98486.57,
+          "rtx5080_gpus_for_zero_backlog": 1643
+        },
+        "rel4_hier_m8_r2p24_unique": {
+          "single_rtx5080_trades_per_sec": 1.075,
+          "backlog_after_60s_trades": 98975,
+          "settlement_drain_lag_seconds": 92069.77,
+          "rtx5080_gpus_for_zero_backlog": 1536
+        }
+      }
+    },
+    {
+      "session_id": "a11_bal_100k_100ms_10k",
+      "regime": "balanced",
+      "simulated_orders_per_sec": 100000,
+      "simulated_fills_per_sec": 28372.55,
+      "total_fills_60s": 1702353,
+      "architectures": {
+        "rel1_k1_r1p16": {
+          "single_rtx5080_trades_per_sec": 0.12,
+          "backlog_after_60s_trades": 1702346,
+          "settlement_drain_lag_seconds": 14186216.67,
+          "rtx5080_gpus_for_zero_backlog": 236438
+        },
+        "rel1_k1_r2p24": {
+          "single_rtx5080_trades_per_sec": 0.217,
+          "backlog_after_60s_trades": 1702340,
+          "settlement_drain_lag_seconds": 7844884.79,
+          "rtx5080_gpus_for_zero_backlog": 130750
+        },
+        "rel2_m8_r1p16_peak128": {
+          "single_rtx5080_trades_per_sec": 2.332,
+          "backlog_after_60s_trades": 1702214,
+          "settlement_drain_lag_seconds": 729937.39,
+          "rtx5080_gpus_for_zero_backlog": 12167
+        },
+        "rel2_m8_r1p16_scale1024": {
+          "single_rtx5080_trades_per_sec": 1.209,
+          "backlog_after_60s_trades": 1702281,
+          "settlement_drain_lag_seconds": 1408007.44,
+          "rtx5080_gpus_for_zero_backlog": 23468
+        },
+        "rel2_m8_r2p24": {
+          "single_rtx5080_trades_per_sec": 1.94,
+          "backlog_after_60s_trades": 1702237,
+          "settlement_drain_lag_seconds": 877441.75,
+          "rtx5080_gpus_for_zero_backlog": 14626
+        },
+        "rel2_m8_r2p24_unique": {
+          "single_rtx5080_trades_per_sec": 1.236,
+          "backlog_after_60s_trades": 1702279,
+          "settlement_drain_lag_seconds": 1377248.38,
+          "rtx5080_gpus_for_zero_backlog": 22956
+        },
+        "rel3_m4_r1p16": {
+          "single_rtx5080_trades_per_sec": 0.424,
+          "backlog_after_60s_trades": 1702328,
+          "settlement_drain_lag_seconds": 4014924.53,
+          "rtx5080_gpus_for_zero_backlog": 66917
+        },
+        "rel4_hier_m8_r2p24": {
+          "single_rtx5080_trades_per_sec": 1.005,
+          "backlog_after_60s_trades": 1702293,
+          "settlement_drain_lag_seconds": 1693823.88,
+          "rtx5080_gpus_for_zero_backlog": 28232
+        },
+        "rel4_hier_m8_r2p24_unique": {
+          "single_rtx5080_trades_per_sec": 1.075,
+          "backlog_after_60s_trades": 1702289,
+          "settlement_drain_lag_seconds": 1583524.65,
+          "rtx5080_gpus_for_zero_backlog": 26394
+        }
+      }
+    },
+    {
+      "session_id": "a15_vol_100k_100ms_10k",
+      "regime": "volatility_shock",
+      "simulated_orders_per_sec": 100000,
+      "simulated_fills_per_sec": 45297.33,
+      "total_fills_60s": 2717840,
+      "architectures": {
+        "rel1_k1_r1p16": {
+          "single_rtx5080_trades_per_sec": 0.12,
+          "backlog_after_60s_trades": 2717833,
+          "settlement_drain_lag_seconds": 22648608.33,
+          "rtx5080_gpus_for_zero_backlog": 377478
+        },
+        "rel1_k1_r2p24": {
+          "single_rtx5080_trades_per_sec": 0.217,
+          "backlog_after_60s_trades": 2717827,
+          "settlement_drain_lag_seconds": 12524548.39,
+          "rtx5080_gpus_for_zero_backlog": 208744
+        },
+        "rel2_m8_r1p16_peak128": {
+          "single_rtx5080_trades_per_sec": 2.332,
+          "backlog_after_60s_trades": 2717701,
+          "settlement_drain_lag_seconds": 1165394.94,
+          "rtx5080_gpus_for_zero_backlog": 19425
+        },
+        "rel2_m8_r1p16_scale1024": {
+          "single_rtx5080_trades_per_sec": 1.209,
+          "backlog_after_60s_trades": 2717768,
+          "settlement_drain_lag_seconds": 2247947.06,
+          "rtx5080_gpus_for_zero_backlog": 37467
+        },
+        "rel2_m8_r2p24": {
+          "single_rtx5080_trades_per_sec": 1.94,
+          "backlog_after_60s_trades": 2717724,
+          "settlement_drain_lag_seconds": 1400888.66,
+          "rtx5080_gpus_for_zero_backlog": 23350
+        },
+        "rel2_m8_r2p24_unique": {
+          "single_rtx5080_trades_per_sec": 1.236,
+          "backlog_after_60s_trades": 2717766,
+          "settlement_drain_lag_seconds": 2198839.81,
+          "rtx5080_gpus_for_zero_backlog": 36649
+        },
+        "rel3_m4_r1p16": {
+          "single_rtx5080_trades_per_sec": 0.424,
+          "backlog_after_60s_trades": 2717815,
+          "settlement_drain_lag_seconds": 6409941.04,
+          "rtx5080_gpus_for_zero_backlog": 106834
+        },
+        "rel4_hier_m8_r2p24": {
+          "single_rtx5080_trades_per_sec": 1.005,
+          "backlog_after_60s_trades": 2717780,
+          "settlement_drain_lag_seconds": 2704258.71,
+          "rtx5080_gpus_for_zero_backlog": 45072
+        },
+        "rel4_hier_m8_r2p24_unique": {
+          "single_rtx5080_trades_per_sec": 1.075,
+          "backlog_after_60s_trades": 2717776,
+          "settlement_drain_lag_seconds": 2528163.72,
+          "rtx5080_gpus_for_zero_backlog": 42138
+        }
+      }
+    },
+    {
+      "session_id": "a17_conc_100k_100ms_10k",
+      "regime": "concentrated_liquidity",
+      "simulated_orders_per_sec": 100000,
+      "simulated_fills_per_sec": 11329.03,
+      "total_fills_60s": 679742,
+      "architectures": {
+        "rel1_k1_r1p16": {
+          "single_rtx5080_trades_per_sec": 0.12,
+          "backlog_after_60s_trades": 679735,
+          "settlement_drain_lag_seconds": 5664458.33,
+          "rtx5080_gpus_for_zero_backlog": 94409
+        },
+        "rel1_k1_r2p24": {
+          "single_rtx5080_trades_per_sec": 0.217,
+          "backlog_after_60s_trades": 679729,
+          "settlement_drain_lag_seconds": 3132391.71,
+          "rtx5080_gpus_for_zero_backlog": 52208
+        },
+        "rel2_m8_r1p16_peak128": {
+          "single_rtx5080_trades_per_sec": 2.332,
+          "backlog_after_60s_trades": 679603,
+          "settlement_drain_lag_seconds": 291424.96,
+          "rtx5080_gpus_for_zero_backlog": 4859
+        },
+        "rel2_m8_r1p16_scale1024": {
+          "single_rtx5080_trades_per_sec": 1.209,
+          "backlog_after_60s_trades": 679670,
+          "settlement_drain_lag_seconds": 562175.35,
+          "rtx5080_gpus_for_zero_backlog": 9371
+        },
+        "rel2_m8_r2p24": {
+          "single_rtx5080_trades_per_sec": 1.94,
+          "backlog_after_60s_trades": 679626,
+          "settlement_drain_lag_seconds": 350322.68,
+          "rtx5080_gpus_for_zero_backlog": 5840
+        },
+        "rel2_m8_r2p24_unique": {
+          "single_rtx5080_trades_per_sec": 1.236,
+          "backlog_after_60s_trades": 679668,
+          "settlement_drain_lag_seconds": 549893.2,
+          "rtx5080_gpus_for_zero_backlog": 9166
+        },
+        "rel3_m4_r1p16": {
+          "single_rtx5080_trades_per_sec": 0.424,
+          "backlog_after_60s_trades": 679717,
+          "settlement_drain_lag_seconds": 1603106.13,
+          "rtx5080_gpus_for_zero_backlog": 26720
+        },
+        "rel4_hier_m8_r2p24": {
+          "single_rtx5080_trades_per_sec": 1.005,
+          "backlog_after_60s_trades": 679682,
+          "settlement_drain_lag_seconds": 676300.5,
+          "rtx5080_gpus_for_zero_backlog": 11273
+        },
+        "rel4_hier_m8_r2p24_unique": {
+          "single_rtx5080_trades_per_sec": 1.075,
+          "backlog_after_60s_trades": 679678,
+          "settlement_drain_lag_seconds": 632258.6,
+          "rtx5080_gpus_for_zero_backlog": 10539
+        }
+      }
+    }
+  ],
+  "phase_e_bitvm_audit": {
+    "elapsed_seconds": 186.069,
+    "entries": [
+      {
+        "actual_garbled_w64_leaf": null,
+        "cold_cpu_verify_ok": true,
+        "cost_separation": {
+          "complete_settlement_extrapolated_fused64_tib": 327.69,
+          "per_fill_extrapolated_fused64_gib": 20972.12,
+          "sampled_w64_leaf_measured_bytes": null,
+          "single_shard_extrapolated_fused64_bytes": 22518643969248,
+          "single_shard_extrapolated_fused64_gib": 20972.12,
+          "single_shard_extrapolated_naive_bytes": 366028926922944
+        },
+        "extrapolated_fused64_reduction_vs_own_naive_x": 16.25,
+        "extrapolated_fused64_whole_trace_bytes": 22518643969248,
+        "extrapolated_naive_generic_whole_trace_bytes": 366028926922944,
+        "fills_in_shard": 1,
+        "fused64_total_dispute_leaves": 586468,
+        "gpu_peak_vram_mib": 290.9,
+        "label": "rel1_k1_r1_f6_4_p16",
+        "native_verify_seconds": 0.025844189,
+        "ok": true,
+        "profile": "r1_f6_4_p16",
+        "proof_bytes": 1099130,
+        "proof_sha256": "d71d625f86217c085f31dc24e91944c6b094546c669bb5027ac0a4529fd9f78c",
+        "prove_seconds": 4.094043607,
+        "prover_peak_rss_mib": 1696.8,
+        "relation_id": "lnmarkets/sha256-transcript-accounting/v2",
+        "rom_code_len": 96602,
+        "setup_seconds": 6.724548302,
+        "soundness_assumption": "JohnsonBound",
+        "spark_spec_parameters": {
+          "audit_embedded": true,
+          "mem_layer_count": 20,
+          "num_cons": 524288,
+          "num_io": 144,
+          "num_rounds_x": 19,
+          "num_rounds_y": 20,
+          "num_vars": 524288,
+          "openings": [
+            {
+              "commitment_ood_samples": 1,
+              "final_merkle_depth": 11,
+              "final_poly_len": 8,
+              "final_pow_bits": 14,
+              "final_queries": 27,
+              "initial_folding_factor": 4,
+              "max_merkle_depth": 17,
+              "name": "witness",
+              "num_rounds": 3,
+              "num_variables": 19,
+              "round_folding_factors": [
+                4,
+                4,
+                4
+              ],
+              "round_merkle_depths": [
+                17,
+                13,
+                12
+              ],
+              "round_pow_bits": [
+                16,
+                16,
+                16
+              ],
+              "round_queries": [
+                112,
+                112,
+                43
+              ],
+              "starting_folding_pow_bits": 6,
+              "sum_queries_times_merkle_depth": 4173,
+              "sum_queries_times_row_width": 4704,
+              "total_queries_all_rounds": 294
+            },
+            {
+              "commitment_ood_samples": 1,
+              "final_merkle_depth": 13,
+              "final_poly_len": 64,
+              "final_pow_bits": 14,
+              "final_queries": 31,
+              "initial_folding_factor": 6,
+              "max_merkle_depth": 19,
+              "name": "fixed_value",
+              "num_rounds": 3,
+              "num_variables": 24,
+              "round_folding_factors": [
+                6,
+                4,
+                4
+              ],
+              "round_merkle_depths": [
+                19,
+                15,
+                14
+              ],
+              "round_pow_bits": [
+                16,
+                16,
+                16
+              ],
+              "round_queries": [
+                243,
+                243,
+                54
+              ],
+              "starting_folding_pow_bits": 8,
+              "sum_queries_times_merkle_depth": 9421,
+              "sum_queries_times_row_width": 20800,
+              "total_queries_all_rounds": 571
+            },
+            {
+              "commitment_ood_samples": 1,
+              "final_merkle_depth": 13,
+              "final_poly_len": 64,
+              "final_pow_bits": 14,
+              "final_queries": 31,
+              "initial_folding_factor": 6,
+              "max_merkle_depth": 19,
+              "name": "read_0",
+              "num_rounds": 3,
+              "num_variables": 24,
+              "round_folding_factors": [
+                6,
+                4,
+                4
+              ],
+              "round_merkle_depths": [
+                19,
+                15,
+                14
+              ],
+              "round_pow_bits": [
+                16,
+                16,
+                16
+              ],
+              "round_queries": [
+                243,
+                243,
+                54
+              ],
+              "starting_folding_pow_bits": 8,
+              "sum_queries_times_merkle_depth": 9421,
+              "sum_queries_times_row_width": 20800,
+              "total_queries_all_rounds": 571
+            },
+            {
+              "commitment_ood_samples": 1,
+              "final_merkle_depth": 11,
+              "final_poly_len": 16,
+              "final_pow_bits": 14,
+              "final_queries": 31,
+              "initial_folding_factor": 6,
+              "max_merkle_depth": 17,
+              "name": "read_1",
+              "num_rounds": 3,
+              "num_variables": 22,
+              "round_folding_factors": [
+                6,
+                4,
+                4
+              ],
+              "round_merkle_depths": [
+                17,
+                13,
+                12
+              ],
+              "round_pow_bits": [
+                16,
+                16,
+                16
+              ],
+              "round_queries": [
+                243,
+                243,
+                54
+              ],
+              "starting_folding_pow_bits": 6,
+              "sum_queries_times_merkle_depth": 8279,
+              "sum_queries_times_row_width": 20800,
+              "total_queries_all_rounds": 571
+            }
+          ],
+          "ops_layer_count": 21,
+          "total_queries_times_merkle_depth": 31294,
+          "total_queries_times_row_width": 67104,
+          "total_whir_queries_across_all_arguments": 2007,
+          "whir_argument_count": 4
+        },
+        "status": "proved_fresh_zoo02",
+        "step_counts": [
+          2304,
+          8858,
+          156610,
+          71976,
+          16688,
+          6931043
+        ],
+        "total_shards_for_settlement": 16,
+        "trace_root": "ed93c898593aacb3b2daf81d6a26cf3d83c4de3c0018ce8d36b8c7ab4cae98ca",
+        "trace_vm_accepted": true,
+        "trace_vm_seconds": 6.718125505,
+        "trace_vm_steps": 7187479,
+        "vk_bytes": 48864877,
+        "vk_sha256": "2c63be2e270271ccb9383ee405a85de095d2f6d381e964d9c54ab24316703271"
+      },
+      {
+        "actual_garbled_w64_leaf": {
+          "eval_seconds": null,
+          "exit_tamper_verdict": false,
+          "garble_seconds": 5.248797699,
+          "honest_ciphertext_sha256": "fec7f87ce474551145c9131d4689b0f69ef66ba23f47da05e4f279cde3c50178",
+          "honest_verdict": true,
+          "measured_ciphertext_bytes": 247254880,
+          "width": 64,
+          "window_start_step": 3334803
+        },
+        "cold_cpu_verify_ok": true,
+        "cost_separation": {
+          "complete_settlement_extrapolated_fused64_tib": 167.49,
+          "per_fill_extrapolated_fused64_gib": 10719.45,
+          "sampled_w64_leaf_measured_bytes": 247254880,
+          "single_shard_extrapolated_fused64_bytes": 11509917813520,
+          "single_shard_extrapolated_fused64_gib": 10719.45,
+          "single_shard_extrapolated_naive_bytes": 173677833622736
+        },
+        "extrapolated_fused64_reduction_vs_own_naive_x": 15.09,
+        "extrapolated_fused64_whole_trace_bytes": 11509917813520,
+        "extrapolated_naive_generic_whole_trace_bytes": 173677833622736,
+        "fills_in_shard": 1,
+        "fused64_total_dispute_leaves": 312024,
+        "gpu_peak_vram_mib": 579.9,
+        "label": "rel1_k1_r2_f6_4_p24",
+        "native_verify_seconds": 0.026658362,
+        "ok": true,
+        "profile": "r2_f6_4_p24",
+        "proof_bytes": 663730,
+        "proof_sha256": "1070de0e4c3ca5842369948bc88ffd1036393a90d762b3ab3b88969728244b22",
+        "prove_seconds": 6.345920909,
+        "prover_peak_rss_mib": 2060.6,
+        "relation_id": "lnmarkets/sha256-transcript-accounting/v2",
+        "rom_code_len": 96694,
+        "setup_seconds": 11.340797266,
+        "soundness_assumption": "JohnsonBound",
+        "spark_spec_parameters": {
+          "audit_embedded": true,
+          "mem_layer_count": 20,
+          "num_cons": 524288,
+          "num_io": 144,
+          "num_rounds_x": 19,
+          "num_rounds_y": 20,
+          "num_vars": 524288,
+          "openings": [
+            {
+              "commitment_ood_samples": 1,
+              "final_merkle_depth": 11,
+              "final_poly_len": 8,
+              "final_pow_bits": 22,
+              "final_queries": 25,
+              "initial_folding_factor": 4,
+              "max_merkle_depth": 17,
+              "name": "witness",
+              "num_rounds": 3,
+              "num_variables": 19,
+              "round_folding_factors": [
+                4,
+                4,
+                4
+              ],
+              "round_merkle_depths": [
+                17,
+                13,
+                12
+              ],
+              "round_pow_bits": [
+                24,
+                24,
+                23
+              ],
+              "round_queries": [
+                104,
+                104,
+                40
+              ],
+              "starting_folding_pow_bits": 6,
+              "sum_queries_times_merkle_depth": 3875,
+              "sum_queries_times_row_width": 4368,
+              "total_queries_all_rounds": 273
+            },
+            {
+              "commitment_ood_samples": 1,
+              "final_merkle_depth": 14,
+              "final_poly_len": 64,
+              "final_pow_bits": 22,
+              "final_queries": 25,
+              "initial_folding_factor": 6,
+              "max_merkle_depth": 20,
+              "name": "fixed_value",
+              "num_rounds": 3,
+              "num_variables": 24,
+              "round_folding_factors": [
+                6,
+                4,
+                4
+              ],
+              "round_merkle_depths": [
+                20,
+                16,
+                15
+              ],
+              "round_pow_bits": [
+                24,
+                24,
+                23
+              ],
+              "round_queries": [
+                104,
+                104,
+                40
+              ],
+              "starting_folding_pow_bits": 11,
+              "sum_queries_times_merkle_depth": 4694,
+              "sum_queries_times_row_width": 9360,
+              "total_queries_all_rounds": 273
+            },
+            {
+              "commitment_ood_samples": 1,
+              "final_merkle_depth": 14,
+              "final_poly_len": 64,
+              "final_pow_bits": 22,
+              "final_queries": 25,
+              "initial_folding_factor": 6,
+              "max_merkle_depth": 20,
+              "name": "read_0",
+              "num_rounds": 3,
+              "num_variables": 24,
+              "round_folding_factors": [
+                6,
+                4,
+                4
+              ],
+              "round_merkle_depths": [
+                20,
+                16,
+                15
+              ],
+              "round_pow_bits": [
+                24,
+                24,
+                23
+              ],
+              "round_queries": [
+                104,
+                104,
+                40
+              ],
+              "starting_folding_pow_bits": 11,
+              "sum_queries_times_merkle_depth": 4694,
+              "sum_queries_times_row_width": 9360,
+              "total_queries_all_rounds": 273
+            },
+            {
+              "commitment_ood_samples": 1,
+              "final_merkle_depth": 12,
+              "final_poly_len": 16,
+              "final_pow_bits": 22,
+              "final_queries": 25,
+              "initial_folding_factor": 6,
+              "max_merkle_depth": 18,
+              "name": "read_1",
+              "num_rounds": 3,
+              "num_variables": 22,
+              "round_folding_factors": [
+                6,
+                4,
+                4
+              ],
+              "round_merkle_depths": [
+                18,
+                14,
+                13
+              ],
+              "round_pow_bits": [
+                24,
+                24,
+                23
+              ],
+              "round_queries": [
+                104,
+                104,
+                40
+              ],
+              "starting_folding_pow_bits": 9,
+              "sum_queries_times_merkle_depth": 4148,
+              "sum_queries_times_row_width": 9360,
+              "total_queries_all_rounds": 273
+            }
+          ],
+          "ops_layer_count": 21,
+          "total_queries_times_merkle_depth": 17411,
+          "total_queries_times_row_width": 32448,
+          "total_whir_queries_across_all_arguments": 1092,
+          "whir_argument_count": 4
+        },
+        "status": "proved_fresh_zoo02",
+        "step_counts": [
+          2188,
+          4732,
+          85965,
+          36460,
+          10647,
+          3279670
+        ],
+        "total_shards_for_settlement": 16,
+        "trace_root": "014b554af669bc67ddfc7636685522107a0c0a4976b65e6b8eb8e6277e0a12fd",
+        "trace_vm_accepted": true,
+        "trace_vm_seconds": 2.945024518,
+        "trace_vm_steps": 3419662,
+        "vk_bytes": 48864877,
+        "vk_sha256": "3b8125b77bd55a5cdec1dae2aa04b5b12947c3efd7eeb4a677be978b30b38404"
+      },
+      {
+        "actual_garbled_w64_leaf": null,
+        "cold_cpu_verify_ok": true,
+        "cost_separation": {
+          "complete_settlement_extrapolated_fused64_tib": 276.32,
+          "per_fill_extrapolated_fused64_gib": 17684.19,
+          "sampled_w64_leaf_measured_bytes": null,
+          "single_shard_extrapolated_fused64_bytes": 18988259173488,
+          "single_shard_extrapolated_fused64_gib": 17684.19,
+          "single_shard_extrapolated_naive_bytes": 306729688100624
+        },
+        "extrapolated_fused64_reduction_vs_own_naive_x": 16.15,
+        "extrapolated_fused64_whole_trace_bytes": 18988259173488,
+        "extrapolated_naive_generic_whole_trace_bytes": 306729688100624,
+        "fills_in_shard": 1,
+        "fused64_total_dispute_leaves": 486405,
+        "gpu_peak_vram_mib": 579.9,
+        "label": "rel1_k1_r2_f6_4_p24_unique",
+        "native_verify_seconds": 0.030461344,
+        "ok": true,
+        "profile": "r2_f6_4_p24_unique",
+        "proof_bytes": 1077178,
+        "proof_sha256": "26c668290bdad8c062d01251b54680d47acf0abde780a91dfcc154517255924d",
+        "prove_seconds": 6.9852058150000005,
+        "prover_peak_rss_mib": 2060.9,
+        "relation_id": "lnmarkets/sha256-transcript-accounting/v2",
+        "rom_code_len": 92536,
+        "setup_seconds": 10.974366591,
+        "soundness_assumption": "UniqueDecoding",
+        "spark_spec_parameters": {
+          "audit_embedded": true,
+          "mem_layer_count": 20,
+          "num_cons": 524288,
+          "num_io": 144,
+          "num_rounds_x": 19,
+          "num_rounds_y": 20,
+          "num_vars": 524288,
+          "openings": [
+            {
+              "commitment_ood_samples": 0,
+              "final_merkle_depth": 11,
+              "final_poly_len": 8,
+              "final_pow_bits": 24,
+              "final_queries": 97,
+              "initial_folding_factor": 4,
+              "max_merkle_depth": 17,
+              "name": "witness",
+              "num_rounds": 3,
+              "num_variables": 19,
+              "round_folding_factors": [
+                4,
+                4,
+                4
+              ],
+              "round_merkle_depths": [
+                17,
+                13,
+                12
+              ],
+              "round_pow_bits": [
+                24,
+                24,
+                24
+              ],
+              "round_queries": [
+                142,
+                142,
+                101
+              ],
+              "starting_folding_pow_bits": 0,
+              "sum_queries_times_merkle_depth": 6539,
+              "sum_queries_times_row_width": 7712,
+              "total_queries_all_rounds": 482
+            },
+            {
+              "commitment_ood_samples": 0,
+              "final_merkle_depth": 14,
+              "final_poly_len": 64,
+              "final_pow_bits": 24,
+              "final_queries": 97,
+              "initial_folding_factor": 6,
+              "max_merkle_depth": 20,
+              "name": "fixed_value",
+              "num_rounds": 3,
+              "num_variables": 24,
+              "round_folding_factors": [
+                6,
+                4,
+                4
+              ],
+              "round_merkle_depths": [
+                20,
+                16,
+                15
+              ],
+              "round_pow_bits": [
+                24,
+                24,
+                24
+              ],
+              "round_queries": [
+                142,
+                142,
+                101
+              ],
+              "starting_folding_pow_bits": 0,
+              "sum_queries_times_merkle_depth": 7985,
+              "sum_queries_times_row_width": 14528,
+              "total_queries_all_rounds": 482
+            },
+            {
+              "commitment_ood_samples": 0,
+              "final_merkle_depth": 14,
+              "final_poly_len": 64,
+              "final_pow_bits": 24,
+              "final_queries": 97,
+              "initial_folding_factor": 6,
+              "max_merkle_depth": 20,
+              "name": "read_0",
+              "num_rounds": 3,
+              "num_variables": 24,
+              "round_folding_factors": [
+                6,
+                4,
+                4
+              ],
+              "round_merkle_depths": [
+                20,
+                16,
+                15
+              ],
+              "round_pow_bits": [
+                24,
+                24,
+                24
+              ],
+              "round_queries": [
+                142,
+                142,
+                101
+              ],
+              "starting_folding_pow_bits": 0,
+              "sum_queries_times_merkle_depth": 7985,
+              "sum_queries_times_row_width": 14528,
+              "total_queries_all_rounds": 482
+            },
+            {
+              "commitment_ood_samples": 0,
+              "final_merkle_depth": 12,
+              "final_poly_len": 16,
+              "final_pow_bits": 24,
+              "final_queries": 97,
+              "initial_folding_factor": 6,
+              "max_merkle_depth": 18,
+              "name": "read_1",
+              "num_rounds": 3,
+              "num_variables": 22,
+              "round_folding_factors": [
+                6,
+                4,
+                4
+              ],
+              "round_merkle_depths": [
+                18,
+                14,
+                13
+              ],
+              "round_pow_bits": [
+                24,
+                24,
+                24
+              ],
+              "round_queries": [
+                142,
+                142,
+                101
+              ],
+              "starting_folding_pow_bits": 0,
+              "sum_queries_times_merkle_depth": 7021,
+              "sum_queries_times_row_width": 14528,
+              "total_queries_all_rounds": 482
+            }
+          ],
+          "ops_layer_count": 21,
+          "total_queries_times_merkle_depth": 29530,
+          "total_queries_times_row_width": 51296,
+          "total_whir_queries_across_all_arguments": 1928,
+          "whir_argument_count": 4
+        },
+        "status": "proved_fresh_zoo02",
+        "step_counts": [
+          2270,
+          8646,
+          119798,
+          65964,
+          16385,
+          5808209
+        ],
+        "total_shards_for_settlement": 16,
+        "trace_root": "e90cc47f33d1b032a52a59ac9ad77ce7fc400992e877f62144c5488b553ea98e",
+        "trace_vm_accepted": true,
+        "trace_vm_seconds": 5.169199742,
+        "trace_vm_steps": 6021272,
+        "vk_bytes": 48864877,
+        "vk_sha256": "0705fcb2a7ee8ad7f2b48630cf174d5724540800b367a97bfab38dda5637a0ed"
+      },
+      {
+        "actual_garbled_w64_leaf": null,
+        "cold_cpu_verify_ok": true,
+        "cost_separation": {
+          "complete_settlement_extrapolated_fused64_tib": 2607.6,
+          "per_fill_extrapolated_fused64_gib": 2607.6,
+          "sampled_w64_leaf_measured_bytes": null,
+          "single_shard_extrapolated_fused64_bytes": 22399101895088,
+          "single_shard_extrapolated_fused64_gib": 20860.79,
+          "single_shard_extrapolated_naive_bytes": 363229744650608
+        },
+        "extrapolated_fused64_reduction_vs_own_naive_x": 16.22,
+        "extrapolated_fused64_whole_trace_bytes": 22399101895088,
+        "extrapolated_naive_generic_whole_trace_bytes": 363229744650608,
+        "fills_in_shard": 8,
+        "fused64_total_dispute_leaves": 585620,
+        "gpu_peak_vram_mib": 290.9,
+        "label": "rel2_m8_r1_f6_4_p16",
+        "native_verify_seconds": 0.101611069,
+        "ok": true,
+        "profile": "r1_f6_4_p16",
+        "proof_bytes": 1098506,
+        "proof_sha256": "08cffda8c5f489f5cfac370cc628b8f821e2e7bb60b66c8306e563b9c163df31",
+        "prove_seconds": 24.66074688,
+        "prover_peak_rss_mib": 1674.1,
+        "relation_id": "experimental/shz-auction-shared-oracle-batch/v1",
+        "rom_code_len": 96602,
+        "setup_seconds": 31.100284663,
+        "soundness_assumption": "JohnsonBound",
+        "spark_spec_parameters": {
+          "audit_embedded": true,
+          "mem_layer_count": 20,
+          "num_cons": 524288,
+          "num_io": 148,
+          "num_rounds_x": 19,
+          "num_rounds_y": 20,
+          "num_vars": 524288,
+          "openings": [
+            {
+              "commitment_ood_samples": 1,
+              "final_merkle_depth": 11,
+              "final_poly_len": 8,
+              "final_pow_bits": 14,
+              "final_queries": 27,
+              "initial_folding_factor": 4,
+              "max_merkle_depth": 17,
+              "name": "witness",
+              "num_rounds": 3,
+              "num_variables": 19,
+              "round_folding_factors": [
+                4,
+                4,
+                4
+              ],
+              "round_merkle_depths": [
+                17,
+                13,
+                12
+              ],
+              "round_pow_bits": [
+                16,
+                16,
+                16
+              ],
+              "round_queries": [
+                112,
+                112,
+                43
+              ],
+              "starting_folding_pow_bits": 6,
+              "sum_queries_times_merkle_depth": 4173,
+              "sum_queries_times_row_width": 4704,
+              "total_queries_all_rounds": 294
+            },
+            {
+              "commitment_ood_samples": 1,
+              "final_merkle_depth": 13,
+              "final_poly_len": 64,
+              "final_pow_bits": 14,
+              "final_queries": 31,
+              "initial_folding_factor": 6,
+              "max_merkle_depth": 19,
+              "name": "fixed_value",
+              "num_rounds": 3,
+              "num_variables": 24,
+              "round_folding_factors": [
+                6,
+                4,
+                4
+              ],
+              "round_merkle_depths": [
+                19,
+                15,
+                14
+              ],
+              "round_pow_bits": [
+                16,
+                16,
+                16
+              ],
+              "round_queries": [
+                243,
+                243,
+                54
+              ],
+              "starting_folding_pow_bits": 8,
+              "sum_queries_times_merkle_depth": 9421,
+              "sum_queries_times_row_width": 20800,
+              "total_queries_all_rounds": 571
+            },
+            {
+              "commitment_ood_samples": 1,
+              "final_merkle_depth": 13,
+              "final_poly_len": 64,
+              "final_pow_bits": 14,
+              "final_queries": 31,
+              "initial_folding_factor": 6,
+              "max_merkle_depth": 19,
+              "name": "read_0",
+              "num_rounds": 3,
+              "num_variables": 24,
+              "round_folding_factors": [
+                6,
+                4,
+                4
+              ],
+              "round_merkle_depths": [
+                19,
+                15,
+                14
+              ],
+              "round_pow_bits": [
+                16,
+                16,
+                16
+              ],
+              "round_queries": [
+                243,
+                243,
+                54
+              ],
+              "starting_folding_pow_bits": 8,
+              "sum_queries_times_merkle_depth": 9421,
+              "sum_queries_times_row_width": 20800,
+              "total_queries_all_rounds": 571
+            },
+            {
+              "commitment_ood_samples": 1,
+              "final_merkle_depth": 11,
+              "final_poly_len": 16,
+              "final_pow_bits": 14,
+              "final_queries": 31,
+              "initial_folding_factor": 6,
+              "max_merkle_depth": 17,
+              "name": "read_1",
+              "num_rounds": 3,
+              "num_variables": 22,
+              "round_folding_factors": [
+                6,
+                4,
+                4
+              ],
+              "round_merkle_depths": [
+                17,
+                13,
+                12
+              ],
+              "round_pow_bits": [
+                16,
+                16,
+                16
+              ],
+              "round_queries": [
+                243,
+                243,
+                54
+              ],
+              "starting_folding_pow_bits": 6,
+              "sum_queries_times_merkle_depth": 8279,
+              "sum_queries_times_row_width": 20800,
+              "total_queries_all_rounds": 571
+            }
+          ],
+          "ops_layer_count": 21,
+          "total_queries_times_merkle_depth": 31294,
+          "total_queries_times_row_width": 67104,
+          "total_whir_queries_across_all_arguments": 2007,
+          "whir_argument_count": 4
+        },
+        "status": "proved_fresh_zoo02",
+        "step_counts": [
+          2305,
+          8858,
+          156618,
+          71976,
+          16668,
+          6877136
+        ],
+        "total_shards_for_settlement": 128,
+        "trace_root": "d2e11ad304736f87dfe97e43ff0a397cb5636c46fff4277f94c970c4e6f0267a",
+        "trace_vm_accepted": true,
+        "trace_vm_seconds": 5.926861215,
+        "trace_vm_steps": 7133561,
+        "vk_bytes": 39005577,
+        "vk_sha256": "777260e96dccce507ca5c5b8eacda4814af4ce94fff7c028b0cec817aaa19c3d"
+      },
+      {
+        "actual_garbled_w64_leaf": {
+          "eval_seconds": null,
+          "exit_tamper_verdict": false,
+          "garble_seconds": 4.624684461,
+          "honest_ciphertext_sha256": "9f139f0667bb6e3c3bbad39695f533106ecf63cc2afb9daf376bc04683be8808",
+          "honest_verdict": true,
+          "measured_ciphertext_bytes": 247254880,
+          "width": 64,
+          "window_start_step": 3340877
+        },
+        "cold_cpu_verify_ok": true,
+        "cost_separation": {
+          "complete_settlement_extrapolated_fused64_tib": 1341.63,
+          "per_fill_extrapolated_fused64_gib": 1341.63,
+          "sampled_w64_leaf_measured_bytes": 247254880,
+          "single_shard_extrapolated_fused64_bytes": 11524546997344,
+          "single_shard_extrapolated_fused64_gib": 10733.07,
+          "single_shard_extrapolated_naive_bytes": 173992526665024
+        },
+        "extrapolated_fused64_reduction_vs_own_naive_x": 15.1,
+        "extrapolated_fused64_whole_trace_bytes": 11524546997344,
+        "extrapolated_naive_generic_whole_trace_bytes": 173992526665024,
+        "fills_in_shard": 8,
+        "fused64_total_dispute_leaves": 312165,
+        "gpu_peak_vram_mib": 579.9,
+        "label": "rel2_m8_r2_f6_4_p24",
+        "native_verify_seconds": 0.023914338,
+        "ok": true,
+        "profile": "r2_f6_4_p24",
+        "proof_bytes": 664514,
+        "proof_sha256": "d9fe9bd5e1f064f0f50f9dd553e1833eb9e853ad068c96f96f1956ad68e0b13e",
+        "prove_seconds": 8.10882728,
+        "prover_peak_rss_mib": 2038.4,
+        "relation_id": "experimental/shz-auction-shared-oracle-batch/v1",
+        "rom_code_len": 96694,
+        "setup_seconds": 14.449701436,
+        "soundness_assumption": "JohnsonBound",
+        "spark_spec_parameters": {
+          "audit_embedded": true,
+          "mem_layer_count": 20,
+          "num_cons": 524288,
+          "num_io": 148,
+          "num_rounds_x": 19,
+          "num_rounds_y": 20,
+          "num_vars": 524288,
+          "openings": [
+            {
+              "commitment_ood_samples": 1,
+              "final_merkle_depth": 11,
+              "final_poly_len": 8,
+              "final_pow_bits": 22,
+              "final_queries": 25,
+              "initial_folding_factor": 4,
+              "max_merkle_depth": 17,
+              "name": "witness",
+              "num_rounds": 3,
+              "num_variables": 19,
+              "round_folding_factors": [
+                4,
+                4,
+                4
+              ],
+              "round_merkle_depths": [
+                17,
+                13,
+                12
+              ],
+              "round_pow_bits": [
+                24,
+                24,
+                23
+              ],
+              "round_queries": [
+                104,
+                104,
+                40
+              ],
+              "starting_folding_pow_bits": 6,
+              "sum_queries_times_merkle_depth": 3875,
+              "sum_queries_times_row_width": 4368,
+              "total_queries_all_rounds": 273
+            },
+            {
+              "commitment_ood_samples": 1,
+              "final_merkle_depth": 14,
+              "final_poly_len": 64,
+              "final_pow_bits": 22,
+              "final_queries": 25,
+              "initial_folding_factor": 6,
+              "max_merkle_depth": 20,
+              "name": "fixed_value",
+              "num_rounds": 3,
+              "num_variables": 24,
+              "round_folding_factors": [
+                6,
+                4,
+                4
+              ],
+              "round_merkle_depths": [
+                20,
+                16,
+                15
+              ],
+              "round_pow_bits": [
+                24,
+                24,
+                23
+              ],
+              "round_queries": [
+                104,
+                104,
+                40
+              ],
+              "starting_folding_pow_bits": 11,
+              "sum_queries_times_merkle_depth": 4694,
+              "sum_queries_times_row_width": 9360,
+              "total_queries_all_rounds": 273
+            },
+            {
+              "commitment_ood_samples": 1,
+              "final_merkle_depth": 14,
+              "final_poly_len": 64,
+              "final_pow_bits": 22,
+              "final_queries": 25,
+              "initial_folding_factor": 6,
+              "max_merkle_depth": 20,
+              "name": "read_0",
+              "num_rounds": 3,
+              "num_variables": 24,
+              "round_folding_factors": [
+                6,
+                4,
+                4
+              ],
+              "round_merkle_depths": [
+                20,
+                16,
+                15
+              ],
+              "round_pow_bits": [
+                24,
+                24,
+                23
+              ],
+              "round_queries": [
+                104,
+                104,
+                40
+              ],
+              "starting_folding_pow_bits": 11,
+              "sum_queries_times_merkle_depth": 4694,
+              "sum_queries_times_row_width": 9360,
+              "total_queries_all_rounds": 273
+            },
+            {
+              "commitment_ood_samples": 1,
+              "final_merkle_depth": 12,
+              "final_poly_len": 16,
+              "final_pow_bits": 22,
+              "final_queries": 25,
+              "initial_folding_factor": 6,
+              "max_merkle_depth": 18,
+              "name": "read_1",
+              "num_rounds": 3,
+              "num_variables": 22,
+              "round_folding_factors": [
+                6,
+                4,
+                4
+              ],
+              "round_merkle_depths": [
+                18,
+                14,
+                13
+              ],
+              "round_pow_bits": [
+                24,
+                24,
+                23
+              ],
+              "round_queries": [
+                104,
+                104,
+                40
+              ],
+              "starting_folding_pow_bits": 9,
+              "sum_queries_times_merkle_depth": 4148,
+              "sum_queries_times_row_width": 9360,
+              "total_queries_all_rounds": 273
+            }
+          ],
+          "ops_layer_count": 21,
+          "total_queries_times_merkle_depth": 17411,
+          "total_queries_times_row_width": 32448,
+          "total_whir_queries_across_all_arguments": 1092,
+          "whir_argument_count": 4
+        },
+        "status": "proved_fresh_zoo02",
+        "step_counts": [
+          2189,
+          4732,
+          85973,
+          36460,
+          10671,
+          3285711
+        ],
+        "total_shards_for_settlement": 128,
+        "trace_root": "793c3683ec272f779dec27355fb9aae6e275a7cf694fac45a4cdd358662fc317",
+        "trace_vm_accepted": true,
+        "trace_vm_seconds": 2.80010761,
+        "trace_vm_steps": 3425736,
+        "vk_bytes": 39005577,
+        "vk_sha256": "998dd9c3fd947afb0a7542448347b5ad44dbaf96977f8a1ee8cb38799a61daff"
+      },
+      {
+        "actual_garbled_w64_leaf": {
+          "eval_seconds": null,
+          "exit_tamper_verdict": false,
+          "garble_seconds": 3.010879329,
+          "honest_ciphertext_sha256": "f39593af2b88fe7d85860979660418c75f34469abf9554b6006b6c7d68dfef3b",
+          "honest_verdict": true,
+          "measured_ciphertext_bytes": 247254944,
+          "width": 64,
+          "window_start_step": 5888804
+        },
+        "cold_cpu_verify_ok": true,
+        "cost_separation": {
+          "complete_settlement_extrapolated_fused64_tib": 2209.49,
+          "per_fill_extrapolated_fused64_gib": 2209.49,
+          "sampled_w64_leaf_measured_bytes": 247254944,
+          "single_shard_extrapolated_fused64_bytes": 18979342775472,
+          "single_shard_extrapolated_fused64_gib": 17675.89,
+          "single_shard_extrapolated_naive_bytes": 306455701790096
+        },
+        "extrapolated_fused64_reduction_vs_own_naive_x": 16.15,
+        "extrapolated_fused64_whole_trace_bytes": 18979342775472,
+        "extrapolated_naive_generic_whole_trace_bytes": 306455701790096,
+        "fills_in_shard": 8,
+        "fused64_total_dispute_leaves": 486378,
+        "gpu_peak_vram_mib": 579.9,
+        "label": "rel2_m8_r2_f6_4_p24_unique",
+        "native_verify_seconds": 0.030745238,
+        "ok": true,
+        "profile": "r2_f6_4_p24_unique",
+        "proof_bytes": 1078250,
+        "proof_sha256": "507ec6d7762cace35115f2d97d011308e8b0c7f0623f7504982729ec45971a05",
+        "prove_seconds": 6.010690198,
+        "prover_peak_rss_mib": 2037.8,
+        "relation_id": "experimental/shz-auction-shared-oracle-batch/v1",
+        "rom_code_len": 92536,
+        "setup_seconds": 11.576457951,
+        "soundness_assumption": "UniqueDecoding",
+        "spark_spec_parameters": {
+          "audit_embedded": true,
+          "mem_layer_count": 20,
+          "num_cons": 524288,
+          "num_io": 148,
+          "num_rounds_x": 19,
+          "num_rounds_y": 20,
+          "num_vars": 524288,
+          "openings": [
+            {
+              "commitment_ood_samples": 0,
+              "final_merkle_depth": 11,
+              "final_poly_len": 8,
+              "final_pow_bits": 24,
+              "final_queries": 97,
+              "initial_folding_factor": 4,
+              "max_merkle_depth": 17,
+              "name": "witness",
+              "num_rounds": 3,
+              "num_variables": 19,
+              "round_folding_factors": [
+                4,
+                4,
+                4
+              ],
+              "round_merkle_depths": [
+                17,
+                13,
+                12
+              ],
+              "round_pow_bits": [
+                24,
+                24,
+                24
+              ],
+              "round_queries": [
+                142,
+                142,
+                101
+              ],
+              "starting_folding_pow_bits": 0,
+              "sum_queries_times_merkle_depth": 6539,
+              "sum_queries_times_row_width": 7712,
+              "total_queries_all_rounds": 482
+            },
+            {
+              "commitment_ood_samples": 0,
+              "final_merkle_depth": 14,
+              "final_poly_len": 64,
+              "final_pow_bits": 24,
+              "final_queries": 97,
+              "initial_folding_factor": 6,
+              "max_merkle_depth": 20,
+              "name": "fixed_value",
+              "num_rounds": 3,
+              "num_variables": 24,
+              "round_folding_factors": [
+                6,
+                4,
+                4
+              ],
+              "round_merkle_depths": [
+                20,
+                16,
+                15
+              ],
+              "round_pow_bits": [
+                24,
+                24,
+                24
+              ],
+              "round_queries": [
+                142,
+                142,
+                101
+              ],
+              "starting_folding_pow_bits": 0,
+              "sum_queries_times_merkle_depth": 7985,
+              "sum_queries_times_row_width": 14528,
+              "total_queries_all_rounds": 482
+            },
+            {
+              "commitment_ood_samples": 0,
+              "final_merkle_depth": 14,
+              "final_poly_len": 64,
+              "final_pow_bits": 24,
+              "final_queries": 97,
+              "initial_folding_factor": 6,
+              "max_merkle_depth": 20,
+              "name": "read_0",
+              "num_rounds": 3,
+              "num_variables": 24,
+              "round_folding_factors": [
+                6,
+                4,
+                4
+              ],
+              "round_merkle_depths": [
+                20,
+                16,
+                15
+              ],
+              "round_pow_bits": [
+                24,
+                24,
+                24
+              ],
+              "round_queries": [
+                142,
+                142,
+                101
+              ],
+              "starting_folding_pow_bits": 0,
+              "sum_queries_times_merkle_depth": 7985,
+              "sum_queries_times_row_width": 14528,
+              "total_queries_all_rounds": 482
+            },
+            {
+              "commitment_ood_samples": 0,
+              "final_merkle_depth": 12,
+              "final_poly_len": 16,
+              "final_pow_bits": 24,
+              "final_queries": 97,
+              "initial_folding_factor": 6,
+              "max_merkle_depth": 18,
+              "name": "read_1",
+              "num_rounds": 3,
+              "num_variables": 22,
+              "round_folding_factors": [
+                6,
+                4,
+                4
+              ],
+              "round_merkle_depths": [
+                18,
+                14,
+                13
+              ],
+              "round_pow_bits": [
+                24,
+                24,
+                24
+              ],
+              "round_queries": [
+                142,
+                142,
+                101
+              ],
+              "starting_folding_pow_bits": 0,
+              "sum_queries_times_merkle_depth": 7021,
+              "sum_queries_times_row_width": 14528,
+              "total_queries_all_rounds": 482
+            }
+          ],
+          "ops_layer_count": 21,
+          "total_queries_times_merkle_depth": 29530,
+          "total_queries_times_row_width": 51296,
+          "total_whir_queries_across_all_arguments": 1928,
+          "whir_argument_count": 4
+        },
+        "status": "proved_fresh_zoo02",
+        "step_counts": [
+          2271,
+          8646,
+          119806,
+          65964,
+          16418,
+          5802905
+        ],
+        "total_shards_for_settlement": 128,
+        "trace_root": "50d404e44e9f2a37a8a110cc78cacee236a028589769d0b6884f85b29ad35d39",
+        "trace_vm_accepted": true,
+        "trace_vm_seconds": 8.557418477,
+        "trace_vm_steps": 6016010,
+        "vk_bytes": 39005577,
+        "vk_sha256": "a1767b9114a7b5e10b9bc0f67ee85f778397a34bad4ee0aaeb4246bdbdafeca9"
+      },
+      {
+        "actual_garbled_w64_leaf": {
+          "eval_seconds": null,
+          "exit_tamper_verdict": false,
+          "garble_seconds": 3.07425171,
+          "honest_ciphertext_sha256": "0a27e88a31017e3810c24a8a0e400f47b0b6def1a377dad470916837901d88a2",
+          "honest_verdict": true,
+          "measured_ciphertext_bytes": 247254832,
+          "width": 64,
+          "window_start_step": 3347050
+        },
+        "cold_cpu_verify_ok": true,
+        "cost_separation": {
+          "complete_settlement_extrapolated_fused64_tib": 167.94,
+          "per_fill_extrapolated_fused64_gib": 2687.04,
+          "sampled_w64_leaf_measured_bytes": 247254832,
+          "single_shard_extrapolated_fused64_bytes": 11540760000576,
+          "single_shard_extrapolated_fused64_gib": 10748.17,
+          "single_shard_extrapolated_naive_bytes": 174309521437824
+        },
+        "extrapolated_fused64_reduction_vs_own_naive_x": 15.1,
+        "extrapolated_fused64_whole_trace_bytes": 11540760000576,
+        "extrapolated_naive_generic_whole_trace_bytes": 174309521437824,
+        "fills_in_shard": 4,
+        "fused64_total_dispute_leaves": 312485,
+        "gpu_peak_vram_mib": 579.9,
+        "label": "rel3_m4_r2_f6_4_p24",
+        "native_verify_seconds": 0.019287563,
+        "ok": true,
+        "profile": "r2_f6_4_p24",
+        "proof_bytes": 664066,
+        "proof_sha256": "77fb3674819c033994d0d373a0ac77e867d9598dbeff281f7293722d88f9f7a4",
+        "prove_seconds": 9.519603901,
+        "prover_peak_rss_mib": 2055.1,
+        "relation_id": "experimental/shz-auction-account-accum-validity/v1",
+        "rom_code_len": 96694,
+        "setup_seconds": 16.25894572,
+        "soundness_assumption": "JohnsonBound",
+        "spark_spec_parameters": {
+          "audit_embedded": true,
+          "mem_layer_count": 20,
+          "num_cons": 524288,
+          "num_io": 212,
+          "num_rounds_x": 19,
+          "num_rounds_y": 20,
+          "num_vars": 524288,
+          "openings": [
+            {
+              "commitment_ood_samples": 1,
+              "final_merkle_depth": 11,
+              "final_poly_len": 8,
+              "final_pow_bits": 22,
+              "final_queries": 25,
+              "initial_folding_factor": 4,
+              "max_merkle_depth": 17,
+              "name": "witness",
+              "num_rounds": 3,
+              "num_variables": 19,
+              "round_folding_factors": [
+                4,
+                4,
+                4
+              ],
+              "round_merkle_depths": [
+                17,
+                13,
+                12
+              ],
+              "round_pow_bits": [
+                24,
+                24,
+                23
+              ],
+              "round_queries": [
+                104,
+                104,
+                40
+              ],
+              "starting_folding_pow_bits": 6,
+              "sum_queries_times_merkle_depth": 3875,
+              "sum_queries_times_row_width": 4368,
+              "total_queries_all_rounds": 273
+            },
+            {
+              "commitment_ood_samples": 1,
+              "final_merkle_depth": 14,
+              "final_poly_len": 64,
+              "final_pow_bits": 22,
+              "final_queries": 25,
+              "initial_folding_factor": 6,
+              "max_merkle_depth": 20,
+              "name": "fixed_value",
+              "num_rounds": 3,
+              "num_variables": 24,
+              "round_folding_factors": [
+                6,
+                4,
+                4
+              ],
+              "round_merkle_depths": [
+                20,
+                16,
+                15
+              ],
+              "round_pow_bits": [
+                24,
+                24,
+                23
+              ],
+              "round_queries": [
+                104,
+                104,
+                40
+              ],
+              "starting_folding_pow_bits": 11,
+              "sum_queries_times_merkle_depth": 4694,
+              "sum_queries_times_row_width": 9360,
+              "total_queries_all_rounds": 273
+            },
+            {
+              "commitment_ood_samples": 1,
+              "final_merkle_depth": 14,
+              "final_poly_len": 64,
+              "final_pow_bits": 22,
+              "final_queries": 25,
+              "initial_folding_factor": 6,
+              "max_merkle_depth": 20,
+              "name": "read_0",
+              "num_rounds": 3,
+              "num_variables": 24,
+              "round_folding_factors": [
+                6,
+                4,
+                4
+              ],
+              "round_merkle_depths": [
+                20,
+                16,
+                15
+              ],
+              "round_pow_bits": [
+                24,
+                24,
+                23
+              ],
+              "round_queries": [
+                104,
+                104,
+                40
+              ],
+              "starting_folding_pow_bits": 11,
+              "sum_queries_times_merkle_depth": 4694,
+              "sum_queries_times_row_width": 9360,
+              "total_queries_all_rounds": 273
+            },
+            {
+              "commitment_ood_samples": 1,
+              "final_merkle_depth": 12,
+              "final_poly_len": 16,
+              "final_pow_bits": 22,
+              "final_queries": 25,
+              "initial_folding_factor": 6,
+              "max_merkle_depth": 18,
+              "name": "read_1",
+              "num_rounds": 3,
+              "num_variables": 22,
+              "round_folding_factors": [
+                6,
+                4,
+                4
+              ],
+              "round_merkle_depths": [
+                18,
+                14,
+                13
+              ],
+              "round_pow_bits": [
+                24,
+                24,
+                23
+              ],
+              "round_queries": [
+                104,
+                104,
+                40
+              ],
+              "starting_folding_pow_bits": 9,
+              "sum_queries_times_merkle_depth": 4148,
+              "sum_queries_times_row_width": 9360,
+              "total_queries_all_rounds": 273
+            }
+          ],
+          "ops_layer_count": 21,
+          "total_queries_times_merkle_depth": 17411,
+          "total_queries_times_row_width": 32448,
+          "total_whir_queries_across_all_arguments": 1092,
+          "whir_argument_count": 4
+        },
+        "status": "proved_fresh_zoo02",
+        "step_counts": [
+          2197,
+          4732,
+          86101,
+          36460,
+          10649,
+          3291770
+        ],
+        "total_shards_for_settlement": 16,
+        "trace_root": "ae9b408038461d45963bbe5f3184e3986fefac0e7736b9fdefc109835f04ec5b",
+        "trace_vm_accepted": true,
+        "trace_vm_seconds": 1.894293469,
+        "trace_vm_steps": 3431909,
+        "vk_bytes": 47506537,
+        "vk_sha256": "4bb4aa6e792c15e2c10bf8c415070623cb38fc7ea1c1b89333292e63e7e43578"
+      },
+      {
+        "actual_garbled_w64_leaf": {
+          "eval_seconds": null,
+          "exit_tamper_verdict": false,
+          "garble_seconds": 3.36534596,
+          "honest_ciphertext_sha256": "ca75a894c1e451e104ecef7646480eaa148cc5fea8ae48b3606b90ca6cea5d0b",
+          "honest_verdict": true,
+          "measured_ciphertext_bytes": 247254848,
+          "width": 64,
+          "window_start_step": 3348492
+        },
+        "cold_cpu_verify_ok": false,
+        "cost_separation": {
+          "complete_settlement_extrapolated_fused64_tib": 1342.03,
+          "per_fill_extrapolated_fused64_gib": 1342.03,
+          "sampled_w64_leaf_measured_bytes": 247254848,
+          "single_shard_extrapolated_fused64_bytes": 11527911186224,
+          "single_shard_extrapolated_fused64_gib": 10736.2,
+          "single_shard_extrapolated_naive_bytes": 174398262178192
+        },
+        "extrapolated_fused64_reduction_vs_own_naive_x": 15.13,
+        "extrapolated_fused64_whole_trace_bytes": 11527911186224,
+        "extrapolated_naive_generic_whole_trace_bytes": 174398262178192,
+        "fills_in_shard": 8,
+        "fused64_total_dispute_leaves": 311609,
+        "gpu_peak_vram_mib": 579.9,
+        "label": "rel4_leaf_m8_r2_f6_4_p24",
+        "native_verify_seconds": 0.021700093,
+        "ok": true,
+        "profile": "r2_f6_4_p24",
+        "proof_bytes": 664210,
+        "proof_sha256": "0b296004ee6e78f859c4deb74c8fb3a2459700ffecc6490232c6154ca20b109f",
+        "prove_seconds": 5.426119647,
+        "prover_peak_rss_mib": 2061.5,
+        "relation_id": "experimental/shz-auction-leaf/v1",
+        "rom_code_len": 96686,
+        "setup_seconds": 9.035834288,
+        "soundness_assumption": "JohnsonBound",
+        "spark_spec_parameters": {
+          "audit_embedded": true,
+          "mem_layer_count": 20,
+          "num_cons": 524288,
+          "num_io": 96,
+          "num_rounds_x": 19,
+          "num_rounds_y": 20,
+          "num_vars": 524288,
+          "openings": [
+            {
+              "commitment_ood_samples": 1,
+              "final_merkle_depth": 11,
+              "final_poly_len": 8,
+              "final_pow_bits": 22,
+              "final_queries": 25,
+              "initial_folding_factor": 4,
+              "max_merkle_depth": 17,
+              "name": "witness",
+              "num_rounds": 3,
+              "num_variables": 19,
+              "round_folding_factors": [
+                4,
+                4,
+                4
+              ],
+              "round_merkle_depths": [
+                17,
+                13,
+                12
+              ],
+              "round_pow_bits": [
+                24,
+                24,
+                23
+              ],
+              "round_queries": [
+                104,
+                104,
+                40
+              ],
+              "starting_folding_pow_bits": 6,
+              "sum_queries_times_merkle_depth": 3875,
+              "sum_queries_times_row_width": 4368,
+              "total_queries_all_rounds": 273
+            },
+            {
+              "commitment_ood_samples": 1,
+              "final_merkle_depth": 14,
+              "final_poly_len": 64,
+              "final_pow_bits": 22,
+              "final_queries": 25,
+              "initial_folding_factor": 6,
+              "max_merkle_depth": 20,
+              "name": "fixed_value",
+              "num_rounds": 3,
+              "num_variables": 24,
+              "round_folding_factors": [
+                6,
+                4,
+                4
+              ],
+              "round_merkle_depths": [
+                20,
+                16,
+                15
+              ],
+              "round_pow_bits": [
+                24,
+                24,
+                23
+              ],
+              "round_queries": [
+                104,
+                104,
+                40
+              ],
+              "starting_folding_pow_bits": 11,
+              "sum_queries_times_merkle_depth": 4694,
+              "sum_queries_times_row_width": 9360,
+              "total_queries_all_rounds": 273
+            },
+            {
+              "commitment_ood_samples": 1,
+              "final_merkle_depth": 14,
+              "final_poly_len": 64,
+              "final_pow_bits": 22,
+              "final_queries": 25,
+              "initial_folding_factor": 6,
+              "max_merkle_depth": 20,
+              "name": "read_0",
+              "num_rounds": 3,
+              "num_variables": 24,
+              "round_folding_factors": [
+                6,
+                4,
+                4
+              ],
+              "round_merkle_depths": [
+                20,
+                16,
+                15
+              ],
+              "round_pow_bits": [
+                24,
+                24,
+                23
+              ],
+              "round_queries": [
+                104,
+                104,
+                40
+              ],
+              "starting_folding_pow_bits": 11,
+              "sum_queries_times_merkle_depth": 4694,
+              "sum_queries_times_row_width": 9360,
+              "total_queries_all_rounds": 273
+            },
+            {
+              "commitment_ood_samples": 1,
+              "final_merkle_depth": 12,
+              "final_poly_len": 16,
+              "final_pow_bits": 22,
+              "final_queries": 25,
+              "initial_folding_factor": 6,
+              "max_merkle_depth": 18,
+              "name": "read_1",
+              "num_rounds": 3,
+              "num_variables": 22,
+              "round_folding_factors": [
+                6,
+                4,
+                4
+              ],
+              "round_merkle_depths": [
+                18,
+                14,
+                13
+              ],
+              "round_pow_bits": [
+                24,
+                24,
+                23
+              ],
+              "round_queries": [
+                104,
+                104,
+                40
+              ],
+              "starting_folding_pow_bits": 9,
+              "sum_queries_times_merkle_depth": 4148,
+              "sum_queries_times_row_width": 9360,
+              "total_queries_all_rounds": 273
+            }
+          ],
+          "ops_layer_count": 21,
+          "total_queries_times_merkle_depth": 17411,
+          "total_queries_times_row_width": 32448,
+          "total_whir_queries_across_all_arguments": 1092,
+          "whir_argument_count": 4
+        },
+        "status": "proved_fresh_zoo02",
+        "step_counts": [
+          2183,
+          4732,
+          85615,
+          36460,
+          10668,
+          3293693
+        ],
+        "total_shards_for_settlement": 128,
+        "trace_root": "12aa498f9a46716d8f38395a885de1a2e0f2660a2fe82340710c07531e14c2d8",
+        "trace_vm_accepted": true,
+        "trace_vm_seconds": 1.8820003,
+        "trace_vm_steps": 3433351,
+        "vk_bytes": 49339597,
+        "vk_sha256": "0cb07ff93fd3f92768f8f345d8b693ac4fa9bb0b601ad865cb1be97b1106db57"
+      },
+      {
+        "actual_garbled_w64_leaf": null,
+        "cold_cpu_verify_ok": true,
+        "cost_separation": {
+          "complete_settlement_extrapolated_fused64_tib": 276.57,
+          "per_fill_extrapolated_fused64_gib": 2212.56,
+          "sampled_w64_leaf_measured_bytes": null,
+          "single_shard_extrapolated_fused64_bytes": 19005704213504,
+          "single_shard_extrapolated_fused64_gib": 17700.44,
+          "single_shard_extrapolated_naive_bytes": 307252853932736
+        },
+        "extrapolated_fused64_reduction_vs_own_naive_x": 16.17,
+        "extrapolated_fused64_whole_trace_bytes": 19005704213504,
+        "extrapolated_naive_generic_whole_trace_bytes": 307252853932736,
+        "fills_in_shard": 8,
+        "fused64_total_dispute_leaves": 486037,
+        "gpu_peak_vram_mib": 579.9,
+        "label": "rel4_leaf_m8_r2_f6_4_p24_unique",
+        "native_verify_seconds": 0.032928628,
+        "ok": true,
+        "profile": "r2_f6_4_p24_unique",
+        "proof_bytes": 1079578,
+        "proof_sha256": "eebc9b26f2f0c62c05e25a3fb09add469f03cfcc29a26a4798f2cb5b15a6947f",
+        "prove_seconds": 5.229855956,
+        "prover_peak_rss_mib": 2062.0,
+        "relation_id": "experimental/shz-auction-leaf/v1",
+        "rom_code_len": 92528,
+        "setup_seconds": 7.782327905,
+        "soundness_assumption": "UniqueDecoding",
+        "spark_spec_parameters": {
+          "audit_embedded": true,
+          "mem_layer_count": 20,
+          "num_cons": 524288,
+          "num_io": 96,
+          "num_rounds_x": 19,
+          "num_rounds_y": 20,
+          "num_vars": 524288,
+          "openings": [
+            {
+              "commitment_ood_samples": 0,
+              "final_merkle_depth": 11,
+              "final_poly_len": 8,
+              "final_pow_bits": 24,
+              "final_queries": 97,
+              "initial_folding_factor": 4,
+              "max_merkle_depth": 17,
+              "name": "witness",
+              "num_rounds": 3,
+              "num_variables": 19,
+              "round_folding_factors": [
+                4,
+                4,
+                4
+              ],
+              "round_merkle_depths": [
+                17,
+                13,
+                12
+              ],
+              "round_pow_bits": [
+                24,
+                24,
+                24
+              ],
+              "round_queries": [
+                142,
+                142,
+                101
+              ],
+              "starting_folding_pow_bits": 0,
+              "sum_queries_times_merkle_depth": 6539,
+              "sum_queries_times_row_width": 7712,
+              "total_queries_all_rounds": 482
+            },
+            {
+              "commitment_ood_samples": 0,
+              "final_merkle_depth": 14,
+              "final_poly_len": 64,
+              "final_pow_bits": 24,
+              "final_queries": 97,
+              "initial_folding_factor": 6,
+              "max_merkle_depth": 20,
+              "name": "fixed_value",
+              "num_rounds": 3,
+              "num_variables": 24,
+              "round_folding_factors": [
+                6,
+                4,
+                4
+              ],
+              "round_merkle_depths": [
+                20,
+                16,
+                15
+              ],
+              "round_pow_bits": [
+                24,
+                24,
+                24
+              ],
+              "round_queries": [
+                142,
+                142,
+                101
+              ],
+              "starting_folding_pow_bits": 0,
+              "sum_queries_times_merkle_depth": 7985,
+              "sum_queries_times_row_width": 14528,
+              "total_queries_all_rounds": 482
+            },
+            {
+              "commitment_ood_samples": 0,
+              "final_merkle_depth": 14,
+              "final_poly_len": 64,
+              "final_pow_bits": 24,
+              "final_queries": 97,
+              "initial_folding_factor": 6,
+              "max_merkle_depth": 20,
+              "name": "read_0",
+              "num_rounds": 3,
+              "num_variables": 24,
+              "round_folding_factors": [
+                6,
+                4,
+                4
+              ],
+              "round_merkle_depths": [
+                20,
+                16,
+                15
+              ],
+              "round_pow_bits": [
+                24,
+                24,
+                24
+              ],
+              "round_queries": [
+                142,
+                142,
+                101
+              ],
+              "starting_folding_pow_bits": 0,
+              "sum_queries_times_merkle_depth": 7985,
+              "sum_queries_times_row_width": 14528,
+              "total_queries_all_rounds": 482
+            },
+            {
+              "commitment_ood_samples": 0,
+              "final_merkle_depth": 12,
+              "final_poly_len": 16,
+              "final_pow_bits": 24,
+              "final_queries": 97,
+              "initial_folding_factor": 6,
+              "max_merkle_depth": 18,
+              "name": "read_1",
+              "num_rounds": 3,
+              "num_variables": 22,
+              "round_folding_factors": [
+                6,
+                4,
+                4
+              ],
+              "round_merkle_depths": [
+                18,
+                14,
+                13
+              ],
+              "round_pow_bits": [
+                24,
+                24,
+                24
+              ],
+              "round_queries": [
+                142,
+                142,
+                101
+              ],
+              "starting_folding_pow_bits": 0,
+              "sum_queries_times_merkle_depth": 7021,
+              "sum_queries_times_row_width": 14528,
+              "total_queries_all_rounds": 482
+            }
+          ],
+          "ops_layer_count": 21,
+          "total_queries_times_merkle_depth": 29530,
+          "total_queries_times_row_width": 51296,
+          "total_whir_queries_across_all_arguments": 1928,
+          "whir_argument_count": 4
+        },
+        "status": "proved_fresh_zoo02",
+        "step_counts": [
+          2264,
+          8646,
+          119448,
+          65964,
+          16466,
+          5818392
+        ],
+        "total_shards_for_settlement": 16,
+        "trace_root": "2f7e47a20ff4215a61deb948492b8bb60de66ce3027728bf5aad99b160117bb9",
+        "trace_vm_accepted": true,
+        "trace_vm_seconds": 3.482843794,
+        "trace_vm_steps": 6031180,
+        "vk_bytes": 49339597,
+        "vk_sha256": "ad9886c7315cebee65313407c568f7bbf9ed0520cedc538320534a6610e2e933"
+      },
+      {
+        "actual_garbled_w64_leaf": {
+          "eval_seconds": null,
+          "exit_tamper_verdict": false,
+          "garble_seconds": 5.411735313,
+          "honest_ciphertext_sha256": "fcc80bf517446c9d2546ebbf0b1897857a072a226a1057409a9c8e74160e2fe6",
+          "honest_verdict": true,
+          "measured_ciphertext_bytes": 370618928,
+          "width": 64,
+          "window_start_step": 3636123
+        },
+        "cold_cpu_verify_ok": true,
+        "cost_separation": {
+          "complete_settlement_extrapolated_fused64_tib": 11.16,
+          "per_fill_extrapolated_fused64_gib": 11.16,
+          "sampled_w64_leaf_measured_bytes": 370618928,
+          "single_shard_extrapolated_fused64_bytes": 12275680420624,
+          "single_shard_extrapolated_fused64_gib": 11432.62,
+          "single_shard_extrapolated_naive_bytes": 184738136759472
+        },
+        "extrapolated_fused64_reduction_vs_own_naive_x": 15.05,
+        "extrapolated_fused64_whole_trace_bytes": 12275680420624,
+        "extrapolated_naive_generic_whole_trace_bytes": 184738136759472,
+        "fills_in_shard": 1024,
+        "fused64_total_dispute_leaves": 329752,
+        "gpu_peak_vram_mib": 1158.9,
+        "label": "rel4_epoch_1024_r2_f6_4_p24",
+        "native_verify_seconds": 0.015608092,
+        "ok": true,
+        "profile": "r2_f6_4_p24",
+        "proof_bytes": 722732,
+        "proof_sha256": "4c7b70aac08d59769f873dad0a9aa8b716d3d0b610d59cea524de9679849f402",
+        "prove_seconds": 7.62437687,
+        "prover_peak_rss_mib": 3784.4,
+        "relation_id": "experimental/shz-auction-epoch-agg/v1",
+        "rom_code_len": 102114,
+        "setup_seconds": 14.157695976,
+        "soundness_assumption": "JohnsonBound",
+        "spark_spec_parameters": {
+          "audit_embedded": true,
+          "mem_layer_count": 21,
+          "num_cons": 1048576,
+          "num_io": 160,
+          "num_rounds_x": 20,
+          "num_rounds_y": 21,
+          "num_vars": 1048576,
+          "openings": [
+            {
+              "commitment_ood_samples": 1,
+              "final_merkle_depth": 12,
+              "final_poly_len": 16,
+              "final_pow_bits": 22,
+              "final_queries": 25,
+              "initial_folding_factor": 4,
+              "max_merkle_depth": 18,
+              "name": "witness",
+              "num_rounds": 3,
+              "num_variables": 20,
+              "round_folding_factors": [
+                4,
+                4,
+                4
+              ],
+              "round_merkle_depths": [
+                18,
+                14,
+                13
+              ],
+              "round_pow_bits": [
+                24,
+                24,
+                23
+              ],
+              "round_queries": [
+                104,
+                104,
+                40
+              ],
+              "starting_folding_pow_bits": 7,
+              "sum_queries_times_merkle_depth": 4148,
+              "sum_queries_times_row_width": 4368,
+              "total_queries_all_rounds": 273
+            },
+            {
+              "commitment_ood_samples": 1,
+              "final_merkle_depth": 14,
+              "final_poly_len": 8,
+              "final_pow_bits": 23,
+              "final_queries": 18,
+              "initial_folding_factor": 6,
+              "max_merkle_depth": 21,
+              "name": "fixed_value",
+              "num_rounds": 4,
+              "num_variables": 25,
+              "round_folding_factors": [
+                6,
+                4,
+                4,
+                4
+              ],
+              "round_merkle_depths": [
+                21,
+                17,
+                16,
+                15
+              ],
+              "round_pow_bits": [
+                24,
+                24,
+                23,
+                22
+              ],
+              "round_queries": [
+                104,
+                104,
+                40,
+                25
+              ],
+              "starting_folding_pow_bits": 12,
+              "sum_queries_times_merkle_depth": 5219,
+              "sum_queries_times_row_width": 9648,
+              "total_queries_all_rounds": 291
+            },
+            {
+              "commitment_ood_samples": 1,
+              "final_merkle_depth": 14,
+              "final_poly_len": 8,
+              "final_pow_bits": 23,
+              "final_queries": 18,
+              "initial_folding_factor": 6,
+              "max_merkle_depth": 21,
+              "name": "read_0",
+              "num_rounds": 4,
+              "num_variables": 25,
+              "round_folding_factors": [
+                6,
+                4,
+                4,
+                4
+              ],
+              "round_merkle_depths": [
+                21,
+                17,
+                16,
+                15
+              ],
+              "round_pow_bits": [
+                24,
+                24,
+                23,
+                22
+              ],
+              "round_queries": [
+                104,
+                104,
+                40,
+                25
+              ],
+              "starting_folding_pow_bits": 12,
+              "sum_queries_times_merkle_depth": 5219,
+              "sum_queries_times_row_width": 9648,
+              "total_queries_all_rounds": 291
+            },
+            {
+              "commitment_ood_samples": 1,
+              "final_merkle_depth": 13,
+              "final_poly_len": 32,
+              "final_pow_bits": 22,
+              "final_queries": 25,
+              "initial_folding_factor": 6,
+              "max_merkle_depth": 19,
+              "name": "read_1",
+              "num_rounds": 3,
+              "num_variables": 23,
+              "round_folding_factors": [
+                6,
+                4,
+                4
+              ],
+              "round_merkle_depths": [
+                19,
+                15,
+                14
+              ],
+              "round_pow_bits": [
+                24,
+                24,
+                23
+              ],
+              "round_queries": [
+                104,
+                104,
+                40
+              ],
+              "starting_folding_pow_bits": 10,
+              "sum_queries_times_merkle_depth": 4421,
+              "sum_queries_times_row_width": 9360,
+              "total_queries_all_rounds": 273
+            }
+          ],
+          "ops_layer_count": 22,
+          "total_queries_times_merkle_depth": 19007,
+          "total_queries_times_row_width": 33024,
+          "total_whir_queries_across_all_arguments": 1128,
+          "whir_argument_count": 4
+        },
+        "status": "proved_fresh_zoo02",
+        "step_counts": [
+          2274,
+          4912,
+          93744,
+          34658,
+          12103,
+          3488663
+        ],
+        "total_shards_for_settlement": 1,
+        "trace_root": "469b466ebacc8644ac6b4db1e768036b9487c59fdfdcca782bec0e9001b493b1",
+        "trace_vm_accepted": true,
+        "trace_vm_seconds": 2.386503735,
+        "trace_vm_steps": 3636354,
+        "vk_bytes": 70287297,
+        "vk_sha256": "8299ba67cd98ef58e12734b33ab2f214db3c67e6b9eb79bf7ac0cb79b570741f"
+      }
+    ],
+    "funded_verdict_binding": false,
+    "production_ready": false,
+    "schema": "shz-auction-01/bitvm-trace-and-garbling-audit/v1"
+  },
+  "phase_e_regtest_controls": {
+    "schema": "shz-auction-01/regtest-settlement-controls/v1",
+    "bitcoin_core_provenance": {
+      "version": 310100,
+      "subversion": "/Satoshi:31.1.0/",
+      "chain": "regtest",
+      "synthetic_funds_only": true
+    },
+    "workload_id": "shz_auction_conc_1024",
+    "fills_settled_on_regtest": 16,
+    "active_accounts": 17,
+    "net_winners": 6,
+    "vaults_used": 4,
+    "epoch_settlement_root_hex": "81753b3a56ae309caf9a92958455baf978e2505a42df2033a2dbc973cb56c137",
+    "bitvm_statement_anchor_hex": "013bab914d62486182cc4cebb7d55047e5dfb6610c2bd83b5dec8c603abbe875",
+    "bound_proof_metadata": {
+      "relation_id": "experimental/shz-auction-epoch-agg/v1",
+      "whir_profile": "r2_f6_4_p24",
+      "vk_sha256": "8299ba67cd98ef58e12734b33ab2f214db3c67e6b9eb79bf7ac0cb79b570741f",
+      "trace_root": "469b466ebacc8644ac6b4db1e768036b9487c59fdfdcca782bec0e9001b493b1"
+    },
+    "settlement_weight_controls": {
+      "bilateral_16_cets": {
+        "tx_count": 16,
+        "total_weight_wu": 9856,
+        "total_vsize": 2464,
+        "total_witness_bytes": 1088,
+        "weight_per_fill_wu": 616.0,
+        "sample_txids": [
+          "066fae3e996677674aa71c82a534310ba8d7881dc60265eccc550c88b1699b63",
+          "dfb6cfea502223f6eb0995148ac89b3fbf2bb3b6c0b99c08db80ac11b20644d2",
+          "8f820eaeeef0eb453262cedd68cbe5cc49744c8c4f66473f559bb60f7c7daaa2"
+        ]
+      },
+      "account_level_netting_1tx": {
+        "tx_count": 1,
+        "inputs": 17,
+        "outputs": 19,
+        "weight_wu": 7124,
+        "vsize": 1781,
+        "witness_bytes": 1124,
+        "weight_reduction_vs_bilateral_pct": 27.72,
+        "txid": "2b162708348e584337f90bb265bf73e4bcc196751e63139cb10ecc3a14dc995c"
+      },
+      "utxoref_multilateral_full_cashout_1tx": {
+        "tx_count": 1,
+        "inputs": 4,
+        "outputs": 12,
+        "weight_wu": 2930,
+        "vsize": 733,
+        "witness_bytes": 266,
+        "weight_reduction_vs_bilateral_pct": 70.27,
+        "txid": "f6f5e3f4e20de2dd8ae1050c1a5c3815a3fb234dd4b9f30ff9547e7907dc929b"
+      },
+      "utxoref_multilateral_vault_retained_1tx": {
+        "tx_count": 1,
+        "inputs": 4,
+        "outputs": 6,
+        "weight_wu": 1898,
+        "vsize": 475,
+        "witness_bytes": 266,
+        "weight_reduction_vs_bilateral_pct": 80.74,
+        "txid": "65615654c5048510a23e0957c97e8da01a622a5c7cfae53423ad3b179d6382d5"
+      }
+    },
+    "bitvm3_optimistic_dispute_control": {
+      "honest_assert_wu": 892,
+      "honest_payout_wu": 548,
+      "honest_total_wu": 1440,
+      "premature_csv_payout_rejected": true,
+      "fraud_assert_wu": 892,
+      "challenge_kickoff_wu": 793,
+      "wrong_preimage_disprove_rejected": true,
+      "reject_label_slash_wu": 629,
+      "equivocation_slash_wu": 649,
+      "dispute_total_wu": 2314
+    },
+    "production_ready": false,
+    "funded_verdict_binding": false,
+    "unresolved_consensus_gaps": [
+      "Stock Bitcoin Core cannot natively verify WHIR proofs or execute garbled circuits on-chain; reject-label and equivocation hashlocks use synthetic test preimages without funded garbled-circuit binding.",
+      "Tier-2 epoch aggregation does not recursively verify Tier-1 WHIR proofs inside R1CS; full settlement enforcement requires either verifying all leaves or a funded hierarchical leaf-bisection dispute game.",
+      "Participant BIP-340/FROST order authorizations and oracle attestation signatures remain outside the R1CS relation."
+    ]
+  },
+  "unresolved_obligations": [
+    "Tier-2 epoch aggregation (Relation 4) proves algebraic & Merkle aggregation of committed Tier-1 auction leaf digests without recursive WHIR verification inside R1CS; full soundness requires verifying all L leaf proofs or enforcing a funded hierarchical BitVM3 dispute game.",
+    "Participant BIP-340/FROST order authorizations, net-settlement consents, and DLC oracle attestation signatures remain external to R1CS (verified natively prior to proving).",
+    "Relations 2, 3, and 4 carry distinct experimental relation IDs and do not claim semantic equivalence to SatsHedgeZero's 600B LNMJNL01 transcript schema (Relation 1).",
+    "Stock Bitcoin Core regtest dispute controls use synthetic test reject-label and equivocation hashlocks; funded garbled-circuit verdict binding remains unbuilt (`funded_verdict_binding: false`, `production_ready: false`).",
+    "Spartan-WHIR KoalaBear 8-element Poseidon2 digest caps composed security at 116-bit classical (~75.6-bit quantum BHT); 128-bit post-quantum collision security requires widening the digest to 13 elements."
+  ],
+  "reproducibility_bundle": {
+    "repo_relative_dir": "verifier_zoo/evidence/shz_auction_01_repro_bundle",
+    "total_bytes": 4519276,
+    "within_git_100mb_limit": true,
+    "fixtures": [
+      {
+        "label": "rel1_k1_r2_f6_4_p24",
+        "rel_path": "verifier_zoo/evidence/shz_auction_01_repro_bundle/rel1_k1_r2_f6_4_p24",
+        "files": {
+          "spark_proof.bin": {
+            "bytes": 663730,
+            "sha256": "1070de0e4c3ca5842369948bc88ffd1036393a90d762b3ab3b88969728244b22"
+          },
+          "public_inputs.bin": {
+            "bytes": 584,
+            "sha256": "aeb2ef9371178810b3b798e6ea0a8fd34d823336dfdbd59ca5409a74f8a98a84"
+          },
+          "spark_vk_compact.json": {
+            "bytes": 5647,
+            "sha256": "f70e55b2fe243e479b329f87d1039e0e118b54eb8f79355a26735bb98e7937e8"
+          },
+          "cold_verify.json": {
+            "bytes": 1022,
+            "sha256": "a1b671d206c8943fee701f381cdbfd0ef32eb8ad6b1a8e82745d0024280c10d2"
+          },
+          "receipt.json": {
+            "bytes": 3050,
+            "sha256": "0146715da118682f81f0ff2b17aaf175ee225043d1da5f4fdb169d969f4c27ff"
+          }
+        }
+      },
+      {
+        "label": "rel2_m8_r2_f6_4_p24",
+        "rel_path": "verifier_zoo/evidence/shz_auction_01_repro_bundle/rel2_m8_r2_f6_4_p24",
+        "files": {
+          "spark_proof.bin": {
+            "bytes": 664514,
+            "sha256": "d9fe9bd5e1f064f0f50f9dd553e1833eb9e853ad068c96f96f1956ad68e0b13e"
+          },
+          "public_inputs.bin": {
+            "bytes": 600,
+            "sha256": "9154188d2903b9be25ae5778ee72276d875522e60d6a1812882efa3a8c12a680"
+          },
+          "spark_vk_compact.json": {
+            "bytes": 5644,
+            "sha256": "266a4301d96336af6f5b877c2df11e2b452977b1948ec7886a9b6fa97bea95a4"
+          },
+          "cold_verify.json": {
+            "bytes": 1036,
+            "sha256": "3fc5c529222890eee9d2929ff8489d7d6503a40464dee20ba37528f6ef409853"
+          },
+          "receipt.json": {
+            "bytes": 2939,
+            "sha256": "369b2814b10b96b7659f595f7440852359bc0a933a5a034df8bd632353d2a7c2"
+          }
+        }
+      },
+      {
+        "label": "rel2_m8_r2_f6_4_p24_unique",
+        "rel_path": "verifier_zoo/evidence/shz_auction_01_repro_bundle/rel2_m8_r2_f6_4_p24_unique",
+        "files": {
+          "spark_proof.bin": {
+            "bytes": 1078250,
+            "sha256": "507ec6d7762cace35115f2d97d011308e8b0c7f0623f7504982729ec45971a05"
+          },
+          "public_inputs.bin": {
+            "bytes": 600,
+            "sha256": "9154188d2903b9be25ae5778ee72276d875522e60d6a1812882efa3a8c12a680"
+          },
+          "spark_vk_compact.json": {
+            "bytes": 5654,
+            "sha256": "4a19bca76967d2327c60dd67865ecc499e3b2e40d2ca2562720fa8c4125bec8e"
+          },
+          "cold_verify.json": {
+            "bytes": 1031,
+            "sha256": "0ec06c303a6fcf7645f5efb1d2c272f6e372a41836c1c520472e523132ee868a"
+          },
+          "receipt.json": {
+            "bytes": 2966,
+            "sha256": "2c3cf4c4aa3516ada20439b1237d92cb6d32128ead2a67c444bba2938db57d52"
+          }
+        }
+      },
+      {
+        "label": "rel3_m4_r2_f6_4_p24",
+        "rel_path": "verifier_zoo/evidence/shz_auction_01_repro_bundle/rel3_m4_r2_f6_4_p24",
+        "files": {
+          "spark_proof.bin": {
+            "bytes": 664066,
+            "sha256": "77fb3674819c033994d0d373a0ac77e867d9598dbeff281f7293722d88f9f7a4"
+          },
+          "public_inputs.bin": {
+            "bytes": 856,
+            "sha256": "1fe4df7c4cb5eccc56f111352b32d752bcf391cf07d99834897aa02448a11a55"
+          },
+          "spark_vk_compact.json": {
+            "bytes": 5646,
+            "sha256": "7a45c50e07448a093fd6583366510575dc25f62d09b26ef773b474f49a285e3c"
+          },
+          "cold_verify.json": {
+            "bytes": 1218,
+            "sha256": "07b657ac481dee399d5df750a14ef1cbde9902fb4530b7013bc125e8bfbb3fa7"
+          },
+          "receipt.json": {
+            "bytes": 2988,
+            "sha256": "9bdaa6df4662faa86560b66c993eef00103159a9db45c6f86f7d303b7575a8ad"
+          }
+        }
+      },
+      {
+        "label": "rel4_leaf_m8_r2_f6_4_p24",
+        "rel_path": "verifier_zoo/evidence/shz_auction_01_repro_bundle/rel4_leaf_m8_r2_f6_4_p24",
+        "files": {
+          "spark_proof.bin": {
+            "bytes": 664210,
+            "sha256": "0b296004ee6e78f859c4deb74c8fb3a2459700ffecc6490232c6154ca20b109f"
+          },
+          "public_inputs.bin": {
+            "bytes": 392,
+            "sha256": "d1fc28902934350c0c009b98dff32afb826e8e3bd51f3c62d538e309208d06eb"
+          },
+          "spark_vk_compact.json": {
+            "bytes": 5643,
+            "sha256": "49eea995bef146cde6cd4a5c2cee4b99c9c038690644f0615785122a68e0a49d"
+          },
+          "cold_verify.json": {
+            "bytes": 894,
+            "sha256": "c4383733b79c9d60daa2cfb4b229a310abf26e02fa095302b0c3ed6092c269fa"
+          },
+          "receipt.json": {
+            "bytes": 3010,
+            "sha256": "bf9ecc5149be329de4e63df957c64bfaddd9ad1f76ae2878b42f73b83d4d3b5b"
+          }
+        }
+      },
+      {
+        "label": "rel4_epoch_1024_r2_f6_4_p24",
+        "rel_path": "verifier_zoo/evidence/shz_auction_01_repro_bundle/rel4_epoch_1024_r2_f6_4_p24",
+        "files": {
+          "spark_proof.bin": {
+            "bytes": 722732,
+            "sha256": "4c7b70aac08d59769f873dad0a9aa8b716d3d0b610d59cea524de9679849f402"
+          },
+          "public_inputs.bin": {
+            "bytes": 648,
+            "sha256": "25a0191dd7183748b6ae4fe3153f0728277e82dcdd62f0481aaea55d92ff2bec"
+          },
+          "spark_vk_compact.json": {
+            "bytes": 5647,
+            "sha256": "904f00ceb28e13ea434c4147d5cdd6b1ef90ae9fb66be0716fcfa308982bb040"
+          },
+          "cold_verify.json": {
+            "bytes": 1121,
+            "sha256": "6e2eb957650bc02353e19774f3905b9a73e6e385aed6e129a1f141177efdafbb"
+          },
+          "receipt.json": {
+            "bytes": 2938,
+            "sha256": "637d03e9be240928682506664bffa799705469cbfbeca3393fc1f4710c3ac1f6"
+          }
+        }
+      }
+    ]
+  }
+}
