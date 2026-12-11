@@ -30,8 +30,8 @@ class EspressoVMTrackTests(unittest.TestCase):
 
     def test_four_axis_compositional_verdict_and_all_six_unverified(self) -> None:
         verdict = ev.evaluate_bundle(self.bundle, self.manifest)
-        self.assertEqual(verdict["schema"], "bitvm-arena-espressovm-verdict-v5")
-        self.assertEqual(verdict["tranche"], "EspressoVM-13")
+        self.assertEqual(verdict["schema"], "bitvm-arena-espressovm-verdict-v6")
+        self.assertEqual(verdict["tranche"], "EspressoVM-14")
         axes = verdict["four_axis_arena_verdict"]
         self.assertEqual(axes["axis_1_structural_compatibility"]["verdict"], "PASS_STANDARD_P2WSH_REDUCED_POOLS_ONLY")
         self.assertTrue(axes["axis_1_structural_compatibility"]["exact_candidate_identities_verified"])
@@ -48,12 +48,17 @@ class EspressoVMTrackTests(unittest.TestCase):
         self.assertTrue(ax2["liveness_v4_hardware_gate_and_n72_replayed"]["cpu_n72_exceeds_95pct_lower_bound"])
         self.assertFalse(ax2["liveness_v4_hardware_gate_and_n72_replayed"]["throttled_gpu_campaign_repeated"])
         self.assertFalse(ax2["liveness_v4_hardware_gate_and_n72_replayed"]["reduced_gpu_n72_reliability_established"])
+        self.assertFalse(ax2["v14_gpu_hardware_gate_audited"]["throttled_gpu_campaign_repeated"])
 
         ax3 = axes["axis_3_conditional_settlement_safety"]
-        self.assertTrue(ax3["lean_99_theorems_sorry_free"])
+        self.assertTrue(ax3["lean_110_theorems_sorry_free"])
+        self.assertTrue(ax3["cumulative_reorg_and_premise_audit_proved"])
         self.assertTrue(ax3["global_chain_parameterized_finality_and_coupling_proved"])
         self.assertTrue(ax3["bft_quorum_intersection_and_reconfiguration_proved"])
         self.assertTrue(ax3["bft_n4_q3_and_n7_q5_ed25519_independently_verified"])
+        self.assertTrue(ax3["pq_bft_mldsa44_and_slhdsa_independently_verified"])
+        self.assertTrue(ax3["native_pq_comparator_simulated_consensus_explicitly_labeled"])
+        self.assertTrue(ax3["end_to_end_sim_safety_and_completion_separated"])
         self.assertFalse(ax3["simulated_monotonic_counter_provides_physical_hardware_assurance"])
         self.assertTrue(ax3["regtest_260k_censorship_regression_formalized"])
         self.assertTrue(ax3["inclusion_and_finality_assumptions_required_in_both_stock_and_softfork"])
@@ -289,13 +294,65 @@ class EspressoVMTrackTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "scope restriction to modeled architectures"):
             ev.evaluate_bundle(mutated, self.manifest)
 
-    def test_all_twenty_reproducible_negative_results_recorded(self) -> None:
+    def test_all_twenty_four_reproducible_negative_results_recorded(self) -> None:
         verdict = ev.evaluate_bundle(self.bundle, self.manifest)
         negs = verdict["reproducible_negative_results"]
-        self.assertEqual(len(negs), 20)
+        self.assertEqual(len(negs), 24)
         self.assertTrue(all(n["reproduced"] for n in negs))
 
-    def test_layer_separation_and_espressovm13_measurements(self) -> None:
+    def test_forged_mldsa44_and_slhdsa_bft_signatures_rejected(self) -> None:
+        for scheme in ("ML-DSA-44", "SLH-DSA-SHA2-128f", "SLH-DSA-SHA2-128s"):
+            mutated = deepcopy(self.bundle)
+            vote0 = mutated["evidence_layers"]["finite_models"]["pq_bft_disclosure_audit"]["arms"][scheme]["N4_Q3_f1"][
+                "sample_verifiable_certificate"
+            ]["votes"][0]
+            sig_hex = vote0["signature_hex"]
+            flipped = f"{(int(sig_hex[:2], 16) ^ 0xFF):02x}" + sig_hex[2:]
+            vote0["signature_hex"] = flipped
+            with self.assertRaisesRegex(ValueError, "independent PQ signature verification failed"):
+                ev.evaluate_bundle(mutated, self.manifest)
+
+    def test_missing_cumulative_finality_lean_theorem_rejected(self) -> None:
+        mutated = deepcopy(self.bundle)
+        inv = mutated["evidence_layers"]["lean_formal_verification"]["audit_receipt"]["axiom_inventory"]
+        mutated["evidence_layers"]["lean_formal_verification"]["audit_receipt"]["axiom_inventory"] = [
+            line for line in inv if "cumulative_shallow_reorgs_break_per_step_bound" not in line
+        ]
+        with self.assertRaisesRegex(ValueError, "missing required EspressoVM-13 Lean audited theorems"):
+            ev.evaluate_bundle(mutated, self.manifest)
+
+    def test_native_pq_comparator_unlabeled_softfork_rejected(self) -> None:
+        mutated = deepcopy(self.bundle)
+        mutated["evidence_layers"]["native_core_observations"]["native_pq_comparator_regtest"][
+            "active_in_stock_bitcoin_core_31_1"
+        ] = True
+        with self.assertRaisesRegex(ValueError, "illegally claimed Core 31.1 natively enforces"):
+            ev.evaluate_bundle(mutated, self.manifest)
+
+    def test_whir_v4_illegal_ciphertext_sharing_and_custody_claim_rejected(self) -> None:
+        mutated = deepcopy(self.bundle)
+        mutated["evidence_layers"]["bitvm3_whir_study"]["throughput_scaling_v4"]["batch_scaling_K_1_2_4_8_16_32"][0][
+            "policy_4_shared_computation_amortization"
+        ]["garbled_ciphertext_sharing_permitted"] = True
+        with self.assertRaisesRegex(ValueError, "illegally permitted half-gate ciphertext sharing"):
+            ev.evaluate_bundle(mutated, self.manifest)
+
+        mutated2 = deepcopy(self.bundle)
+        mutated2["evidence_layers"]["bitvm3_whir_study"]["throughput_scaling_v4"]["scope_boundary"][
+            "grants_onchain_custody_certificate"
+        ] = True
+        with self.assertRaisesRegex(ValueError, "illegally claimed on-chain custody"):
+            ev.evaluate_bundle(mutated2, self.manifest)
+
+    def test_settlement_sim_conflated_safety_completion_rejected(self) -> None:
+        mutated = deepcopy(self.bundle)
+        mutated["evidence_layers"]["finite_models"]["end_to_end_settlement_sim"][
+            "safety_and_completion_reported_separately"
+        ] = False
+        with self.assertRaisesRegex(ValueError, "failed to separate safety and completion"):
+            ev.evaluate_bundle(mutated, self.manifest)
+
+    def test_layer_separation_and_espressovm14_measurements(self) -> None:
         verdict = ev.evaluate_bundle(self.bundle, self.manifest)
         layers = verdict["evidence_layers"]
         self.assertFalse(layers["model_evidence"]["grants_security_certificate"])
@@ -304,14 +361,18 @@ class EspressoVMTrackTests(unittest.TestCase):
         self.assertFalse(layers["offchain_proof_verification"]["grants_onchain_custody_certificate"])
 
         self.assertTrue(layers["lean_theorem_evidence"]["sorry_free_and_axiom_clean"])
-        self.assertGreaterEqual(layers["lean_theorem_evidence"]["audited_theorem_count"], 99)
+        self.assertGreaterEqual(layers["lean_theorem_evidence"]["audited_theorem_count"], 110)
         self.assertTrue(layers["model_evidence"]["replicated_disclosure_audit_passed"])
         self.assertTrue(layers["model_evidence"]["bft_disclosure_service_audited"]["independent_ed25519_certs_fraud_proof_and_handover_verified"])
+        self.assertEqual(
+            layers["model_evidence"]["pq_bft_disclosure_service_audited"]["pq_arms_independently_verified"],
+            ["ML-DSA-44", "SLH-DSA-SHA2-128f", "SLH-DSA-SHA2-128s"],
+        )
+        self.assertTrue(layers["model_evidence"]["end_to_end_settlement_sim_audited"]["fee_250_sat_vb_bifurcation_confirmed"])
 
-        v3 = layers["offchain_proof_verification"]["operational_scheduling_v3_audited"]
-        self.assertEqual(v3["channel_buffer_mib"], 64.0)
-        self.assertTrue(v3["data_oblivious_ciphertext_parity"])
-        self.assertEqual(v3["native_prefilter_ciphertext_saved_pct"], 33.33)
+        v4 = layers["offchain_proof_verification"]["throughput_scaling_v4_audited"]
+        self.assertEqual(v4["batch_sizes_covered"], [1, 2, 4, 8, 16, 32])
+        self.assertTrue(v4["halfgate_ciphertext_sharing_forbidden"])
 
         arch = verdict["arena_measurements"]["architectural_comparison"]
         self.assertEqual(arch["architectures_compared"], 6)

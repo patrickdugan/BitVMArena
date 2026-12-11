@@ -636,16 +636,18 @@
     },
     "lean_theorem_evidence": {
       "arrangement_bounds_conditional_only": true,
-      "audited_theorem_count": 99,
+      "audited_theorem_count": 110,
       "bft_quorum_and_reconfiguration_theorems_audited": true,
+      "cumulative_reorg_and_premise_audit_theorems_audited": true,
       "discharges_concrete_quantum_security": false,
       "discharges_native_core_refinement": false,
       "espressovm13_global_chain_and_bft_modules_present": true,
+      "espressovm14_cumulative_finality_module_present": true,
       "evidence_layer": "lean_4_19_0_theorems",
       "forbidden_axioms_found": [],
       "global_chain_finality_and_coupling_theorems_audited": true,
       "grants_security_certificate": false,
-      "lean_files_hashed": 16,
+      "lean_files_hashed": 17,
       "regtest_260k_regression_theorem_audited": true,
       "smallstep_260k_trace_and_multiclaim_isolation_audited": true,
       "sorry_free_and_axiom_clean": true,
@@ -666,6 +668,13 @@
       },
       "disclosure_model_zero_violations": true,
       "disclosure_split_brain_negative_control_confirmed": true,
+      "end_to_end_settlement_sim_audited": {
+        "b1_capacity_starvation_confirmed_both_architectures": true,
+        "delta_csv_12_safety_vs_completion_gap_observed": true,
+        "fee_250_sat_vb_bifurcation_confirmed": true,
+        "safety_and_completion_reported_separately": true,
+        "trials_per_cell": 400
+      },
       "evidence_layer": "model_and_static_accounting",
       "exact_candidate_identities_verified": true,
       "five_byte_operands_rejected_by_independent_model": true,
@@ -682,6 +691,42 @@
         "software_only_blind_rollback_limit_reproduced": true
       },
       "numeric_encodings_checked": 65793,
+      "pq_bft_disclosure_service_audited": {
+        "arms_summary": {
+          "ML-DSA-44": {
+            "independently_verified_in_arena": true,
+            "n4_cert_bytes": 16137,
+            "n7_cert_bytes": 26644,
+            "native_rust_q3_verify_total_ms": 0.3432,
+            "native_rust_q5_verify_total_ms": 0.572,
+            "native_rust_single_sign_ms": 0.3877
+          },
+          "SLH-DSA-SHA2-128f": {
+            "independently_verified_in_arena": true,
+            "n4_cert_bytes": 104188,
+            "n7_cert_bytes": 173383,
+            "native_rust_q3_verify_total_ms": 3.0348,
+            "native_rust_q5_verify_total_ms": 5.058,
+            "native_rust_single_sign_ms": 16.7857
+          },
+          "SLH-DSA-SHA2-128s": {
+            "independently_verified_in_arena": true,
+            "n4_cert_bytes": 48800,
+            "n7_cert_bytes": 81074,
+            "native_rust_q3_verify_total_ms": 1.0455,
+            "native_rust_q5_verify_total_ms": 1.7425,
+            "native_rust_single_sign_ms": 322.6178
+          }
+        },
+        "bit_exact_nist_rust_cross_validation_verified": true,
+        "hardware_tpm_hsm_available": false,
+        "pq_arms_independently_verified": [
+          "ML-DSA-44",
+          "SLH-DSA-SHA2-128f",
+          "SLH-DSA-SHA2-128s"
+        ],
+        "provides_physical_hardware_assurance": false
+      },
       "published_profiles_checked": 20,
       "published_wrapper_substitutions_fit": 0,
       "replicated_disclosure_audit_passed": true,
@@ -928,7 +973,22 @@
         "unidentified_outside_followup_enforced": true
       },
       "model_vs_core_consensus_disagreements": 4,
+      "native_pq_comparator_regtest_audited": {
+        "consensus_status_explicitly_simulated": true,
+        "core_31_1_p2mr_spend_rejected": true,
+        "frontrunning_tamper_rejected_by_simulated_ctv": true,
+        "p2mr_spend_reject_reason": "bad-txns-nonstandard-inputs",
+        "permissionless_ctv_disprove_vbytes": 117,
+        "stateful_shrincs_vbytes": 199,
+        "stateless_slh_dsa_128s_vbytes": 2082
+      },
       "policy_vs_consensus_disagreements": 1,
+      "v14_gpu_hardware_gate_audited": {
+        "published_L80_gpu_control_m_per_s": null,
+        "redirected_compute_to_cpu_and_formal": true,
+        "throttled_gpu_campaign_repeated": false,
+        "verdict": "BLOCKED_NO_EXCLUSIVE_UNTHROTTLED_GPU"
+      },
       "wrapper_refinement_controls_total": 19,
       "wrapper_refinement_minimalif_divergence_observed": true,
       "wrapper_refinement_negative_rejected": 8,
@@ -994,6 +1054,25 @@
       },
       "tests_failed": 0,
       "tests_passed": 4,
+      "throughput_scaling_v4_audited": {
+        "batch_sizes_covered": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "halfgate_ciphertext_sharing_forbidden": true,
+        "k32_ciphertext_saved_pct": 75.0,
+        "k32_fifo_all_garbled_seconds": 2493.728,
+        "k32_parallel_prefilter_gated_seconds": 241.704,
+        "k32_parallel_prefilter_speedup_vs_fifo": 10.317,
+        "total_live_ciphertext_traffic_gib": 53.6736,
+        "total_live_garbled_claims_executed": 16,
+        "w8_contention_slowdown": 2.956,
+        "w8_throughput_speedup_vs_w1": 2.58
+      },
       "total_adversarial_mutations_rejected": 25
     }
   },
@@ -1179,20 +1258,30 @@
       "signing_strictly_separated_from_complete_settlement_latency": true,
       "success_only_strictly_separated_from_km_cohort_quantiles": true,
       "unidentified_outside_followup_enforced": true,
-      "verdict": "PUBLISHED_CPU_N72_CLEARS_95PCT_LB_REDUCED_GPU_BLOCKED_BY_HARDWARE_GATE_NO_REDUCED_RELIABILITY_GUARANTEE"
+      "v14_gpu_hardware_gate_audited": {
+        "published_L80_gpu_control_m_per_s": null,
+        "redirected_compute_to_cpu_and_formal": true,
+        "throttled_gpu_campaign_repeated": false,
+        "verdict": "BLOCKED_NO_EXCLUSIVE_UNTHROTTLED_GPU"
+      },
+      "verdict": "PUBLISHED_CPU_N72_CLEARS_95PCT_LB_REDUCED_GPU_BLOCKED_BY_HARDWARE_GATE_V14"
     },
     "axis_3_conditional_settlement_safety": {
       "bft_n4_q3_and_n7_q5_ed25519_independently_verified": true,
       "bft_quorum_intersection_and_reconfiguration_proved": true,
+      "cumulative_reorg_and_premise_audit_proved": true,
+      "end_to_end_sim_safety_and_completion_separated": true,
       "global_chain_parameterized_finality_and_coupling_proved": true,
       "grants_security_certificate": false,
       "inclusion_and_finality_assumptions_required_in_both_stock_and_softfork": true,
-      "lean_99_theorems_sorry_free": true,
+      "lean_110_theorems_sorry_free": true,
       "modeled_architectures_scope_restricted": true,
+      "native_pq_comparator_simulated_consensus_explicitly_labeled": true,
+      "pq_bft_mldsa44_and_slhdsa_independently_verified": true,
       "regtest_260k_censorship_regression_formalized": true,
       "simulated_monotonic_counter_provides_physical_hardware_assurance": false,
       "stock_consensus_permissionless_slashing_achieved_in_modeled_designs": false,
-      "verdict": "GLOBAL_CHAIN_FINALITY_AND_BFT_QUORUM_SAFETY_CONDITIONAL_ON_BOUNDED_REORG_CAPACITY_AND_HARDWARE_COUNTER"
+      "verdict": "COMMON_PREFIX_CUMULATIVE_FINALITY_AND_PQ_BFT_DISCLOSURE_CONDITIONAL_ON_CAPACITY_REORGS_AND_HW_COUNTER"
     },
     "axis_4_cryptographic_assurance": {
       "arena_native_pq_certificates_granted": 0,
@@ -1207,16 +1296,16 @@
   "overall_arena_verdict": {
     "all_six_wrappers_unverified": true,
     "anti_self_certification_control_passed": true,
-    "arena_settlement_feasibility_verdict": "GLOBAL_CHAIN_AND_BFT_CONDITIONAL_SAFETY_GPU_GATE_BLOCKED_CRYPTOGRAPHICALLY_UNVERIFIED",
+    "arena_settlement_feasibility_verdict": "END_TO_END_PQ_FRONTIER_ESTABLISHED_GPU_GATE_BLOCKED_CRYPTOGRAPHICALLY_UNVERIFIED",
     "native_pq_certificates_granted": 0,
     "reduced_wrappers_cryptographic_qualification": "UNVERIFIED"
   },
   "pinned_bundle": {
-    "bundle_content_sha256": "41f44f4a99532080bdaa4de4f4f02a00d31b7843301acb0cf9dbd92905ab1fb7",
-    "file_sha256": "213b45ae2def1f5cdc73bcfcd53cd41bd2077d8035024402d08990f86454128e",
+    "bundle_content_sha256": "6665d2dda3a79660e4262243e960966d2484f33e9cbe7355980fabd796e0ee0f",
+    "file_sha256": "080606546aa7309d4d8c2c3a274213aba4b98e7e5be9f82e9d123f42ed359fa2",
     "pinned_whir_commit": "c206024010dd04d505f89e2802d5b4b87a0e8574",
-    "producer_code_commit": "055715df8434cf4fa942956bb00c20730cec5cff",
-    "source_commit": "9e8146429dbb68a77e70c5bbfd652a097319dc50",
+    "producer_code_commit": "c237eba130ff44622e408e9feeefea629a070734",
+    "source_commit": "18c9e4b96ebf463be408b7f3be215744f47faca8",
     "source_repository": "https://github.com/patrickdugan/EspressoVM",
     "upstream_pqsb_commit": "3580b122962cca4089b92ae11cbd0ab1791682c5"
   },
@@ -1320,8 +1409,28 @@
       "finding": "64 MiB streaming across simultaneous synthetic claims incurs linear FIFO queueing wait without native pre-filtering and measurable shared-host contention/RSS overhead under parallel K=2 disputes, strictly off-chain.",
       "id": "NEG-20-whir-64mib-multi-claim-queueing-and-contention-offchain-only",
       "reproduced": true
+    },
+    {
+      "finding": "CumulativeFinality.lean proves two consecutive depth-1 reorgs break per-step GlobalReachBounded 2 (260,000-sat diversion), EspressoVM-13 hnoCompoundBelow was strictly over-strengthened, and M > W*B concurrent claims guarantee >= M - W*B unconfirmed claims even with zero censorship.",
+      "id": "NEG-21-cumulative-shallow-reorgs-and-wblock-capacity-pigeonhole",
+      "reproduced": true
+    },
+    {
+      "finding": "Replacing Ed25519 with independently verified NIST ML-DSA-44 and SLH-DSA-SHA2-128f/s increases N=4/N=7 cert sizes by 8.1x-56.6x while simulated monotonic storage still provides zero physical TPM/HSM hardware assurance.",
+      "id": "NEG-22-pq-bft-cert-overhead-and-simulated-monotonic-storage",
+      "reproduced": true
+    },
+    {
+      "finding": "Stock Bitcoin Core 31.1 rejects spending a SegWit v2 P2MR output under -acceptnonstdtxn=0; simulated BIP-119 CTV rejects 260,000-sat front-running destination tamper while stateless SLH-DSA-128s incurs 2,082 vB (200.2% of principal at 250 sat/vB).",
+      "id": "NEG-23-core31-p2mr-nonactivation-and-ctv-tamper-rejection",
+      "reproduced": true
+    },
+    {
+      "finding": "Across K=1..32 WHIR scaling, half-gate ciphertexts remain cryptographically non-reusable (26.84 GiB irreducible floor for 8 disputes, 2.96x W=8 contention), and B=1 L1 block-capacity starvation degrades both stock and soft-fork architectures equally.",
+      "id": "NEG-24-whir-k32-ciphertext-nonreusability-and-shared-capacity-starvation",
+      "reproduced": true
     }
   ],
-  "schema": "bitvm-arena-espressovm-verdict-v5",
-  "tranche": "EspressoVM-13"
+  "schema": "bitvm-arena-espressovm-verdict-v6",
+  "tranche": "EspressoVM-14"
 }
