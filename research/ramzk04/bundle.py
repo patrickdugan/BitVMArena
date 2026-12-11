@@ -28,7 +28,7 @@ def build() -> bytes:
 
     raw = io.BytesIO()
     with tarfile.open(fileobj=raw, mode="w", format=tarfile.PAX_FORMAT) as archive:
-        for path in sorted(paths):
+        for path in sorted(paths, key=lambda p: p.relative_to(HERE).as_posix()):
             if path.is_symlink():
                 raise ValueError("bundle sources must be ordinary files")
             data = path.read_bytes()
