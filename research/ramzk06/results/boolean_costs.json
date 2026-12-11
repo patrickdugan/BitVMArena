@@ -1,0 +1,123 @@
+{
+  "bitcoin_script_dispute_executed": false,
+  "circuit_ir": "corpus/bitvm_corpus/gc.py:Circuit",
+  "execution_layer": "evaluated_boolean_circuit",
+  "garbling_executed": false,
+  "kernels": {
+    "batch_clearing_conservation_solvency_n16": {
+      "AND": 3175,
+      "NOT": 736,
+      "XOR": 10318,
+      "conditional_half_gate_table_bytes_128bit_labels": 101600,
+      "inputs_bits": 1920,
+      "invalid_cases_rejected": 2,
+      "note": "Objective D batch-clearing signed conservation + non-negative solvency checker (n=16, 40-bit two's complement)",
+      "valid_cases_passed": 1,
+      "wires": 16149
+    },
+    "batch_clearing_conservation_solvency_n8": {
+      "AND": 1567,
+      "NOT": 408,
+      "XOR": 4942,
+      "conditional_half_gate_table_bytes_128bit_labels": 50144,
+      "inputs_bits": 960,
+      "invalid_cases_rejected": 2,
+      "note": "Objective D batch-clearing signed conservation + non-negative solvency checker (n=8, 40-bit two's complement)",
+      "valid_cases_passed": 1,
+      "wires": 7877
+    },
+    "batch_payment_statement_b16": {
+      "AND": 4351,
+      "NOT": 5744,
+      "XOR": 0,
+      "conditional_half_gate_table_bytes_128bit_labels": 139232,
+      "inputs_bits": 4352,
+      "invalid_cases_rejected": 2,
+      "note": "Objective A scaled payment-batch statement equality checker (B=16 invoices)",
+      "valid_cases_passed": 1,
+      "wires": 14447
+    },
+    "batch_payment_statement_b32": {
+      "AND": 8703,
+      "NOT": 11558,
+      "XOR": 0,
+      "conditional_half_gate_table_bytes_128bit_labels": 278496,
+      "inputs_bits": 8704,
+      "invalid_cases_rejected": 2,
+      "note": "Objective A scaled payment-batch statement equality checker (B=32 invoices)",
+      "valid_cases_passed": 1,
+      "wires": 28965
+    },
+    "koalabear_octic_add": {
+      "AND": 1767,
+      "NOT": 1080,
+      "XOR": 4656,
+      "conditional_half_gate_table_bytes_128bit_labels": 56544,
+      "inputs_bits": 744,
+      "invalid_cases_rejected": 3,
+      "note": "KoalaBear F_P^8 extension addition checker",
+      "valid_cases_passed": 3,
+      "wires": 8247
+    },
+    "koalabear_octic_mul_x8_m3": {
+      "AND": 371366,
+      "NOT": 100732,
+      "XOR": 914580,
+      "conditional_half_gate_table_bytes_128bit_labels": 11883712,
+      "inputs_bits": 744,
+      "invalid_cases_rejected": 2,
+      "note": "Exact KoalaBear F_P[X]/(X^8 - 3) multiplication checker (128-bit Poseidon12OcticEngine verifier kernel)",
+      "valid_cases_passed": 2,
+      "wires": 1387422
+    },
+    "koalabear_quintic_add": {
+      "AND": 1104,
+      "NOT": 675,
+      "XOR": 2910,
+      "conditional_half_gate_table_bytes_128bit_labels": 35328,
+      "inputs_bits": 465,
+      "invalid_cases_rejected": 3,
+      "note": "KoalaBear F_P^5 extension addition checker",
+      "valid_cases_passed": 3,
+      "wires": 5154
+    },
+    "koalabear_quintic_mul_x5_p_x2_m1": {
+      "AND": 145269,
+      "NOT": 39613,
+      "XOR": 357632,
+      "conditional_half_gate_table_bytes_128bit_labels": 4648608,
+      "inputs_bits": 465,
+      "invalid_cases_rejected": 2,
+      "note": "Exact KoalaBear F_P[X]/(X^5 + X^2 - 1) multiplication checker (116-bit PoseidonQuinticEngine verifier kernel)",
+      "valid_cases_passed": 2,
+      "wires": 542979
+    },
+    "poseidon12_digest_eq": {
+      "AND": 1139,
+      "NOT": 996,
+      "XOR": 2556,
+      "conditional_half_gate_table_bytes_128bit_labels": 36448,
+      "inputs_bits": 744,
+      "invalid_cases_rejected": 4,
+      "note": "12-element KoalaBear Merkle digest equality + canonical range check",
+      "valid_cases_passed": 3,
+      "wires": 5435
+    },
+    "poseidon8_digest_eq": {
+      "AND": 759,
+      "NOT": 664,
+      "XOR": 1704,
+      "conditional_half_gate_table_bytes_128bit_labels": 24288,
+      "inputs_bits": 496,
+      "invalid_cases_rejected": 4,
+      "note": "8-element KoalaBear Merkle digest equality + canonical range check",
+      "valid_cases_passed": 3,
+      "wires": 3623
+    }
+  },
+  "schema": "ramzk06.boolean_costs.v1",
+  "security_upgrade_ratios": {
+    "octic_vs_quintic_mul_and_ratio": 2.5564,
+    "poseidon12_vs_poseidon8_digest_eq_and_ratio": 1.5007
+  }
+}

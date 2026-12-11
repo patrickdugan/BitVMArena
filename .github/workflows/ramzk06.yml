@@ -1,0 +1,48 @@
+name: RAMZK-06 companion
+
+on:
+  push:
+    paths:
+      - 'research/ramzk06/**'
+      - '.github/workflows/ramzk06.yml'
+  pull_request:
+    paths:
+      - 'research/ramzk06/**'
+      - '.github/workflows/ramzk06.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  companion:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/checkout@v4
+        with:
+          repository: patrickdugan/zk-rusto-no-bitcoino
+          ref: 77749a2fc4935f3a83cb6ba973e2775d83b0452e
+          path: _upstream
+      - name: Verify RAMZK-06 Boolean costs, 15 evidence-gate tests, pinned upstream audit, and POSIX bundle
+        run: |
+          python research/ramzk06/boolean_costs.py --check research/ramzk06/results/boolean_costs.json
+          python -m unittest discover -s research/ramzk06 -p 'test_*.py' -v
+          python research/ramzk06/audit.py --upstream _upstream --check research/ramzk06/results/audit.json
+          python research/ramzk06/bundle.py --check
+      - name: Replay pinned upstream RAMZK-06 summary, manifest, and POSIX bundle
+        run: |
+          python _upstream/research/ramzk06/summarize.py --check
+          python _upstream/research/ramzk06/bundle.py --check
+      - name: Verify frozen RAMZK-03, RAMZK-04, and RAMZK-05 companion regressions remain intact
+        run: |
+          (cd research/ramzk03/honest && python -m unittest discover -s . -p 'test_honest.py' -v)
+          python research/ramzk04/boolean_costs.py --check research/ramzk04/results/boolean_costs.json
+          python -m unittest discover -s research/ramzk04 -p 'test_*.py' -v
+          python research/ramzk04/bundle.py --check
+          python research/ramzk05/boolean_costs.py --check research/ramzk05/results/boolean_costs.json
+          python -m unittest discover -s research/ramzk05 -p 'test_*.py' -v
+          python research/ramzk05/bundle.py --check

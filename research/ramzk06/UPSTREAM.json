@@ -1,0 +1,14 @@
+{
+  "branch": "research/ramzk01-ramfri-zetaproofs",
+  "commit": "77749a2fc4935f3a83cb6ba973e2775d83b0452e",
+  "repository": "https://github.com/patrickdugan/zk-rusto-no-bitcoino",
+  "schema": "ramzk06.upstream_pin.v1",
+  "upstream_sha256": {
+    "research/ramzk06/BATCH_CLEARING_NOTES.md": "70388609f6b3175c90762b65adb287086d543962307b4ffbc3183aabdba8a60a",
+    "research/ramzk06/MEMORY_AND_SECURITY_NOTES.md": "0f18dc13965411140ba0ca3e644ac917dcaca3d8b8410d5e08f24cbe1e3e2a55",
+    "research/ramzk06/REPORT.md": "430f1821399c703b6985fbf0433d8396aafc71b518247df719c486f1f597b23f",
+    "research/ramzk06/bundle/ramzk06-primary.tar.gz": "3c301c7a6903ddfd592cacb4d07bd3e2582cf10bb5dfc8931540bc4a68db0bdb",
+    "research/ramzk06/results/benchmark_summary.json": "f74fd43be0905f87b5ab4fb0b9244218d45152c1171c415cbcba34ee1ee69d42",
+    "research/ramzk06/results/manifest.json": "927f0251ccc56984cdb4917c537803fdd3338ce0a10e5f3ebe4d159e489acc76"
+  }
+}
