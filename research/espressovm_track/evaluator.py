@@ -1457,6 +1457,243 @@ def _audit_liveness_v4_independent_replay(prereg4: dict, live_v4: dict) -> dict:
     }
 
 
+def _audit_liveness_v5_80w_gpu_independent_replay(prereg5: dict, live_v5: dict) -> dict:
+    """Fail-closed independent replay of EspressoVM-15 80W thermal-guarded RTX 5080M n=72 campaign."""
+    if not prereg5 or prereg5.get("schema") != "espressovm-liveness-v5-preregistration-v1":
+        raise ValueError("missing or invalid EspressoVM-15 liveness_v5_preregistration")
+    if prereg5.get("sample_size_justification", {}).get("min_all_success_n_for_two_sided_95_clopper_pearson_lb_gt_0_95") != 72:
+        raise ValueError("invalid liveness-v5 preregistration n=72 sample-size bound")
+    if not live_v5 or live_v5.get("schema") != "espressovm-core31-liveness-v5-80w-gpu":
+        raise ValueError("missing or invalid EspressoVM-15 core31_liveness_v5_80w_gpu receipt")
+    if live_v5.get("cryptographic_qualification") != "UNVERIFIED":
+        raise ValueError("liveness-v5 receipt must keep cryptographic_qualification UNVERIFIED")
+
+    hw_env = live_v5.get("hardware_envelope", {})
+    if hw_env.get("provides_physical_hardware_monotonic_assurance") is not False:
+        raise ValueError("liveness-v5 ML-DSA-44 BFT simulated monotonic storage must not claim physical hardware assurance")
+    if abs(float(hw_env.get("operator_power_cap_w", 0.0)) - 80.0) > 1e-6:
+        raise ValueError("liveness-v5 operator_power_cap_w must match preregistered 80W cap")
+
+    gate = live_v5.get("hardware_gate", {})
+    if gate.get("verdict") != "EXCLUSIVE_UNTHROTTLED_GPU_VERIFIED" or not gate.get("gate_passed_exclusive_unthrottled_gpu"):
+        raise ValueError("liveness-v5 GPU hardware gate must pass EXCLUSIVE_UNTHROTTLED_GPU_VERIFIED before reduced cohorts")
+    if gate.get("pre_launch_competing_compute_app_count") != 0:
+        raise ValueError("liveness-v5 GPU hardware gate reported competing compute apps")
+    if float(gate.get("published_L80_control_gpu_rate_m_per_s", 0.0)) < 500.0:
+        raise ValueError("liveness-v5 GPU hardware gate control throughput below 500 M/s threshold")
+    clk_rng = gate.get("active_clock_mhz_range", [0, 0])
+    if len(clk_rng) != 2 or max(clk_rng) < 1200:
+        raise ValueError("liveness-v5 GPU hardware gate peak active clock below 1200 MHz threshold")
+
+    trials = live_v5.get("trials", [])
+    cohorts_rep = live_v5.get("cohorts", {})
+    expected_cohorts = {
+        "published_L80_422_n113_gpu_80w_control": ("published_L80_422_n113", 10, 30.0, [10, 15, 20, 30], ["60", "120"]),
+        "reduced_224_n74_L79eq_gpu_80w_n72": ("assertion_reduced_224_n74", 72, 120.0, [10, 15, 20, 30, 45, 60, 90, 120], ["180", "300"]),
+        "reduced_422_n74_L80eq_gpu_80w_n72": ("assertion_reduced_422_n74", 72, 120.0, [10, 15, 20, 30, 45, 60, 90, 120], ["180", "300"]),
+    }
+    if len(trials) != 154:
+        raise ValueError(f"liveness-v5 raw trial count {len(trials)} != preregistered 154")
+
+    replayed_cohorts: dict[str, dict] = {}
+    total_confirmed = 0
+    total_censored = 0
+
+    for cid_name, (exp_cand, exp_n, exp_deadline, grid, outside_probes) in expected_cohorts.items():
+        ct = [t for t in trials if t.get("cohort") == cid_name]
+        if len(ct) != exp_n:
+            raise ValueError(f"liveness-v5 {cid_name}: raw trial count {len(ct)} != preregistered {exp_n}")
+        rep = cohorts_rep.get(cid_name)
+        if not rep:
+            raise ValueError(f"liveness-v5 missing cohort summary for {cid_name}")
+        if rep.get("candidate_id") != exp_cand:
+            raise ValueError(f"liveness-v5 {cid_name}: candidate_id mismatch ({rep.get('candidate_id')} != {exp_cand})")
+
+        k_ok = 0
+        k_cens = 0
+        obs_km: list[tuple[float, bool]] = []
+        sign_times: list[float] = []
+        comp_times: list[float] = []
+        mldsa_times: list[float] = []
+        incl_times: list[float] = []
+        p8_censored = 0
+        non_p8_total = 0
+        non_p8_confirmed = 0
+        p8_total = 0
+        p8_confirmed = 0
+
+        for t in ct:
+            if t.get("candidate_id") != exp_cand:
+                raise ValueError(f"liveness-v5 trial {t.get('trial_id')}: candidate_id mismatch")
+            if abs(float(t.get("deadline_budget_seconds", 0.0)) - exp_deadline) > 1e-6:
+                raise ValueError(f"liveness-v5 trial {t.get('trial_id')}: deadline drifted from preregistration")
+            st = t.get("stages_seconds", {})
+            sign_s = float(st["signing_search"])
+            is_ok = t.get("status") == "CONFIRMED"
+            is_cens = bool(t.get("right_censored"))
+            is_p8 = (
+                t.get("contention_pre", {}).get("gpu_pstate") == "P8"
+                or t.get("contention_post", {}).get("gpu_pstate") == "P8"
+            )
+            if is_p8:
+                p8_total += 1
+            else:
+                non_p8_total += 1
+
+            obs_km.append((sign_s if is_ok else exp_deadline, is_ok))
+            if is_ok:
+                k_ok += 1
+                total_confirmed += 1
+                if is_p8:
+                    p8_confirmed += 1
+                else:
+                    non_p8_confirmed += 1
+                if not t.get("mldsa44_bft_quorum_authenticated") or not t.get("core_block_confirmed"):
+                    raise ValueError(f"liveness-v5 confirmed trial {t.get('trial_id')} missing ML-DSA-44 BFT auth or Core confirmation")
+                bft_s = float(st["mldsa44_bft_n4_q3_disclosure_authorization"])
+                prep_s = float(st["tx_preparation"])
+                incl_s = float(st["core31_inclusion"])
+                comp_s = float(st["complete_settlement_ex_offchain_proof"])
+                if abs(comp_s - (bft_s + sign_s + prep_s + incl_s)) > 0.01:
+                    raise ValueError(f"liveness-v5 trial {t.get('trial_id')}: stage latency sum mismatch")
+                sign_times.append(sign_s)
+                comp_times.append(comp_s)
+                mldsa_times.append(bft_s)
+                incl_times.append(incl_s)
+            elif is_cens and t.get("status") == "RIGHT_CENSORED_DEADLINE":
+                k_cens += 1
+                total_censored += 1
+                if t.get("core_block_confirmed"):
+                    raise ValueError(f"liveness-v5 censored trial {t.get('trial_id')} marked confirmed")
+                if is_p8:
+                    p8_censored += 1
+            else:
+                raise ValueError(f"liveness-v5 trial {t.get('trial_id')}: unexpected trial status {t.get('status')}")
+
+        if rep.get("confirmed_k") != k_ok or rep.get("right_censored_count") != k_cens:
+            raise ValueError(f"liveness-v5 {cid_name}: reported counts ({rep.get('confirmed_k')}/{rep.get('right_censored_count')}) != replayed ({k_ok}/{k_cens})")
+
+        ci_lo, ci_hi = _clopper_pearson_ci(k_ok, exp_n)
+        rep_ci = rep.get("exact_clopper_pearson_95_ci", [])
+        if len(rep_ci) != 2 or abs(rep_ci[0] - ci_lo) > 1e-3 or abs(rep_ci[1] - ci_hi) > 1e-3:
+            raise ValueError(f"liveness-v5 {cid_name}: Clopper-Pearson 95% CI mismatch ({rep_ci} vs [{ci_lo}, {ci_hi}])")
+        if bool(rep.get("exceeds_95pct_two_sided_lower_bound")) != (ci_lo > 0.95):
+            raise ValueError(f"liveness-v5 {cid_name}: exceeds_95pct_two_sided_lower_bound flag mismatch")
+
+        km_rep = rep.get("kaplan_meier_cohort_analysis", {})
+        replayed_km = _independent_kaplan_meier(obs_km, grid)
+        surv_in = km_rep.get("survival_within_followup", {})
+        for g in grid:
+            gk = str(g)
+            entry = surv_in.get(gk, {})
+            if entry.get("status") != "IDENTIFIED" or entry.get("value") is None:
+                raise ValueError(f"liveness-v5 {cid_name}: survival within follow-up at {gk}s missing")
+            if abs(float(entry["value"]) - replayed_km[gk]) > 1e-3:
+                raise ValueError(f"liveness-v5 {cid_name}: Kaplan-Meier mismatch at t={gk}s ({entry['value']} vs {replayed_km[gk]})")
+
+        surv_out = km_rep.get("survival_outside_followup", {})
+        for probe_t in outside_probes:
+            entry = surv_out.get(probe_t, {})
+            if entry.get("status") != "UNIDENTIFIED_OUTSIDE_OBSERVED_FOLLOWUP" or entry.get("value") is not None:
+                raise ValueError(f"liveness-v5 {cid_name}: survival outside follow-up at {probe_t}s not marked UNIDENTIFIED")
+
+        # Independently replay Kaplan-Meier cohort quantiles (enforce UNIDENTIFIED_BEYOND_FOLLOWUP when min_surv > 1 - q)
+        ordered = sorted(obs_km, key=lambda x: (x[0], 0 if x[1] else 1))
+        at_risk = len(ordered)
+        surv_cur = 1.0
+        km_steps: list[tuple[float, float]] = []
+        idx = 0
+        while idx < len(ordered):
+            t_cur = ordered[idx][0]
+            ev_cnt = 0
+            cs_cnt = 0
+            while idx < len(ordered) and ordered[idx][0] == t_cur:
+                if ordered[idx][1]:
+                    ev_cnt += 1
+                else:
+                    cs_cnt += 1
+                idx += 1
+            if ev_cnt > 0 and at_risk > 0:
+                surv_cur *= (at_risk - ev_cnt) / at_risk
+                km_steps.append((t_cur, surv_cur))
+            at_risk -= (ev_cnt + cs_cnt)
+        min_surv = round(surv_cur, 4)
+        rep_q = km_rep.get("kaplan_meier_cohort_quantiles_seconds", {})
+        replayed_quantiles: dict[str, dict] = {}
+        for q_label, q_val in (("p25", 0.25), ("p50", 0.50), ("p75", 0.75), ("p90", 0.90), ("p95", 0.95)):
+            target_surv = 1.0 - q_val
+            q_hit = next((t_ev for t_ev, s_ev in km_steps if s_ev <= target_surv + 1e-12), None)
+            rq = rep_q.get(q_label, {})
+            if q_hit is None:
+                if rq.get("status") != "UNIDENTIFIED_BEYOND_FOLLOWUP" or rq.get("value") is not None:
+                    raise ValueError(f"liveness-v5 {cid_name}: KM quantile {q_label} must be UNIDENTIFIED_BEYOND_FOLLOWUP")
+                replayed_quantiles[q_label] = {"status": "UNIDENTIFIED_BEYOND_FOLLOWUP", "value": None}
+            else:
+                if rq.get("status") != "IDENTIFIED" or rq.get("value") is None or abs(float(rq["value"]) - q_hit) > 1e-2:
+                    raise ValueError(f"liveness-v5 {cid_name}: KM quantile {q_label} mismatch ({rq} vs {q_hit})")
+                replayed_quantiles[q_label] = {"status": "IDENTIFIED", "value": round(q_hit, 4)}
+
+        sign_sorted = sorted(sign_times)
+        comp_sorted = sorted(comp_times)
+        mldsa_sorted = sorted(mldsa_times)
+        incl_sorted = sorted(incl_times)
+
+        def _pct(arr: list[float], q: float) -> float | None:
+            if not arr:
+                return None
+            return round(arr[min(len(arr) - 1, max(0, int(math.ceil(q * len(arr))) - 1))], 4)
+
+        replayed_cohorts[cid_name] = {
+            "candidate_id": exp_cand,
+            "trials_n": exp_n,
+            "deadline_budget_seconds": exp_deadline,
+            "replayed_confirmed_k": k_ok,
+            "replayed_right_censored_count": k_cens,
+            "replayed_clopper_pearson_95_ci": [ci_lo, ci_hi],
+            "exceeds_95pct_lower_bound": ci_lo > 0.95,
+            "min_observed_survival": min_surv,
+            "replayed_kaplan_meier_survival_within_followup": replayed_km,
+            "replayed_kaplan_meier_quantiles_seconds": replayed_quantiles,
+            "success_only_signing_p50_seconds": _pct(sign_sorted, 0.50),
+            "success_only_signing_p90_seconds": _pct(sign_sorted, 0.90),
+            "mldsa44_bft_p50_seconds": _pct(mldsa_sorted, 0.50),
+            "core31_inclusion_p50_seconds": _pct(incl_sorted, 0.50),
+            "success_only_complete_ex_proof_p50_seconds": _pct(comp_sorted, 0.50),
+            "post_hoc_p8_thermal_latch_diagnostic": {
+                "post_hoc_diagnostic_does_not_override_intent_to_treat_ci": True,
+                "right_censored_with_pre_or_post_p8_latch": p8_censored,
+                "right_censored_without_p8_latch": k_cens - p8_censored,
+                "non_p8_stratum_confirmed_k_of_n": [non_p8_confirmed, non_p8_total],
+                "p8_affected_stratum_confirmed_k_of_n": [p8_confirmed, p8_total],
+            },
+        }
+
+    return {
+        "independent_raw_trial_replay_verified": True,
+        "preregistration_matched": True,
+        "operator_power_cap_w": 80.0,
+        "gpu_hardware_gate_verdict": gate.get("verdict"),
+        "gpu_hardware_gate_rate_m_per_s": gate.get("published_L80_control_gpu_rate_m_per_s"),
+        "gpu_hardware_gate_clocks_mhz": clk_rng,
+        "total_trials": len(trials),
+        "total_confirmed": total_confirmed,
+        "total_right_censored": total_censored,
+        "all_confirmed_authenticated_by_mldsa44_bft": True,
+        "provides_physical_hardware_monotonic_assurance": False,
+        "stage_latency_separation_verified": True,
+        "unidentified_outside_followup_enforced": True,
+        "unidentified_beyond_followup_quantiles_enforced": True,
+        "reduced_224_n74_exceeds_95pct_lb_at_120s": replayed_cohorts["reduced_224_n74_L79eq_gpu_80w_n72"]["exceeds_95pct_lower_bound"],
+        "reduced_422_n74_exceeds_95pct_lb_at_120s": replayed_cohorts["reduced_422_n74_L80eq_gpu_80w_n72"]["exceeds_95pct_lower_bound"],
+        "all_right_censored_trials_attributed_to_p8_thermal_latch": (
+            replayed_cohorts["reduced_224_n74_L79eq_gpu_80w_n72"]["post_hoc_p8_thermal_latch_diagnostic"]["right_censored_without_p8_latch"] == 0
+            and replayed_cohorts["reduced_422_n74_L80eq_gpu_80w_n72"]["post_hoc_p8_thermal_latch_diagnostic"]["right_censored_without_p8_latch"] == 0
+        ),
+        "cohorts": replayed_cohorts,
+        "grants_security_certificate": False,
+    }
+
+
 def _audit_real_whir_verifier(b3_study: dict) -> dict:
     """Fail-closed audit of EspressoVM-10, 11, and 12 real/streaming/backpressure Spartan-WHIR receipts."""
     real_whir = b3_study.get("real_whir_verifier_execution")
@@ -1910,6 +2147,8 @@ def evaluate_bundle(bundle: dict, pin_manifest: dict | None = None) -> dict:
     live_v3 = native_layer.get("core31_liveness_v3") or {}
     live_v4_prereg = native_layer.get("liveness_v4_preregistration") or {}
     live_v4 = native_layer.get("core31_liveness_v4") or {}
+    live_v5_prereg = native_layer.get("liveness_v5_preregistration") or {}
+    live_v5 = native_layer.get("core31_liveness_v5_80w_gpu") or {}
     v14_gpu_gate_audited = _audit_v14_gpu_gate(native_layer.get("v14_gpu_hardware_gate"))
     v15_gpu_gate_audited = _audit_v15_gpu_gate(native_layer.get("v15_gpu_hardware_gate"))
     native_pq_comparator_audited = _audit_native_pq_comparator(native_layer.get("native_pq_comparator_regtest"))
@@ -1917,6 +2156,7 @@ def evaluate_bundle(bundle: dict, pin_manifest: dict | None = None) -> dict:
     live_v2_audited = _audit_liveness_v2(live_v2)
     live_v3_replayed = _audit_liveness_v3_independent_replay(live_v3_prereg, live_v3)
     live_v4_replayed = _audit_liveness_v4_independent_replay(live_v4_prereg, live_v4)
+    live_v5_replayed = _audit_liveness_v5_80w_gpu_independent_replay(live_v5_prereg, live_v5)
 
     def _core_isolated(c: dict) -> bool:
         return (
@@ -1934,6 +2174,7 @@ def evaluate_bundle(bundle: dict, pin_manifest: dict | None = None) -> dict:
         and _core_isolated(live_v2.get("core", {}))
         and _core_isolated(live_v3.get("core", {}))
         and _core_isolated(live_v4.get("core", {}))
+        and _core_isolated(live_v5.get("core", {}))
     )
     if not native_isolation_ok:
         raise ValueError("one or more native Core 31.1 regtest receipts failed isolation/standard-policy checks")
@@ -1967,6 +2208,7 @@ def evaluate_bundle(bundle: dict, pin_manifest: dict | None = None) -> dict:
         "liveness_v2_audited": live_v2_audited,
         "liveness_v3_replayed": live_v3_replayed,
         "liveness_v4_hardware_gate_and_n72_replayed": live_v4_replayed,
+        "liveness_v5_80w_gpu_independent_replay": live_v5_replayed,
         "v14_gpu_hardware_gate_audited": v14_gpu_gate_audited,
         "v15_gpu_hardware_gate_audited": v15_gpu_gate_audited,
         "native_pq_comparator_regtest_audited": native_pq_comparator_audited,
@@ -2225,11 +2467,12 @@ def evaluate_bundle(bundle: dict, pin_manifest: dict | None = None) -> dict:
             "grants_security_certificate": False,
         },
         "axis_2_measured_liveness": {
-            "verdict": "PUBLISHED_CPU_N72_CLEARS_95PCT_LB_REDUCED_GPU_BLOCKED_BY_HARDWARE_GATE_V15",
+            "verdict": "PUBLISHED_CPU_N72_PASSES_95PCT_LB_AND_80W_GPU_N72_MEASURED_THERMAL_HYSTERESIS_EXPOSED",
             "liveness_v1_deadline_failures": live_sum.get("measured_deadline_failures", 0),
             "liveness_v2_audited": live_v2_audited,
             "liveness_v3_independent_replay": live_v3_replayed,
             "liveness_v4_hardware_gate_and_n72_replayed": live_v4_replayed,
+            "liveness_v5_80w_gpu_independent_replay": live_v5_replayed,
             "v14_gpu_hardware_gate_audited": v14_gpu_gate_audited,
             "v15_gpu_hardware_gate_audited": v15_gpu_gate_audited,
             "signing_strictly_separated_from_complete_settlement_latency": True,
@@ -2479,6 +2722,17 @@ def evaluate_bundle(bundle: dict, pin_manifest: dict | None = None) -> dict:
                 and lean_theorem_evidence["batched_settlement_and_stateful_counter_theorems_audited"]
             ),
         },
+        {
+            "id": "NEG-29-80w-laptop-gpu-86c-firmware-thermal-latch-breaks-422-n74-95pct-lb",
+            "finding": "Under an 80W laptop GPU cap that passes the exclusive hardware gate (1,001.29 M/s, 1,500 MHz P4, 0 competing apps), sustained 422 n=74 signing crosses 86-87C and trips a hysteretic P8 (180 MHz / ~18W) firmware thermal latch causing 29/29 right-censored 422 trials (43/72 = 59.72% CI95 [0.4750, 0.7112], KM p50=46.71s vs success-only 11.32s, KM p75/p90/p95 UNIDENTIFIED) and 1/1 censored 224 trial (71/72 = 98.61% CI95 [0.9250, 0.9996]); neither reduced cohort clears the >95% two-sided lower bound.",
+            "reproduced": (
+                live_v5_replayed["independent_raw_trial_replay_verified"]
+                and (not live_v5_replayed["reduced_224_n74_exceeds_95pct_lb_at_120s"])
+                and (not live_v5_replayed["reduced_422_n74_exceeds_95pct_lb_at_120s"])
+                and live_v5_replayed["all_right_censored_trials_attributed_to_p8_thermal_latch"]
+                and live_v5_replayed["unidentified_beyond_followup_quantiles_enforced"]
+            ),
+        },
     ]
 
     return {
@@ -2525,6 +2779,7 @@ def evaluate_bundle(bundle: dict, pin_manifest: dict | None = None) -> dict:
             "measured_liveness_v2": live_v2_audited,
             "measured_liveness_v3_independent_replay": live_v3_replayed,
             "measured_liveness_v4_hardware_gate_and_n72": live_v4_replayed,
+            "measured_liveness_v5_80w_gpu_independent_replay": live_v5_replayed,
             "disclosure_state_preservation": disclosure_preservation,
             "fee_overhead": fee_overhead,
             "architectural_comparison": architectural_comparison,

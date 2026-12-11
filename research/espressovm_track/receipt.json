@@ -227,6 +227,216 @@
       "throttled_gpu_campaign_repeated": false,
       "unidentified_outside_followup_enforced": true
     },
+    "measured_liveness_v5_80w_gpu_independent_replay": {
+      "all_confirmed_authenticated_by_mldsa44_bft": true,
+      "all_right_censored_trials_attributed_to_p8_thermal_latch": true,
+      "cohorts": {
+        "published_L80_422_n113_gpu_80w_control": {
+          "candidate_id": "published_L80_422_n113",
+          "core31_inclusion_p50_seconds": 0.0083,
+          "deadline_budget_seconds": 30.0,
+          "exceeds_95pct_lower_bound": false,
+          "min_observed_survival": 0.0,
+          "mldsa44_bft_p50_seconds": 0.1448,
+          "post_hoc_p8_thermal_latch_diagnostic": {
+            "non_p8_stratum_confirmed_k_of_n": [
+              7,
+              7
+            ],
+            "p8_affected_stratum_confirmed_k_of_n": [
+              3,
+              3
+            ],
+            "post_hoc_diagnostic_does_not_override_intent_to_treat_ci": true,
+            "right_censored_with_pre_or_post_p8_latch": 0,
+            "right_censored_without_p8_latch": 0
+          },
+          "replayed_clopper_pearson_95_ci": [
+            0.6915,
+            1.0
+          ],
+          "replayed_confirmed_k": 10,
+          "replayed_kaplan_meier_quantiles_seconds": {
+            "p25": {
+              "status": "IDENTIFIED",
+              "value": 0.9272
+            },
+            "p50": {
+              "status": "IDENTIFIED",
+              "value": 1.0176
+            },
+            "p75": {
+              "status": "IDENTIFIED",
+              "value": 4.0945
+            },
+            "p90": {
+              "status": "IDENTIFIED",
+              "value": 4.4941
+            },
+            "p95": {
+              "status": "IDENTIFIED",
+              "value": 9.5328
+            }
+          },
+          "replayed_kaplan_meier_survival_within_followup": {
+            "10": 0.0,
+            "15": 0.0,
+            "20": 0.0,
+            "30": 0.0
+          },
+          "replayed_right_censored_count": 0,
+          "success_only_complete_ex_proof_p50_seconds": 1.4052,
+          "success_only_signing_p50_seconds": 1.0176,
+          "success_only_signing_p90_seconds": 4.4941,
+          "trials_n": 10
+        },
+        "reduced_224_n74_L79eq_gpu_80w_n72": {
+          "candidate_id": "assertion_reduced_224_n74",
+          "core31_inclusion_p50_seconds": 0.0076,
+          "deadline_budget_seconds": 120.0,
+          "exceeds_95pct_lower_bound": false,
+          "min_observed_survival": 0.0139,
+          "mldsa44_bft_p50_seconds": 0.1075,
+          "post_hoc_p8_thermal_latch_diagnostic": {
+            "non_p8_stratum_confirmed_k_of_n": [
+              56,
+              56
+            ],
+            "p8_affected_stratum_confirmed_k_of_n": [
+              15,
+              16
+            ],
+            "post_hoc_diagnostic_does_not_override_intent_to_treat_ci": true,
+            "right_censored_with_pre_or_post_p8_latch": 1,
+            "right_censored_without_p8_latch": 0
+          },
+          "replayed_clopper_pearson_95_ci": [
+            0.925,
+            0.9996
+          ],
+          "replayed_confirmed_k": 71,
+          "replayed_kaplan_meier_quantiles_seconds": {
+            "p25": {
+              "status": "IDENTIFIED",
+              "value": 2.204
+            },
+            "p50": {
+              "status": "IDENTIFIED",
+              "value": 5.7106
+            },
+            "p75": {
+              "status": "IDENTIFIED",
+              "value": 18.7132
+            },
+            "p90": {
+              "status": "IDENTIFIED",
+              "value": 46.5309
+            },
+            "p95": {
+              "status": "IDENTIFIED",
+              "value": 77.4522
+            }
+          },
+          "replayed_kaplan_meier_survival_within_followup": {
+            "10": 0.375,
+            "120": 0.0139,
+            "15": 0.3056,
+            "20": 0.1944,
+            "30": 0.1389,
+            "45": 0.1111,
+            "60": 0.0833,
+            "90": 0.0417
+          },
+          "replayed_right_censored_count": 1,
+          "success_only_complete_ex_proof_p50_seconds": 5.9431,
+          "success_only_signing_p50_seconds": 5.7106,
+          "success_only_signing_p90_seconds": 43.5926,
+          "trials_n": 72
+        },
+        "reduced_422_n74_L80eq_gpu_80w_n72": {
+          "candidate_id": "assertion_reduced_422_n74",
+          "core31_inclusion_p50_seconds": 0.0262,
+          "deadline_budget_seconds": 120.0,
+          "exceeds_95pct_lower_bound": false,
+          "min_observed_survival": 0.4028,
+          "mldsa44_bft_p50_seconds": 0.1562,
+          "post_hoc_p8_thermal_latch_diagnostic": {
+            "non_p8_stratum_confirmed_k_of_n": [
+              36,
+              36
+            ],
+            "p8_affected_stratum_confirmed_k_of_n": [
+              7,
+              36
+            ],
+            "post_hoc_diagnostic_does_not_override_intent_to_treat_ci": true,
+            "right_censored_with_pre_or_post_p8_latch": 29,
+            "right_censored_without_p8_latch": 0
+          },
+          "replayed_clopper_pearson_95_ci": [
+            0.475,
+            0.7112
+          ],
+          "replayed_confirmed_k": 43,
+          "replayed_kaplan_meier_quantiles_seconds": {
+            "p25": {
+              "status": "IDENTIFIED",
+              "value": 9.0351
+            },
+            "p50": {
+              "status": "IDENTIFIED",
+              "value": 46.7071
+            },
+            "p75": {
+              "status": "UNIDENTIFIED_BEYOND_FOLLOWUP",
+              "value": null
+            },
+            "p90": {
+              "status": "UNIDENTIFIED_BEYOND_FOLLOWUP",
+              "value": null
+            },
+            "p95": {
+              "status": "UNIDENTIFIED_BEYOND_FOLLOWUP",
+              "value": null
+            }
+          },
+          "replayed_kaplan_meier_survival_within_followup": {
+            "10": 0.7361,
+            "120": 0.4028,
+            "15": 0.6389,
+            "20": 0.5972,
+            "30": 0.5417,
+            "45": 0.5139,
+            "60": 0.4722,
+            "90": 0.4167
+          },
+          "replayed_right_censored_count": 29,
+          "success_only_complete_ex_proof_p50_seconds": 11.6775,
+          "success_only_signing_p50_seconds": 11.3167,
+          "success_only_signing_p90_seconds": 62.6813,
+          "trials_n": 72
+        }
+      },
+      "gpu_hardware_gate_clocks_mhz": [
+        180,
+        1500
+      ],
+      "gpu_hardware_gate_rate_m_per_s": 1001.29,
+      "gpu_hardware_gate_verdict": "EXCLUSIVE_UNTHROTTLED_GPU_VERIFIED",
+      "grants_security_certificate": false,
+      "independent_raw_trial_replay_verified": true,
+      "operator_power_cap_w": 80.0,
+      "preregistration_matched": true,
+      "provides_physical_hardware_monotonic_assurance": false,
+      "reduced_224_n74_exceeds_95pct_lb_at_120s": false,
+      "reduced_422_n74_exceeds_95pct_lb_at_120s": false,
+      "stage_latency_separation_verified": true,
+      "total_confirmed": 124,
+      "total_right_censored": 30,
+      "total_trials": 154,
+      "unidentified_beyond_followup_quantiles_enforced": true,
+      "unidentified_outside_followup_enforced": true
+    },
     "policy_conformance": {
       "holding_32_matrix_exact": true,
       "native_arm1_conforms_zero_diversion": true,
@@ -1088,6 +1298,216 @@
         "throttled_gpu_campaign_repeated": false,
         "unidentified_outside_followup_enforced": true
       },
+      "liveness_v5_80w_gpu_independent_replay": {
+        "all_confirmed_authenticated_by_mldsa44_bft": true,
+        "all_right_censored_trials_attributed_to_p8_thermal_latch": true,
+        "cohorts": {
+          "published_L80_422_n113_gpu_80w_control": {
+            "candidate_id": "published_L80_422_n113",
+            "core31_inclusion_p50_seconds": 0.0083,
+            "deadline_budget_seconds": 30.0,
+            "exceeds_95pct_lower_bound": false,
+            "min_observed_survival": 0.0,
+            "mldsa44_bft_p50_seconds": 0.1448,
+            "post_hoc_p8_thermal_latch_diagnostic": {
+              "non_p8_stratum_confirmed_k_of_n": [
+                7,
+                7
+              ],
+              "p8_affected_stratum_confirmed_k_of_n": [
+                3,
+                3
+              ],
+              "post_hoc_diagnostic_does_not_override_intent_to_treat_ci": true,
+              "right_censored_with_pre_or_post_p8_latch": 0,
+              "right_censored_without_p8_latch": 0
+            },
+            "replayed_clopper_pearson_95_ci": [
+              0.6915,
+              1.0
+            ],
+            "replayed_confirmed_k": 10,
+            "replayed_kaplan_meier_quantiles_seconds": {
+              "p25": {
+                "status": "IDENTIFIED",
+                "value": 0.9272
+              },
+              "p50": {
+                "status": "IDENTIFIED",
+                "value": 1.0176
+              },
+              "p75": {
+                "status": "IDENTIFIED",
+                "value": 4.0945
+              },
+              "p90": {
+                "status": "IDENTIFIED",
+                "value": 4.4941
+              },
+              "p95": {
+                "status": "IDENTIFIED",
+                "value": 9.5328
+              }
+            },
+            "replayed_kaplan_meier_survival_within_followup": {
+              "10": 0.0,
+              "15": 0.0,
+              "20": 0.0,
+              "30": 0.0
+            },
+            "replayed_right_censored_count": 0,
+            "success_only_complete_ex_proof_p50_seconds": 1.4052,
+            "success_only_signing_p50_seconds": 1.0176,
+            "success_only_signing_p90_seconds": 4.4941,
+            "trials_n": 10
+          },
+          "reduced_224_n74_L79eq_gpu_80w_n72": {
+            "candidate_id": "assertion_reduced_224_n74",
+            "core31_inclusion_p50_seconds": 0.0076,
+            "deadline_budget_seconds": 120.0,
+            "exceeds_95pct_lower_bound": false,
+            "min_observed_survival": 0.0139,
+            "mldsa44_bft_p50_seconds": 0.1075,
+            "post_hoc_p8_thermal_latch_diagnostic": {
+              "non_p8_stratum_confirmed_k_of_n": [
+                56,
+                56
+              ],
+              "p8_affected_stratum_confirmed_k_of_n": [
+                15,
+                16
+              ],
+              "post_hoc_diagnostic_does_not_override_intent_to_treat_ci": true,
+              "right_censored_with_pre_or_post_p8_latch": 1,
+              "right_censored_without_p8_latch": 0
+            },
+            "replayed_clopper_pearson_95_ci": [
+              0.925,
+              0.9996
+            ],
+            "replayed_confirmed_k": 71,
+            "replayed_kaplan_meier_quantiles_seconds": {
+              "p25": {
+                "status": "IDENTIFIED",
+                "value": 2.204
+              },
+              "p50": {
+                "status": "IDENTIFIED",
+                "value": 5.7106
+              },
+              "p75": {
+                "status": "IDENTIFIED",
+                "value": 18.7132
+              },
+              "p90": {
+                "status": "IDENTIFIED",
+                "value": 46.5309
+              },
+              "p95": {
+                "status": "IDENTIFIED",
+                "value": 77.4522
+              }
+            },
+            "replayed_kaplan_meier_survival_within_followup": {
+              "10": 0.375,
+              "120": 0.0139,
+              "15": 0.3056,
+              "20": 0.1944,
+              "30": 0.1389,
+              "45": 0.1111,
+              "60": 0.0833,
+              "90": 0.0417
+            },
+            "replayed_right_censored_count": 1,
+            "success_only_complete_ex_proof_p50_seconds": 5.9431,
+            "success_only_signing_p50_seconds": 5.7106,
+            "success_only_signing_p90_seconds": 43.5926,
+            "trials_n": 72
+          },
+          "reduced_422_n74_L80eq_gpu_80w_n72": {
+            "candidate_id": "assertion_reduced_422_n74",
+            "core31_inclusion_p50_seconds": 0.0262,
+            "deadline_budget_seconds": 120.0,
+            "exceeds_95pct_lower_bound": false,
+            "min_observed_survival": 0.4028,
+            "mldsa44_bft_p50_seconds": 0.1562,
+            "post_hoc_p8_thermal_latch_diagnostic": {
+              "non_p8_stratum_confirmed_k_of_n": [
+                36,
+                36
+              ],
+              "p8_affected_stratum_confirmed_k_of_n": [
+                7,
+                36
+              ],
+              "post_hoc_diagnostic_does_not_override_intent_to_treat_ci": true,
+              "right_censored_with_pre_or_post_p8_latch": 29,
+              "right_censored_without_p8_latch": 0
+            },
+            "replayed_clopper_pearson_95_ci": [
+              0.475,
+              0.7112
+            ],
+            "replayed_confirmed_k": 43,
+            "replayed_kaplan_meier_quantiles_seconds": {
+              "p25": {
+                "status": "IDENTIFIED",
+                "value": 9.0351
+              },
+              "p50": {
+                "status": "IDENTIFIED",
+                "value": 46.7071
+              },
+              "p75": {
+                "status": "UNIDENTIFIED_BEYOND_FOLLOWUP",
+                "value": null
+              },
+              "p90": {
+                "status": "UNIDENTIFIED_BEYOND_FOLLOWUP",
+                "value": null
+              },
+              "p95": {
+                "status": "UNIDENTIFIED_BEYOND_FOLLOWUP",
+                "value": null
+              }
+            },
+            "replayed_kaplan_meier_survival_within_followup": {
+              "10": 0.7361,
+              "120": 0.4028,
+              "15": 0.6389,
+              "20": 0.5972,
+              "30": 0.5417,
+              "45": 0.5139,
+              "60": 0.4722,
+              "90": 0.4167
+            },
+            "replayed_right_censored_count": 29,
+            "success_only_complete_ex_proof_p50_seconds": 11.6775,
+            "success_only_signing_p50_seconds": 11.3167,
+            "success_only_signing_p90_seconds": 62.6813,
+            "trials_n": 72
+          }
+        },
+        "gpu_hardware_gate_clocks_mhz": [
+          180,
+          1500
+        ],
+        "gpu_hardware_gate_rate_m_per_s": 1001.29,
+        "gpu_hardware_gate_verdict": "EXCLUSIVE_UNTHROTTLED_GPU_VERIFIED",
+        "grants_security_certificate": false,
+        "independent_raw_trial_replay_verified": true,
+        "operator_power_cap_w": 80.0,
+        "preregistration_matched": true,
+        "provides_physical_hardware_monotonic_assurance": false,
+        "reduced_224_n74_exceeds_95pct_lb_at_120s": false,
+        "reduced_422_n74_exceeds_95pct_lb_at_120s": false,
+        "stage_latency_separation_verified": true,
+        "total_confirmed": 124,
+        "total_right_censored": 30,
+        "total_trials": 154,
+        "unidentified_beyond_followup_quantiles_enforced": true,
+        "unidentified_outside_followup_enforced": true
+      },
       "model_vs_core_consensus_disagreements": 4,
       "native_pq_comparator_regtest_audited": {
         "consensus_status_explicitly_simulated": true,
@@ -1403,6 +1823,216 @@
         "throttled_gpu_campaign_repeated": false,
         "unidentified_outside_followup_enforced": true
       },
+      "liveness_v5_80w_gpu_independent_replay": {
+        "all_confirmed_authenticated_by_mldsa44_bft": true,
+        "all_right_censored_trials_attributed_to_p8_thermal_latch": true,
+        "cohorts": {
+          "published_L80_422_n113_gpu_80w_control": {
+            "candidate_id": "published_L80_422_n113",
+            "core31_inclusion_p50_seconds": 0.0083,
+            "deadline_budget_seconds": 30.0,
+            "exceeds_95pct_lower_bound": false,
+            "min_observed_survival": 0.0,
+            "mldsa44_bft_p50_seconds": 0.1448,
+            "post_hoc_p8_thermal_latch_diagnostic": {
+              "non_p8_stratum_confirmed_k_of_n": [
+                7,
+                7
+              ],
+              "p8_affected_stratum_confirmed_k_of_n": [
+                3,
+                3
+              ],
+              "post_hoc_diagnostic_does_not_override_intent_to_treat_ci": true,
+              "right_censored_with_pre_or_post_p8_latch": 0,
+              "right_censored_without_p8_latch": 0
+            },
+            "replayed_clopper_pearson_95_ci": [
+              0.6915,
+              1.0
+            ],
+            "replayed_confirmed_k": 10,
+            "replayed_kaplan_meier_quantiles_seconds": {
+              "p25": {
+                "status": "IDENTIFIED",
+                "value": 0.9272
+              },
+              "p50": {
+                "status": "IDENTIFIED",
+                "value": 1.0176
+              },
+              "p75": {
+                "status": "IDENTIFIED",
+                "value": 4.0945
+              },
+              "p90": {
+                "status": "IDENTIFIED",
+                "value": 4.4941
+              },
+              "p95": {
+                "status": "IDENTIFIED",
+                "value": 9.5328
+              }
+            },
+            "replayed_kaplan_meier_survival_within_followup": {
+              "10": 0.0,
+              "15": 0.0,
+              "20": 0.0,
+              "30": 0.0
+            },
+            "replayed_right_censored_count": 0,
+            "success_only_complete_ex_proof_p50_seconds": 1.4052,
+            "success_only_signing_p50_seconds": 1.0176,
+            "success_only_signing_p90_seconds": 4.4941,
+            "trials_n": 10
+          },
+          "reduced_224_n74_L79eq_gpu_80w_n72": {
+            "candidate_id": "assertion_reduced_224_n74",
+            "core31_inclusion_p50_seconds": 0.0076,
+            "deadline_budget_seconds": 120.0,
+            "exceeds_95pct_lower_bound": false,
+            "min_observed_survival": 0.0139,
+            "mldsa44_bft_p50_seconds": 0.1075,
+            "post_hoc_p8_thermal_latch_diagnostic": {
+              "non_p8_stratum_confirmed_k_of_n": [
+                56,
+                56
+              ],
+              "p8_affected_stratum_confirmed_k_of_n": [
+                15,
+                16
+              ],
+              "post_hoc_diagnostic_does_not_override_intent_to_treat_ci": true,
+              "right_censored_with_pre_or_post_p8_latch": 1,
+              "right_censored_without_p8_latch": 0
+            },
+            "replayed_clopper_pearson_95_ci": [
+              0.925,
+              0.9996
+            ],
+            "replayed_confirmed_k": 71,
+            "replayed_kaplan_meier_quantiles_seconds": {
+              "p25": {
+                "status": "IDENTIFIED",
+                "value": 2.204
+              },
+              "p50": {
+                "status": "IDENTIFIED",
+                "value": 5.7106
+              },
+              "p75": {
+                "status": "IDENTIFIED",
+                "value": 18.7132
+              },
+              "p90": {
+                "status": "IDENTIFIED",
+                "value": 46.5309
+              },
+              "p95": {
+                "status": "IDENTIFIED",
+                "value": 77.4522
+              }
+            },
+            "replayed_kaplan_meier_survival_within_followup": {
+              "10": 0.375,
+              "120": 0.0139,
+              "15": 0.3056,
+              "20": 0.1944,
+              "30": 0.1389,
+              "45": 0.1111,
+              "60": 0.0833,
+              "90": 0.0417
+            },
+            "replayed_right_censored_count": 1,
+            "success_only_complete_ex_proof_p50_seconds": 5.9431,
+            "success_only_signing_p50_seconds": 5.7106,
+            "success_only_signing_p90_seconds": 43.5926,
+            "trials_n": 72
+          },
+          "reduced_422_n74_L80eq_gpu_80w_n72": {
+            "candidate_id": "assertion_reduced_422_n74",
+            "core31_inclusion_p50_seconds": 0.0262,
+            "deadline_budget_seconds": 120.0,
+            "exceeds_95pct_lower_bound": false,
+            "min_observed_survival": 0.4028,
+            "mldsa44_bft_p50_seconds": 0.1562,
+            "post_hoc_p8_thermal_latch_diagnostic": {
+              "non_p8_stratum_confirmed_k_of_n": [
+                36,
+                36
+              ],
+              "p8_affected_stratum_confirmed_k_of_n": [
+                7,
+                36
+              ],
+              "post_hoc_diagnostic_does_not_override_intent_to_treat_ci": true,
+              "right_censored_with_pre_or_post_p8_latch": 29,
+              "right_censored_without_p8_latch": 0
+            },
+            "replayed_clopper_pearson_95_ci": [
+              0.475,
+              0.7112
+            ],
+            "replayed_confirmed_k": 43,
+            "replayed_kaplan_meier_quantiles_seconds": {
+              "p25": {
+                "status": "IDENTIFIED",
+                "value": 9.0351
+              },
+              "p50": {
+                "status": "IDENTIFIED",
+                "value": 46.7071
+              },
+              "p75": {
+                "status": "UNIDENTIFIED_BEYOND_FOLLOWUP",
+                "value": null
+              },
+              "p90": {
+                "status": "UNIDENTIFIED_BEYOND_FOLLOWUP",
+                "value": null
+              },
+              "p95": {
+                "status": "UNIDENTIFIED_BEYOND_FOLLOWUP",
+                "value": null
+              }
+            },
+            "replayed_kaplan_meier_survival_within_followup": {
+              "10": 0.7361,
+              "120": 0.4028,
+              "15": 0.6389,
+              "20": 0.5972,
+              "30": 0.5417,
+              "45": 0.5139,
+              "60": 0.4722,
+              "90": 0.4167
+            },
+            "replayed_right_censored_count": 29,
+            "success_only_complete_ex_proof_p50_seconds": 11.6775,
+            "success_only_signing_p50_seconds": 11.3167,
+            "success_only_signing_p90_seconds": 62.6813,
+            "trials_n": 72
+          }
+        },
+        "gpu_hardware_gate_clocks_mhz": [
+          180,
+          1500
+        ],
+        "gpu_hardware_gate_rate_m_per_s": 1001.29,
+        "gpu_hardware_gate_verdict": "EXCLUSIVE_UNTHROTTLED_GPU_VERIFIED",
+        "grants_security_certificate": false,
+        "independent_raw_trial_replay_verified": true,
+        "operator_power_cap_w": 80.0,
+        "preregistration_matched": true,
+        "provides_physical_hardware_monotonic_assurance": false,
+        "reduced_224_n74_exceeds_95pct_lb_at_120s": false,
+        "reduced_422_n74_exceeds_95pct_lb_at_120s": false,
+        "stage_latency_separation_verified": true,
+        "total_confirmed": 124,
+        "total_right_censored": 30,
+        "total_trials": 154,
+        "unidentified_beyond_followup_quantiles_enforced": true,
+        "unidentified_outside_followup_enforced": true
+      },
       "min_all_success_n_for_95pct_lower_bound": 72,
       "signing_strictly_separated_from_complete_settlement_latency": true,
       "success_only_strictly_separated_from_km_cohort_quantiles": true,
@@ -1431,7 +2061,7 @@
         "verdict": "BLOCKED_NO_EXCLUSIVE_UNTHROTTLED_GPU",
         "vram_used_mib": 12766
       },
-      "verdict": "PUBLISHED_CPU_N72_CLEARS_95PCT_LB_REDUCED_GPU_BLOCKED_BY_HARDWARE_GATE_V15"
+      "verdict": "PUBLISHED_CPU_N72_PASSES_95PCT_LB_AND_80W_GPU_N72_MEASURED_THERMAL_HYSTERESIS_EXPOSED"
     },
     "axis_3_conditional_settlement_safety": {
       "batch_dlc_conservation_and_isolation_verified": true,
@@ -1493,11 +2123,11 @@
     "reduced_wrappers_cryptographic_qualification": "UNVERIFIED"
   },
   "pinned_bundle": {
-    "bundle_content_sha256": "fd2912ca8fda4707cdcd8d2ec014099c94c831fafe71ce8ae368a56dca39c231",
-    "file_sha256": "f834130ab64bbea62396f50e5f468e4a44e5c2a863ba5fb1dddf39a8efc4e10d",
+    "bundle_content_sha256": "14fc9baa2d17aec111a125152e4495e5658c830c72d3a144dfc10198fc1d397d",
+    "file_sha256": "20eaf6ccdbd148716a644357458e1193dc44a174b736dc3afde29c628cbf78d9",
     "pinned_whir_commit": "c206024010dd04d505f89e2802d5b4b87a0e8574",
-    "producer_code_commit": "3de8e434ce37ac7d1d5a58fc5d172c7f0566185a",
-    "source_commit": "95fdea494d64335a4bac2d1d6e03ee94c29c901e",
+    "producer_code_commit": "704218607afe1724109d8d96f677b32f8193dad5",
+    "source_commit": "51328521666a152d7abcfca92a086c7560d32a50",
     "source_repository": "https://github.com/patrickdugan/EspressoVM",
     "upstream_pqsb_commit": "3580b122962cca4089b92ae11cbd0ab1791682c5"
   },
@@ -1640,6 +2270,11 @@
     {
       "finding": "Optimized Rust fips204 ML-DSA-44 BFT clusters (44.2x-55.0x faster verify, 4,041 certs/s) still rely on explicitly labeled simulated monotonic storage with zero physical TPM/HSM assurance, and BatchedSettlement.lean constructively proves rollback permits stateful PQ leaf reuse.",
       "id": "NEG-28-rust-mldsa-bft-simulated-counter-no-physical-hw-and-batched-rollback-reuse-proved",
+      "reproduced": true
+    },
+    {
+      "finding": "Under an 80W laptop GPU cap that passes the exclusive hardware gate (1,001.29 M/s, 1,500 MHz P4, 0 competing apps), sustained 422 n=74 signing crosses 86-87C and trips a hysteretic P8 (180 MHz / ~18W) firmware thermal latch causing 29/29 right-censored 422 trials (43/72 = 59.72% CI95 [0.4750, 0.7112], KM p50=46.71s vs success-only 11.32s, KM p75/p90/p95 UNIDENTIFIED) and 1/1 censored 224 trial (71/72 = 98.61% CI95 [0.9250, 0.9996]); neither reduced cohort clears the >95% two-sided lower bound.",
+      "id": "NEG-29-80w-laptop-gpu-86c-firmware-thermal-latch-breaks-422-n74-95pct-lb",
       "reproduced": true
     }
   ],

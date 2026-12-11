@@ -50,6 +50,23 @@ class EspressoVMTrackTests(unittest.TestCase):
         self.assertFalse(ax2["liveness_v4_hardware_gate_and_n72_replayed"]["reduced_gpu_n72_reliability_established"])
         self.assertFalse(ax2["v14_gpu_hardware_gate_audited"]["throttled_gpu_campaign_repeated"])
         self.assertFalse(ax2["v15_gpu_hardware_gate_audited"]["throttled_gpu_campaign_repeated"])
+        self.assertEqual(
+            ax2["verdict"],
+            "PUBLISHED_CPU_N72_PASSES_95PCT_LB_AND_80W_GPU_N72_MEASURED_THERMAL_HYSTERESIS_EXPOSED",
+        )
+        v5 = ax2["liveness_v5_80w_gpu_independent_replay"]
+        self.assertTrue(v5["independent_raw_trial_replay_verified"])
+        self.assertEqual(v5["gpu_hardware_gate_verdict"], "EXCLUSIVE_UNTHROTTLED_GPU_VERIFIED")
+        self.assertEqual((v5["total_trials"], v5["total_confirmed"], v5["total_right_censored"]), (154, 124, 30))
+        self.assertEqual(v5["cohorts"]["published_L80_422_n113_gpu_80w_control"]["replayed_confirmed_k"], 10)
+        self.assertEqual(v5["cohorts"]["reduced_224_n74_L79eq_gpu_80w_n72"]["replayed_confirmed_k"], 71)
+        self.assertEqual(v5["cohorts"]["reduced_224_n74_L79eq_gpu_80w_n72"]["replayed_clopper_pearson_95_ci"], [0.925, 0.9996])
+        self.assertEqual(v5["cohorts"]["reduced_422_n74_L80eq_gpu_80w_n72"]["replayed_confirmed_k"], 43)
+        self.assertEqual(v5["cohorts"]["reduced_422_n74_L80eq_gpu_80w_n72"]["replayed_clopper_pearson_95_ci"], [0.475, 0.7112])
+        self.assertFalse(v5["reduced_224_n74_exceeds_95pct_lb_at_120s"])
+        self.assertFalse(v5["reduced_422_n74_exceeds_95pct_lb_at_120s"])
+        self.assertTrue(v5["all_right_censored_trials_attributed_to_p8_thermal_latch"])
+        self.assertFalse(v5["grants_security_certificate"])
 
         ax3 = axes["axis_3_conditional_settlement_safety"]
         self.assertTrue(ax3["lean_125_theorems_sorry_free"])
@@ -301,11 +318,55 @@ class EspressoVMTrackTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "scope restriction to modeled architectures"):
             ev.evaluate_bundle(mutated, self.manifest)
 
-    def test_all_twenty_eight_reproducible_negative_results_recorded(self) -> None:
+    def test_all_twenty_nine_reproducible_negative_results_recorded(self) -> None:
         verdict = ev.evaluate_bundle(self.bundle, self.manifest)
         negs = verdict["reproducible_negative_results"]
-        self.assertEqual(len(negs), 28)
+        self.assertEqual(len(negs), 29)
         self.assertTrue(all(n["reproduced"] for n in negs))
+
+    def test_espressovm15_liveness_v5_80w_gpu_tamper_rejected(self) -> None:
+        # 1. Tampered Clopper-Pearson lower bound on 224 n=74 rejected
+        m1 = deepcopy(self.bundle)
+        m1["evidence_layers"]["native_core_observations"]["core31_liveness_v5_80w_gpu"]["cohorts"][
+            "reduced_224_n74_L79eq_gpu_80w_n72"
+        ]["exact_clopper_pearson_95_ci"] = [0.96, 1.0]
+        with self.assertRaisesRegex(ValueError, "Clopper-Pearson 95% CI mismatch"):
+            ev.evaluate_bundle(m1, self.manifest)
+
+        # 2. Dropping a right-censored trial rejected
+        m2 = deepcopy(self.bundle)
+        trials = m2["evidence_layers"]["native_core_observations"]["core31_liveness_v5_80w_gpu"]["trials"]
+        m2["evidence_layers"]["native_core_observations"]["core31_liveness_v5_80w_gpu"]["trials"] = trials[:-1]
+        with self.assertRaisesRegex(ValueError, "raw trial count"):
+            ev.evaluate_bundle(m2, self.manifest)
+
+        # 3. Fabricated KM p75 on 422 n=74 (must remain UNIDENTIFIED_BEYOND_FOLLOWUP) rejected
+        m3 = deepcopy(self.bundle)
+        m3["evidence_layers"]["native_core_observations"]["core31_liveness_v5_80w_gpu"]["cohorts"][
+            "reduced_422_n74_L80eq_gpu_80w_n72"
+        ]["kaplan_meier_cohort_analysis"]["kaplan_meier_cohort_quantiles_seconds"]["p75"] = {
+            "status": "IDENTIFIED",
+            "value": 95.0,
+        }
+        with self.assertRaisesRegex(ValueError, "UNIDENTIFIED_BEYOND_FOLLOWUP"):
+            ev.evaluate_bundle(m3, self.manifest)
+
+        # 4. Stage-latency sum tamper on a confirmed trial rejected
+        m4 = deepcopy(self.bundle)
+        for t in m4["evidence_layers"]["native_core_observations"]["core31_liveness_v5_80w_gpu"]["trials"]:
+            if t["status"] == "CONFIRMED":
+                t["stages_seconds"]["complete_settlement_ex_offchain_proof"] += 1.5
+                break
+        with self.assertRaisesRegex(ValueError, "stage latency sum mismatch"):
+            ev.evaluate_bundle(m4, self.manifest)
+
+        # 5. Claiming cryptographic_qualification VERIFIED in liveness-v5 rejected
+        m5 = deepcopy(self.bundle)
+        m5["evidence_layers"]["native_core_observations"]["core31_liveness_v5_80w_gpu"][
+            "cryptographic_qualification"
+        ] = "VERIFIED"
+        with self.assertRaisesRegex(ValueError, "UNVERIFIED"):
+            ev.evaluate_bundle(m5, self.manifest)
 
     def test_espressovm15_missing_batched_settlement_lean_theorem_rejected(self) -> None:
         mutated = deepcopy(self.bundle)
