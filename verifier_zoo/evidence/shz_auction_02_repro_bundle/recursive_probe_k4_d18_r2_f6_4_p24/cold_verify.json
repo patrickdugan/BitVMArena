@@ -1,0 +1,15 @@
+{
+  "decoded_public_state": null,
+  "mutated_public_rejected": true,
+  "peak_rss_bytes": 183070720,
+  "proof_bytes": 556424,
+  "proof_sha256": "2bed4e1ec136c627bb9bf76f5423b0cfe04f416d4c6e26bdb9cba3bbe6aeaf99",
+  "public_field_elements": 40,
+  "public_inputs_sha256": "a5347b2657ea4bec2bc9ac234fa439649fe818f1ef2624efb6b12535644dc4c9",
+  "relation_id": "experimental/shz-whir-recursive-probe/v1",
+  "schema": "shz-whir-cold-verify/v2",
+  "total_seconds": 1.549028536,
+  "verified": true,
+  "verify_seconds": 0.021167496,
+  "vk_sha256": "11ed4ae9eea9c78256731df7b57fb29ffbc3b0b8f70ea22420f721ea7b335faa"
+}
