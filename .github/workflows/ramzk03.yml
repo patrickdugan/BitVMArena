@@ -1,0 +1,30 @@
+name: RAMZK-03 synthetic payment replay
+on:
+  push:
+    paths:
+      - 'research/ramzk03/**'
+      - '.github/workflows/ramzk03.yml'
+  pull_request:
+    paths:
+      - 'research/ramzk03/**'
+      - '.github/workflows/ramzk03.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Check and replay pilot
+        run: |
+          cd research/ramzk03
+          sha256sum -c bundle.sha256
+          mkdir -p "$RUNNER_TEMP/ramzk03"
+          tar -xzf ramzk03-pilot.tar.gz -C "$RUNNER_TEMP/ramzk03"
+          cd "$RUNNER_TEMP/ramzk03"
+          sha256sum -c SHA256SUMS
+          python payment_gym.py | cmp - receipt.json
