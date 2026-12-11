@@ -1,27 +1,29 @@
 """Independent BitVMArena qualification evaluator for pinned EspressoVM evidence bundles.
 
-Design principles (per BitVMArena AGENTS.md & PQ-RACE-01..03, extended for EspressoVM-12):
+Design principles (per BitVMArena AGENTS.md & PQ-RACE-01..03, extended for EspressoVM-13):
 1. Fail closed on bundle SHA-256, Git blob SHA-1, canonical content-digest pins, and
    exact 6-candidate identity (`EXACT_CANDIDATE_IDENTITIES`).
-2. NEVER trust self-reported qualification verdicts, pre-aggregated statistics, or
-   passing-test claims from the implementation repository; independently replay
-   Clopper-Pearson CIs, Kaplan-Meier survival curves, stage-separated settlement
-   latencies, and PQ-RACE-03 authorization verdicts directly.
-3. Emit FOUR strictly separated independent qualification axes with compositional
-   evidence for small-step settlement transitions, measured latency, replicated
-   multi-process disclosure, and consensus architecture provenance:
+2. NEVER trust self-reported qualification verdicts, pre-aggregated statistics,
+   self-asserted BFT certificates, or passing-test claims from the implementation
+   repository; independently replay Clopper-Pearson CIs, Kaplan-Meier survival curves
+   and unidentified-beyond-followup bounds, pure-Python RFC 8032 Ed25519 BFT quorum/
+   fraud-proof/handover certificates, and PQ-RACE-03 authorization verdicts directly.
+3. Emit FOUR strictly separated independent qualification axes covering:
    - Axis 1: structural_compatibility (standard P2WSH & Core 31.1 wrapper refinement)
-   - Axis 2: measured_liveness (independent replay of liveness-v3 raw trials, Kaplan-Meier
-     survival curves, Clopper-Pearson 95% CIs, n=72 threshold, and 5-stage latency separation)
-   - Axis 3: conditional_settlement_safety (82-theorem Lean SmallStepSettlement +
-     ContestedInclusion + ReplicatedDisclosure + multi-process CFT disclosure service +
-     consensus comparator & epistemic provenance classification)
+   - Axis 2: measured_liveness (independent replay of liveness-v3 & liveness-v4 n=72
+     raw trials, GPU hardware gate blocking throttled repeats, Kaplan-Meier cohort
+     quantiles vs success-only summaries, and unidentified-outside-followup discipline)
+   - Axis 3: conditional_settlement_safety (99-theorem Lean GlobalChainSettlement +
+     ByzantineDisclosure + SmallStepSettlement + ContestedInclusion + ReplicatedDisclosure,
+     independent Ed25519 BFT N=4/Q=3 & N=7/Q=5 + handover certificate verification,
+     strict separation of simulated monotonic storage vs physical hardware, and
+     modeled-architecture-only frontier comparison)
    - Axis 4: cryptographic_assurance (independent PQ-RACE-03 verdicts & quantum-claim
      hygiene -> 6/6 UNVERIFIED, 0 native PQ certificates)
-4. Strictly separate off-chain Spartan-WHIR proof verification (including matched
-   honest/rejected streaming GarbleMode + EvaluateMode, backpressure sweep, and native
-   fast-path stages) from on-chain settlement enforcement.
-5. Record reproducible negative results explicitly (`NEG-01`..`NEG-16`) alongside
+4. Strictly separate off-chain Spartan-WHIR proof verification (including 64 MiB
+   streaming matched honest/rejected runs and multi-claim FIFO vs parallel contention
+   scheduling) from on-chain settlement enforcement.
+5. Record reproducible negative results explicitly (`NEG-01`..`NEG-20`) alongside
    anti-self-certification controls.
 """
 
@@ -88,7 +90,105 @@ REQUIRED_ESPRESSOVM12_LEAN_THEOREMS = (
     "EspressoVM.multi_reach_projects_to_single_claim",
     "EspressoVM.multi_reach_preserves_disjoint_outpoints",
     "EspressoVM.multi_claim_isolation_censored_a_safe_b",
+    # GlobalChainSettlement (EspressoVM-13: shared chain, blockId, k-confirmation finality, correlated reorgs & capacity coupling)
+    "EspressoVM.global_step_preserves_policy",
+    "EspressoVM.global_reach_preserves_policy",
+    "EspressoVM.global_step_preserves_invariant",
+    "EspressoVM.global_k_final_survives_bounded_reorg",
+    "EspressoVM.global_bounded_reorg_finality_preserves_principal",
+    "EspressoVM.global_unbounded_reorg_breaks_k_finality",
+    "EspressoVM.global_regtest_260000_sat_censorship_preserved",
+    "EspressoVM.global_policy_safety_remains_isolated_under_shared_chain",
+    "EspressoVM.global_correlated_reorg_couples_multi_claim_eviction",
+    "EspressoVM.global_shared_capacity_couples_concurrent_liveness",
+    # ByzantineDisclosure (EspressoVM-13: BFT 2Q > N+f, Q <= N-f, N=4/Q=3, N=7/Q=5, equivocation & epoch handover)
+    "EspressoVM.bft_quorum_intersection_honest",
+    "EspressoVM.bft_quorum_safety_under_equivocation",
+    "EspressoVM.bft_availability_under_f_faults",
+    "EspressoVM.bft_configurations_n4_q3_and_n7_q5",
+    "EspressoVM.bft_cft_n3_q2_broken_by_one_equivocator",
+    "EspressoVM.bft_n4_q3_broken_by_two_equivocators",
+    "EspressoVM.bft_reconfiguration_epoch_safety",
 )
+
+# Standalone BitVMArena RFC 8032 Ed25519 verifier (zero imports from EspressoVM)
+_ED_P = 2**255 - 19
+_ED_L = 2**252 + 27742317777372353535851937790883648493
+_ED_D = (-121665 * pow(121666, _ED_P - 2, _ED_P)) % _ED_P
+_ED_I = pow(2, (_ED_P - 1) // 4, _ED_P)
+
+
+def _ed_recover_x(y: int, sign: int) -> int | None:
+    if y >= _ED_P:
+        return None
+    x2 = ((y * y - 1) * pow((_ED_D * y * y + 1) % _ED_P, _ED_P - 2, _ED_P)) % _ED_P
+    if x2 == 0:
+        return 0 if sign == 0 else None
+    x = pow(x2, (_ED_P + 3) // 8, _ED_P)
+    if (x * x - x2) % _ED_P != 0:
+        x = (x * _ED_I) % _ED_P
+    if (x * x - x2) % _ED_P != 0:
+        return None
+    return _ED_P - x if (x & 1) != sign else x
+
+
+def _ed_add(p1: tuple[int, int, int, int], p2: tuple[int, int, int, int]) -> tuple[int, int, int, int]:
+    x1, y1, z1, t1 = p1
+    x2, y2, z2, t2 = p2
+    a = ((y1 - x1) * (y2 - x2)) % _ED_P
+    b = ((y1 + x1) * (y2 + x2)) % _ED_P
+    c = (2 * _ED_D * t1 * t2) % _ED_P
+    d = (2 * z1 * z2) % _ED_P
+    e, f, g, h = (b - a) % _ED_P, (d - c) % _ED_P, (d + c) % _ED_P, (b + a) % _ED_P
+    return ((e * f) % _ED_P, (g * h) % _ED_P, (f * g) % _ED_P, (e * h) % _ED_P)
+
+
+def _ed_mul(s: int, pt: tuple[int, int, int, int]) -> tuple[int, int, int, int]:
+    q, cur, k = (0, 1, 1, 0), pt, s
+    while k > 0:
+        if k & 1:
+            q = _ed_add(q, cur)
+        cur = _ed_add(cur, cur)
+        k >>= 1
+    return q
+
+
+def _ed_compress(pt: tuple[int, int, int, int]) -> bytes:
+    x, y, z, _ = pt
+    zinv = pow(z, _ED_P - 2, _ED_P)
+    x, y = (x * zinv) % _ED_P, (y * zinv) % _ED_P
+    return (y | ((x & 1) << 255)).to_bytes(32, "little")
+
+
+def _ed_decompress(b: bytes) -> tuple[int, int, int, int] | None:
+    if len(b) != 32:
+        return None
+    y_raw = int.from_bytes(b, "little")
+    x = _ed_recover_x(y_raw & ((1 << 255) - 1), y_raw >> 255)
+    return None if x is None else (x, y_raw & ((1 << 255) - 1), 1, (x * (y_raw & ((1 << 255) - 1))) % _ED_P)
+
+
+_ED_GY = (4 * pow(5, _ED_P - 2, _ED_P)) % _ED_P
+_ED_GX = _ed_recover_x(_ED_GY, 0)
+assert _ED_GX is not None
+_ED_BASE = (_ED_GX, _ED_GY, 1, (_ED_GX * _ED_GY) % _ED_P)
+
+
+def _independent_ed25519_verify(pub_hex: str, msg: bytes, sig_hex: str) -> bool:
+    try:
+        pub, sig = bytes.fromhex(pub_hex), bytes.fromhex(sig_hex)
+    except ValueError:
+        return False
+    if len(pub) != 32 or len(sig) != 64:
+        return False
+    a_pt, r_pt = _ed_decompress(pub), _ed_decompress(sig[:32])
+    if a_pt is None or r_pt is None:
+        return False
+    s = int.from_bytes(sig[32:], "little")
+    if s >= _ED_L:
+        return False
+    k = int.from_bytes(hashlib.sha512(sig[:32] + pub + msg).digest(), "little") % _ED_L
+    return _ed_compress(_ed_mul(s, _ED_BASE)) == _ed_compress(_ed_add(r_pt, _ed_mul(k, a_pt)))
 
 LIVENESS_V3_GRID = [1, 2, 5, 10, 15, 20, 30, 45, 60]
 
@@ -615,6 +715,248 @@ def _audit_multiprocess_disclosure_service(rep_svc: dict) -> dict:
     }
 
 
+def _verify_bft_cert_independently(cert: dict, pubkeys_by_id: dict[str, str], n: int, q: int, f: int) -> None:
+    if not (2 * q > n + f and q <= n - f):
+        raise ValueError(f"BFT parameters violate 2Q>N+f or Q<=N-f: N={n}, Q={q}, f={f}")
+    votes = cert.get("votes", [])
+    if len(votes) < q:
+        raise ValueError(f"BFT cert votes {len(votes)} < Q={q}")
+    cluster_id = str(cert["cluster_id"])
+    epoch = int(cert["config_epoch"])
+    res_id = str(cert["reservation_id"])
+    pol_dig = str(cert["policy_digest"])
+    pay_sha = str(cert["payload_sha256"])
+    exp_dig = hashlib.sha256(
+        json.dumps(
+            {
+                "cluster_id": cluster_id,
+                "config_epoch": epoch,
+                "reservation_id": res_id,
+                "policy_digest": pol_dig,
+                "payload_sha256": pay_sha,
+            },
+            sort_keys=True,
+            separators=(",", ":"),
+        ).encode("utf-8")
+    ).hexdigest()
+    if cert.get("reservation_digest") != exp_dig:
+        raise ValueError("BFT certificate reservation_digest mismatch")
+    seen: set[int] = set()
+    for v in votes:
+        rid = int(v["replica_id"])
+        if rid < 0 or rid >= n or rid in seen:
+            raise ValueError(f"invalid or duplicate BFT voter replica_id: {rid}")
+        seen.add(rid)
+        pk = pubkeys_by_id.get(str(rid))
+        if not pk:
+            raise ValueError(f"missing public key for replica {rid}")
+        msg = (
+            f"espressovm-bft-vote-v1|{cluster_id}|{epoch}|{rid}|"
+            f"{exp_dig}|{int(v['monotonic_counter'])}|{v['entry_hash']}"
+        ).encode("utf-8")
+        if not _independent_ed25519_verify(pk, msg, str(v["signature_hex"])):
+            raise ValueError(f"independent Ed25519 verification failed for replica {rid}")
+
+
+def _audit_bft_disclosure_service(bft: dict) -> dict:
+    """Fail-closed independent Ed25519 & fault-model audit of EspressoVM-13 Workstream B."""
+    if not bft or bft.get("schema") != "espressovm-bft-disclosure-audit-v1":
+        raise ValueError("missing or invalid EspressoVM-13 bft_disclosure_audit receipt")
+    if bft.get("mock_payloads_only") is not True:
+        raise ValueError("BFT disclosure audit did not enforce mock_payloads_only")
+    hw = bft.get("hardware_monotonic_counter_probe", {})
+    if hw.get("hardware_tpm_hsm_available") is False and hw.get("provides_physical_hardware_assurance") is not False:
+        raise ValueError("simulated monotonic storage illegally claimed physical hardware assurance")
+    sep = bft.get("three_way_evidence_separation", {})
+    if sep.get("abstract_bft_quorum_arithmetic", {}).get("sufficient_for_complete_bft_security") is not False:
+        raise ValueError("BFT disclosure audit illegally claimed quorum arithmetic suffices for complete BFT security")
+    if sep.get("monotonic_storage_interface_assurance", {}).get("provides_physical_hardware_assurance") is not False:
+        raise ValueError("simulated monotonic storage assurance separation violated")
+    if sep.get("distributed_protocol_implementation_evidence", {}).get("complete_asynchronous_bft_smr_consensus_claimed") is not False:
+        raise ValueError("BFT disclosure audit illegally claimed complete asynchronous BFT SMR consensus")
+
+    qcfgs = bft.get("quorum_configurations_verified", {})
+    c4 = qcfgs.get("N4_Q3_f1", {})
+    c7 = qcfgs.get("N7_Q5_f2", {})
+    mr = bft.get("membership_reconfiguration_epoch1_to_epoch2", {})
+    if not (
+        c4.get("distinct_os_pids") == 4
+        and c4.get("tampered_policy_rejected") is True
+        and c4.get("duplicate_vote_rejected") is True
+        and c4.get("survives_f1_sigkill_crash_availability") is True
+        and c4.get("exact_byte_recovery_after_f1_crash") is True
+        and c4.get("unavailable_under_2_faults_preserving_safety") is True
+        and c4.get("f1_byzantine_equivocation_blocked") is True
+        and c4.get("simulated_nv_counter_detected_disk_rollback") is True
+        and c4.get("negative_control_2_byzantine_breaks_n4_q3") is True
+    ):
+        raise ValueError("N=4 Q=3 f=1 BFT operational scenarios incomplete or failed")
+    if not (
+        c7.get("distinct_os_pids") == 7
+        and c7.get("survives_f2_simultaneous_sigkill_crashes") is True
+        and c7.get("exact_byte_recovery_after_f2_crashes") is True
+        and c7.get("f2_simultaneous_byzantine_equivocation_blocked") is True
+        and c7.get("unavailable_under_3_faults_preserving_safety") is True
+    ):
+        raise ValueError("N=7 Q=5 f=2 BFT operational scenarios incomplete or failed")
+
+    # Independent Ed25519 verification of N=4/Q=3 cert, N=7/Q=5 cert, fraud proof & Epoch 1->2 handover cert!
+    _verify_bft_cert_independently(c4["sample_verifiable_certificate"], c4["pubkeys_by_id"], 4, 3, 1)
+    _verify_bft_cert_independently(c7["sample_verifiable_certificate"], c7["pubkeys_by_id"], 7, 5, 2)
+
+    fp = c4.get("f1_equivocation_fraud_proof", {})
+    v1, v2 = fp.get("vote_1", {}), fp.get("vote_2", {})
+    if v1.get("replica_id") != v2.get("replica_id") or v1.get("payload_sha256") == v2.get("payload_sha256"):
+        raise ValueError("invalid equivocation fraud proof structure")
+    fp_pk = c4["pubkeys_by_id"][str(v1["replica_id"])]
+    for v in (v1, v2):
+        dig = hashlib.sha256(
+            json.dumps(
+                {
+                    "cluster_id": v["cluster_id"],
+                    "config_epoch": int(v["config_epoch"]),
+                    "reservation_id": v["reservation_id"],
+                    "policy_digest": v["policy_digest"],
+                    "payload_sha256": v["payload_sha256"],
+                },
+                sort_keys=True,
+                separators=(",", ":"),
+            ).encode("utf-8")
+        ).hexdigest()
+        msg = (
+            f"espressovm-bft-vote-v1|{v['cluster_id']}|{int(v['config_epoch'])}|{int(v['replica_id'])}|"
+            f"{dig}|{int(v['monotonic_counter'])}|{v['entry_hash']}"
+        ).encode("utf-8")
+        if not _independent_ed25519_verify(fp_pk, msg, str(v["signature_hex"])):
+            raise ValueError("independent Ed25519 verification of equivocation fraud proof failed")
+
+    ho = mr.get("handover_certificate", {})
+    exp_mem_dig = hashlib.sha256(
+        json.dumps(
+            {"n": 7, "q": 5, "f": 2, "pubkeys": {str(k): c7["pubkeys_by_id"][str(k)] for k in range(7)}},
+            sort_keys=True,
+            separators=(",", ":"),
+        ).encode("utf-8")
+    ).hexdigest()
+    if ho.get("new_membership_digest") != exp_mem_dig:
+        raise ValueError("handover certificate new_membership_digest mismatch vs Epoch 2 pubkeys")
+    ho_msg = (
+        f"espressovm-bft-handover-v1|{ho['cluster_id']}|{int(ho['old_epoch'])}->{int(ho['new_epoch'])}|"
+        f"{int(ho['new_n'])}/{int(ho['new_q'])}/{int(ho['new_f'])}|{ho['new_membership_digest']}|{ho['state_root_digest']}"
+    ).encode("utf-8")
+    ho_seen: set[int] = set()
+    for item in ho.get("signatures", []):
+        rid = int(item["replica_id"])
+        if rid < 0 or rid >= 4 or rid in ho_seen:
+            raise ValueError(f"invalid handover signer {rid}")
+        ho_seen.add(rid)
+        if not _independent_ed25519_verify(c4["pubkeys_by_id"][str(rid)], ho_msg, str(item["signature_hex"])):
+            raise ValueError(f"independent Ed25519 handover signature invalid for replica {rid}")
+    if len(ho_seen) < 3:
+        raise ValueError("handover certificate has fewer than Q_old=3 valid signatures")
+    if not (mr.get("epoch2_exact_byte_import_committed") is True and mr.get("epoch2_conflicting_spend_rejected") is True):
+        raise ValueError("Epoch 2 import/conflict-rejection after handover failed")
+
+    return {
+        "n4_q3_f1_verified": True,
+        "n7_q5_f2_verified": True,
+        "independent_ed25519_certs_fraud_proof_and_handover_verified": True,
+        "hardware_tpm_hsm_available": hw.get("hardware_tpm_hsm_available"),
+        "simulated_monotonic_counter_explicitly_labeled": True,
+        "provides_physical_hardware_assurance": False,
+        "quorum_arithmetic_alone_claims_complete_bft": False,
+        "n4_median_commit_ms": c4.get("latency_10_commits_ms", {}).get("median_ms"),
+        "n7_median_commit_ms": c7.get("latency_10_commits_ms", {}).get("median_ms"),
+    }
+
+
+def _audit_liveness_v4_independent_replay(prereg4: dict, live_v4: dict) -> dict:
+    """Fail-closed independent replay of EspressoVM-13 GPU hardware gate & n=72 CPU control."""
+    if not prereg4 or prereg4.get("schema") != "espressovm-liveness-v4-preregistration-v1":
+        raise ValueError("missing or invalid EspressoVM-13 liveness_v4_preregistration")
+    if not live_v4 or live_v4.get("schema") != "espressovm-core31-liveness-v4-hardware-gate":
+        raise ValueError("missing or invalid EspressoVM-13 core31_liveness_v4 receipt")
+
+    gate = live_v4.get("dedicated_gpu_hardware_gate", {})
+    if gate.get("telemetry_sample_count", 0) < 5:
+        raise ValueError("GPU hardware gate has insufficient telemetry samples")
+    if not gate.get("gate_passed_exclusive_unthrottled_gpu"):
+        if gate.get("verdict") != "BLOCKED_NO_EXCLUSIVE_UNTHROTTLED_GPU":
+            raise ValueError("failed GPU gate missing BLOCKED_NO_EXCLUSIVE_UNTHROTTLED_GPU verdict")
+        if live_v4.get("throttled_gpu_campaign_repeated") is not False:
+            raise ValueError("throttled GPU campaign must not be repeated when hardware gate fails")
+        blocked = live_v4.get("blocked_gpu_cohorts", {})
+        for bk in ("reduced_224_n74_L79eq_gpu_dedicated_n72", "reduced_422_n74_L80eq_gpu_dedicated_n72"):
+            if blocked.get(bk, {}).get("status") != "BLOCKED_NO_EXCLUSIVE_UNTHROTTLED_GPU" or blocked.get(bk, {}).get("trials_executed") != 0:
+                raise ValueError(f"blocked GPU cohort {bk} not properly halted by hardware gate")
+
+    ctrl = live_v4.get("cpu_verifiable_n72_control", {})
+    trials = live_v4.get("trials", [])
+    if len(trials) != 72:
+        raise ValueError(f"liveness-v4 CPU control expected 72 trials, got {len(trials)}")
+
+    k_ok = 0
+    k_cens = 0
+    obs: list[tuple[float, bool]] = []
+    for t in trials:
+        if t.get("candidate_id") != "published_L80_422_n113":
+            raise ValueError(f"liveness-v4 trial {t.get('trial_id')} candidate_id mismatch")
+        st = t.get("stages_seconds", {})
+        sign_s = float(st["signing_search"])
+        is_ok = t.get("status") == "CONFIRMED"
+        obs.append((sign_s if is_ok else float(t["deadline_budget_seconds"]), is_ok))
+        if is_ok:
+            k_ok += 1
+            if not t.get("bft_ed25519_quorum_authenticated"):
+                raise ValueError(f"liveness-v4 trial {t.get('trial_id')} missing BFT Ed25519 authentication")
+            comp_s = float(st["complete_settlement_ex_offchain_proof"])
+            stage_sum = (
+                float(st["bft_n4_q3_disclosure_authorization"])
+                + sign_s
+                + float(st["tx_preparation"])
+                + float(st["core31_inclusion"])
+            )
+            if abs(comp_s - stage_sum) > 0.01:
+                raise ValueError(f"liveness-v4 trial {t.get('trial_id')} stage sum mismatch")
+        elif t.get("right_censored"):
+            k_cens += 1
+
+    ci_lo, ci_hi = _clopper_pearson_ci(k_ok, 72)
+    rep_ci = ctrl.get("exact_clopper_pearson_95_ci", [])
+    if len(rep_ci) != 2 or abs(rep_ci[0] - ci_lo) > 1e-3 or abs(rep_ci[1] - ci_hi) > 1e-3:
+        raise ValueError(f"liveness-v4 n=72 Clopper-Pearson CI mismatch ({rep_ci} vs [{ci_lo}, {ci_hi}])")
+
+    # Verify survival outside observed follow-up is marked UNIDENTIFIED
+    km_ctrl = ctrl.get("kaplan_meier_cohort_analysis", {})
+    out_fu = km_ctrl.get("survival_outside_followup", {})
+    for probe_t in ("90", "120", "300"):
+        entry = out_fu.get(probe_t, {})
+        if entry.get("status") != "UNIDENTIFIED_OUTSIDE_OBSERVED_FOLLOWUP" or entry.get("value") is not None:
+            raise ValueError(f"liveness-v4 survival outside follow-up at {probe_t}s not marked UNIDENTIFIED")
+
+    # Verify retroactive liveness-v3 224 n=74 KM cohort median is marked UNIDENTIFIED_BEYOND_FOLLOWUP
+    retro_224 = live_v4.get("retroactive_liveness_v3_survival_hygiene_audit", {}).get("reduced_224_n74_L79eq_gpu_30s", {})
+    r224_p50 = retro_224.get("kaplan_meier_cohort_analysis", {}).get("kaplan_meier_cohort_quantiles_seconds", {}).get("p50", {})
+    if r224_p50.get("status") != "UNIDENTIFIED_BEYOND_FOLLOWUP" or r224_p50.get("value") is not None:
+        raise ValueError("retroactive liveness-v3 224 n=74 KM p50 must be marked UNIDENTIFIED_BEYOND_FOLLOWUP")
+
+    return {
+        "gpu_hardware_gate_verdict": gate.get("verdict"),
+        "gpu_hardware_gate_rate_m_per_s": gate.get("published_L80_control_gpu_rate_m_per_s"),
+        "gpu_hardware_gate_clocks_mhz": gate.get("active_clock_mhz_range"),
+        "throttled_gpu_campaign_repeated": False,
+        "cpu_n72_replayed_confirmed_k": k_ok,
+        "cpu_n72_replayed_censored": k_cens,
+        "cpu_n72_replayed_clopper_pearson_95_ci": [ci_lo, ci_hi],
+        "cpu_n72_exceeds_95pct_lower_bound": ci_lo > 0.95,
+        "cpu_n72_km_p50_seconds": km_ctrl.get("kaplan_meier_cohort_quantiles_seconds", {}).get("p50", {}).get("value"),
+        "cpu_n72_km_p90_seconds": km_ctrl.get("kaplan_meier_cohort_quantiles_seconds", {}).get("p90", {}).get("value"),
+        "unidentified_outside_followup_enforced": True,
+        "retroactive_v3_km_vs_success_only_separated": True,
+        "reduced_gpu_n72_reliability_established": False,
+    }
+
+
 def _audit_real_whir_verifier(b3_study: dict) -> dict:
     """Fail-closed audit of EspressoVM-10, 11, and 12 real/streaming/backpressure Spartan-WHIR receipts."""
     real_whir = b3_study.get("real_whir_verifier_execution")
@@ -715,6 +1057,38 @@ def _audit_real_whir_verifier(b3_study: dict) -> dict:
     if v2.get("scope_separation", {}).get("grants_onchain_custody_certificate") is not False:
         raise ValueError("streaming_perf_v2 illegally claimed on-chain custody certification")
 
+    # EspressoVM-13: 64 MiB streaming matched runs + multi-claim resource scheduling & contention
+    v3 = b3_study.get("operational_scheduling_v3")
+    if not v3 or v3.get("schema") != "espressovm-whir-operational-scheduling-v3":
+        raise ValueError("missing or invalid EspressoVM-13 operational_scheduling_v3 receipt")
+    if v3.get("pinned_verifier", {}).get("commit") != EXPECTED_PINNED_WHIR_COMMIT:
+        raise ValueError("operational_scheduling_v3 pinned WHIR commit mismatch")
+    m64 = v3.get("matched_64mib_streaming_runs", {})
+    if not (
+        m64.get("channel_buffer_mib") == 64.0
+        and m64.get("claim0_honest", {}).get("accepted") is True
+        and m64.get("claim1_wrong_statement_digest", {}).get("rejected_with_garbled_reject_label") is True
+        and m64.get("claim2_mutated_round0_opening", {}).get("rejected_with_garbled_reject_label") is True
+        and m64.get("data_oblivious_ciphertext_parity") is True
+    ):
+        raise ValueError("operational_scheduling_v3 64 MiB matched runs or data-oblivious parity failed")
+    sched = v3.get("multi_claim_resource_scheduling", {})
+    p1 = sched.get("policy_1_fifo_all3_no_prefilter", {})
+    p2 = sched.get("policy_2_native_prefilter_gated_fifo", {})
+    p3 = sched.get("policy_3_concurrent_parallel_k2_disputes", {})
+    if not (
+        p1.get("claims_garbled") == 3
+        and len(p1.get("queue_waits_seconds", [])) == 3
+        and p2.get("claims_garbled") == 2
+        and p2.get("honest_claim_skipped_via_native_prefilter") is True
+        and p3.get("concurrent_workers") == 2
+        and p3.get("claim1_parallel_run", {}).get("rejected_with_garbled_reject_label") is True
+        and p3.get("claim2_parallel_run", {}).get("rejected_with_garbled_reject_label") is True
+    ):
+        raise ValueError("operational_scheduling_v3 multi-claim resource scheduling checks failed")
+    if v3.get("scope_separation", {}).get("grants_onchain_custody_certificate") is not False:
+        raise ValueError("operational_scheduling_v3 illegally claimed on-chain custody certification")
+
     return {
         "evidence_layer": "offchain_spartan_whir_proof_verification",
         "pinned_whir_commit": pv["commit"],
@@ -758,6 +1132,19 @@ def _audit_real_whir_verifier(b3_study: dict) -> dict:
             "streaming_overall_peak_rss_kib": v2.get("streaming_batching_and_stage_evaluation", {}).get(
                 "streaming_overall_peak_rss_kib"
             ),
+        },
+        "operational_scheduling_v3_audited": {
+            "channel_buffer_mib": 64.0,
+            "data_oblivious_ciphertext_parity": True,
+            "fifo_all3_makespan_seconds": p1.get("makespan_seconds"),
+            "fifo_all3_queue_waits_seconds": p1.get("queue_waits_seconds"),
+            "native_prefilter_gated_makespan_seconds": p2.get("makespan_seconds"),
+            "native_prefilter_ciphertext_saved_pct": p2.get("ciphertext_traffic_saved_pct"),
+            "parallel_k2_makespan_seconds": p3.get("makespan_seconds"),
+            "parallel_k2_speedup_factor": p3.get("parallel_makespan_speedup_factor"),
+            "parallel_k2_contention_slowdown_factor": p3.get("per_claim_contention_slowdown_factor"),
+            "parallel_k2_peak_rss_hwm_kib": p3.get("peak_rss_hwm_kib"),
+            "parallel_k2_rss_overhead_kib": p3.get("rss_overhead_vs_sequential_kib"),
         },
         "offchain_vs_onchain_scope_separated": True,
         "grants_onchain_custody_certificate": False,
@@ -821,6 +1208,7 @@ def evaluate_bundle(bundle: dict, pin_manifest: dict | None = None) -> dict:
         raise ValueError("EspressoVM-11 replicated_disclosure_audit missing or incomplete")
 
     rep_svc_audited = _audit_multiprocess_disclosure_service(finite.get("replicated_service_audit"))
+    bft_svc_audited = _audit_bft_disclosure_service(finite.get("bft_disclosure_audit"))
 
     model_evidence = {
         "evidence_layer": "model_and_static_accounting",
@@ -837,12 +1225,13 @@ def evaluate_bundle(bundle: dict, pin_manifest: dict | None = None) -> dict:
         "disclosure_split_brain_negative_control_confirmed": bool(disc_model["negative_control_split_brain_permits_conflict"]),
         "replicated_disclosure_audit_passed": replicated_disclosure_ok,
         "multiprocess_disclosure_service_audited": rep_svc_audited,
+        "bft_disclosure_service_audited": bft_svc_audited,
         "simulation_and_solver_audit": sim_summary,
         "resource_checks": resource_checks,
         "grants_security_certificate": False,
     }
 
-    # ---- LAYER 2: Lean 4.19.0 Formal Verification Evidence (82 theorems incl. SmallStepSettlement) ----
+    # ---- LAYER 2: Lean 4.19.0 Formal Verification Evidence (99 theorems incl. GlobalChainSettlement & ByzantineDisclosure) ----
     lean_rec = lean_layer.get("audit_receipt") or {}
     lean_digests = lean_layer.get("lean_file_digests", {})
     axiom_lines = lean_rec.get("axiom_inventory", [])
@@ -857,18 +1246,20 @@ def evaluate_bundle(bundle: dict, pin_manifest: dict | None = None) -> dict:
                 forbidden_axioms_found.append(line)
 
     axiom_blob = "\n".join(axiom_lines)
-    missing_v12_theorems = [t for t in REQUIRED_ESPRESSOVM12_LEAN_THEOREMS if f"'{t}'" not in axiom_blob]
-    if missing_v12_theorems:
-        raise ValueError(f"missing required EspressoVM-12 Lean audited theorems: {missing_v12_theorems}")
+    missing_v13_theorems = [t for t in REQUIRED_ESPRESSOVM12_LEAN_THEOREMS if f"'{t}'" not in axiom_blob]
+    if missing_v13_theorems:
+        raise ValueError(f"missing required EspressoVM-13 Lean audited theorems: {missing_v13_theorems}")
 
-    has_espressovm12_lean_modules = all(
+    has_espressovm13_lean_modules = all(
         m in lean_digests
         for m in (
             "lean/EspressoVM/ArrangementBounds.lean",
             "lean/EspressoVM/ScriptRefinement.lean",
             "lean/EspressoVM/ContestedInclusion.lean",
             "lean/EspressoVM/ReplicatedDisclosure.lean",
+            "lean/EspressoVM/ByzantineDisclosure.lean",
             "lean/EspressoVM/SmallStepSettlement.lean",
+            "lean/EspressoVM/GlobalChainSettlement.lean",
         )
     )
     lean_passed = (
@@ -878,19 +1269,30 @@ def evaluate_bundle(bundle: dict, pin_manifest: dict | None = None) -> dict:
         and lean_rec.get("custom_axioms_found") == 0
         and lean_rec.get("sorryAx_detected") is False
         and len(forbidden_axioms_found) == 0
-        and lean_rec.get("audited_theorem_count", 0) >= 82
-        and has_espressovm12_lean_modules
+        and lean_rec.get("audited_theorem_count", 0) >= 99
+        and has_espressovm13_lean_modules
     )
     lean_theorem_evidence = {
         "evidence_layer": "lean_4_19_0_theorems",
         "toolchain": lean_layer.get("toolchain"),
         "lean_files_hashed": len(lean_digests),
         "audited_theorem_count": lean_rec.get("audited_theorem_count", 0),
-        "espressovm12_smallstep_and_multiclaim_modules_present": has_espressovm12_lean_modules,
+        "espressovm13_global_chain_and_bft_modules_present": has_espressovm13_lean_modules,
         "regtest_260k_regression_theorem_audited": "'EspressoVM.regtest_260000_sat_censorship_regression'" in axiom_blob,
         "smallstep_260k_trace_and_multiclaim_isolation_audited": (
             "'EspressoVM.smallstep_regtest_260000_sat_censorship_trace'" in axiom_blob
             and "'EspressoVM.multi_claim_isolation_censored_a_safe_b'" in axiom_blob
+        ),
+        "global_chain_finality_and_coupling_theorems_audited": (
+            "'EspressoVM.global_bounded_reorg_finality_preserves_principal'" in axiom_blob
+            and "'EspressoVM.global_unbounded_reorg_breaks_k_finality'" in axiom_blob
+            and "'EspressoVM.global_correlated_reorg_couples_multi_claim_eviction'" in axiom_blob
+            and "'EspressoVM.global_shared_capacity_couples_concurrent_liveness'" in axiom_blob
+        ),
+        "bft_quorum_and_reconfiguration_theorems_audited": (
+            "'EspressoVM.bft_quorum_intersection_honest'" in axiom_blob
+            and "'EspressoVM.bft_availability_under_f_faults'" in axiom_blob
+            and "'EspressoVM.bft_reconfiguration_epoch_safety'" in axiom_blob
         ),
         "sorry_free_and_axiom_clean": lean_passed,
         "forbidden_axioms_found": forbidden_axioms_found,
@@ -900,7 +1302,7 @@ def evaluate_bundle(bundle: dict, pin_manifest: dict | None = None) -> dict:
         "grants_security_certificate": False,
     }
 
-    # ---- LAYER 3: Native Bitcoin Core 31.1 Consensus Observations & Liveness-v3 Independent Replay ----
+    # ---- LAYER 3: Native Bitcoin Core 31.1 Consensus Observations & Liveness-v3/v4 Independent Replay ----
     bnd = native_layer.get("core31_boundary_controls") or {}
     b3_reg = native_layer.get("bitvm3_whir_regtest_controls") or {}
     wrap_ref = native_layer.get("core31_wrapper_refinement") or {}
@@ -908,8 +1310,11 @@ def evaluate_bundle(bundle: dict, pin_manifest: dict | None = None) -> dict:
     live_v2 = native_layer.get("core31_liveness_v2") or {}
     live_v3_prereg = native_layer.get("liveness_v3_preregistration") or {}
     live_v3 = native_layer.get("core31_liveness_v3") or {}
+    live_v4_prereg = native_layer.get("liveness_v4_preregistration") or {}
+    live_v4 = native_layer.get("core31_liveness_v4") or {}
     live_v2_audited = _audit_liveness_v2(live_v2)
     live_v3_replayed = _audit_liveness_v3_independent_replay(live_v3_prereg, live_v3)
+    live_v4_replayed = _audit_liveness_v4_independent_replay(live_v4_prereg, live_v4)
 
     def _core_isolated(c: dict) -> bool:
         return (
@@ -926,6 +1331,7 @@ def evaluate_bundle(bundle: dict, pin_manifest: dict | None = None) -> dict:
         and _core_isolated(live_camp.get("core", {}))
         and _core_isolated(live_v2.get("core", {}))
         and _core_isolated(live_v3.get("core", {}))
+        and _core_isolated(live_v4.get("core", {}))
     )
     if not native_isolation_ok:
         raise ValueError("one or more native Core 31.1 regtest receipts failed isolation/standard-policy checks")
@@ -958,6 +1364,7 @@ def evaluate_bundle(bundle: dict, pin_manifest: dict | None = None) -> dict:
         ),
         "liveness_v2_audited": live_v2_audited,
         "liveness_v3_replayed": live_v3_replayed,
+        "liveness_v4_hardware_gate_and_n72_replayed": live_v4_replayed,
         "bitvm3_whir_l64_arm1_honest_reorg_passed": bool(
             arm1.get("premature_csv_rejected_block")
             and arm1.get("l64_confirmed")
@@ -1052,8 +1459,20 @@ def evaluate_bundle(bundle: dict, pin_manifest: dict | None = None) -> dict:
     softfork = archs["softfork_comparator_p2mr_shrincs_ctv_whir"]
 
     arch_comp = b3_study.get("architecture_comparison_detailed", {})
-    if arch_comp.get("schema") != "espressovm-architecture-comparison-v3":
-        raise ValueError("missing or outdated architecture_comparison_detailed (expected v3)")
+    if arch_comp.get("schema") != "espressovm-architecture-comparison-v4":
+        raise ValueError("missing or outdated architecture_comparison_detailed (expected v4)")
+    scope_res = arch_comp.get("scope_restriction_to_modeled_architectures", {})
+    if not (
+        scope_res.get("restricted_to_modeled_architectures_only") is True
+        and scope_res.get("avoids_universal_stock_consensus_impossibility_claims") is True
+    ):
+        raise ValueError("architecture comparison v4 missing scope restriction to modeled architectures")
+    ndb = arch_comp.get("native_destination_binding_vs_timely_inclusion", {})
+    if not (
+        len(ndb.get("guarantees_enabled_by_native_destination_binding", [])) >= 3
+        and len(ndb.get("guarantees_still_dependent_on_timely_inclusion", [])) >= 3
+    ):
+        raise ValueError("architecture comparison v4 missing native destination binding vs timely inclusion study")
     env_cmp = arch_comp.get("conditional_safety_envelope_comparison", {})
     epist = arch_comp.get("epistemic_provenance_classification", {})
     if not (
@@ -1062,9 +1481,9 @@ def evaluate_bundle(bundle: dict, pin_manifest: dict | None = None) -> dict:
         and len(env_cmp.get("shared_transaction_inclusion_assumptions_both_architectures", [])) >= 3
         and len(epist.get("follows_from_checked_lean_proofs", [])) >= 4
         and len(epist.get("depends_on_architectural_or_empirical_model", [])) >= 4
-        and len(epist.get("remains_conjectural_or_unproved", [])) >= 3
+        and len(epist.get("remains_conjectural_or_unproved", [])) >= 4
     ):
-        raise ValueError("architecture comparison v3 missing consensus-inclusion or epistemic provenance checks")
+        raise ValueError("architecture comparison v4 missing consensus-inclusion or epistemic provenance checks")
 
     arch_profiles = {a["architecture_id"]: a for a in arch_comp.get("architectures", [])}
     in_script_watchers = arch_profiles.get("independent_watchers_in_script_p2wsh", {})
@@ -1075,6 +1494,7 @@ def evaluate_bundle(bundle: dict, pin_manifest: dict | None = None) -> dict:
 
     architectural_comparison = {
         "architectures_compared": len(arch_profiles),
+        "restricted_to_modeled_architectures_only": True,
         "taproot_keypath_quantum_safe": arch_comp.get("stock_consensus_limits", {}).get("taproot_keypath_quantum_safe"),
         "in_script_multi_watcher_p2wsh_infeasible": (
             in_script_watchers.get("fits_p2wsh_limits") is False
@@ -1087,10 +1507,10 @@ def evaluate_bundle(bundle: dict, pin_manifest: dict | None = None) -> dict:
         ),
         "segregated_watchers_capital_multiplier": seg_watchers.get("capital_lockup_multiplier"),
         "softfork_comparator_explicitly_separate_architecture": bool(sf_separate.get("is_separate_softfork_architecture")),
-        "inclusion_assumptions_accounted_in_both_stock_and_softfork": True,
+        "inclusion_and_finality_assumptions_accounted_in_both_stock_and_softfork": True,
         "epistemic_provenance_partition_verified": True,
-        "stock_consensus_permissionless_pq_slashing_achieved": bool(
-            arch_comp.get("summary_findings", {}).get("stock_consensus_permissionless_pq_slashing_achieved")
+        "stock_consensus_permissionless_pq_slashing_achieved_in_modeled_designs": bool(
+            arch_comp.get("summary_findings", {}).get("stock_consensus_permissionless_pq_slashing_achieved_in_modeled_designs")
         ),
         "stock_consensus_frontier_matrix": arch_comp.get("stock_consensus_frontier_matrix"),
     }
@@ -1136,6 +1556,8 @@ def evaluate_bundle(bundle: dict, pin_manifest: dict | None = None) -> dict:
         "finite_model_zero_violations": model_evidence["disclosure_model_zero_violations"],
         "replicated_quorum_audit_passed": replicated_disclosure_ok,
         "multiprocess_cft_service_verified": True,
+        "bft_n4_q3_and_n7_q5_ed25519_verified": True,
+        "bft_epoch1_to_epoch2_handover_verified": True,
         "authenticated_evidence_binding_verified": True,
         "cft_vs_bft_explicitly_distinguished": rep_svc_audited["cft_only_bft_not_claimed"],
         "consistency_and_availability_strictly_separated": True,
@@ -1146,6 +1568,7 @@ def evaluate_bundle(bundle: dict, pin_manifest: dict | None = None) -> dict:
         "negative_result_rollback_breaks_quorum_safety": bool(rep_rb.get("rollback_induced_conflicting_commit")),
         "negative_result_software_only_blind_rollback_limit": rep_svc_audited["software_only_blind_rollback_limit_reproduced"],
         "negative_result_assertion_shares_recovery_pool": True,
+        "simulated_monotonic_counter_explicitly_not_hardware_backed": True,
         "hardware_rollback_resistant_bft_authority_deployed": False,
     }
 
@@ -1174,7 +1597,7 @@ def evaluate_bundle(bundle: dict, pin_manifest: dict | None = None) -> dict:
     if not anti_self_cert_ok:
         raise RuntimeError("CRITICAL REGRESSION: Arena trusted self-certified claims!")
 
-    # ---- FOUR STRICTLY SEPARATED INDEPENDENT ARENA AXES (COMPOSITIONAL v4) ----
+    # ---- FOUR STRICTLY SEPARATED INDEPENDENT ARENA AXES (COMPOSITIONAL v5) ----
     four_axis_arena_verdict = {
         "axis_1_structural_compatibility": {
             "verdict": "PASS_STANDARD_P2WSH_REDUCED_POOLS_ONLY",
@@ -1186,25 +1609,30 @@ def evaluate_bundle(bundle: dict, pin_manifest: dict | None = None) -> dict:
             "grants_security_certificate": False,
         },
         "axis_2_measured_liveness": {
-            "verdict": "PREREGISTERED_CONTENDED_HOST_SURVIVAL_CHARACTERIZED_BELOW_95PCT_LB_NO_RELIABILITY_GUARANTEE",
+            "verdict": "PUBLISHED_CPU_N72_CLEARS_95PCT_LB_REDUCED_GPU_BLOCKED_BY_HARDWARE_GATE_NO_REDUCED_RELIABILITY_GUARANTEE",
             "liveness_v1_deadline_failures": live_sum.get("measured_deadline_failures", 0),
             "liveness_v2_audited": live_v2_audited,
             "liveness_v3_independent_replay": live_v3_replayed,
+            "liveness_v4_hardware_gate_and_n72_replayed": live_v4_replayed,
             "signing_strictly_separated_from_complete_settlement_latency": True,
             "estimated_vs_observed_strictly_separated": True,
+            "success_only_strictly_separated_from_km_cohort_quantiles": True,
+            "unidentified_outside_followup_enforced": True,
             "min_all_success_n_for_95pct_lower_bound": 72,
             "grants_safety_guarantee": False,
             "grants_security_certificate": False,
         },
         "axis_3_conditional_settlement_safety": {
-            "verdict": "COMPOSITIONAL_SMALLSTEP_SAFETY_CONDITIONAL_ON_INCLUSION_MARGIN_CFT_QUORUM_AND_DESTINATION_BINDING",
-            "lean_82_theorems_sorry_free": lean_passed,
-            "smallstep_and_multiclaim_isolation_proved": lean_theorem_evidence["smallstep_260k_trace_and_multiclaim_isolation_audited"],
+            "verdict": "GLOBAL_CHAIN_FINALITY_AND_BFT_QUORUM_SAFETY_CONDITIONAL_ON_BOUNDED_REORG_CAPACITY_AND_HARDWARE_COUNTER",
+            "lean_99_theorems_sorry_free": lean_passed,
+            "global_chain_parameterized_finality_and_coupling_proved": lean_theorem_evidence["global_chain_finality_and_coupling_theorems_audited"],
+            "bft_quorum_intersection_and_reconfiguration_proved": lean_theorem_evidence["bft_quorum_and_reconfiguration_theorems_audited"],
+            "bft_n4_q3_and_n7_q5_ed25519_independently_verified": bft_svc_audited["independent_ed25519_certs_fraud_proof_and_handover_verified"],
+            "simulated_monotonic_counter_provides_physical_hardware_assurance": False,
             "regtest_260k_censorship_regression_formalized": lean_theorem_evidence["regtest_260k_regression_theorem_audited"],
-            "multiprocess_cft_disclosure_service_verified": True,
-            "replicated_quorum_consistency_separated_from_availability": replicated_disclosure_ok,
-            "inclusion_assumptions_required_in_both_stock_and_softfork": True,
-            "stock_consensus_permissionless_slashing_achieved": False,
+            "inclusion_and_finality_assumptions_required_in_both_stock_and_softfork": True,
+            "modeled_architectures_scope_restricted": True,
+            "stock_consensus_permissionless_slashing_achieved_in_modeled_designs": False,
             "grants_security_certificate": False,
         },
         "axis_4_cryptographic_assurance": {
@@ -1323,11 +1751,42 @@ def evaluate_bundle(bundle: dict, pin_manifest: dict | None = None) -> dict:
                 and (not offchain_proof_verification["grants_onchain_custody_certificate"])
             ),
         },
+        {
+            "id": "NEG-17-global-chain-depth-k-reorg-and-capacity-coupling",
+            "finding": "GlobalChainSettlement.lean proves exact depth-k reorgs evict k-confirmed recoveries, correlated reorgs simultaneously evict multiple concurrent claims, and finite blockCapacity=1 couples concurrent pre-maturity liveness even while per-claim safety stays isolated.",
+            "reproduced": lean_theorem_evidence["global_chain_finality_and_coupling_theorems_audited"],
+        },
+        {
+            "id": "NEG-18-bft-equivocation-n3-and-exceeding-f-bounds",
+            "finding": "ByzantineDisclosure.lean and live multi-process Ed25519 clusters prove N=3/Q=2 breaks under f=1 equivocator, N=4/Q=3 breaks under 2>f equivocators, and simulated monotonic storage provides zero physical TPM/HSM hardware assurance.",
+            "reproduced": (
+                lean_theorem_evidence["bft_quorum_and_reconfiguration_theorems_audited"]
+                and bft_svc_audited["independent_ed25519_certs_fraud_proof_and_handover_verified"]
+                and (not bft_svc_audited["provides_physical_hardware_assurance"])
+            ),
+        },
+        {
+            "id": "NEG-19-gpu-hardware-gate-blocked-and-km-unidentified-followup",
+            "finding": "Dedicated GPU hardware gate caught 180 MHz throttling and blocked repeating the throttled reduced-wrapper campaign; retroactive KM audit marks censored cohort quantiles UNIDENTIFIED_BEYOND_FOLLOWUP and post-followup survival UNIDENTIFIED_OUTSIDE_OBSERVED_FOLLOWUP.",
+            "reproduced": (
+                (not live_v4_replayed["throttled_gpu_campaign_repeated"])
+                and live_v4_replayed["unidentified_outside_followup_enforced"]
+                and live_v4_replayed["retroactive_v3_km_vs_success_only_separated"]
+            ),
+        },
+        {
+            "id": "NEG-20-whir-64mib-multi-claim-queueing-and-contention-offchain-only",
+            "finding": "64 MiB streaming across simultaneous synthetic claims incurs linear FIFO queueing wait without native pre-filtering and measurable shared-host contention/RSS overhead under parallel K=2 disputes, strictly off-chain.",
+            "reproduced": (
+                offchain_proof_verification["operational_scheduling_v3_audited"]["data_oblivious_ciphertext_parity"]
+                and (not offchain_proof_verification["grants_onchain_custody_certificate"])
+            ),
+        },
     ]
 
     return {
-        "schema": "bitvm-arena-espressovm-verdict-v4",
-        "tranche": "EspressoVM-12",
+        "schema": "bitvm-arena-espressovm-verdict-v5",
+        "tranche": "EspressoVM-13",
         "arena_track": "espressovm",
         "pinned_bundle": {
             "source_repository": pin_manifest["source_repository"] if pin_manifest else bundle.get("producer_repository"),
@@ -1340,7 +1799,7 @@ def evaluate_bundle(bundle: dict, pin_manifest: dict | None = None) -> dict:
         },
         "four_axis_arena_verdict": four_axis_arena_verdict,
         "overall_arena_verdict": {
-            "arena_settlement_feasibility_verdict": "COMPOSITIONAL_CONDITIONAL_SAFETY_ONLY_CONTENDED_LIVENESS_CRYPTOGRAPHICALLY_UNVERIFIED",
+            "arena_settlement_feasibility_verdict": "GLOBAL_CHAIN_AND_BFT_CONDITIONAL_SAFETY_GPU_GATE_BLOCKED_CRYPTOGRAPHICALLY_UNVERIFIED",
             "reduced_wrappers_cryptographic_qualification": "UNVERIFIED",
             "native_pq_certificates_granted": 0,
             "all_six_wrappers_unverified": cryptographic_security_arguments["arena_unverified_count"] == 6,
@@ -1357,6 +1816,7 @@ def evaluate_bundle(bundle: dict, pin_manifest: dict | None = None) -> dict:
             "resource_limits": {"all_six_fit_standard_p2wsh": model_evidence["all_six_within_p2wsh_limits"]},
             "measured_liveness_v2": live_v2_audited,
             "measured_liveness_v3_independent_replay": live_v3_replayed,
+            "measured_liveness_v4_hardware_gate_and_n72": live_v4_replayed,
             "disclosure_state_preservation": disclosure_preservation,
             "fee_overhead": fee_overhead,
             "architectural_comparison": architectural_comparison,

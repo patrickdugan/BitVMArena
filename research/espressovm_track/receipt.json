@@ -5,29 +5,33 @@
       "decoupled_blocked_by_frontrunning_gap": true,
       "epistemic_provenance_partition_verified": true,
       "in_script_multi_watcher_p2wsh_infeasible": true,
-      "inclusion_assumptions_accounted_in_both_stock_and_softfork": true,
+      "inclusion_and_finality_assumptions_accounted_in_both_stock_and_softfork": true,
+      "restricted_to_modeled_architectures_only": true,
       "segregated_recovery_blocked_without_covenant_or_relay": true,
       "segregated_watchers_capital_multiplier": 3.0,
       "softfork_comparator_explicitly_separate_architecture": true,
       "stock_consensus_frontier_matrix": {
-        "permitted_under_stock_consensus": [
+        "enabled_in_modeled_softfork_comparator_only": [
+          "Permissionless destination-bound disprove slashing in the modeled BitVM3 disprove leaf (via CTV or TXHASH keyless covenant).",
+          "Compact quantum-keypath-free multi-watcher MAST script trees (via P2MR soft fork).",
+          "Eliminating PQSB trial-search grinding, one-time pool exhaustion, and OP_HASH160's 80-bit Grover preimage ceiling (via native >= 128-bit PQ signature opcodes & 256-bit witness commitments)."
+        ],
+        "permitted_in_modeled_stock_consensus_architectures": [
           "Quantum-keypath-free standalone P2WSH vaults (published n=113 L64-L80 solving in seconds on CPU/GPU).",
           "Syntactically standard dual-pool P2WSH wrappers at reduced pools (n=74 for 8-pos 422/224, n=56/48 for 9-pos 424).",
           "Relative CSV dispute delays and 32-byte SHA256(reject_label) off-chain WHIR disprove hash-locks.",
-          "Off-chain crash-fault-tolerant replicated quorum disclosure authorities (N=3, Q=2) providing global consistency under rollback-free persistence.",
+          "Off-chain replicated disclosure authorities (CFT N=3/Q=2; BFT N=4/Q=3 & N=7/Q=5 with Ed25519 certificates) conditional on hardware-backed rollback protection.",
           "Segregated watcher bounty/reimbursement vaults at linear M*x capital and fee overhead."
         ],
-        "requires_additional_consensus_primitives": [
-          "Permissionless destination-bound disprove slashing (eliminating zero-delay mempool front-running) -> requires CTV or TXHASH keyless covenant.",
-          "Multi-watcher in-script MAST leaves without a quantum-vulnerable NUMS key path -> requires P2MR soft fork.",
-          "Eliminating probabilistic trial-search grinding, one-time pool exhaustion, and the 80-bit OP_HASH160 Grover preimage ceiling -> requires native >= 128-bit PQ signature opcodes & 256-bit witness commitments."
-        ]
+        "scope_note": "Strictly characterizes the six modeled architectures; makes no universal impossibility claim over unmodeled stock-consensus constructions."
       },
-      "stock_consensus_permissionless_pq_slashing_achieved": false,
+      "stock_consensus_permissionless_pq_slashing_achieved_in_modeled_designs": false,
       "taproot_keypath_quantum_safe": false
     },
     "disclosure_state_preservation": {
       "authenticated_evidence_binding_verified": true,
+      "bft_epoch1_to_epoch2_handover_verified": true,
+      "bft_n4_q3_and_n7_q5_ed25519_verified": true,
       "cft_vs_bft_explicitly_distinguished": true,
       "consistency_and_availability_strictly_separated": true,
       "finite_model_zero_violations": true,
@@ -40,7 +44,8 @@
       "negative_result_rollback_breaks_quorum_safety": true,
       "negative_result_software_only_blind_rollback_limit": true,
       "negative_result_split_brain_allows_conflict": true,
-      "replicated_quorum_audit_passed": true
+      "replicated_quorum_audit_passed": true,
+      "simulated_monotonic_counter_explicitly_not_hardware_backed": true
     },
     "fee_overhead": {
       "espressovm_n48_honest_vb": 3927,
@@ -200,6 +205,27 @@
       "stage_latency_separation_verified": true,
       "total_right_censored_trials": 58,
       "total_trials": 90
+    },
+    "measured_liveness_v4_hardware_gate_and_n72": {
+      "cpu_n72_exceeds_95pct_lower_bound": true,
+      "cpu_n72_km_p50_seconds": 1.904,
+      "cpu_n72_km_p90_seconds": 6.2546,
+      "cpu_n72_replayed_censored": 0,
+      "cpu_n72_replayed_clopper_pearson_95_ci": [
+        0.9501,
+        1.0
+      ],
+      "cpu_n72_replayed_confirmed_k": 72,
+      "gpu_hardware_gate_clocks_mhz": [
+        180,
+        180
+      ],
+      "gpu_hardware_gate_rate_m_per_s": 16.83,
+      "gpu_hardware_gate_verdict": "BLOCKED_NO_EXCLUSIVE_UNTHROTTLED_GPU",
+      "reduced_gpu_n72_reliability_established": false,
+      "retroactive_v3_km_vs_success_only_separated": true,
+      "throttled_gpu_campaign_repeated": false,
+      "unidentified_outside_followup_enforced": true
     },
     "policy_conformance": {
       "holding_32_matrix_exact": true,
@@ -610,14 +636,16 @@
     },
     "lean_theorem_evidence": {
       "arrangement_bounds_conditional_only": true,
-      "audited_theorem_count": 82,
+      "audited_theorem_count": 99,
+      "bft_quorum_and_reconfiguration_theorems_audited": true,
       "discharges_concrete_quantum_security": false,
       "discharges_native_core_refinement": false,
-      "espressovm12_smallstep_and_multiclaim_modules_present": true,
+      "espressovm13_global_chain_and_bft_modules_present": true,
       "evidence_layer": "lean_4_19_0_theorems",
       "forbidden_axioms_found": [],
+      "global_chain_finality_and_coupling_theorems_audited": true,
       "grants_security_certificate": false,
-      "lean_files_hashed": 14,
+      "lean_files_hashed": 16,
       "regtest_260k_regression_theorem_audited": true,
       "smallstep_260k_trace_and_multiclaim_isolation_audited": true,
       "sorry_free_and_axiom_clean": true,
@@ -625,6 +653,17 @@
     },
     "model_evidence": {
       "all_six_within_p2wsh_limits": true,
+      "bft_disclosure_service_audited": {
+        "hardware_tpm_hsm_available": false,
+        "independent_ed25519_certs_fraud_proof_and_handover_verified": true,
+        "n4_median_commit_ms": 102.33,
+        "n4_q3_f1_verified": true,
+        "n7_median_commit_ms": 180.8,
+        "n7_q5_f2_verified": true,
+        "provides_physical_hardware_assurance": false,
+        "quorum_arithmetic_alone_claims_complete_bft": false,
+        "simulated_monotonic_counter_explicitly_labeled": true
+      },
       "disclosure_model_zero_violations": true,
       "disclosure_split_brain_negative_control_confirmed": true,
       "evidence_layer": "model_and_static_accounting",
@@ -867,6 +906,27 @@
         "total_right_censored_trials": 58,
         "total_trials": 90
       },
+      "liveness_v4_hardware_gate_and_n72_replayed": {
+        "cpu_n72_exceeds_95pct_lower_bound": true,
+        "cpu_n72_km_p50_seconds": 1.904,
+        "cpu_n72_km_p90_seconds": 6.2546,
+        "cpu_n72_replayed_censored": 0,
+        "cpu_n72_replayed_clopper_pearson_95_ci": [
+          0.9501,
+          1.0
+        ],
+        "cpu_n72_replayed_confirmed_k": 72,
+        "gpu_hardware_gate_clocks_mhz": [
+          180,
+          180
+        ],
+        "gpu_hardware_gate_rate_m_per_s": 16.83,
+        "gpu_hardware_gate_verdict": "BLOCKED_NO_EXCLUSIVE_UNTHROTTLED_GPU",
+        "reduced_gpu_n72_reliability_established": false,
+        "retroactive_v3_km_vs_success_only_separated": true,
+        "throttled_gpu_campaign_repeated": false,
+        "unidentified_outside_followup_enforced": true
+      },
       "model_vs_core_consensus_disagreements": 4,
       "policy_vs_consensus_disagreements": 1,
       "wrapper_refinement_controls_total": 19,
@@ -899,6 +959,23 @@
         "wrong_statement_digest_garbled_rejected": true
       },
       "offchain_vs_onchain_scope_separated": true,
+      "operational_scheduling_v3_audited": {
+        "channel_buffer_mib": 64.0,
+        "data_oblivious_ciphertext_parity": true,
+        "fifo_all3_makespan_seconds": 164.378,
+        "fifo_all3_queue_waits_seconds": [
+          0.0,
+          52.867,
+          95.757
+        ],
+        "native_prefilter_ciphertext_saved_pct": 33.33,
+        "native_prefilter_gated_makespan_seconds": 111.5,
+        "parallel_k2_contention_slowdown_factor": 1.461,
+        "parallel_k2_makespan_seconds": 81.574,
+        "parallel_k2_peak_rss_hwm_kib": 749388,
+        "parallel_k2_rss_overhead_kib": 377752,
+        "parallel_k2_speedup_factor": 1.367
+      },
       "pinned_whir_commit": "c206024010dd04d505f89e2802d5b4b87a0e8574",
       "streaming_perf_v2_audited": {
         "backpressure_dominant_bottlenecks": {
@@ -1077,20 +1154,45 @@
         "total_right_censored_trials": 58,
         "total_trials": 90
       },
+      "liveness_v4_hardware_gate_and_n72_replayed": {
+        "cpu_n72_exceeds_95pct_lower_bound": true,
+        "cpu_n72_km_p50_seconds": 1.904,
+        "cpu_n72_km_p90_seconds": 6.2546,
+        "cpu_n72_replayed_censored": 0,
+        "cpu_n72_replayed_clopper_pearson_95_ci": [
+          0.9501,
+          1.0
+        ],
+        "cpu_n72_replayed_confirmed_k": 72,
+        "gpu_hardware_gate_clocks_mhz": [
+          180,
+          180
+        ],
+        "gpu_hardware_gate_rate_m_per_s": 16.83,
+        "gpu_hardware_gate_verdict": "BLOCKED_NO_EXCLUSIVE_UNTHROTTLED_GPU",
+        "reduced_gpu_n72_reliability_established": false,
+        "retroactive_v3_km_vs_success_only_separated": true,
+        "throttled_gpu_campaign_repeated": false,
+        "unidentified_outside_followup_enforced": true
+      },
       "min_all_success_n_for_95pct_lower_bound": 72,
       "signing_strictly_separated_from_complete_settlement_latency": true,
-      "verdict": "PREREGISTERED_CONTENDED_HOST_SURVIVAL_CHARACTERIZED_BELOW_95PCT_LB_NO_RELIABILITY_GUARANTEE"
+      "success_only_strictly_separated_from_km_cohort_quantiles": true,
+      "unidentified_outside_followup_enforced": true,
+      "verdict": "PUBLISHED_CPU_N72_CLEARS_95PCT_LB_REDUCED_GPU_BLOCKED_BY_HARDWARE_GATE_NO_REDUCED_RELIABILITY_GUARANTEE"
     },
     "axis_3_conditional_settlement_safety": {
+      "bft_n4_q3_and_n7_q5_ed25519_independently_verified": true,
+      "bft_quorum_intersection_and_reconfiguration_proved": true,
+      "global_chain_parameterized_finality_and_coupling_proved": true,
       "grants_security_certificate": false,
-      "inclusion_assumptions_required_in_both_stock_and_softfork": true,
-      "lean_82_theorems_sorry_free": true,
-      "multiprocess_cft_disclosure_service_verified": true,
+      "inclusion_and_finality_assumptions_required_in_both_stock_and_softfork": true,
+      "lean_99_theorems_sorry_free": true,
+      "modeled_architectures_scope_restricted": true,
       "regtest_260k_censorship_regression_formalized": true,
-      "replicated_quorum_consistency_separated_from_availability": true,
-      "smallstep_and_multiclaim_isolation_proved": true,
-      "stock_consensus_permissionless_slashing_achieved": false,
-      "verdict": "COMPOSITIONAL_SMALLSTEP_SAFETY_CONDITIONAL_ON_INCLUSION_MARGIN_CFT_QUORUM_AND_DESTINATION_BINDING"
+      "simulated_monotonic_counter_provides_physical_hardware_assurance": false,
+      "stock_consensus_permissionless_slashing_achieved_in_modeled_designs": false,
+      "verdict": "GLOBAL_CHAIN_FINALITY_AND_BFT_QUORUM_SAFETY_CONDITIONAL_ON_BOUNDED_REORG_CAPACITY_AND_HARDWARE_COUNTER"
     },
     "axis_4_cryptographic_assurance": {
       "arena_native_pq_certificates_granted": 0,
@@ -1105,16 +1207,16 @@
   "overall_arena_verdict": {
     "all_six_wrappers_unverified": true,
     "anti_self_certification_control_passed": true,
-    "arena_settlement_feasibility_verdict": "COMPOSITIONAL_CONDITIONAL_SAFETY_ONLY_CONTENDED_LIVENESS_CRYPTOGRAPHICALLY_UNVERIFIED",
+    "arena_settlement_feasibility_verdict": "GLOBAL_CHAIN_AND_BFT_CONDITIONAL_SAFETY_GPU_GATE_BLOCKED_CRYPTOGRAPHICALLY_UNVERIFIED",
     "native_pq_certificates_granted": 0,
     "reduced_wrappers_cryptographic_qualification": "UNVERIFIED"
   },
   "pinned_bundle": {
-    "bundle_content_sha256": "34f22402b03f9658ae61c9b3cc4360b72f090bf5481143647e7a59d19be55fa2",
-    "file_sha256": "904963bd54801b8519d6ee0da5da36fc0fbfe1f7a8f63b9b36e71faf370a1ede",
+    "bundle_content_sha256": "41f44f4a99532080bdaa4de4f4f02a00d31b7843301acb0cf9dbd92905ab1fb7",
+    "file_sha256": "213b45ae2def1f5cdc73bcfcd53cd41bd2077d8035024402d08990f86454128e",
     "pinned_whir_commit": "c206024010dd04d505f89e2802d5b4b87a0e8574",
-    "producer_code_commit": "fd51679ce2389e7aba3b53a5cc80327984913247",
-    "source_commit": "5707b7374a0c5ca84ad3c46a9aecb794a4b7e1b6",
+    "producer_code_commit": "055715df8434cf4fa942956bb00c20730cec5cff",
+    "source_commit": "9e8146429dbb68a77e70c5bbfd652a097319dc50",
     "source_repository": "https://github.com/patrickdugan/EspressoVM",
     "upstream_pqsb_commit": "3580b122962cca4089b92ae11cbd0ab1791682c5"
   },
@@ -1198,8 +1300,28 @@
       "finding": "Matched streaming GarbleMode + EvaluateMode emits identical 3.3546 GiB ciphertexts across honest, wrong-statement, and mutated-opening proofs with measured backpressure and native fast-path pre-filtering strictly off-chain.",
       "id": "NEG-16-whir-v2-data-oblivious-matched-rejects-offchain-only",
       "reproduced": true
+    },
+    {
+      "finding": "GlobalChainSettlement.lean proves exact depth-k reorgs evict k-confirmed recoveries, correlated reorgs simultaneously evict multiple concurrent claims, and finite blockCapacity=1 couples concurrent pre-maturity liveness even while per-claim safety stays isolated.",
+      "id": "NEG-17-global-chain-depth-k-reorg-and-capacity-coupling",
+      "reproduced": true
+    },
+    {
+      "finding": "ByzantineDisclosure.lean and live multi-process Ed25519 clusters prove N=3/Q=2 breaks under f=1 equivocator, N=4/Q=3 breaks under 2>f equivocators, and simulated monotonic storage provides zero physical TPM/HSM hardware assurance.",
+      "id": "NEG-18-bft-equivocation-n3-and-exceeding-f-bounds",
+      "reproduced": true
+    },
+    {
+      "finding": "Dedicated GPU hardware gate caught 180 MHz throttling and blocked repeating the throttled reduced-wrapper campaign; retroactive KM audit marks censored cohort quantiles UNIDENTIFIED_BEYOND_FOLLOWUP and post-followup survival UNIDENTIFIED_OUTSIDE_OBSERVED_FOLLOWUP.",
+      "id": "NEG-19-gpu-hardware-gate-blocked-and-km-unidentified-followup",
+      "reproduced": true
+    },
+    {
+      "finding": "64 MiB streaming across simultaneous synthetic claims incurs linear FIFO queueing wait without native pre-filtering and measurable shared-host contention/RSS overhead under parallel K=2 disputes, strictly off-chain.",
+      "id": "NEG-20-whir-64mib-multi-claim-queueing-and-contention-offchain-only",
+      "reproduced": true
     }
   ],
-  "schema": "bitvm-arena-espressovm-verdict-v4",
-  "tranche": "EspressoVM-12"
+  "schema": "bitvm-arena-espressovm-verdict-v5",
+  "tranche": "EspressoVM-13"
 }
