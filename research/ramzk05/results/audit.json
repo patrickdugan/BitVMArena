@@ -1,0 +1,49 @@
+{
+  "batched_whir_payments": {
+    "best_full_zk_amortization": {
+      "batch_size": 16,
+      "bytes_reduction_vs_b1_x": 12.91,
+      "full_zk_bytes_per_payment": 172402.0,
+      "prove_ms_per_payment": 12107.666,
+      "prove_speedup_vs_b1_x": 0.65,
+      "strategy": "shared_merkle_multiproof",
+      "topology": "same_block"
+    },
+    "cold_pure_cpu_gpu_verifications": 4,
+    "core_payments_observed": 64,
+    "measured_proof_receipts": 36,
+    "primary_success_criterion_met": true,
+    "recursive_aggregation_supported_by_existing_backend": false,
+    "zk_proof_executed_by_core": false
+  },
+  "bitvm_settlement_executed": false,
+  "boolean_kernels_evaluated": 14,
+  "execution_layer": "pinned_batched_whir_koalabear_zeta_ramfri_and_boolean_audit",
+  "gpu_full_zk_investigation": {
+    "end_to_end_spartan_full_zk_gpu_supported_zero_fork": false,
+    "hybrid_pcs_gpu_hiding_supported": true,
+    "n_vars_20_commit_speedup": 4.567,
+    "n_vars_20_total_speedup": 2.851
+  },
+  "ramfri_research_arm": {
+    "all_local_testers_saturate_100pct": true,
+    "decision": "KEEP_SEPARATE_CODING_RESEARCH_ARM_RETAIN_WHIR_OPERATIONAL",
+    "instances_evaluated": 8,
+    "max_certified_d_ss": 89,
+    "max_rate_achieved": 0.33871,
+    "replaces_whir": false
+  },
+  "red_team_executed": false,
+  "schema": "bitvmarena.ramzk05.audit.v1",
+  "upstream_commit": "0ea8fe07b658c9e29987f812a3fd65d553369b33",
+  "zetaproofs_koalabear": {
+    "cold_pure_cpu_gpu_verifications": 3,
+    "full_crossover_dimension": 32,
+    "koalabear_n4_ratio": 1.181,
+    "n128_crt_vs_direct_cons_ratio": 0.251,
+    "n32_crt_vs_field_cons_ratio": 0.907,
+    "n32_crt_vs_field_prove_ratio": 0.47,
+    "ristretto255_ramzk04_n4_ratio": 7.13,
+    "separate_from_payment_circuit": true
+  }
+}
