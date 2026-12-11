@@ -1,0 +1,41 @@
+name: RAMZK-03 honest native payment
+on:
+  push:
+    paths:
+      - 'research/ramzk03/honest/**'
+      - '.github/workflows/ramzk03-honest.yml'
+  pull_request:
+    paths:
+      - 'research/ramzk03/honest/**'
+      - '.github/workflows/ramzk03-honest.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  honest-payment:
+    runs-on: ubuntu-latest
+    env:
+      CORE_VERSION: '31.1'
+      CORE_SHA256: b80d9c3e04da78fb6f0569685673418cf686fadba9042d926d13fb87ff503f9e
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Run honest unit and source bundle checks
+        working-directory: research/ramzk03/honest
+        run: python -m unittest discover -s . -p 'test_honest.py' -v
+      - name: Fetch checksum-pinned Core tools
+        run: |
+          archive="bitcoin-$CORE_VERSION-x86_64-linux-gnu.tar.gz"
+          curl -sSfL -o "$RUNNER_TEMP/$archive" "https://bitcoincore.org/bin/bitcoin-core-$CORE_VERSION/$archive"
+          echo "$CORE_SHA256  $RUNNER_TEMP/$archive" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP" "bitcoin-$CORE_VERSION/bin/bitcoind" "bitcoin-$CORE_VERSION/bin/bitcoin-cli"
+      - name: Run isolated honest payment
+        run: |
+          python research/ramzk03/honest/native_payment.py --bitcoind "$RUNNER_TEMP/bitcoin-$CORE_VERSION/bin/bitcoind" --bitcoin-cli "$RUNNER_TEMP/bitcoin-$CORE_VERSION/bin/bitcoin-cli" --output "$RUNNER_TEMP/ramzk03-honest.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ramzk03-honest-payment-receipt
+          path: ${{ runner.temp }}/ramzk03-honest.json
+          if-no-files-found: error
