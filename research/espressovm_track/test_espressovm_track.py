@@ -1,4 +1,4 @@
-"""Regression controls and fail-closed mutant tests for BitVMArena's EspressoVM-13 track."""
+"""Regression controls and fail-closed mutant tests for BitVMArena's EspressoVM-16 track."""
 
 from __future__ import annotations
 
@@ -31,7 +31,7 @@ class EspressoVMTrackTests(unittest.TestCase):
     def test_four_axis_compositional_verdict_and_all_six_unverified(self) -> None:
         verdict = ev.evaluate_bundle(self.bundle, self.manifest)
         self.assertEqual(verdict["schema"], "bitvm-arena-espressovm-verdict-v7")
-        self.assertEqual(verdict["tranche"], "EspressoVM-15")
+        self.assertEqual(verdict["tranche"], "EspressoVM-16")
         axes = verdict["four_axis_arena_verdict"]
         self.assertEqual(axes["axis_1_structural_compatibility"]["verdict"], "PASS_STANDARD_P2WSH_REDUCED_POOLS_ONLY")
         self.assertTrue(axes["axis_1_structural_compatibility"]["exact_candidate_identities_verified"])
@@ -50,9 +50,15 @@ class EspressoVMTrackTests(unittest.TestCase):
         self.assertFalse(ax2["liveness_v4_hardware_gate_and_n72_replayed"]["reduced_gpu_n72_reliability_established"])
         self.assertFalse(ax2["v14_gpu_hardware_gate_audited"]["throttled_gpu_campaign_repeated"])
         self.assertFalse(ax2["v15_gpu_hardware_gate_audited"]["throttled_gpu_campaign_repeated"])
+        self.assertFalse(ax2["v16_gpu_thermal_gate_audited"]["gate_passed_exclusive_unthrottled_gpu"])
+        self.assertFalse(ax2["v16_gpu_thermal_gate_audited"]["throttled_gpu_campaign_repeated"])
+        self.assertTrue(ax2["v16_gpu_thermal_gate_audited"]["firmware_thermal_protections_preserved"])
+        self.assertTrue(ax2["thermal_reliability_v16_audited"]["independent_autocorr_replayed"])
+        self.assertGreater(ax2["thermal_reliability_v16_audited"]["reduced_422_n74_replayed_lag1_autocorr"], 0.65)
+        self.assertFalse(ax2["thermal_reliability_v16_audited"]["hardware_pl_live_switched"])
         self.assertEqual(
             ax2["verdict"],
-            "PUBLISHED_CPU_N72_PASSES_95PCT_LB_AND_80W_GPU_N72_MEASURED_THERMAL_HYSTERESIS_EXPOSED",
+            "PUBLISHED_CPU_N72_PASSES_95PCT_LB_AND_80W_GPU_CORRELATED_THERMAL_HYSTERESIS_QUALIFIED",
         )
         v5 = ax2["liveness_v5_80w_gpu_independent_replay"]
         self.assertTrue(v5["independent_raw_trial_replay_verified"])
@@ -69,7 +75,9 @@ class EspressoVMTrackTests(unittest.TestCase):
         self.assertFalse(v5["grants_security_certificate"])
 
         ax3 = axes["axis_3_conditional_settlement_safety"]
+        self.assertTrue(ax3["lean_140_theorems_sorry_free"])
         self.assertTrue(ax3["lean_125_theorems_sorry_free"])
+        self.assertTrue(ax3["correlated_thermal_batch_theorems_proved"])
         self.assertTrue(ax3["batched_settlement_and_stateful_counter_proved"])
         self.assertTrue(ax3["cumulative_reorg_and_premise_audit_proved"])
         self.assertTrue(ax3["global_chain_parameterized_finality_and_coupling_proved"])
@@ -318,11 +326,69 @@ class EspressoVMTrackTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "scope restriction to modeled architectures"):
             ev.evaluate_bundle(mutated, self.manifest)
 
-    def test_all_twenty_nine_reproducible_negative_results_recorded(self) -> None:
+    def test_all_thirty_three_reproducible_negative_results_recorded(self) -> None:
         verdict = ev.evaluate_bundle(self.bundle, self.manifest)
         negs = verdict["reproducible_negative_results"]
-        self.assertEqual(len(negs), 29)
+        self.assertEqual(len(negs), 33)
         self.assertTrue(all(n["reproduced"] for n in negs))
+
+    def test_espressovm16_missing_correlated_thermal_lean_theorem_rejected(self) -> None:
+        mutated = deepcopy(self.bundle)
+        inv = mutated["evidence_layers"]["lean_formal_verification"]["audit_receipt"]["axiom_inventory"]
+        mutated["evidence_layers"]["lean_formal_verification"]["audit_receipt"]["axiom_inventory"] = [
+            line for line in inv if "volatile_crash_rollback_permits_leaf_reuse" not in line
+        ]
+        with self.assertRaisesRegex(ValueError, "missing required EspressoVM-13 Lean audited theorems"):
+            ev.evaluate_bundle(mutated, self.manifest)
+
+    def test_espressovm16_thermal_autocorr_or_unlabeled_50w_profile_rejected(self) -> None:
+        m1 = deepcopy(self.bundle)
+        m1["evidence_layers"]["native_core_observations"]["thermal_reliability_audit"][
+            "measured_80w_correlated_reliability_qualification"
+        ]["cohorts"]["reduced_422_n74_L80eq_gpu_80w_n72"]["autocorrelation_censored"]["lag_1"] = 0.05
+        with self.assertRaisesRegex(ValueError, "422 lag-1 autocorr mismatch"):
+            ev.evaluate_bundle(m1, self.manifest)
+
+        m2 = deepcopy(self.bundle)
+        m2["evidence_layers"]["native_core_observations"]["thermal_reliability_audit"][
+            "thermal_aware_50_60_70_80w_scheduling"
+        ]["operating_profiles_50_60_70_80W"]["50W"]["measurement_status"] = "MEASURED_LIVE"
+        with self.assertRaisesRegex(ValueError, "missing explicit PROJECTED measurement_status"):
+            ev.evaluate_bundle(m2, self.manifest)
+
+    def test_espressovm16_recursive_whir_v6_ivc_or_128bit_misclassification_rejected(self) -> None:
+        m1 = deepcopy(self.bundle)
+        m1["evidence_layers"]["bitvm3_whir_study"]["recursive_batch_v6"][
+            "recursion_architecture_honesty_boundary"
+        ]["in_circuit_recursive_whir_verifier_arithmetized_inside_fold_nodes"] = True
+        with self.assertRaisesRegex(ValueError, "in-circuit IVC honesty boundary"):
+            ev.evaluate_bundle(m1, self.manifest)
+
+        m2 = deepcopy(self.bundle)
+        m2["evidence_layers"]["bitvm3_whir_study"]["recursive_batch_v6"][
+            "security_parameter_distinction"
+        ]["measured_security_bits_executed"] = [80, 100, 120, 128]
+        with self.assertRaisesRegex(ValueError, "measured vs projected security parameter distinction"):
+            ev.evaluate_bundle(m2, self.manifest)
+
+    def test_espressovm16_batched_p2mr_ctv_tamper_or_hw_tpm_claim_rejected(self) -> None:
+        m1 = deepcopy(self.bundle)
+        m1["evidence_layers"]["native_core_observations"]["experimental_pq_consensus_audit"][
+            "experimental_p2mr_ctv_txhash_shrincs_consensus"
+        ]["scenarios"][
+            "8_persistent_signing_state_crash_recovery_and_concurrent_recovery"
+        ]["provides_physical_hardware_tpm_hsm_assurance"] = True
+        with self.assertRaisesRegex(ValueError, "batched/persistence controls incomplete/failed"):
+            ev.evaluate_bundle(m1, self.manifest)
+
+        m2 = deepcopy(self.bundle)
+        m2["evidence_layers"]["native_core_observations"]["experimental_pq_consensus_audit"][
+            "experimental_p2mr_ctv_txhash_shrincs_consensus"
+        ]["scenarios"][
+            "7_batched_settlement_stateful_vs_stateless_K32_to_K8192"
+        ]["pool_root_op_return_tamper_rejected_by_ctv"] = False
+        with self.assertRaisesRegex(ValueError, "batched/persistence controls incomplete/failed"):
+            ev.evaluate_bundle(m2, self.manifest)
 
     def test_espressovm15_liveness_v5_80w_gpu_tamper_rejected(self) -> None:
         # 1. Tampered Clopper-Pearson lower bound on 224 n=74 rejected
@@ -491,12 +557,14 @@ class EspressoVMTrackTests(unittest.TestCase):
         self.assertFalse(layers["offchain_proof_verification"]["grants_onchain_custody_certificate"])
 
         self.assertTrue(layers["lean_theorem_evidence"]["sorry_free_and_axiom_clean"])
-        self.assertGreaterEqual(layers["lean_theorem_evidence"]["audited_theorem_count"], 125)
+        self.assertGreaterEqual(layers["lean_theorem_evidence"]["audited_theorem_count"], 140)
+        self.assertTrue(layers["lean_theorem_evidence"]["correlated_thermal_batch_theorems_audited"])
         self.assertTrue(layers["lean_theorem_evidence"]["batched_settlement_and_stateful_counter_theorems_audited"])
         self.assertTrue(layers["model_evidence"]["replicated_disclosure_audit_passed"])
         self.assertTrue(layers["model_evidence"]["bft_disclosure_service_audited"]["independent_ed25519_certs_fraud_proof_and_handover_verified"])
         self.assertTrue(layers["model_evidence"]["rust_mldsa_bft_audited"]["rust_n4_q3_and_n7_q5_and_handover_independently_verified"])
         self.assertEqual(layers["model_evidence"]["batch_dlc_settlement_audited"]["batch_sizes_K"], [32, 128, 512, 2048, 8192])
+        self.assertTrue(layers["model_evidence"]["batch_dlc_settlement_audited"]["executed_recursive_whir_v6_anchored"])
         self.assertEqual(
             layers["model_evidence"]["pq_bft_disclosure_service_audited"]["pq_arms_independently_verified"],
             ["ML-DSA-44", "SLH-DSA-SHA2-128f", "SLH-DSA-SHA2-128s"],
@@ -510,6 +578,13 @@ class EspressoVMTrackTests(unittest.TestCase):
         self.assertTrue(v5["aes_ni_compiled"])
         self.assertGreater(v5["best_accelerated_claims_per_min"], 8.0)
         self.assertTrue(v5["independent_garbling_domains_preserved_everywhere"])
+        v6 = layers["offchain_proof_verification"]["recursive_batch_v6_audited"]
+        self.assertEqual(v6["measured_security_bits_executed"], [80, 100, 120])
+        self.assertEqual(v6["projected_security_bits_not_yet_executable"], [128])
+        self.assertTrue(v6["requested_128bit_rejected_security_above_maximum"])
+        self.assertFalse(v6["in_circuit_recursive_whir_verifier_arithmetized"])
+        self.assertTrue(v6["outer_120bit_garbled_tamper_rejected"])
+        self.assertEqual(v6["binary_tree_120bit_K8192_proofs_executed"], 511)
 
         arch = verdict["arena_measurements"]["architectural_comparison"]
         self.assertEqual(arch["architectures_compared"], 6)

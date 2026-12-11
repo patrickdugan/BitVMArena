@@ -138,6 +138,22 @@ REQUIRED_ESPRESSOVM12_LEAN_THEOREMS = (
     "EspressoVM.rollback_permits_stateful_leaf_reuse",
     "EspressoVM.exhaustion_triggers_stateless_fallback_without_leaf_reuse",
     "EspressoVM.rust_and_python_mldsa_quorum_bounds_invariant",
+    # CorrelatedThermalBatch (EspressoVM-16: thermal hysteresis, correlated outages, recursive batch folding, claim binding & persistent vs stateless PQ auth)
+    "EspressoVM.thermal_budget_below_trip_prevents_latch",
+    "EspressoVM.thermal_trip_induces_hysteretic_latch",
+    "EspressoVM.latch_persists_above_recovery_threshold",
+    "EspressoVM.latch_induces_correlated_failure_run",
+    "EspressoVM.correlated_run_failure_exceeds_iid_product",
+    "EspressoVM.campaign_reliability_strictly_bounded_by_per_claim",
+    "EspressoVM.batch_bilateral_netting_preserves_total_value",
+    "EspressoVM.multi_batch_epoch_conservation",
+    "EspressoVM.recursive_binary_tree_preserves_batch_conservation",
+    "EspressoVM.recursive_binary_tree_leaf_tamper_invalidates_root",
+    "EspressoVM.independent_claim_root_prevents_cross_batch_replay",
+    "EspressoVM.concurrent_batch_isolation_under_correlated_outage",
+    "EspressoVM.persistent_counter_crash_recovery_prevents_reuse",
+    "EspressoVM.volatile_crash_rollback_permits_leaf_reuse",
+    "EspressoVM.stateless_auth_immune_to_storage_rollback",
 )
 
 # Standalone BitVMArena RFC 8032 Ed25519 verifier (zero imports from EspressoVM)
@@ -1086,6 +1102,102 @@ def _audit_v15_gpu_gate(gate15: dict) -> dict:
     }
 
 
+def _audit_v16_gpu_thermal_gate(gate16: dict) -> dict:
+    """Fail-closed audit of EspressoVM-16 GPU hardware & TDP permission prerequisite gate."""
+    if not gate16 or gate16.get("schema") != "espressovm-v16-gpu-thermal-gate-v1":
+        raise ValueError("missing or invalid EspressoVM-16 v16_gpu_thermal_gate receipt")
+    if gate16.get("firmware_thermal_protections_preserved") is not True:
+        raise ValueError("v16 GPU gate failed to preserve firmware thermal protections")
+    if gate16.get("privileged_escalation_attempted") is not False:
+        raise ValueError("v16 GPU gate illegally attempted privilege escalation")
+    if gate16.get("throttled_gpu_campaign_repeated") is not False:
+        raise ValueError("v16 GPU gate must not repeat throttled GPU campaign when prerequisites fail")
+    if gate16.get("gate_passed_exclusive_unthrottled_gpu") is not False:
+        raise ValueError("unexpected v16 GPU gate pass flag under competing workload / permission failure")
+    pl = gate16.get("power_limit_control_probes", {})
+    for w in ("50W", "60W", "70W", "80W"):
+        if w not in pl:
+            raise ValueError(f"v16 GPU gate missing nvidia-smi -pl probe for {w}")
+    return {
+        "verdict": gate16.get("verdict"),
+        "gate_passed_exclusive_unthrottled_gpu": False,
+        "throttled_gpu_campaign_repeated": False,
+        "firmware_thermal_protections_preserved": True,
+        "privileged_escalation_attempted": False,
+        "failure_reasons": gate16.get("failure_reasons", []),
+        "telemetry_summary": gate16.get("telemetry_summary", {}),
+    }
+
+
+def _audit_thermal_reliability_v16(th16: dict, live_v5: dict) -> dict:
+    """Fail-closed independent replay of EspressoVM-16 correlated-failure & 50/60/70/80W thermal audit."""
+    if not th16 or th16.get("schema") != "espressovm-thermal-reliability-audit-v1":
+        raise ValueError("missing or invalid EspressoVM-16 thermal_reliability_audit receipt")
+    meas = th16.get("measured_80w_correlated_reliability_qualification", {})
+    if meas.get("all_30_right_censored_trials_retained") is not True:
+        raise ValueError("thermal_reliability_audit dropped right-censored trials")
+    vs = th16.get("reliability_verdict_summary", {})
+    if vs.get("cryptographic_qualification_unchanged") != "UNVERIFIED" or vs.get("grants_security_certificate") is not False:
+        raise ValueError("thermal_reliability_audit illegally claimed cryptographic certification")
+
+    # Independently recompute lag-1 right-censoring autocorrelation on raw 422 n=74 trials!
+    raw_422 = [t for t in live_v5.get("trials", []) if t.get("cohort") == "reduced_422_n74_L80eq_gpu_80w_n72"]
+    if len(raw_422) != 72:
+        raise ValueError("missing 72 raw 422 n=74 trials for independent autocorrelation replay")
+    xs = [1 if t.get("right_censored") else 0 for t in raw_422]
+    mean_x = sum(xs) / len(xs)
+    denom = sum((x - mean_x) ** 2 for x in xs)
+    num = sum((xs[i] - mean_x) * (xs[i + 1] - mean_x) for i in range(len(xs) - 1))
+    replayed_r1 = round(num / denom, 4)
+
+    c422 = meas.get("cohorts", {}).get("reduced_422_n74_L80eq_gpu_80w_n72", {})
+    c224 = meas.get("cohorts", {}).get("reduced_224_n74_L79eq_gpu_80w_n72", {})
+    rep_r1 = c422.get("autocorrelation_censored", {}).get("lag_1")
+    if rep_r1 is None or abs(float(rep_r1) - replayed_r1) > 0.005:
+        raise ValueError(f"thermal_reliability_audit 422 lag-1 autocorr mismatch ({rep_r1} vs {replayed_r1})")
+    if replayed_r1 <= 0.65:
+        raise ValueError("expected strong positive serial correlation on 422 n=74 thermal latch runs")
+    if float(c422.get("effective_sample_size_n_eff", 99.0)) >= 25.0:
+        raise ValueError("422 n=74 effective sample size N_eff did not reflect serial correlation collapse")
+    if c422.get("randomized_order_permutation_test", {}).get("statistically_clustered_alpha_0_01") is not True:
+        raise ValueError("422 n=74 randomized-order permutation clustering check failed")
+
+    # Enforce strict separation between measured 80W and projected 50/60/70W thermal schedule profiles
+    sched = th16.get("thermal_aware_50_60_70_80w_scheduling", {})
+    cal = sched.get("model_calibration_basis", {})
+    if cal.get("hardware_pl_50_60_70_80w_live_switched") is not False:
+        raise ValueError("50/60/70/80W scheduling illegally claimed live nvidia-smi -pl hardware switching")
+    profs = sched.get("operating_profiles_50_60_70_80W", {})
+    for w in ("50W", "60W", "70W"):
+        if profs.get(w, {}).get("measurement_status") != "PROJECTED_CALIBRATED_THERMAL_MODEL_HARDWARE_PL_PERMISSION_BLOCKED":
+            raise ValueError(f"thermal profile {w} missing explicit PROJECTED measurement_status label")
+    if profs.get("80W", {}).get("measurement_status") != "MEASURED_80W_LIVE_HARDWARE_LIVENESS_V5":
+        raise ValueError("thermal profile 80W missing MEASURED_80W_LIVE_HARDWARE_LIVENESS_V5 label")
+
+    return {
+        "independent_autocorr_replayed": True,
+        "all_30_right_censored_trials_retained": True,
+        "reduced_224_n74_cold_start_non_p8_k_of_n": c224.get("empirical_markov_hysteresis_model", {}).get("cold_start_active_P4_confirmed_k_of_n"),
+        "reduced_224_n74_block_bootstrap_ci95": c224.get("circular_block_bootstrap_95_ci", {}).get("ci95"),
+        "reduced_224_n74_campaign_M16_steady": c224.get("cold_start_vs_sustained_campaign_reliability", {}).get("M_16", {}).get("markov_steady_state_all_succeed_prob"),
+        "reduced_224_n74_sustained_claims_per_hour_80w": c224.get("measured_sustained_throughput", {}).get("sustained_confirmed_claims_per_hour"),
+        "reduced_422_n74_replayed_lag1_autocorr": replayed_r1,
+        "reduced_422_n74_effective_sample_size_n_eff": c422.get("effective_sample_size_n_eff"),
+        "reduced_422_n74_max_censored_run": c422.get("censored_run_clustering", {}).get("max_run_length"),
+        "reduced_422_n74_permutation_p_value": c422.get("randomized_order_permutation_test", {}).get("p_value_ge_observed_max_run"),
+        "reduced_422_n74_block_bootstrap_ci95": c422.get("circular_block_bootstrap_95_ci", {}).get("ci95"),
+        "reduced_422_n74_campaign_M8_steady": c422.get("cold_start_vs_sustained_campaign_reliability", {}).get("M_8", {}).get("markov_steady_state_all_succeed_prob"),
+        "reduced_422_n74_sustained_claims_per_hour_80w": c422.get("measured_sustained_throughput", {}).get("sustained_confirmed_claims_per_hour"),
+        "projected_60w_70w_avoids_86c_latch": (
+            profs["60W"].get("crosses_86c_firmware_latch_sustained") is False
+            and profs["70W"].get("crosses_86c_firmware_latch_sustained") is False
+            and profs["80W"].get("crosses_86c_firmware_latch_sustained") is True
+        ),
+        "hardware_pl_live_switched": False,
+        "grants_security_certificate": False,
+    }
+
+
 def _audit_experimental_pq_consensus(exp_rec: dict) -> dict:
     """Fail-closed audit of EspressoVM-15 Objective 1 isolated experimental native PQ consensus prototype."""
     if not exp_rec or exp_rec.get("schema") != "espressovm-experimental-pq-consensus-v1":
@@ -1120,6 +1232,8 @@ def _audit_experimental_pq_consensus(exp_rec: dict) -> dict:
     s4 = sc.get("4_stateful_16_leaf_lifecycle_and_anti_reuse", {})
     s5 = sc.get("5_stateless_slh_dsa_128s_recovery_after_exhaustion", {})
     s6 = sc.get("6_permissionless_disprove_and_csv_enforcement", {})
+    s7 = sc.get("7_batched_settlement_stateful_vs_stateless_K32_to_K8192", {})
+    s8 = sc.get("8_persistent_signing_state_crash_recovery_and_concurrent_recovery", {})
     if not (
         s1.get("accepted") is True
         and s1.get("sig_bytes") == 324
@@ -1135,8 +1249,14 @@ def _audit_experimental_pq_consensus(exp_rec: dict) -> dict:
         and s6.get("premature_csv_rejected") is True
         and s6.get("permissionless_disprove_accepted") is True
         and s6.get("matured_honest_csv_accepted") is True
+        and s7.get("pool_root_stateful_shrincs", {}).get("accepted") is True
+        and s7.get("pool_root_stateless_slh_dsa_128s", {}).get("accepted") is True
+        and s7.get("pool_root_op_return_tamper_rejected_by_ctv") is True
+        and s8.get("sqlite_wal_fsync_crash_recovery_prevents_leaf_reuse") is True
+        and s8.get("provides_physical_hardware_tpm_hsm_assurance") is False
+        and s8.get("concurrent_4_batch_recovery", {}).get("all_4_concurrent_recoveries_mined") is True
     ):
-        raise ValueError("experimental PQ consensus scenarios or negative controls incomplete/failed")
+        raise ValueError("experimental PQ consensus scenarios or batched/persistence controls incomplete/failed")
 
     return {
         "consensus_status": exp.get("consensus_engine"),
@@ -1152,6 +1272,22 @@ def _audit_experimental_pq_consensus(exp_rec: dict) -> dict:
         "stateless_slh_dsa_128s_vbytes": s5.get("vbytes"),
         "permissionless_disprove_vbytes": s6.get("permissionless_disprove_vbytes"),
         "matured_csv_payout_vbytes": s6.get("matured_honest_csv_vbytes"),
+        "batched_pool_root_stateful_vs_stateless_vbytes": [
+            s7["pool_root_stateful_shrincs"]["vbytes"],
+            s7["pool_root_stateless_slh_dsa_128s"]["vbytes"],
+        ],
+        "batched_pool_root_tamper_rejected_by_ctv": True,
+        "batched_K8192_direct_net_stateless_overhead_pct": {
+            "satshedgezero": s7["direct_net_payout_stateful_vs_stateless"]["satshedgezero"][-1]["stateless_overhead_pct"],
+            "lightninger": s7["direct_net_payout_stateful_vs_stateless"]["lightninger"][-1]["stateless_overhead_pct"],
+        },
+        "sqlite_wal_crash_recovery_verified": True,
+        "tpm2_nv_wear_unbatched_days_vs_batched_years": [
+            s8["tpm2_nv_wear_budget_100k_cycles"]["individual_unbatched_K8192_days_to_100k_wear_limit"],
+            s8["tpm2_nv_wear_budget_100k_cycles"]["lightninger_6_epochs_per_day_years"],
+            s8["tpm2_nv_wear_budget_100k_cycles"]["satshedgezero_1_epoch_per_day_years"],
+        ],
+        "concurrent_4_batch_recovery_verified": True,
         "stateful_counter_provides_physical_hardware_assurance": False,
     }
 
@@ -1256,12 +1392,28 @@ def _audit_batch_dlc_settlement(dlc: dict) -> dict:
     ):
         raise ValueError("Batch DLC K=8192 frontier invariants unexpected")
 
+    rec_v6_anc = dlc.get("executed_recursive_whir_v6_anchor", {})
+    conc = dlc.get("concurrent_recovery_requirements_K8192", {})
+    if not (
+        rec_v6_anc.get("executed_v6_present") is True
+        and rec_v6_anc.get("in_circuit_recursive_whir_verifier_arithmetized") is False
+        and len(conc.get("satshedgezero", [])) == 4
+        and len(conc.get("lightninger", [])) == 4
+        and conc["satshedgezero"][-1].get("recursive_O1_120bit_fits_50pct_csv_margin") is True
+        and conc["satshedgezero"][-1].get("unfolded_native_pq_fits_50pct_csv_margin") is False
+        and conc["lightninger"][-1].get("recursive_O1_120bit_fits_50pct_csv_margin") is True
+    ):
+        raise ValueError("Batch DLC v16 executed recursive WHIR anchor or concurrent recovery matrix failed")
+
     return {
         "workloads_evaluated": ["satshedgezero", "lightninger"],
         "batch_sizes_K": [32, 128, 512, 2048, 8192],
         "total_synthetic_trades_verified": 21824,
         "all_batches_conservation_tamper_and_isolation_verified": True,
         "recursive_prover_explicitly_labeled_modeled": True,
+        "executed_recursive_whir_v6_anchored": True,
+        "concurrent_C8_recovery_recursive_120bit_seconds": conc["lightninger"][-1]["recursive_O1_120bit_outer_verify_seconds"],
+        "concurrent_C8_recovery_permissionless_disprove_vbytes": conc["lightninger"][-1]["recursive_native_pq_permissionless_disprove_vbytes"],
         "satshedgezero_K8192": shz,
         "lightninger_K8192": ltn,
         "grants_onchain_custody_certificate": False,
@@ -1870,6 +2022,44 @@ def _audit_real_whir_verifier(b3_study: dict) -> dict:
     v5_w4 = v5.get("stage1_simd_zero_alloc_ring_waves", {}).get("W4", {})
     v5_w8 = v5.get("stage1_simd_zero_alloc_ring_waves", {}).get("W8", {})
 
+    # EspressoVM-16: Executed Recursive WHIR Batching v6 (K=32..8192, measured 80/100/120-bit vs projected 128-bit)
+    v6 = b3_study.get("recursive_batch_v6")
+    if not v6 or v6.get("schema") != "espressovm-recursive-whir-batch-v6":
+        raise ValueError("missing or invalid EspressoVM-16 recursive_batch_v6 receipt")
+    if v6.get("pinned_verifier", {}).get("commit") != EXPECTED_PINNED_WHIR_COMMIT:
+        raise ValueError("recursive_batch_v6 pinned WHIR commit mismatch")
+    v6_spd = v6.get("security_parameter_distinction", {})
+    if not (
+        v6_spd.get("spartan_whir_max_security_bits") == 123
+        and v6_spd.get("requested_128bit_rejected_with_security_above_maximum") is True
+        and v6_spd.get("measured_security_bits_executed") == [80, 100, 120]
+        and v6_spd.get("projected_security_bits_not_yet_executable") == [128]
+    ):
+        raise ValueError("recursive_batch_v6 violated measured vs projected security parameter distinction")
+    v6_hb = v6.get("recursion_architecture_honesty_boundary", {})
+    if not (
+        v6_hb.get("executed_real_spartan_whir_proofs_for_every_leaf_and_tree_node") is True
+        and v6_hb.get("executed_real_whir_bitvm_outer_boolean_and_garbled_verifier") is True
+        and v6_hb.get("in_circuit_recursive_whir_verifier_arithmetized_inside_fold_nodes") is False
+    ):
+        raise ValueError("recursive_batch_v6 violated in-circuit IVC honesty boundary")
+    v6_trees = v6.get("binary_tree_recursive_whir_measured_K32_to_K8192", [])
+    if [r.get("batch_size_K") for r in v6_trees if r.get("security_level_bits") == 100] != [32, 128, 512, 2048, 8192]:
+        raise ValueError("recursive_batch_v6 missing 100-bit binary-tree K=32..8192 runs")
+    if [r.get("batch_size_K") for r in v6_trees if r.get("security_level_bits") == 120] != [32, 128, 512, 2048, 8192]:
+        raise ValueError("recursive_batch_v6 missing 120-bit binary-tree K=32..8192 runs")
+    v6_sec_map = {r.get("regime_id"): r for r in v6.get("security_parameter_frontier_measured", [])}
+    v6_120 = v6_sec_map.get("120bit_CapacityBound_max_composed", {})
+    if not (v6_120.get("execute_mode_honest_accepted") is True and v6_120.get("garbled_tamper_rejected") is True):
+        raise ValueError("recursive_batch_v6 120-bit outer verifier honest/tamper check failed")
+    if v6.get("scope_boundary", {}).get("grants_onchain_custody_certificate") is not False:
+        raise ValueError("recursive_batch_v6 illegally claimed on-chain custody certification")
+    v6_tree_120_k8192 = next(r for r in v6_trees if r["security_level_bits"] == 120 and r["batch_size_K"] == 8192)
+    v6_mono_120_k128 = next(
+        r for r in v6.get("monolithic_single_proof_whir_measured_K32_to_K8192", [])
+        if r.get("requested_security_level_bits") == 120 and r.get("batch_size_K") == 128
+    )
+
     return {
         "evidence_layer": "offchain_spartan_whir_proof_verification",
         "pinned_whir_commit": pv["commit"],
@@ -1953,6 +2143,22 @@ def _audit_real_whir_verifier(b3_study: dict) -> dict:
             "multigarble_1x4_claims_per_min": v5_s2.get("multigarble_1x4", {}).get("throughput_claims_per_min"),
             "multigarble_2x4_claims_per_min": v5_s2.get("multigarble_2x4", {}).get("throughput_claims_per_min"),
             "independent_garbling_domains_preserved_everywhere": True,
+        },
+        "recursive_batch_v6_audited": {
+            "measured_security_bits_executed": [80, 100, 120],
+            "projected_security_bits_not_yet_executable": [128],
+            "spartan_whir_max_security_bits": 123,
+            "requested_128bit_rejected_security_above_maximum": True,
+            "in_circuit_recursive_whir_verifier_arithmetized": False,
+            "outer_120bit_nonfree_gates": v6_120.get("verifier_nonfree_gates"),
+            "outer_120bit_garbled_ciphertext_gib": v6_120.get("garbled_ciphertext_gib"),
+            "outer_120bit_garbled_streaming_seconds": v6_120.get("garbled_streaming_seconds"),
+            "outer_120bit_garbled_tamper_rejected": True,
+            "binary_tree_120bit_K8192_proofs_executed": v6_tree_120_k8192.get("total_spartan_whir_proofs_executed"),
+            "binary_tree_120bit_K8192_wall_seconds": v6_tree_120_k8192.get("total_proving_and_tree_verify_wall_seconds"),
+            "binary_tree_120bit_K8192_root_proof_bytes": v6_tree_120_k8192.get("root_proof_bytes"),
+            "binary_tree_120bit_K8192_peak_rss_mib": v6_tree_120_k8192.get("peak_rss_mib"),
+            "monolithic_120bit_K128_directsparse_nonfree_gates": v6_mono_120_k128.get("direct_sparse_verifier_nonfree_gates"),
         },
         "offchain_vs_onchain_scope_separated": True,
         "grants_onchain_custody_certificate": False,
@@ -2078,6 +2284,7 @@ def evaluate_bundle(bundle: dict, pin_manifest: dict | None = None) -> dict:
             "lean/EspressoVM/GlobalChainSettlement.lean",
             "lean/EspressoVM/CumulativeFinality.lean",
             "lean/EspressoVM/BatchedSettlement.lean",
+            "lean/EspressoVM/CorrelatedThermalBatch.lean",
         )
     )
     lean_passed = (
@@ -2087,7 +2294,7 @@ def evaluate_bundle(bundle: dict, pin_manifest: dict | None = None) -> dict:
         and lean_rec.get("custom_axioms_found") == 0
         and lean_rec.get("sorryAx_detected") is False
         and len(forbidden_axioms_found) == 0
-        and lean_rec.get("audited_theorem_count", 0) >= 125
+        and lean_rec.get("audited_theorem_count", 0) >= 140
         and has_espressovm13_lean_modules
     )
     lean_theorem_evidence = {
@@ -2095,6 +2302,16 @@ def evaluate_bundle(bundle: dict, pin_manifest: dict | None = None) -> dict:
         "toolchain": lean_layer.get("toolchain"),
         "lean_files_hashed": len(lean_digests),
         "audited_theorem_count": lean_rec.get("audited_theorem_count", 0),
+        "correlated_thermal_batch_theorems_audited": (
+            "'EspressoVM.thermal_budget_below_trip_prevents_latch'" in axiom_blob
+            and "'EspressoVM.latch_induces_correlated_failure_run'" in axiom_blob
+            and "'EspressoVM.correlated_run_failure_exceeds_iid_product'" in axiom_blob
+            and "'EspressoVM.recursive_binary_tree_leaf_tamper_invalidates_root'" in axiom_blob
+            and "'EspressoVM.independent_claim_root_prevents_cross_batch_replay'" in axiom_blob
+            and "'EspressoVM.persistent_counter_crash_recovery_prevents_reuse'" in axiom_blob
+            and "'EspressoVM.volatile_crash_rollback_permits_leaf_reuse'" in axiom_blob
+            and "'EspressoVM.stateless_auth_immune_to_storage_rollback'" in axiom_blob
+        ),
         "batched_settlement_and_stateful_counter_theorems_audited": (
             "'EspressoVM.batch_conservation_of_value'" in axiom_blob
             and "'EspressoVM.batch_dispute_on_trade_i_preserves_trade_j_conservation'" in axiom_blob
@@ -2151,12 +2368,14 @@ def evaluate_bundle(bundle: dict, pin_manifest: dict | None = None) -> dict:
     live_v5 = native_layer.get("core31_liveness_v5_80w_gpu") or {}
     v14_gpu_gate_audited = _audit_v14_gpu_gate(native_layer.get("v14_gpu_hardware_gate"))
     v15_gpu_gate_audited = _audit_v15_gpu_gate(native_layer.get("v15_gpu_hardware_gate"))
+    v16_gpu_thermal_gate_audited = _audit_v16_gpu_thermal_gate(native_layer.get("v16_gpu_thermal_gate"))
     native_pq_comparator_audited = _audit_native_pq_comparator(native_layer.get("native_pq_comparator_regtest"))
     experimental_pq_consensus_audited = _audit_experimental_pq_consensus(native_layer.get("experimental_pq_consensus_audit"))
     live_v2_audited = _audit_liveness_v2(live_v2)
     live_v3_replayed = _audit_liveness_v3_independent_replay(live_v3_prereg, live_v3)
     live_v4_replayed = _audit_liveness_v4_independent_replay(live_v4_prereg, live_v4)
     live_v5_replayed = _audit_liveness_v5_80w_gpu_independent_replay(live_v5_prereg, live_v5)
+    thermal_reliability_v16_audited = _audit_thermal_reliability_v16(native_layer.get("thermal_reliability_audit"), live_v5)
 
     def _core_isolated(c: dict) -> bool:
         return (
@@ -2211,6 +2430,8 @@ def evaluate_bundle(bundle: dict, pin_manifest: dict | None = None) -> dict:
         "liveness_v5_80w_gpu_independent_replay": live_v5_replayed,
         "v14_gpu_hardware_gate_audited": v14_gpu_gate_audited,
         "v15_gpu_hardware_gate_audited": v15_gpu_gate_audited,
+        "v16_gpu_thermal_gate_audited": v16_gpu_thermal_gate_audited,
+        "thermal_reliability_v16_audited": thermal_reliability_v16_audited,
         "native_pq_comparator_regtest_audited": native_pq_comparator_audited,
         "experimental_pq_consensus_audited": experimental_pq_consensus_audited,
         "bitvm3_whir_l64_arm1_honest_reorg_passed": bool(
@@ -2467,7 +2688,7 @@ def evaluate_bundle(bundle: dict, pin_manifest: dict | None = None) -> dict:
             "grants_security_certificate": False,
         },
         "axis_2_measured_liveness": {
-            "verdict": "PUBLISHED_CPU_N72_PASSES_95PCT_LB_AND_80W_GPU_N72_MEASURED_THERMAL_HYSTERESIS_EXPOSED",
+            "verdict": "PUBLISHED_CPU_N72_PASSES_95PCT_LB_AND_80W_GPU_CORRELATED_THERMAL_HYSTERESIS_QUALIFIED",
             "liveness_v1_deadline_failures": live_sum.get("measured_deadline_failures", 0),
             "liveness_v2_audited": live_v2_audited,
             "liveness_v3_independent_replay": live_v3_replayed,
@@ -2475,6 +2696,8 @@ def evaluate_bundle(bundle: dict, pin_manifest: dict | None = None) -> dict:
             "liveness_v5_80w_gpu_independent_replay": live_v5_replayed,
             "v14_gpu_hardware_gate_audited": v14_gpu_gate_audited,
             "v15_gpu_hardware_gate_audited": v15_gpu_gate_audited,
+            "v16_gpu_thermal_gate_audited": v16_gpu_thermal_gate_audited,
+            "thermal_reliability_v16_audited": thermal_reliability_v16_audited,
             "signing_strictly_separated_from_complete_settlement_latency": True,
             "estimated_vs_observed_strictly_separated": True,
             "success_only_strictly_separated_from_km_cohort_quantiles": True,
@@ -2484,8 +2707,10 @@ def evaluate_bundle(bundle: dict, pin_manifest: dict | None = None) -> dict:
             "grants_security_certificate": False,
         },
         "axis_3_conditional_settlement_safety": {
-            "verdict": "BATCHED_CONSERVATION_STATEFUL_COUNTER_AND_NATIVE_PQ_FRONTIER_ESTABLISHED_CONDITIONAL_ON_HW_COUNTER_AND_FINALITY",
+            "verdict": "CORRELATED_THERMAL_BATCHED_RECURSIVE_AND_PERSISTENT_PQ_FRONTIER_ESTABLISHED_CONDITIONAL_ON_HW_COUNTER_AND_FINALITY",
+            "lean_140_theorems_sorry_free": lean_passed,
             "lean_125_theorems_sorry_free": lean_passed,
+            "correlated_thermal_batch_theorems_proved": lean_theorem_evidence["correlated_thermal_batch_theorems_audited"],
             "batched_settlement_and_stateful_counter_proved": lean_theorem_evidence["batched_settlement_and_stateful_counter_theorems_audited"],
             "cumulative_reorg_and_premise_audit_proved": lean_theorem_evidence["cumulative_reorg_and_premise_audit_theorems_audited"],
             "global_chain_parameterized_finality_and_coupling_proved": lean_theorem_evidence["global_chain_finality_and_coupling_theorems_audited"],
@@ -2733,11 +2958,53 @@ def evaluate_bundle(bundle: dict, pin_manifest: dict | None = None) -> dict:
                 and live_v5_replayed["unidentified_beyond_followup_quantiles_enforced"]
             ),
         },
+        {
+            "id": "NEG-30-v16-gpu-tdp-permissions-blocked-and-422-correlated-outage-clustering",
+            "finding": "v16 GPU gate caught competing host workloads (9,017 MiB VRAM, 99% util, 15W P8 180 MHz) and unprivileged nvidia-smi -pl refusal (Insufficient Permissions) while preserving firmware thermal protections; independent replay of all 154 liveness-v5 trials confirms strong positive serial censoring correlation on 422 n=74 (r1=+0.7019, N_eff=18.4, max run=10, permutation p=0.003, block-bootstrap CI [0.3889, 0.7778], M=8 campaign reliability 0.1762).",
+            "reproduced": (
+                (not v16_gpu_thermal_gate_audited["gate_passed_exclusive_unthrottled_gpu"])
+                and (not v16_gpu_thermal_gate_audited["throttled_gpu_campaign_repeated"])
+                and v16_gpu_thermal_gate_audited["firmware_thermal_protections_preserved"]
+                and thermal_reliability_v16_audited["independent_autocorr_replayed"]
+                and thermal_reliability_v16_audited["reduced_422_n74_replayed_lag1_autocorr"] > 0.65
+                and (not thermal_reliability_v16_audited["hardware_pl_live_switched"])
+            ),
+        },
+        {
+            "id": "NEG-31-spartan-whir-max-123bit-koalabear-digest-blocks-128bit-and-monolithic-directsparse-blowup",
+            "finding": "Pinned spartan-whir@14d6da4 enforces MAX_SECURITY_BITS=123 (8-element KoalaBear Poseidon2 digest), rejecting 128-bit (SecurityAboveMaximum) and 123-bit composed setup (attainable=121), while monolithic DirectSparse already inflates verifier gates to 353.1M at K=128 (4.14x the O(1) 85.3M fold root); in-circuit SNARK-in-SNARK IVC arithmetization remains projected rather than executed.",
+            "reproduced": (
+                offchain_proof_verification["recursive_batch_v6_audited"]["requested_128bit_rejected_security_above_maximum"]
+                and (not offchain_proof_verification["recursive_batch_v6_audited"]["in_circuit_recursive_whir_verifier_arithmetized"])
+                and offchain_proof_verification["recursive_batch_v6_audited"]["outer_120bit_garbled_tamper_rejected"]
+                and offchain_proof_verification["recursive_batch_v6_audited"]["monolithic_120bit_K128_directsparse_nonfree_gates"] > 300_000_000
+                and (not offchain_proof_verification["grants_onchain_custody_certificate"])
+            ),
+        },
+        {
+            "id": "NEG-32-batched-p2mr-root-tamper-rejected-and-unbatched-tpm2-nv-wear-exhaustion-in-2-days",
+            "finding": "In the isolated experimental P2MR+CTV/TXHASH+SHRINCS prototype (strictly rejected by stock Core 31.1), OP_CTV rejects 1-byte OP_RETURN batch root tampering, unbatched K=8,192 Lightninger exhausts a 100k-cycle physical TPM 2.0 NV counter in 2.03 days (vs 45.6 yrs batched), SQLite WAL crash recovery provides zero physical hardware rollback protection, and unfolded native PQ fails SatsHedgeZero C=4 and Lightninger C=1 concurrent dispute margins.",
+            "reproduced": (
+                experimental_pq_consensus_audited["batched_pool_root_tamper_rejected_by_ctv"]
+                and (not experimental_pq_consensus_audited["stateful_counter_provides_physical_hardware_assurance"])
+                and experimental_pq_consensus_audited["tpm2_nv_wear_unbatched_days_vs_batched_years"][0] < 3.0
+                and batch_dlc_audited["executed_recursive_whir_v6_anchored"]
+            ),
+        },
+        {
+            "id": "NEG-33-correlated-thermal-lean-theorems-and-volatile-crash-rollback-leaf-reuse-proved",
+            "finding": "CorrelatedThermalBatch.lean (expanding Lean 4.19.0 suite to 140 sorry-free audited theorems across 18 modules) proves hysteretic multi-trial blackout runs, correlated-vs-IID failure-run divergence, campaign reliability degradation, binary-tree leaf-tamper invalidation, domain-separated anti-replay, and constructs a volatile crash-rollback OTS leaf-reuse counterexample alongside rollback-immune stateless PQ authorization.",
+            "reproduced": (
+                lean_passed
+                and lean_theorem_evidence["audited_theorem_count"] >= 140
+                and lean_theorem_evidence["correlated_thermal_batch_theorems_audited"]
+            ),
+        },
     ]
 
     return {
         "schema": "bitvm-arena-espressovm-verdict-v7",
-        "tranche": "EspressoVM-15",
+        "tranche": "EspressoVM-16",
         "arena_track": "espressovm",
         "pinned_bundle": {
             "source_repository": pin_manifest["source_repository"] if pin_manifest else bundle.get("producer_repository"),
