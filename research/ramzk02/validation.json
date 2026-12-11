@@ -1,0 +1,28 @@
+{
+  "audit_receipt_replay_passed": true,
+  "bitvm_script_executed": false,
+  "date": "2026-12-11",
+  "execution_layer": "pinned_native_receipt_and_scope_audit",
+  "frozen_companion_bundle_unchanged": true,
+  "frozen_gate_kernel_tests": {
+    "passed": 5,
+    "run": 5,
+    "skipped": 0
+  },
+  "frozen_gate_receipt_replay_passed": true,
+  "garbled_full_verifier_executed": false,
+  "pinned_upstream_hash_audit_passed": true,
+  "primary_hosted_workflows_at_pinned_commit": {
+    "RAMZK-01 CPU": "success",
+    "RAMZK-02 CPU and native crypto": "success",
+    "Rust CI": "success"
+  },
+  "python": "3.12.16",
+  "schema": "bitvmarena.ramzk02.local_validation.v1",
+  "scope_audit_tests": {
+    "passed": 11,
+    "run": 11,
+    "skipped": 0
+  },
+  "upstream_commit": "988e8f964984f9709a384ff2831b4d0cff499519"
+}

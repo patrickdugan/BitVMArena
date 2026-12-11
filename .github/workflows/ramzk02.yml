@@ -1,0 +1,43 @@
+name: RAMZK-02 companion
+
+on:
+  push:
+    paths:
+      - 'research/ramzk02/**'
+      - '.github/workflows/ramzk02.yml'
+  pull_request:
+    paths:
+      - 'research/ramzk02/**'
+      - '.github/workflows/ramzk02.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  companion:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/checkout@v4
+        with:
+          repository: patrickdugan/zk-rusto-no-bitcoino
+          ref: 988e8f964984f9709a384ff2831b4d0cff499519
+          path: _upstream
+      - name: Install native upstream dependency
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y libsodium23
+      - name: Audit pinned evidence and scope
+        run: |
+          python -m unittest discover -s research/ramzk02 -p 'test_*.py' -v
+          python research/ramzk02/audit.py --upstream _upstream --check research/ramzk02/results/audit.json
+          python research/ramzk02/bundle.py --check
+      - name: Replay exact upstream protocol and archive
+        run: |
+          PYTHONPATH=_upstream/research/ramzk01:_upstream/research/ramzk02 python -m unittest discover -s _upstream/research/ramzk02/tests -v
+          python _upstream/research/ramzk02/run.py --check _upstream/research/ramzk02/results
+          python _upstream/research/ramzk02/bundle.py --check

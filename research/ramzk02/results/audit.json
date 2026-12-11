@@ -1,0 +1,53 @@
+{
+  "bitvm_script_executed": false,
+  "evidence_scope": "upstream interactive native protocol runs; this companion audits saved evidence",
+  "execution_layer": "pinned_native_receipt_and_scope_audit",
+  "garbled_full_verifier_executed": false,
+  "post_quantum_protocol": false,
+  "private_matrix": {
+    "adversarial_controls_passed": 16,
+    "comparisons": [
+      {
+        "crt_auxiliary_bit_or_proofs": 1496,
+        "crt_to_field_bytes": {
+          "denominator": 86943,
+          "numerator": 1093822
+        },
+        "dimension": 2,
+        "field_auxiliary_bit_or_proofs": 0,
+        "prover_tagged_json_bytes": {
+          "crt": 1093822,
+          "direct": 89577,
+          "field": 86943
+        }
+      },
+      {
+        "crt_auxiliary_bit_or_proofs": 3080,
+        "crt_to_field_bytes": {
+          "denominator": 345111,
+          "numerator": 2460100
+        },
+        "dimension": 4,
+        "field_auxiliary_bit_or_proofs": 0,
+        "prover_tagged_json_bytes": {
+          "crt": 2460100,
+          "direct": 374284,
+          "field": 345111
+        }
+      }
+    ],
+    "honest_native_executions": 6
+  },
+  "ramfri": {
+    "exact_finite_alpha": {
+      "denominator": 43,
+      "numerator": 2
+    },
+    "iid_queries_for_128_algebraic_bits": 2263,
+    "opened_symbols": 52,
+    "verdict": "REDESIGN_LOCAL_TESTER_BEFORE_SUCCINCT_PROTOCOL_INTEGRATION"
+  },
+  "receipt_is_a_zk_proof": false,
+  "schema": "bitvmarena.ramzk02.audit.v1",
+  "upstream_commit": "988e8f964984f9709a384ff2831b4d0cff499519"
+}
