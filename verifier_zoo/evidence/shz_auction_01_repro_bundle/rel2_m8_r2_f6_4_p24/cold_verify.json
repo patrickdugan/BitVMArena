@@ -1,0 +1,31 @@
+{
+  "current_rss_bytes": 207507456,
+  "decoded_public_state": {
+    "end_chain_hex": "ba1671c7cd390c39fcd26b701604d3887a3224dee579fa4ab0be26b02a8e5779",
+    "end_totals": [
+      2225236,
+      2225236,
+      0
+    ],
+    "fill_count": 8,
+    "oracle_header_sha_hex": "70ef3a53a85d4848e27d80d95e7e7d69f9ad7a07057d2cddab45d9624b1a5f32",
+    "start_chain_hex": "70ef3a53a85d4848e27d80d95e7e7d69f9ad7a07057d2cddab45d9624b1a5f32",
+    "start_totals": [
+      0,
+      0,
+      0
+    ]
+  },
+  "kind": "rel2_shared_oracle",
+  "peak_rss_bytes": 714678272,
+  "proof_bytes": 664514,
+  "proof_sha256": "d9fe9bd5e1f064f0f50f9dd553e1833eb9e853ad068c96f96f1956ad68e0b13e",
+  "public_inputs_sha256": "9154188d2903b9be25ae5778ee72276d875522e60d6a1812882efa3a8c12a680",
+  "schema": "shz-whir-cold-verify/v1",
+  "total_seconds": 8.762667026999999,
+  "verified": true,
+  "verifier_mode": "isolated-warm-vk",
+  "verify_seconds": 0.031078332,
+  "vk_in_memory_hit": false,
+  "vk_sha256": "998dd9c3fd947afb0a7542448347b5ad44dbaf96977f8a1ee8cb38799a61daff"
+}

@@ -1,0 +1,26 @@
+{
+  "current_rss_bytes": 233283584,
+  "decoded_public_state": {
+    "fill_count": 8,
+    "leaf_digest_hex": "1fc948fdae297527c55417876a43fdbbe1d0153a0cc9f229138b6d75e2ea2a6b",
+    "leaf_index": 0,
+    "oracle_header_sha_hex": "70ef3a53a85d4848e27d80d95e7e7d69f9ad7a07057d2cddab45d9624b1a5f32",
+    "totals": [
+      2225236,
+      2225236,
+      0
+    ]
+  },
+  "kind": "rel4_leaf",
+  "peak_rss_bytes": 750735360,
+  "proof_bytes": 664210,
+  "proof_sha256": "0b296004ee6e78f859c4deb74c8fb3a2459700ffecc6490232c6154ca20b109f",
+  "public_inputs_sha256": "d1fc28902934350c0c009b98dff32afb826e8e3bd51f3c62d538e309208d06eb",
+  "schema": "shz-whir-cold-verify/v1",
+  "total_seconds": 4.465282215,
+  "verified": true,
+  "verifier_mode": "isolated-warm-vk",
+  "verify_seconds": 0.021116179,
+  "vk_in_memory_hit": false,
+  "vk_sha256": "0cb07ff93fd3f92768f8f345d8b693ac4fa9bb0b601ad865cb1be97b1106db57"
+}

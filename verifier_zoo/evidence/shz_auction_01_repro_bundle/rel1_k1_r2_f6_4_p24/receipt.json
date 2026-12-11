@@ -1,0 +1,100 @@
+{
+  "backend": "gpu",
+  "capabilities": {
+    "bitcoin_enforcement": false,
+    "circuit_verification": false,
+    "experimental_gpu_backend": true,
+    "garbled_verification": false,
+    "native_verification": true,
+    "production_ready": false
+  },
+  "constraints": 443699,
+  "current_rss_bytes": 1250369536,
+  "end_chain_hex": "ce557aba6f898e160adfcb488ccdc1b882456d53aabc1969118c04b627cb9e9a",
+  "end_row": 1,
+  "end_totals": [
+    150016,
+    150016,
+    0
+  ],
+  "gc_tuned": false,
+  "gpu_hydration": {
+    "fixed_gpu_commit_ms": 889.397136,
+    "gpu_d2h_bytes": 335544288,
+    "gpu_d2h_ms": 56.70505714416504,
+    "gpu_h2d_bytes": 268435456,
+    "gpu_h2d_ms": 64.09481398691423,
+    "gpu_kernel_ms": 38.79481601715088,
+    "peak_vram_bytes": 606076896,
+    "resident_handoff_hits": 1,
+    "spark_tables_ms": 1070.876371,
+    "vk_fixed_commitments_matched": true
+  },
+  "gpu_telemetry": {
+    "backend": "cuda-rtx5080-sm120-zero-fork",
+    "cpu_fallback_dft_calls": 0,
+    "gpu_d2h_bytes": 540869344,
+    "gpu_d2h_ms": 139.74716709554195,
+    "gpu_dft_calls": 15,
+    "gpu_grind_calls": 24,
+    "gpu_grind_kernel_ms": 149.6427860185504,
+    "gpu_h2d_bytes": 654608064,
+    "gpu_h2d_ms": 146.7470715470845,
+    "gpu_kernel_ms": 244.78390630334616,
+    "gpu_mle_eval_calls": 2,
+    "gpu_mmcs_calls": 15,
+    "peak_vram_bytes": 608104488,
+    "phase_timings_ms": {
+      "fixed_ood_prep": 9.309034,
+      "observe_and_pad": 0.569848,
+      "r1cs_outer_inner": 185.43010900000002,
+      "read_commit": 988.6376879999999,
+      "read_tables_compute": 107.660929,
+      "spark_fixed_open": 1185.2634289999999,
+      "spark_products": 2446.261136,
+      "spark_read_open": 1241.164918,
+      "wire_convert": 1.3141660000000002,
+      "witness_commit": 22.283693,
+      "witness_open": 154.16309
+    },
+    "resident_handoff_hits": 3,
+    "vram_cap_bytes": 12884901888
+  },
+  "k": 1,
+  "key_cache_hit": false,
+  "key_cache_schema": "shz-whir-keycache/v3",
+  "key_in_memory_hit": false,
+  "kind": "row_shard",
+  "label": "shz_auction_conc_16",
+  "nonzero_matrix_entries": 2443194,
+  "ok": true,
+  "peak_rss_bytes": 2160652288,
+  "proof_bytes": 663730,
+  "proof_sha256": "1070de0e4c3ca5842369948bc88ffd1036393a90d762b3ab3b88969728244b22",
+  "public_field_elements": 144,
+  "public_inputs_sha256": "aeb2ef9371178810b3b798e6ea0a8fd34d823336dfdbd59ca5409a74f8a98a84",
+  "schema": "shz-whir-shard-receipt/v1",
+  "start_chain_hex": "e9f3d8d87b18a1edb3b5a60d5bd1483261a44451352a9926919a28c6def223f4",
+  "start_row": 0,
+  "start_totals": [
+    0,
+    0,
+    0
+  ],
+  "timing_seconds": {
+    "native_verify": 0.026658362,
+    "prove": 6.345920909,
+    "setup": 11.340797266,
+    "synthesis": 0.084588824,
+    "total": 17.876567215
+  },
+  "transcript_shas_hex": [
+    "c72c65278bd0bfd96961ddca558bdb58ca70233d8e271106fc8cd2d500a02e46"
+  ],
+  "vk_bytes": 48864877,
+  "vk_sha256": "3b8125b77bd55a5cdec1dae2aa04b5b12947c3efd7eeb4a677be978b30b38404",
+  "vram_cap_mib": 12288,
+  "whir_profile": "r2_f6_4_p24",
+  "witness_variables": 434089,
+  "worker_mode": "warm"
+}
