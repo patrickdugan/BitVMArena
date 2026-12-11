@@ -1,5 +1,5 @@
 {
-  "bundle_content_sha256": "18b3c232094ee966b0068e27f2cb887403f4fb474c1400bd5ff3d72f93c66c35",
+  "bundle_content_sha256": "fd2912ca8fda4707cdcd8d2ec014099c94c831fafe71ce8ae368a56dca39c231",
   "evidence_layers": {
     "bitvm3_whir_study": {
       "acceleration_v5": {
@@ -26478,7 +26478,7 @@
     "manifests/imported_inventory.json": "2b274c57001a86d115ddaf48ff8ebcda239a49f2e5fce9bae38b275c62500633"
   },
   "pinned_whir_commit": "c206024010dd04d505f89e2802d5b4b87a0e8574",
-  "producer_commit": "96661c4413c1e8b9d8dc14da43f6e2b524221a2c",
+  "producer_commit": "3de8e434ce37ac7d1d5a58fc5d172c7f0566185a",
   "producer_repository": "https://github.com/patrickdugan/EspressoVM",
   "schema": "espressovm-evidence-bundle-v1",
   "self_report_warning": "Produced by the EspressoVM implementation repository. Passing implementation tests do NOT grant a security certificate; independent qualification verdicts must be computed externally.",

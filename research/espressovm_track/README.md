@@ -17,10 +17,10 @@ and **`batch_dlc_settlement_track`** evaluations:
 
 - **Source repository:** `https://github.com/patrickdugan/EspressoVM`
 - **Source branch:** `research/espressovm-09-architecture-20261209`
-- **Pinned bundle commit:** `2e229ed2dbf09c4ab5555588000d9bbd2ab9ae74` (producer code commit `96661c4413c1e8b9d8dc14da43f6e2b524221a2c`)
+- **Pinned bundle commit:** `95fdea494d64335a4bac2d1d6e03ee94c29c901e` (producer code commit `3de8e434ce37ac7d1d5a58fc5d172c7f0566185a`)
 - **Upstream PQSB pin:** `3580b122962cca4089b92ae11cbd0ab1791682c5`
 - **Pinned Spartan-WHIR verifier:** `c206024010dd04d505f89e2802d5b4b87a0e8574` (`whir-bitvm`, GPL-3.0-only, invoked externally)
-- **Bundle digest (`bundle_content_sha256`):** `18b3c232094ee966b0068e27f2cb887403f4fb474c1400bd5ff3d72f93c66c35`
+- **Bundle digest (`bundle_content_sha256`):** `fd2912ca8fda4707cdcd8d2ec014099c94c831fafe71ce8ae368a56dca39c231`
 - **Pin manifest:** [`pinned_bundles/PIN_MANIFEST.json`](pinned_bundles/PIN_MANIFEST.json)
 
 ## Independent EspressoVM-15 4-Axis & Track Verdicts (`receipt.json`)

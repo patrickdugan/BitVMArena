@@ -1493,11 +1493,11 @@
     "reduced_wrappers_cryptographic_qualification": "UNVERIFIED"
   },
   "pinned_bundle": {
-    "bundle_content_sha256": "18b3c232094ee966b0068e27f2cb887403f4fb474c1400bd5ff3d72f93c66c35",
-    "file_sha256": "46350d1cb7f2007afb7290607cc23510e34d0c1e8790490937b940543cfe09b2",
+    "bundle_content_sha256": "fd2912ca8fda4707cdcd8d2ec014099c94c831fafe71ce8ae368a56dca39c231",
+    "file_sha256": "f834130ab64bbea62396f50e5f468e4a44e5c2a863ba5fb1dddf39a8efc4e10d",
     "pinned_whir_commit": "c206024010dd04d505f89e2802d5b4b87a0e8574",
-    "producer_code_commit": "96661c4413c1e8b9d8dc14da43f6e2b524221a2c",
-    "source_commit": "2e229ed2dbf09c4ab5555588000d9bbd2ab9ae74",
+    "producer_code_commit": "3de8e434ce37ac7d1d5a58fc5d172c7f0566185a",
+    "source_commit": "95fdea494d64335a4bac2d1d6e03ee94c29c901e",
     "source_repository": "https://github.com/patrickdugan/EspressoVM",
     "upstream_pqsb_commit": "3580b122962cca4089b92ae11cbd0ab1791682c5"
   },
