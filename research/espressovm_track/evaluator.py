@@ -122,6 +122,22 @@ REQUIRED_ESPRESSOVM12_LEAN_THEOREMS = (
     "EspressoVM.correlated_multi_claim_capacity_pigeonhole_starvation",
     "EspressoVM.correlated_reorg_plus_capacity_amplifies_exposure",
     "EspressoVM.audit_global_bounded_reorg_premises_complete",
+    # BatchedSettlement (EspressoVM-15: batch conservation, per-trade isolation, aggregate proof binding, batch reorg budget, stateful PQ signature counters)
+    "EspressoVM.batch_conservation_of_value",
+    "EspressoVM.batch_net_payout_le_escrow",
+    "EspressoVM.batch_trade_isolation_under_update",
+    "EspressoVM.batch_dispute_on_trade_i_preserves_trade_j_conservation",
+    "EspressoVM.aggregate_proof_binds_every_trade",
+    "EspressoVM.single_trade_tamper_invalidates_aggregate_root",
+    "EspressoVM.batch_single_tx_beats_per_trade_capacity_starvation",
+    "EspressoVM.batch_cumulative_reorg_budget_preserves_all_trades",
+    "EspressoVM.batch_reorg_eviction_requires_one_reinclusion_slot",
+    "EspressoVM.atomic_reservation_preserves_invariant",
+    "EspressoVM.stateful_trace_no_leaf_reuse",
+    "EspressoVM.epoch_handover_preserves_counter_floor",
+    "EspressoVM.rollback_permits_stateful_leaf_reuse",
+    "EspressoVM.exhaustion_triggers_stateless_fallback_without_leaf_reuse",
+    "EspressoVM.rust_and_python_mldsa_quorum_bounds_invariant",
 )
 
 # Standalone BitVMArena RFC 8032 Ed25519 verifier (zero imports from EspressoVM)
@@ -1049,6 +1065,209 @@ def _audit_pq_bft_disclosure_service(pq_bft: dict) -> dict:
     }
 
 
+def _audit_v15_gpu_gate(gate15: dict) -> dict:
+    if not gate15 or gate15.get("schema") != "espressovm-v15-gpu-hardware-gate-v1":
+        raise ValueError("missing or invalid EspressoVM-15 v15_gpu_hardware_gate receipt")
+    if gate15.get("verdict") != "BLOCKED_NO_EXCLUSIVE_UNTHROTTLED_GPU":
+        raise ValueError("unexpected v15 GPU hardware gate verdict")
+    if gate15.get("throttled_gpu_campaign_repeated") is not False:
+        raise ValueError("EspressoVM-15 must not repeat throttled GPU campaign when gate fails")
+    if gate15.get("redirected_compute_to_cpu_simd_rust_and_formal") is not True:
+        raise ValueError("EspressoVM-15 GPU gate did not record compute redirection")
+    obs = gate15.get("observed_telemetry", {})
+    return {
+        "verdict": gate15["verdict"],
+        "throttled_gpu_campaign_repeated": False,
+        "redirected_compute_to_cpu_simd_rust_and_formal": True,
+        "clock_mhz": obs.get("clock_mhz"),
+        "pstate": obs.get("pstate"),
+        "vram_used_mib": obs.get("vram_used_mib"),
+        "host_cpu_simd_flags": obs.get("host_cpu_simd_flags", []),
+    }
+
+
+def _audit_experimental_pq_consensus(exp_rec: dict) -> dict:
+    """Fail-closed audit of EspressoVM-15 Objective 1 isolated experimental native PQ consensus prototype."""
+    if not exp_rec or exp_rec.get("schema") != "espressovm-experimental-pq-consensus-v1":
+        raise ValueError("missing or invalid EspressoVM-15 experimental_pq_consensus_audit receipt")
+    sep = exp_rec.get("evidence_separation", {})
+    if sep.get("active_in_stock_bitcoin_core_31_1") is not False:
+        raise ValueError("experimental PQ consensus illegally claimed activation in stock Bitcoin Core 31.1")
+    if sep.get("stock_core_and_experimental_evidence_kept_strictly_separate") is not True:
+        raise ValueError("experimental PQ consensus failed to strictly separate stock Core 31.1 evidence")
+    if sep.get("stateful_counter_provides_physical_hardware_assurance") is not False:
+        raise ValueError("experimental PQ consensus simulated stateful counter illegally claimed physical hardware assurance")
+
+    ctrl = exp_rec.get("stock_bitcoin_core_31_1_control", {})
+    if not (
+        ctrl.get("executed") is True
+        and ctrl.get("core_version") == 310100
+        and ctrl.get("chain") == "regtest"
+        and ctrl.get("connections") == 0
+        and ctrl.get("acceptnonstdtxn") is False
+        and ctrl.get("p2mr_v2_experimental_spend_accepted_by_core_31_1") is False
+        and ctrl.get("stock_core_and_experimental_consensus_strictly_separated") is True
+    ):
+        raise ValueError("experimental PQ consensus stock Core 31.1 non-activation control failed")
+
+    exp = exp_rec.get("experimental_p2mr_ctv_txhash_shrincs_consensus", {})
+    if exp.get("ecc_keys_present") != 0:
+        raise ValueError("experimental PQ consensus must have zero ECC keys")
+    sc = exp.get("scenarios", {})
+    s1 = sc.get("1_positive_shrincs_stateful_ctv", {})
+    s2 = sc.get("2_negative_ctv_destination_tamper", {})
+    s3 = sc.get("3_positive_txhash_dynamic_cpfp_fee_bump", {})
+    s4 = sc.get("4_stateful_16_leaf_lifecycle_and_anti_reuse", {})
+    s5 = sc.get("5_stateless_slh_dsa_128s_recovery_after_exhaustion", {})
+    s6 = sc.get("6_permissionless_disprove_and_csv_enforcement", {})
+    if not (
+        s1.get("accepted") is True
+        and s1.get("sig_bytes") == 324
+        and s2.get("tamper_rejected") is True
+        and s3.get("accepted") is True
+        and s3.get("outputs_locked_tamper_rejected") is True
+        and s4.get("all_16_leaves_executed_and_mined") is True
+        and s4.get("rolled_back_leaf_reuse_blocked") is True
+        and s4.get("exhausted_17th_stateful_blocked") is True
+        and s4.get("stateless_fallback_activated_on_exhaustion") is True
+        and s5.get("accepted") is True
+        and s5.get("sig_bytes") == 7856
+        and s6.get("premature_csv_rejected") is True
+        and s6.get("permissionless_disprove_accepted") is True
+        and s6.get("matured_honest_csv_accepted") is True
+    ):
+        raise ValueError("experimental PQ consensus scenarios or negative controls incomplete/failed")
+
+    return {
+        "consensus_status": exp.get("consensus_engine"),
+        "active_in_stock_bitcoin_core_31_1": False,
+        "stock_core_31_1_rejected_p2mr_v2_spend": True,
+        "core_31_1_reject_reason": ctrl.get("p2mr_v2_core_31_1_reject_reason"),
+        "ecc_keys_present": 0,
+        "experimental_blocks_mined": exp.get("total_experimental_blocks_mined"),
+        "stateful_shrincs_ctv_vbytes": s1.get("vbytes"),
+        "txhash_dynamic_cpfp_vbytes": s3.get("vbytes"),
+        "txhash_dynamic_cpfp_feerate_sat_vb": s3.get("effective_feerate_sat_vb"),
+        "stateful_16_leaf_lifecycle_and_anti_reuse_verified": True,
+        "stateless_slh_dsa_128s_vbytes": s5.get("vbytes"),
+        "permissionless_disprove_vbytes": s6.get("permissionless_disprove_vbytes"),
+        "matured_csv_payout_vbytes": s6.get("matured_honest_csv_vbytes"),
+        "stateful_counter_provides_physical_hardware_assurance": False,
+    }
+
+
+def _audit_rust_mldsa_bft(rust_bft: dict) -> dict:
+    """Fail-closed independent FIPS 204 ML-DSA-44 verification of EspressoVM-15 Rust BFT certificates."""
+    if not rust_bft or rust_bft.get("schema") != "espressovm-rust-mldsa-bft-benchmark-v1":
+        raise ValueError("missing or invalid EspressoVM-15 rust_mldsa_bft_benchmark receipt")
+    impl = rust_bft.get("implementation", {})
+    if impl.get("provides_physical_hardware_assurance") is not False:
+        raise ValueError("Rust ML-DSA BFT simulated monotonic storage illegally claimed physical hardware assurance")
+    if impl.get("atomic_presign_counter_enforced") is not True or impl.get("mock_payloads_only") is not True:
+        raise ValueError("Rust ML-DSA BFT missing atomic pre-sign counter or mock_payloads_only enforcement")
+    sp = rust_bft.get("rust_vs_python_speedup", {})
+    if not (
+        float(sp.get("n4_commit_speedup_factor", 0.0)) > 2.0
+        and float(sp.get("q3_verify_speedup_factor", 0.0)) > 10.0
+    ):
+        raise ValueError("Rust ML-DSA BFT speedup over Python below expected threshold")
+
+    c4 = rust_bft.get("N4_Q3_f1", {})
+    c7 = rust_bft.get("N7_Q5_f2", {})
+    if c4.get("distinct_os_pids") != 4 or c7.get("distinct_os_pids") != 7:
+        raise ValueError("Rust ML-DSA BFT missing expected multi-process OS PID counts")
+    if c4.get("simulated_nv_rollback_detected") is not True:
+        raise ValueError("Rust ML-DSA BFT simulated NV rollback detection check failed")
+
+    # Independently verify Rust-signed ML-DSA-44 N=4, N=7, and Epoch 1->2 handover certificates!
+    _verify_pq_cert_independently(c4["sample_verifiable_certificate"], c4["pubkeys_by_id"], "ML-DSA-44", 4, 3, 1)
+    _verify_pq_cert_independently(c7["sample_verifiable_certificate"], c7["pubkeys_by_id"], "ML-DSA-44", 7, 5, 2)
+
+    ho = rust_bft.get("epoch1_to_epoch2_handover", {}).get("handover_certificate", {})
+    hmsg = (
+        f"espressovm-bft-handover-v1|{ho['cluster_id']}|{int(ho['old_epoch'])}->{int(ho['new_epoch'])}|"
+        f"{int(ho['new_n'])}/{int(ho['new_q'])}/{int(ho['new_f'])}|{ho['new_membership_digest']}|{ho['state_root_digest']}"
+    ).encode("utf-8")
+    hseen: set[int] = set()
+    for item in ho.get("signatures", []):
+        rid = int(item["replica_id"])
+        if rid < 0 or rid >= 4 or rid in hseen:
+            raise ValueError(f"Rust ML-DSA handover invalid signer {rid}")
+        hseen.add(rid)
+        if not independent_ml_dsa_44_verify(c4["pubkeys_by_id"][str(rid)], hmsg, str(item["signature_hex"])):
+            raise ValueError(f"Rust ML-DSA independent handover verification failed for replica {rid}")
+    if len(hseen) < 3:
+        raise ValueError("Rust ML-DSA handover has fewer than Q_old=3 valid signatures")
+
+    return {
+        "rust_n4_q3_and_n7_q5_and_handover_independently_verified": True,
+        "rust_n4_commit_median_ms": sp.get("rust_n4_commit_median_ms"),
+        "rust_n7_commit_median_ms": sp.get("rust_n7_commit_median_ms"),
+        "rust_q3_verify_median_ms": sp.get("rust_q3_verify_median_ms"),
+        "rust_q5_verify_median_ms": sp.get("rust_q5_verify_median_ms"),
+        "n4_commit_speedup_vs_python": sp.get("n4_commit_speedup_factor"),
+        "q3_verify_speedup_vs_python": sp.get("q3_verify_speedup_factor"),
+        "q5_verify_speedup_vs_python": sp.get("q5_verify_speedup_factor"),
+        "batch_128_par8_certs_per_sec": c4.get("batch_128_par8_certs_per_sec"),
+        "simulated_nv_rollback_detected": True,
+        "provides_physical_hardware_assurance": False,
+    }
+
+
+def _audit_batch_dlc_settlement(dlc: dict) -> dict:
+    """Fail-closed audit of EspressoVM-15 Objective 2 Batch DLC settlement track (SatsHedgeZero & Lightninger)."""
+    if not dlc or dlc.get("schema") != "espressovm-batch-dlc-settlement-v1":
+        raise ValueError("missing or invalid EspressoVM-15 batch_dlc_settlement receipt")
+    if dlc.get("batch_sizes_K") != [32, 128, 512, 2048, 8192]:
+        raise ValueError(f"Batch DLC batch_sizes_K mismatch: {dlc.get('batch_sizes_K')}")
+    sep = dlc.get("evidence_separation", {})
+    if not (
+        sep.get("stock_core_31_1_and_experimental_consensus_strictly_separate") is True
+        and sep.get("stock_espressovm_reduced_wrappers_remain_UNVERIFIED") is True
+        and sep.get("recursive_folding_prover_is_modeled_not_executed_ivc") is True
+        and sep.get("outer_whir_garbled_verification_anchored_in_live_measurement") is True
+        and sep.get("synthetic_workloads_only_no_live_funds") is True
+    ):
+        raise ValueError("Batch DLC evidence separation flags violated")
+    inv = dlc.get("formal_invariant_replay_summary", {})
+    if not (
+        inv.get("total_batches_verified") == 10
+        and inv.get("total_synthetic_trades_verified") == 21824
+        and inv.get("all_batches_exact_value_conservation_holds") is True
+        and inv.get("all_batches_single_trade_tamper_invalidates_root") is True
+        and inv.get("all_batches_per_trade_isolation_preserved") is True
+    ):
+        raise ValueError("Batch DLC formal conservation / tamper / isolation audit failed")
+
+    wls = dlc.get("workloads", {})
+    for wname in ("satshedgezero", "lightninger"):
+        rows = wls.get(wname, {}).get("batch_rows", [])
+        if [r.get("batch_size_K") for r in rows] != [32, 128, 512, 2048, 8192]:
+            raise ValueError(f"Batch DLC workload {wname} missing K=[32,128,512,2048,8192]")
+
+    hl = dlc.get("headline_frontier_K8192", {})
+    shz = hl.get("satshedgezero_K8192", {})
+    ltn = hl.get("lightninger_K8192", {})
+    if not (
+        float(shz.get("individual_stock_n74_blocks_for_batch", 0.0)) > 30.0
+        and float(shz.get("recursive_whir_pool_root_vbytes_per_trade", 99.0)) < 0.1
+        and ltn.get("unfolded_stress_dispute_fits_12blk_window") is False
+        and ltn.get("recursive_O1_outer_dispute_fits_12blk_window") is True
+    ):
+        raise ValueError("Batch DLC K=8192 frontier invariants unexpected")
+
+    return {
+        "workloads_evaluated": ["satshedgezero", "lightninger"],
+        "batch_sizes_K": [32, 128, 512, 2048, 8192],
+        "total_synthetic_trades_verified": 21824,
+        "all_batches_conservation_tamper_and_isolation_verified": True,
+        "recursive_prover_explicitly_labeled_modeled": True,
+        "satshedgezero_K8192": shz,
+        "lightninger_K8192": ltn,
+        "grants_onchain_custody_certificate": False,
+    }
+
+
 def _audit_v14_gpu_gate(gate: dict) -> dict:
     if not gate or gate.get("schema") != "espressovm-v14-gpu-hardware-gate-v1":
         raise ValueError("missing or invalid EspressoVM-14 v14_gpu_hardware_gate receipt")
@@ -1390,6 +1609,30 @@ def _audit_real_whir_verifier(b3_study: dict) -> dict:
         raise ValueError("throughput_scaling_v4 illegally claimed on-chain custody certification")
     v4_k32 = v4_table[-1]
 
+    # EspressoVM-15: AES-NI/AVX-512 SIMD + Zero-Alloc Ring + MultiGarble<4> WHIR Acceleration v5
+    v5 = b3_study.get("acceleration_v5")
+    if not v5 or v5.get("schema") != "espressovm-whir-acceleration-v5":
+        raise ValueError("missing or invalid EspressoVM-15 acceleration_v5 receipt")
+    if v5.get("pinned_verifier", {}).get("commit") != EXPECTED_PINNED_WHIR_COMMIT:
+        raise ValueError("acceleration_v5 pinned WHIR commit mismatch")
+    if v5.get("compiled_simd_features", {}).get("aes_ni") is not True:
+        raise ValueError("acceleration_v5 missing compile-time AES-NI hardware verification")
+    v5_acc = v5.get("acceleration_summary", {})
+    if float(v5_acc.get("best_accelerated_claims_per_min", 0.0)) <= 1.986:
+        raise ValueError("acceleration_v5 did not beat EspressoVM-14 1.986 claims/min baseline")
+    if v5_acc.get("independent_garbling_domains_preserved_everywhere") is not True:
+        raise ValueError("acceleration_v5 violated independent garbling domain preservation")
+    v5_s2 = v5.get("stage2_producer_parallel_multigarble", {})
+    if not (
+        v5_s2.get("multigarble_1x4", {}).get("independent_garbling_domains_verified") is True
+        and v5_s2.get("multigarble_2x4", {}).get("independent_garbling_domains_verified") is True
+    ):
+        raise ValueError("acceleration_v5 MultiGarble<4> independent domains check failed")
+    if v5.get("scope_boundary", {}).get("grants_onchain_custody_certificate") is not False:
+        raise ValueError("acceleration_v5 illegally claimed on-chain custody certification")
+    v5_w4 = v5.get("stage1_simd_zero_alloc_ring_waves", {}).get("W4", {})
+    v5_w8 = v5.get("stage1_simd_zero_alloc_ring_waves", {}).get("W8", {})
+
     return {
         "evidence_layer": "offchain_spartan_whir_proof_verification",
         "pinned_whir_commit": pv["commit"],
@@ -1459,6 +1702,21 @@ def _audit_real_whir_verifier(b3_study: dict) -> dict:
             "k32_ciphertext_saved_pct": v4_k32["policy_2_native_prefilter_gated_fifo"]["ciphertext_traffic_saved_pct"],
             "halfgate_ciphertext_sharing_forbidden": True,
         },
+        "acceleration_v5_audited": {
+            "aes_ni_compiled": True,
+            "v14_baseline_claims_per_min": v5_acc.get("v14_baseline_claims_per_min"),
+            "best_accelerated_config": v5_acc.get("best_accelerated_config"),
+            "best_accelerated_claims_per_min": v5_acc.get("best_accelerated_claims_per_min"),
+            "speedup_over_v14": v5_acc.get("speedup_over_v14_1_99_cpm"),
+            "w4_mean_claim_seconds": v5_w4.get("mean_claim_seconds"),
+            "w4_throughput_claims_per_min": v5_w4.get("throughput_claims_per_min"),
+            "w8_aggregate_mib_per_sec": v5_w8.get("aggregate_ciphertext_mib_per_sec"),
+            "w8_peak_rss_hwm_mib": v5_w8.get("peak_rss_hwm_mib"),
+            "w8_ring_buffers_reused": v5_w8.get("ring_buffers_reused"),
+            "multigarble_1x4_claims_per_min": v5_s2.get("multigarble_1x4", {}).get("throughput_claims_per_min"),
+            "multigarble_2x4_claims_per_min": v5_s2.get("multigarble_2x4", {}).get("throughput_claims_per_min"),
+            "independent_garbling_domains_preserved_everywhere": True,
+        },
         "offchain_vs_onchain_scope_separated": True,
         "grants_onchain_custody_certificate": False,
     }
@@ -1523,6 +1781,8 @@ def evaluate_bundle(bundle: dict, pin_manifest: dict | None = None) -> dict:
     rep_svc_audited = _audit_multiprocess_disclosure_service(finite.get("replicated_service_audit"))
     bft_svc_audited = _audit_bft_disclosure_service(finite.get("bft_disclosure_audit"))
     pq_bft_audited = _audit_pq_bft_disclosure_service(finite.get("pq_bft_disclosure_audit"))
+    rust_mldsa_bft_audited = _audit_rust_mldsa_bft(finite.get("rust_mldsa_bft_benchmark"))
+    batch_dlc_audited = _audit_batch_dlc_settlement(finite.get("batch_dlc_settlement"))
     settlement_sim_audited = _audit_settlement_sim(finite.get("end_to_end_settlement_sim"))
 
     model_evidence = {
@@ -1542,6 +1802,8 @@ def evaluate_bundle(bundle: dict, pin_manifest: dict | None = None) -> dict:
         "multiprocess_disclosure_service_audited": rep_svc_audited,
         "bft_disclosure_service_audited": bft_svc_audited,
         "pq_bft_disclosure_service_audited": pq_bft_audited,
+        "rust_mldsa_bft_audited": rust_mldsa_bft_audited,
+        "batch_dlc_settlement_audited": batch_dlc_audited,
         "end_to_end_settlement_sim_audited": settlement_sim_audited,
         "simulation_and_solver_audit": sim_summary,
         "resource_checks": resource_checks,
@@ -1578,6 +1840,7 @@ def evaluate_bundle(bundle: dict, pin_manifest: dict | None = None) -> dict:
             "lean/EspressoVM/SmallStepSettlement.lean",
             "lean/EspressoVM/GlobalChainSettlement.lean",
             "lean/EspressoVM/CumulativeFinality.lean",
+            "lean/EspressoVM/BatchedSettlement.lean",
         )
     )
     lean_passed = (
@@ -1587,7 +1850,7 @@ def evaluate_bundle(bundle: dict, pin_manifest: dict | None = None) -> dict:
         and lean_rec.get("custom_axioms_found") == 0
         and lean_rec.get("sorryAx_detected") is False
         and len(forbidden_axioms_found) == 0
-        and lean_rec.get("audited_theorem_count", 0) >= 110
+        and lean_rec.get("audited_theorem_count", 0) >= 125
         and has_espressovm13_lean_modules
     )
     lean_theorem_evidence = {
@@ -1595,6 +1858,15 @@ def evaluate_bundle(bundle: dict, pin_manifest: dict | None = None) -> dict:
         "toolchain": lean_layer.get("toolchain"),
         "lean_files_hashed": len(lean_digests),
         "audited_theorem_count": lean_rec.get("audited_theorem_count", 0),
+        "batched_settlement_and_stateful_counter_theorems_audited": (
+            "'EspressoVM.batch_conservation_of_value'" in axiom_blob
+            and "'EspressoVM.batch_dispute_on_trade_i_preserves_trade_j_conservation'" in axiom_blob
+            and "'EspressoVM.single_trade_tamper_invalidates_aggregate_root'" in axiom_blob
+            and "'EspressoVM.batch_cumulative_reorg_budget_preserves_all_trades'" in axiom_blob
+            and "'EspressoVM.stateful_trace_no_leaf_reuse'" in axiom_blob
+            and "'EspressoVM.rollback_permits_stateful_leaf_reuse'" in axiom_blob
+            and "'EspressoVM.exhaustion_triggers_stateless_fallback_without_leaf_reuse'" in axiom_blob
+        ),
         "espressovm14_cumulative_finality_module_present": "lean/EspressoVM/CumulativeFinality.lean" in lean_digests,
         "espressovm13_global_chain_and_bft_modules_present": has_espressovm13_lean_modules,
         "cumulative_reorg_and_premise_audit_theorems_audited": (
@@ -1639,7 +1911,9 @@ def evaluate_bundle(bundle: dict, pin_manifest: dict | None = None) -> dict:
     live_v4_prereg = native_layer.get("liveness_v4_preregistration") or {}
     live_v4 = native_layer.get("core31_liveness_v4") or {}
     v14_gpu_gate_audited = _audit_v14_gpu_gate(native_layer.get("v14_gpu_hardware_gate"))
+    v15_gpu_gate_audited = _audit_v15_gpu_gate(native_layer.get("v15_gpu_hardware_gate"))
     native_pq_comparator_audited = _audit_native_pq_comparator(native_layer.get("native_pq_comparator_regtest"))
+    experimental_pq_consensus_audited = _audit_experimental_pq_consensus(native_layer.get("experimental_pq_consensus_audit"))
     live_v2_audited = _audit_liveness_v2(live_v2)
     live_v3_replayed = _audit_liveness_v3_independent_replay(live_v3_prereg, live_v3)
     live_v4_replayed = _audit_liveness_v4_independent_replay(live_v4_prereg, live_v4)
@@ -1694,7 +1968,9 @@ def evaluate_bundle(bundle: dict, pin_manifest: dict | None = None) -> dict:
         "liveness_v3_replayed": live_v3_replayed,
         "liveness_v4_hardware_gate_and_n72_replayed": live_v4_replayed,
         "v14_gpu_hardware_gate_audited": v14_gpu_gate_audited,
+        "v15_gpu_hardware_gate_audited": v15_gpu_gate_audited,
         "native_pq_comparator_regtest_audited": native_pq_comparator_audited,
+        "experimental_pq_consensus_audited": experimental_pq_consensus_audited,
         "bitvm3_whir_l64_arm1_honest_reorg_passed": bool(
             arm1.get("premature_csv_rejected_block")
             and arm1.get("l64_confirmed")
@@ -1789,8 +2065,18 @@ def evaluate_bundle(bundle: dict, pin_manifest: dict | None = None) -> dict:
     softfork = archs["softfork_comparator_p2mr_shrincs_ctv_whir"]
 
     arch_comp = b3_study.get("architecture_comparison_detailed", {})
-    if arch_comp.get("schema") != "espressovm-architecture-comparison-v4":
-        raise ValueError("missing or outdated architecture_comparison_detailed (expected v4)")
+    if arch_comp.get("schema") != "espressovm-architecture-comparison-v5":
+        raise ValueError("missing or outdated architecture_comparison_detailed (expected v5)")
+    npq_assump = arch_comp.get("proposed_native_pq_remaining_cryptographic_assumptions", {})
+    if not (
+        npq_assump.get("active_in_stock_bitcoin_core_31_1") is False
+        and npq_assump.get("requires_consensus_soft_fork") is True
+        and len(npq_assump.get("assumptions", [])) >= 5
+    ):
+        raise ValueError("architecture comparison v5 missing proposed native PQ cryptographic assumption audit")
+    quant_v15 = arch_comp.get("stock_espressovm_vs_native_pq_bitvm_quantified_v15", {})
+    if quant_v15.get("stock_core_and_experimental_consensus_strictly_separate") is not True:
+        raise ValueError("architecture comparison v5 missing strict stock vs experimental separation")
     scope_res = arch_comp.get("scope_restriction_to_modeled_architectures", {})
     if not (
         scope_res.get("restricted_to_modeled_architectures_only") is True
@@ -1927,7 +2213,7 @@ def evaluate_bundle(bundle: dict, pin_manifest: dict | None = None) -> dict:
     if not anti_self_cert_ok:
         raise RuntimeError("CRITICAL REGRESSION: Arena trusted self-certified claims!")
 
-    # ---- FOUR STRICTLY SEPARATED INDEPENDENT ARENA AXES (COMPOSITIONAL v6) ----
+    # ---- FOUR STRICTLY SEPARATED INDEPENDENT ARENA AXES (COMPOSITIONAL v7) ----
     four_axis_arena_verdict = {
         "axis_1_structural_compatibility": {
             "verdict": "PASS_STANDARD_P2WSH_REDUCED_POOLS_ONLY",
@@ -1939,12 +2225,13 @@ def evaluate_bundle(bundle: dict, pin_manifest: dict | None = None) -> dict:
             "grants_security_certificate": False,
         },
         "axis_2_measured_liveness": {
-            "verdict": "PUBLISHED_CPU_N72_CLEARS_95PCT_LB_REDUCED_GPU_BLOCKED_BY_HARDWARE_GATE_V14",
+            "verdict": "PUBLISHED_CPU_N72_CLEARS_95PCT_LB_REDUCED_GPU_BLOCKED_BY_HARDWARE_GATE_V15",
             "liveness_v1_deadline_failures": live_sum.get("measured_deadline_failures", 0),
             "liveness_v2_audited": live_v2_audited,
             "liveness_v3_independent_replay": live_v3_replayed,
             "liveness_v4_hardware_gate_and_n72_replayed": live_v4_replayed,
             "v14_gpu_hardware_gate_audited": v14_gpu_gate_audited,
+            "v15_gpu_hardware_gate_audited": v15_gpu_gate_audited,
             "signing_strictly_separated_from_complete_settlement_latency": True,
             "estimated_vs_observed_strictly_separated": True,
             "success_only_strictly_separated_from_km_cohort_quantiles": True,
@@ -1954,13 +2241,17 @@ def evaluate_bundle(bundle: dict, pin_manifest: dict | None = None) -> dict:
             "grants_security_certificate": False,
         },
         "axis_3_conditional_settlement_safety": {
-            "verdict": "COMMON_PREFIX_CUMULATIVE_FINALITY_AND_PQ_BFT_DISCLOSURE_CONDITIONAL_ON_CAPACITY_REORGS_AND_HW_COUNTER",
-            "lean_110_theorems_sorry_free": lean_passed,
+            "verdict": "BATCHED_CONSERVATION_STATEFUL_COUNTER_AND_NATIVE_PQ_FRONTIER_ESTABLISHED_CONDITIONAL_ON_HW_COUNTER_AND_FINALITY",
+            "lean_125_theorems_sorry_free": lean_passed,
+            "batched_settlement_and_stateful_counter_proved": lean_theorem_evidence["batched_settlement_and_stateful_counter_theorems_audited"],
             "cumulative_reorg_and_premise_audit_proved": lean_theorem_evidence["cumulative_reorg_and_premise_audit_theorems_audited"],
             "global_chain_parameterized_finality_and_coupling_proved": lean_theorem_evidence["global_chain_finality_and_coupling_theorems_audited"],
             "bft_quorum_intersection_and_reconfiguration_proved": lean_theorem_evidence["bft_quorum_and_reconfiguration_theorems_audited"],
             "bft_n4_q3_and_n7_q5_ed25519_independently_verified": bft_svc_audited["independent_ed25519_certs_fraud_proof_and_handover_verified"],
             "pq_bft_mldsa44_and_slhdsa_independently_verified": True,
+            "rust_mldsa44_bft_independently_verified": rust_mldsa_bft_audited["rust_n4_q3_and_n7_q5_and_handover_independently_verified"],
+            "experimental_pq_consensus_strictly_separated_from_stock_core": True,
+            "batch_dlc_conservation_and_isolation_verified": batch_dlc_audited["all_batches_conservation_tamper_and_isolation_verified"],
             "native_pq_comparator_simulated_consensus_explicitly_labeled": native_pq_comparator_audited["consensus_status_explicitly_simulated"],
             "end_to_end_sim_safety_and_completion_separated": settlement_sim_audited["safety_and_completion_reported_separately"],
             "simulated_monotonic_counter_provides_physical_hardware_assurance": False,
@@ -2148,11 +2439,51 @@ def evaluate_bundle(bundle: dict, pin_manifest: dict | None = None) -> dict:
                 and settlement_sim_audited["delta_csv_12_safety_vs_completion_gap_observed"]
             ),
         },
+        {
+            "id": "NEG-25-experimental-p2mr-rejected-by-stock-core-and-stateful-reuse-blocked",
+            "finding": "Stock Bitcoin Core 31.1 rejects experimental SegWit v2 P2MR spends (`bad-txns-nonstandard-inputs`); in the isolated experimental PQ consensus prototype, CTV/TXHASH reject destination/output tampering, premature CSV is rejected, and rolled-back stateful SHRINCS leaf reuse & 17th-leaf overspending are blocked.",
+            "reproduced": (
+                experimental_pq_consensus_audited["stock_core_31_1_rejected_p2mr_v2_spend"]
+                and experimental_pq_consensus_audited["stateful_16_leaf_lifecycle_and_anti_reuse_verified"]
+                and (not experimental_pq_consensus_audited["active_in_stock_bitcoin_core_31_1"])
+            ),
+        },
+        {
+            "id": "NEG-26-unfolded-batch-dlc-misses-lightninger-12blk-window-and-stock-needs-35-blocks",
+            "finding": "At K=8,192 synthetic trades, individual stock EspressoVM requires 35.12 full Bitcoin blocks (4,287 vB/trade), and unfolded native PQ batching misses Lightninger's 12-block stress dispute margin (5,831 s for 820 disputed leaves) even at 8.46 claims/min, motivating O(1) recursive WHIR (recursive prover explicitly labeled modeled).",
+            "reproduced": (
+                batch_dlc_audited["all_batches_conservation_tamper_and_isolation_verified"]
+                and batch_dlc_audited["recursive_prover_explicitly_labeled_modeled"]
+                and (not batch_dlc_audited["lightninger_K8192"]["unfolded_stress_dispute_fits_12blk_window"])
+                and batch_dlc_audited["lightninger_K8192"]["recursive_O1_outer_dispute_fits_12blk_window"]
+            ),
+        },
+        {
+            "id": "NEG-27-multigarble4-trails-independent-aesni-lanes-and-gpu-gate-blocked-v15",
+            "finding": "Once AES-NI eliminates software AES latency, single-core MultigarblingMode<4> producer serialization (4.17 claims/min) trails W=8 independent AES-NI zero-alloc ring lanes (8.46 claims/min) by 2.03x while preserving independent garbling domains; v15 GPU hardware gate remains blocked (202 MHz P4 / 12,766 MiB VRAM).",
+            "reproduced": (
+                offchain_proof_verification["acceleration_v5_audited"]["independent_garbling_domains_preserved_everywhere"]
+                and (
+                    offchain_proof_verification["acceleration_v5_audited"]["best_accelerated_claims_per_min"]
+                    > offchain_proof_verification["acceleration_v5_audited"]["multigarble_2x4_claims_per_min"]
+                )
+                and (not v15_gpu_gate_audited["throttled_gpu_campaign_repeated"])
+            ),
+        },
+        {
+            "id": "NEG-28-rust-mldsa-bft-simulated-counter-no-physical-hw-and-batched-rollback-reuse-proved",
+            "finding": "Optimized Rust fips204 ML-DSA-44 BFT clusters (44.2x-55.0x faster verify, 4,041 certs/s) still rely on explicitly labeled simulated monotonic storage with zero physical TPM/HSM assurance, and BatchedSettlement.lean constructively proves rollback permits stateful PQ leaf reuse.",
+            "reproduced": (
+                rust_mldsa_bft_audited["rust_n4_q3_and_n7_q5_and_handover_independently_verified"]
+                and (not rust_mldsa_bft_audited["provides_physical_hardware_assurance"])
+                and lean_theorem_evidence["batched_settlement_and_stateful_counter_theorems_audited"]
+            ),
+        },
     ]
 
     return {
-        "schema": "bitvm-arena-espressovm-verdict-v6",
-        "tranche": "EspressoVM-14",
+        "schema": "bitvm-arena-espressovm-verdict-v7",
+        "tranche": "EspressoVM-15",
         "arena_track": "espressovm",
         "pinned_bundle": {
             "source_repository": pin_manifest["source_repository"] if pin_manifest else bundle.get("producer_repository"),
@@ -2164,8 +2495,19 @@ def evaluate_bundle(bundle: dict, pin_manifest: dict | None = None) -> dict:
             "pinned_whir_commit": bundle.get("pinned_whir_commit"),
         },
         "four_axis_arena_verdict": four_axis_arena_verdict,
+        "native_consensus_comparator_track": {
+            "track_verdict": "ISOLATED_EXPERIMENTAL_PROTOTYPE_VERIFIED_STRICTLY_SEPARATE_FROM_STOCK_CORE_31_1",
+            "experimental_pq_consensus_audited": experimental_pq_consensus_audited,
+            "proposed_native_pq_remaining_assumptions_count": len(npq_assump.get("assumptions", [])),
+            "grants_stock_consensus_certificate": False,
+        },
+        "batch_dlc_settlement_track": {
+            "track_verdict": "BATCH_CONSERVATION_AND_K32_TO_K8192_FRONTIER_AUDITED_RECURSIVE_PROVER_MODELED",
+            "batch_dlc_settlement_audited": batch_dlc_audited,
+            "grants_onchain_custody_certificate": False,
+        },
         "overall_arena_verdict": {
-            "arena_settlement_feasibility_verdict": "END_TO_END_PQ_FRONTIER_ESTABLISHED_GPU_GATE_BLOCKED_CRYPTOGRAPHICALLY_UNVERIFIED",
+            "arena_settlement_feasibility_verdict": "SCALABLE_BATCH_AND_NATIVE_PQ_FRONTIER_ESTABLISHED_STOCK_WRAPPERS_CRYPTOGRAPHICALLY_UNVERIFIED",
             "reduced_wrappers_cryptographic_qualification": "UNVERIFIED",
             "native_pq_certificates_granted": 0,
             "all_six_wrappers_unverified": cryptographic_security_arguments["arena_unverified_count"] == 6,
