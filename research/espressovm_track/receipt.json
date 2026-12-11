@@ -1,0 +1,2506 @@
+{
+  "arena_measurements": {
+    "architectural_comparison": {
+      "architectures_compared": 6,
+      "decoupled_blocked_by_frontrunning_gap": true,
+      "epistemic_provenance_partition_verified": true,
+      "in_script_multi_watcher_p2wsh_infeasible": true,
+      "inclusion_and_finality_assumptions_accounted_in_both_stock_and_softfork": true,
+      "restricted_to_modeled_architectures_only": true,
+      "segregated_recovery_blocked_without_covenant_or_relay": true,
+      "segregated_watchers_capital_multiplier": 3.0,
+      "softfork_comparator_explicitly_separate_architecture": true,
+      "stock_consensus_frontier_matrix": {
+        "enabled_in_modeled_softfork_comparator_only": [
+          "Permissionless destination-bound disprove slashing in the modeled BitVM3 disprove leaf (via CTV or TXHASH keyless covenant).",
+          "Compact quantum-keypath-free multi-watcher MAST script trees (via P2MR soft fork).",
+          "Eliminating PQSB trial-search grinding, one-time pool exhaustion, and OP_HASH160's 80-bit Grover preimage ceiling (via native >= 128-bit PQ signature opcodes & 256-bit witness commitments)."
+        ],
+        "permitted_in_modeled_stock_consensus_architectures": [
+          "Quantum-keypath-free standalone P2WSH vaults (published n=113 L64-L80 solving in seconds on CPU/GPU).",
+          "Syntactically standard dual-pool P2WSH wrappers at reduced pools (n=74 for 8-pos 422/224, n=56/48 for 9-pos 424).",
+          "Relative CSV dispute delays and 32-byte SHA256(reject_label) off-chain WHIR disprove hash-locks.",
+          "Off-chain replicated disclosure authorities (CFT N=3/Q=2; BFT N=4/Q=3 & N=7/Q=5 with Ed25519 certificates) conditional on hardware-backed rollback protection.",
+          "Segregated watcher bounty/reimbursement vaults at linear M*x capital and fee overhead."
+        ],
+        "scope_note": "Strictly characterizes the six modeled architectures; makes no universal impossibility claim over unmodeled stock-consensus constructions."
+      },
+      "stock_consensus_permissionless_pq_slashing_achieved_in_modeled_designs": false,
+      "taproot_keypath_quantum_safe": false
+    },
+    "disclosure_state_preservation": {
+      "authenticated_evidence_binding_verified": true,
+      "bft_epoch1_to_epoch2_handover_verified": true,
+      "bft_n4_q3_and_n7_q5_ed25519_verified": true,
+      "cft_vs_bft_explicitly_distinguished": true,
+      "consistency_and_availability_strictly_separated": true,
+      "finite_model_zero_violations": true,
+      "hardware_rollback_resistant_bft_authority_deployed": false,
+      "multiprocess_cft_service_verified": true,
+      "native_conflicting_reservation_rejected": true,
+      "native_reorg_exact_reconfirm": true,
+      "native_reorg_reservation_retained": true,
+      "negative_result_assertion_shares_recovery_pool": true,
+      "negative_result_rollback_breaks_quorum_safety": true,
+      "negative_result_software_only_blind_rollback_limit": true,
+      "negative_result_split_brain_allows_conflict": true,
+      "replicated_quorum_audit_passed": true,
+      "simulated_monotonic_counter_explicitly_not_hardware_backed": true
+    },
+    "fee_overhead": {
+      "espressovm_n48_honest_vb": 3927,
+      "espressovm_n74_fee_10_to_50_satvb_sats": [
+        42870,
+        225350
+      ],
+      "espressovm_n74_honest_vb": 4287,
+      "espressovm_n74_vs_softfork_dispute_ratio": 7.109,
+      "espressovm_n74_vs_softfork_honest_ratio": 6.361,
+      "espressovm_n74_vs_vanilla_honest_ratio": 8.678,
+      "softfork_comparator_honest_vb": 674,
+      "softfork_fee_10_to_50_satvb_sats": [
+        6340,
+        33700
+      ],
+      "vanilla_bitvm3_honest_vb": 494
+    },
+    "measured_liveness_v2": {
+      "anchors_confirmed": 2,
+      "cohorts": {
+        "reduced_224_n74_L79eq_gpu_300s": {
+          "confirmed_k": 4,
+          "contended_shared_host_trials": 4,
+          "dedicated_unloaded_host_trials": 0,
+          "estimated_unloaded_expected_seconds": 11.81,
+          "independent_clopper_pearson_95_ci": [
+            0.3976,
+            1.0
+          ],
+          "observed_completion_rate": 1.0,
+          "observed_max_confirmed_seconds": 17.719,
+          "observed_median_confirmed_seconds": 12.844,
+          "right_censored_count": 0,
+          "supports_guaranteed_reliability_claim": false,
+          "trials_n": 4
+        },
+        "reduced_422_n74_L80eq_gpu_300s": {
+          "confirmed_k": 3,
+          "contended_shared_host_trials": 4,
+          "dedicated_unloaded_host_trials": 0,
+          "estimated_unloaded_expected_seconds": 18.85,
+          "independent_clopper_pearson_95_ci": [
+            0.1941,
+            0.9937
+          ],
+          "observed_completion_rate": 0.75,
+          "observed_max_confirmed_seconds": 67.969,
+          "observed_median_confirmed_seconds": 17.25,
+          "right_censored_count": 1,
+          "supports_guaranteed_reliability_claim": false,
+          "trials_n": 4
+        }
+      },
+      "contended_host_trials": 15,
+      "dedicated_host_trials": 0,
+      "total_right_censored_deadline_trials": 4,
+      "total_trials": 15
+    },
+    "measured_liveness_v3_independent_replay": {
+      "cohorts": {
+        "published_L80_standalone_cpu_60s": {
+          "candidate_id": "published_L80_422_n113",
+          "complete_settlement_ex_proof_p50_seconds": 6.6506,
+          "contended_shared_host_trials": 30,
+          "core31_inclusion_p50_seconds": 0.0257,
+          "dedicated_unloaded_host_trials": 0,
+          "disclosure_auth_p50_seconds": 0.0812,
+          "exceeds_95pct_lower_bound": false,
+          "replayed_clopper_pearson_95_ci": [
+            0.8843,
+            1.0
+          ],
+          "replayed_confirmed_k": 30,
+          "replayed_kaplan_meier_grid_survival": {
+            "1": 0.9667,
+            "10": 0.3,
+            "15": 0.1333,
+            "2": 0.9333,
+            "20": 0.0667,
+            "30": 0.0333,
+            "45": 0.0,
+            "5": 0.6333,
+            "60": 0.0
+          },
+          "replayed_right_censored_count": 0,
+          "signing_p50_seconds": 5.8943,
+          "signing_p90_seconds": 17.0313,
+          "supports_guaranteed_reliability_claim": false,
+          "trials_n": 30
+        },
+        "reduced_224_n74_L79eq_gpu_30s": {
+          "candidate_id": "assertion_reduced_224_n74",
+          "complete_settlement_ex_proof_p50_seconds": 19.9467,
+          "contended_shared_host_trials": 30,
+          "core31_inclusion_p50_seconds": 0.1643,
+          "dedicated_unloaded_host_trials": 0,
+          "disclosure_auth_p50_seconds": 0.1696,
+          "exceeds_95pct_lower_bound": false,
+          "replayed_clopper_pearson_95_ci": [
+            0.0082,
+            0.2207
+          ],
+          "replayed_confirmed_k": 2,
+          "replayed_kaplan_meier_grid_survival": {
+            "1": 1.0,
+            "10": 1.0,
+            "15": 1.0,
+            "2": 1.0,
+            "20": 0.9667,
+            "30": 0.9333,
+            "45": 0.9333,
+            "5": 1.0,
+            "60": 0.9333
+          },
+          "replayed_right_censored_count": 28,
+          "signing_p50_seconds": 18.7236,
+          "signing_p90_seconds": 28.2673,
+          "supports_guaranteed_reliability_claim": false,
+          "trials_n": 30
+        },
+        "reduced_422_n74_L80eq_gpu_30s": {
+          "candidate_id": "assertion_reduced_422_n74",
+          "complete_settlement_ex_proof_p50_seconds": null,
+          "contended_shared_host_trials": 30,
+          "core31_inclusion_p50_seconds": null,
+          "dedicated_unloaded_host_trials": 0,
+          "disclosure_auth_p50_seconds": null,
+          "exceeds_95pct_lower_bound": false,
+          "replayed_clopper_pearson_95_ci": [
+            0.0,
+            0.1157
+          ],
+          "replayed_confirmed_k": 0,
+          "replayed_kaplan_meier_grid_survival": {
+            "1": 1.0,
+            "10": 1.0,
+            "15": 1.0,
+            "2": 1.0,
+            "20": 1.0,
+            "30": 1.0,
+            "45": 1.0,
+            "5": 1.0,
+            "60": 1.0
+          },
+          "replayed_right_censored_count": 30,
+          "signing_p50_seconds": null,
+          "signing_p90_seconds": null,
+          "supports_guaranteed_reliability_claim": false,
+          "trials_n": 30
+        }
+      },
+      "dedicated_hardware_available": false,
+      "independent_raw_trial_replay_verified": true,
+      "preregistration_matched": true,
+      "published_L80_standalone_cpu_confirmed": 30,
+      "stage_latency_separation_verified": true,
+      "total_right_censored_trials": 58,
+      "total_trials": 90
+    },
+    "measured_liveness_v4_hardware_gate_and_n72": {
+      "cpu_n72_exceeds_95pct_lower_bound": true,
+      "cpu_n72_km_p50_seconds": 1.904,
+      "cpu_n72_km_p90_seconds": 6.2546,
+      "cpu_n72_replayed_censored": 0,
+      "cpu_n72_replayed_clopper_pearson_95_ci": [
+        0.9501,
+        1.0
+      ],
+      "cpu_n72_replayed_confirmed_k": 72,
+      "gpu_hardware_gate_clocks_mhz": [
+        180,
+        180
+      ],
+      "gpu_hardware_gate_rate_m_per_s": 16.83,
+      "gpu_hardware_gate_verdict": "BLOCKED_NO_EXCLUSIVE_UNTHROTTLED_GPU",
+      "reduced_gpu_n72_reliability_established": false,
+      "retroactive_v3_km_vs_success_only_separated": true,
+      "throttled_gpu_campaign_repeated": false,
+      "unidentified_outside_followup_enforced": true
+    },
+    "measured_liveness_v5_80w_gpu_independent_replay": {
+      "all_confirmed_authenticated_by_mldsa44_bft": true,
+      "all_right_censored_trials_attributed_to_p8_thermal_latch": true,
+      "cohorts": {
+        "published_L80_422_n113_gpu_80w_control": {
+          "candidate_id": "published_L80_422_n113",
+          "core31_inclusion_p50_seconds": 0.0083,
+          "deadline_budget_seconds": 30.0,
+          "exceeds_95pct_lower_bound": false,
+          "min_observed_survival": 0.0,
+          "mldsa44_bft_p50_seconds": 0.1448,
+          "post_hoc_p8_thermal_latch_diagnostic": {
+            "non_p8_stratum_confirmed_k_of_n": [
+              7,
+              7
+            ],
+            "p8_affected_stratum_confirmed_k_of_n": [
+              3,
+              3
+            ],
+            "post_hoc_diagnostic_does_not_override_intent_to_treat_ci": true,
+            "right_censored_with_pre_or_post_p8_latch": 0,
+            "right_censored_without_p8_latch": 0
+          },
+          "replayed_clopper_pearson_95_ci": [
+            0.6915,
+            1.0
+          ],
+          "replayed_confirmed_k": 10,
+          "replayed_kaplan_meier_quantiles_seconds": {
+            "p25": {
+              "status": "IDENTIFIED",
+              "value": 0.9272
+            },
+            "p50": {
+              "status": "IDENTIFIED",
+              "value": 1.0176
+            },
+            "p75": {
+              "status": "IDENTIFIED",
+              "value": 4.0945
+            },
+            "p90": {
+              "status": "IDENTIFIED",
+              "value": 4.4941
+            },
+            "p95": {
+              "status": "IDENTIFIED",
+              "value": 9.5328
+            }
+          },
+          "replayed_kaplan_meier_survival_within_followup": {
+            "10": 0.0,
+            "15": 0.0,
+            "20": 0.0,
+            "30": 0.0
+          },
+          "replayed_right_censored_count": 0,
+          "success_only_complete_ex_proof_p50_seconds": 1.4052,
+          "success_only_signing_p50_seconds": 1.0176,
+          "success_only_signing_p90_seconds": 4.4941,
+          "trials_n": 10
+        },
+        "reduced_224_n74_L79eq_gpu_80w_n72": {
+          "candidate_id": "assertion_reduced_224_n74",
+          "core31_inclusion_p50_seconds": 0.0076,
+          "deadline_budget_seconds": 120.0,
+          "exceeds_95pct_lower_bound": false,
+          "min_observed_survival": 0.0139,
+          "mldsa44_bft_p50_seconds": 0.1075,
+          "post_hoc_p8_thermal_latch_diagnostic": {
+            "non_p8_stratum_confirmed_k_of_n": [
+              56,
+              56
+            ],
+            "p8_affected_stratum_confirmed_k_of_n": [
+              15,
+              16
+            ],
+            "post_hoc_diagnostic_does_not_override_intent_to_treat_ci": true,
+            "right_censored_with_pre_or_post_p8_latch": 1,
+            "right_censored_without_p8_latch": 0
+          },
+          "replayed_clopper_pearson_95_ci": [
+            0.925,
+            0.9996
+          ],
+          "replayed_confirmed_k": 71,
+          "replayed_kaplan_meier_quantiles_seconds": {
+            "p25": {
+              "status": "IDENTIFIED",
+              "value": 2.204
+            },
+            "p50": {
+              "status": "IDENTIFIED",
+              "value": 5.7106
+            },
+            "p75": {
+              "status": "IDENTIFIED",
+              "value": 18.7132
+            },
+            "p90": {
+              "status": "IDENTIFIED",
+              "value": 46.5309
+            },
+            "p95": {
+              "status": "IDENTIFIED",
+              "value": 77.4522
+            }
+          },
+          "replayed_kaplan_meier_survival_within_followup": {
+            "10": 0.375,
+            "120": 0.0139,
+            "15": 0.3056,
+            "20": 0.1944,
+            "30": 0.1389,
+            "45": 0.1111,
+            "60": 0.0833,
+            "90": 0.0417
+          },
+          "replayed_right_censored_count": 1,
+          "success_only_complete_ex_proof_p50_seconds": 5.9431,
+          "success_only_signing_p50_seconds": 5.7106,
+          "success_only_signing_p90_seconds": 43.5926,
+          "trials_n": 72
+        },
+        "reduced_422_n74_L80eq_gpu_80w_n72": {
+          "candidate_id": "assertion_reduced_422_n74",
+          "core31_inclusion_p50_seconds": 0.0262,
+          "deadline_budget_seconds": 120.0,
+          "exceeds_95pct_lower_bound": false,
+          "min_observed_survival": 0.4028,
+          "mldsa44_bft_p50_seconds": 0.1562,
+          "post_hoc_p8_thermal_latch_diagnostic": {
+            "non_p8_stratum_confirmed_k_of_n": [
+              36,
+              36
+            ],
+            "p8_affected_stratum_confirmed_k_of_n": [
+              7,
+              36
+            ],
+            "post_hoc_diagnostic_does_not_override_intent_to_treat_ci": true,
+            "right_censored_with_pre_or_post_p8_latch": 29,
+            "right_censored_without_p8_latch": 0
+          },
+          "replayed_clopper_pearson_95_ci": [
+            0.475,
+            0.7112
+          ],
+          "replayed_confirmed_k": 43,
+          "replayed_kaplan_meier_quantiles_seconds": {
+            "p25": {
+              "status": "IDENTIFIED",
+              "value": 9.0351
+            },
+            "p50": {
+              "status": "IDENTIFIED",
+              "value": 46.7071
+            },
+            "p75": {
+              "status": "UNIDENTIFIED_BEYOND_FOLLOWUP",
+              "value": null
+            },
+            "p90": {
+              "status": "UNIDENTIFIED_BEYOND_FOLLOWUP",
+              "value": null
+            },
+            "p95": {
+              "status": "UNIDENTIFIED_BEYOND_FOLLOWUP",
+              "value": null
+            }
+          },
+          "replayed_kaplan_meier_survival_within_followup": {
+            "10": 0.7361,
+            "120": 0.4028,
+            "15": 0.6389,
+            "20": 0.5972,
+            "30": 0.5417,
+            "45": 0.5139,
+            "60": 0.4722,
+            "90": 0.4167
+          },
+          "replayed_right_censored_count": 29,
+          "success_only_complete_ex_proof_p50_seconds": 11.6775,
+          "success_only_signing_p50_seconds": 11.3167,
+          "success_only_signing_p90_seconds": 62.6813,
+          "trials_n": 72
+        }
+      },
+      "gpu_hardware_gate_clocks_mhz": [
+        180,
+        1500
+      ],
+      "gpu_hardware_gate_rate_m_per_s": 1001.29,
+      "gpu_hardware_gate_verdict": "EXCLUSIVE_UNTHROTTLED_GPU_VERIFIED",
+      "grants_security_certificate": false,
+      "independent_raw_trial_replay_verified": true,
+      "operator_power_cap_w": 80.0,
+      "preregistration_matched": true,
+      "provides_physical_hardware_monotonic_assurance": false,
+      "reduced_224_n74_exceeds_95pct_lb_at_120s": false,
+      "reduced_422_n74_exceeds_95pct_lb_at_120s": false,
+      "stage_latency_separation_verified": true,
+      "total_confirmed": 124,
+      "total_right_censored": 30,
+      "total_trials": 154,
+      "unidentified_beyond_followup_quantiles_enforced": true,
+      "unidentified_outside_followup_enforced": true
+    },
+    "policy_conformance": {
+      "holding_32_matrix_exact": true,
+      "native_arm1_conforms_zero_diversion": true,
+      "native_arm2_conforms_zero_diversion": true,
+      "native_censored_disprove_caused_custody_loss": true,
+      "native_wrapper_refinement_all_19_controls_passed": true,
+      "synthetic_diverted_rejected_with_nonzero_diversion": true,
+      "synthetic_honest_conforms": true,
+      "synthetic_recovery_conforms": true
+    },
+    "resource_limits": {
+      "all_six_fit_standard_p2wsh": true
+    }
+  },
+  "arena_track": "espressovm",
+  "batch_dlc_settlement_track": {
+    "batch_dlc_settlement_audited": {
+      "all_batches_conservation_tamper_and_isolation_verified": true,
+      "batch_sizes_K": [
+        32,
+        128,
+        512,
+        2048,
+        8192
+      ],
+      "concurrent_C8_recovery_permissionless_disprove_vbytes": 1064,
+      "concurrent_C8_recovery_recursive_120bit_seconds": 62.16,
+      "executed_recursive_whir_v6_anchored": true,
+      "grants_onchain_custody_certificate": false,
+      "lightninger_K8192": {
+        "aggregated_native_pq_vbytes_per_trade": 2.7316,
+        "individual_native_pq_vbytes_per_trade": 462.0,
+        "individual_stock_n74_blocks_for_batch": 35.1191,
+        "individual_stock_n74_vbytes_per_trade": 4287.0,
+        "recursive_O1_outer_dispute_fits_12blk_window": true,
+        "recursive_whir_capital_compression_vs_stock": 15.55,
+        "recursive_whir_direct_net_vbytes_per_trade": 2.7316,
+        "recursive_whir_pool_root_vbytes_per_trade": 0.0305,
+        "recursive_whir_pool_vbyte_reduction_vs_stock": 140476.4,
+        "unfolded_stress_dispute_fits_12blk_window": false
+      },
+      "recursive_prover_explicitly_labeled_modeled": true,
+      "satshedgezero_K8192": {
+        "aggregated_native_pq_vbytes_per_trade": 5.4191,
+        "individual_native_pq_vbytes_per_trade": 462.0,
+        "individual_stock_n74_blocks_for_batch": 35.1191,
+        "individual_stock_n74_vbytes_per_trade": 4287.0,
+        "recursive_O1_outer_dispute_fits_24blk_window": true,
+        "recursive_whir_capital_compression_vs_stock": 6.79,
+        "recursive_whir_direct_net_vbytes_per_trade": 5.4191,
+        "recursive_whir_pool_root_vbytes_per_trade": 0.0305,
+        "recursive_whir_pool_vbyte_reduction_vs_stock": 140476.4,
+        "unfolded_stress_dispute_fits_24blk_window": true
+      },
+      "total_synthetic_trades_verified": 21824,
+      "workloads_evaluated": [
+        "satshedgezero",
+        "lightninger"
+      ]
+    },
+    "grants_onchain_custody_certificate": false,
+    "track_verdict": "BATCH_CONSERVATION_AND_K32_TO_K8192_FRONTIER_AUDITED_RECURSIVE_PROVER_MODELED"
+  },
+  "evidence_layers": {
+    "cryptographic_security_arguments": {
+      "arena_blocked_count": 0,
+      "arena_conditional_pass_count": 0,
+      "arena_native_pq_certificates_granted": 0,
+      "arena_unverified_count": 6,
+      "arena_verified_count": 0,
+      "candidates_evaluated": 6,
+      "evidence_layer": "independent_pq_race_cryptographic_qualification",
+      "exact_candidate_identities_verified": true,
+      "quantum_claim_hygiene_verified": true,
+      "wrapper_verdicts": [
+        {
+          "arena_legitimate_completion": "TEST_LENGTH_ONLY",
+          "arena_native_pq_certificate": false,
+          "arena_verdict": "UNVERIFIED",
+          "candidate_id": "reserve_reduced_422_n74",
+          "independent_classical_ordinary_bits_T56": 80.0,
+          "independent_idealized_grover_bits_T56": 39.6515,
+          "layout": "reduced_422_n74",
+          "open_obstacle_count": 6,
+          "pq_race_details": {
+            "arena_legitimate_completion": "TEST_LENGTH_ONLY",
+            "arena_native_pq_certificate": false,
+            "arena_pq_race_authorization": "UNVERIFIED",
+            "arena_route_states": [
+              "unknown",
+              "unknown"
+            ],
+            "audited_routes": [
+              {
+                "branch": "A",
+                "guards": [
+                  {
+                    "audited_evidence": {
+                      "consensus_support": "checked",
+                      "disclosure_lifetime": "unknown",
+                      "one_time_history": "unknown",
+                      "security_bound": "unknown",
+                      "transaction_binding": "unknown"
+                    },
+                    "family": "pqsb",
+                    "survives_ecc_loss": "unknown"
+                  },
+                  {
+                    "family": "ecc",
+                    "survives_ecc_loss": "failed"
+                  }
+                ]
+              },
+              {
+                "branch": "B",
+                "guards": [
+                  {
+                    "audited_evidence": {
+                      "consensus_support": "checked",
+                      "disclosure_lifetime": "unknown",
+                      "one_time_history": "unknown",
+                      "security_bound": "unknown",
+                      "transaction_binding": "unknown"
+                    },
+                    "family": "pqsb",
+                    "survives_ecc_loss": "unknown"
+                  },
+                  {
+                    "family": "ecc",
+                    "survives_ecc_loss": "failed"
+                  }
+                ]
+              }
+            ]
+          },
+          "signer_work_penalty_factor": 68.191,
+          "wrapper": "reserve"
+        },
+        {
+          "arena_legitimate_completion": "TEST_LENGTH_ONLY",
+          "arena_native_pq_certificate": false,
+          "arena_verdict": "UNVERIFIED",
+          "candidate_id": "reserve_reduced_224_n74",
+          "independent_classical_ordinary_bits_T56": 79.0,
+          "independent_idealized_grover_bits_T56": 39.1515,
+          "layout": "reduced_224_n74",
+          "open_obstacle_count": 6,
+          "pq_race_details": {
+            "arena_legitimate_completion": "TEST_LENGTH_ONLY",
+            "arena_native_pq_certificate": false,
+            "arena_pq_race_authorization": "UNVERIFIED",
+            "arena_route_states": [
+              "unknown",
+              "unknown"
+            ],
+            "audited_routes": [
+              {
+                "branch": "A",
+                "guards": [
+                  {
+                    "audited_evidence": {
+                      "consensus_support": "checked",
+                      "disclosure_lifetime": "unknown",
+                      "one_time_history": "unknown",
+                      "security_bound": "unknown",
+                      "transaction_binding": "unknown"
+                    },
+                    "family": "pqsb",
+                    "survives_ecc_loss": "unknown"
+                  },
+                  {
+                    "family": "ecc",
+                    "survives_ecc_loss": "failed"
+                  }
+                ]
+              },
+              {
+                "branch": "B",
+                "guards": [
+                  {
+                    "audited_evidence": {
+                      "consensus_support": "checked",
+                      "disclosure_lifetime": "unknown",
+                      "one_time_history": "unknown",
+                      "security_bound": "unknown",
+                      "transaction_binding": "unknown"
+                    },
+                    "family": "pqsb",
+                    "survives_ecc_loss": "unknown"
+                  },
+                  {
+                    "family": "ecc",
+                    "survives_ecc_loss": "failed"
+                  }
+                ]
+              }
+            ]
+          },
+          "signer_work_penalty_factor": 52.52,
+          "wrapper": "reserve"
+        },
+        {
+          "arena_legitimate_completion": "UNMEASURED",
+          "arena_native_pq_certificate": false,
+          "arena_verdict": "UNVERIFIED",
+          "candidate_id": "reserve_reduced_424_n56",
+          "independent_classical_ordinary_bits_T56": 85.0,
+          "independent_idealized_grover_bits_T56": 42.1515,
+          "layout": "reduced_424_n56",
+          "open_obstacle_count": 6,
+          "pq_race_details": {
+            "arena_legitimate_completion": "UNMEASURED",
+            "arena_native_pq_certificate": false,
+            "arena_pq_race_authorization": "UNVERIFIED",
+            "arena_route_states": [
+              "unknown",
+              "unknown"
+            ],
+            "audited_routes": [
+              {
+                "branch": "A",
+                "guards": [
+                  {
+                    "audited_evidence": {
+                      "consensus_support": "checked",
+                      "disclosure_lifetime": "unknown",
+                      "one_time_history": "unknown",
+                      "security_bound": "unknown",
+                      "transaction_binding": "unknown"
+                    },
+                    "family": "pqsb",
+                    "survives_ecc_loss": "unknown"
+                  },
+                  {
+                    "family": "ecc",
+                    "survives_ecc_loss": "failed"
+                  }
+                ]
+              },
+              {
+                "branch": "B",
+                "guards": [
+                  {
+                    "audited_evidence": {
+                      "consensus_support": "checked",
+                      "disclosure_lifetime": "unknown",
+                      "one_time_history": "unknown",
+                      "security_bound": "unknown",
+                      "transaction_binding": "unknown"
+                    },
+                    "family": "pqsb",
+                    "survives_ecc_loss": "unknown"
+                  },
+                  {
+                    "family": "ecc",
+                    "survives_ecc_loss": "failed"
+                  }
+                ]
+              }
+            ]
+          },
+          "signer_work_penalty_factor": 187.858,
+          "wrapper": "reserve"
+        },
+        {
+          "arena_legitimate_completion": "MEASURED_CONDITIONAL_LIVENESS_WITH_DEADLINE_CENSORING",
+          "arena_native_pq_certificate": false,
+          "arena_verdict": "UNVERIFIED",
+          "candidate_id": "assertion_reduced_422_n74",
+          "independent_classical_ordinary_bits_T56": 80.0,
+          "independent_idealized_grover_bits_T56": 39.6515,
+          "layout": "reduced_422_n74",
+          "open_obstacle_count": 6,
+          "pq_race_details": {
+            "arena_legitimate_completion": "MEASURED_CONDITIONAL_LIVENESS_WITH_DEADLINE_CENSORING",
+            "arena_native_pq_certificate": false,
+            "arena_pq_race_authorization": "UNVERIFIED",
+            "arena_route_states": [
+              "unknown",
+              "unknown"
+            ],
+            "audited_routes": [
+              {
+                "branch": "recovery",
+                "guards": [
+                  {
+                    "audited_evidence": {
+                      "consensus_support": "checked",
+                      "disclosure_lifetime": "unknown",
+                      "one_time_history": "unknown",
+                      "security_bound": "unknown",
+                      "transaction_binding": "unknown"
+                    },
+                    "family": "pqsb",
+                    "survives_ecc_loss": "unknown"
+                  },
+                  {
+                    "family": "ecc",
+                    "survives_ecc_loss": "failed"
+                  }
+                ]
+              },
+              {
+                "branch": "release",
+                "guards": [
+                  {
+                    "audited_evidence": {
+                      "consensus_support": "checked",
+                      "disclosure_lifetime": "unknown",
+                      "one_time_history": "unknown",
+                      "security_bound": "unknown",
+                      "transaction_binding": "unknown"
+                    },
+                    "family": "pqsb",
+                    "survives_ecc_loss": "unknown"
+                  },
+                  {
+                    "family": "ecc",
+                    "survives_ecc_loss": "failed"
+                  }
+                ]
+              }
+            ]
+          },
+          "signer_work_penalty_factor": 68.191,
+          "wrapper": "assertion"
+        },
+        {
+          "arena_legitimate_completion": "MEASURED_CONDITIONAL_LIVENESS_WITH_DEADLINE_CENSORING",
+          "arena_native_pq_certificate": false,
+          "arena_verdict": "UNVERIFIED",
+          "candidate_id": "assertion_reduced_224_n74",
+          "independent_classical_ordinary_bits_T56": 79.0,
+          "independent_idealized_grover_bits_T56": 39.1515,
+          "layout": "reduced_224_n74",
+          "open_obstacle_count": 6,
+          "pq_race_details": {
+            "arena_legitimate_completion": "MEASURED_CONDITIONAL_LIVENESS_WITH_DEADLINE_CENSORING",
+            "arena_native_pq_certificate": false,
+            "arena_pq_race_authorization": "UNVERIFIED",
+            "arena_route_states": [
+              "unknown",
+              "unknown"
+            ],
+            "audited_routes": [
+              {
+                "branch": "recovery",
+                "guards": [
+                  {
+                    "audited_evidence": {
+                      "consensus_support": "checked",
+                      "disclosure_lifetime": "unknown",
+                      "one_time_history": "unknown",
+                      "security_bound": "unknown",
+                      "transaction_binding": "unknown"
+                    },
+                    "family": "pqsb",
+                    "survives_ecc_loss": "unknown"
+                  },
+                  {
+                    "family": "ecc",
+                    "survives_ecc_loss": "failed"
+                  }
+                ]
+              },
+              {
+                "branch": "release",
+                "guards": [
+                  {
+                    "audited_evidence": {
+                      "consensus_support": "checked",
+                      "disclosure_lifetime": "unknown",
+                      "one_time_history": "unknown",
+                      "security_bound": "unknown",
+                      "transaction_binding": "unknown"
+                    },
+                    "family": "pqsb",
+                    "survives_ecc_loss": "unknown"
+                  },
+                  {
+                    "family": "ecc",
+                    "survives_ecc_loss": "failed"
+                  }
+                ]
+              }
+            ]
+          },
+          "signer_work_penalty_factor": 52.52,
+          "wrapper": "assertion"
+        },
+        {
+          "arena_legitimate_completion": "MEASURED_DEADLINE_FAILURE",
+          "arena_native_pq_certificate": false,
+          "arena_verdict": "UNVERIFIED",
+          "candidate_id": "assertion_reduced_424_n48",
+          "independent_classical_ordinary_bits_T56": 85.0,
+          "independent_idealized_grover_bits_T56": 42.1515,
+          "layout": "reduced_424_n48",
+          "open_obstacle_count": 6,
+          "pq_race_details": {
+            "arena_legitimate_completion": "MEASURED_DEADLINE_FAILURE",
+            "arena_native_pq_certificate": false,
+            "arena_pq_race_authorization": "UNVERIFIED",
+            "arena_route_states": [
+              "unknown",
+              "unknown"
+            ],
+            "audited_routes": [
+              {
+                "branch": "recovery",
+                "guards": [
+                  {
+                    "audited_evidence": {
+                      "consensus_support": "checked",
+                      "disclosure_lifetime": "unknown",
+                      "one_time_history": "unknown",
+                      "security_bound": "unknown",
+                      "transaction_binding": "unknown"
+                    },
+                    "family": "pqsb",
+                    "survives_ecc_loss": "unknown"
+                  },
+                  {
+                    "family": "ecc",
+                    "survives_ecc_loss": "failed"
+                  }
+                ]
+              },
+              {
+                "branch": "release",
+                "guards": [
+                  {
+                    "audited_evidence": {
+                      "consensus_support": "checked",
+                      "disclosure_lifetime": "unknown",
+                      "one_time_history": "unknown",
+                      "security_bound": "unknown",
+                      "transaction_binding": "unknown"
+                    },
+                    "family": "pqsb",
+                    "survives_ecc_loss": "unknown"
+                  },
+                  {
+                    "family": "ecc",
+                    "survives_ecc_loss": "failed"
+                  }
+                ]
+              }
+            ]
+          },
+          "signer_work_penalty_factor": 2292.649,
+          "wrapper": "assertion"
+        }
+      ]
+    },
+    "lean_theorem_evidence": {
+      "arrangement_bounds_conditional_only": true,
+      "audited_theorem_count": 140,
+      "batched_settlement_and_stateful_counter_theorems_audited": true,
+      "bft_quorum_and_reconfiguration_theorems_audited": true,
+      "correlated_thermal_batch_theorems_audited": true,
+      "cumulative_reorg_and_premise_audit_theorems_audited": true,
+      "discharges_concrete_quantum_security": false,
+      "discharges_native_core_refinement": false,
+      "espressovm13_global_chain_and_bft_modules_present": true,
+      "espressovm14_cumulative_finality_module_present": true,
+      "evidence_layer": "lean_4_19_0_theorems",
+      "forbidden_axioms_found": [],
+      "global_chain_finality_and_coupling_theorems_audited": true,
+      "grants_security_certificate": false,
+      "lean_files_hashed": 19,
+      "regtest_260k_regression_theorem_audited": true,
+      "smallstep_260k_trace_and_multiclaim_isolation_audited": true,
+      "sorry_free_and_axiom_clean": true,
+      "toolchain": "leanprover/lean4:v4.19.0"
+    },
+    "model_evidence": {
+      "all_six_within_p2wsh_limits": true,
+      "batch_dlc_settlement_audited": {
+        "all_batches_conservation_tamper_and_isolation_verified": true,
+        "batch_sizes_K": [
+          32,
+          128,
+          512,
+          2048,
+          8192
+        ],
+        "concurrent_C8_recovery_permissionless_disprove_vbytes": 1064,
+        "concurrent_C8_recovery_recursive_120bit_seconds": 62.16,
+        "executed_recursive_whir_v6_anchored": true,
+        "grants_onchain_custody_certificate": false,
+        "lightninger_K8192": {
+          "aggregated_native_pq_vbytes_per_trade": 2.7316,
+          "individual_native_pq_vbytes_per_trade": 462.0,
+          "individual_stock_n74_blocks_for_batch": 35.1191,
+          "individual_stock_n74_vbytes_per_trade": 4287.0,
+          "recursive_O1_outer_dispute_fits_12blk_window": true,
+          "recursive_whir_capital_compression_vs_stock": 15.55,
+          "recursive_whir_direct_net_vbytes_per_trade": 2.7316,
+          "recursive_whir_pool_root_vbytes_per_trade": 0.0305,
+          "recursive_whir_pool_vbyte_reduction_vs_stock": 140476.4,
+          "unfolded_stress_dispute_fits_12blk_window": false
+        },
+        "recursive_prover_explicitly_labeled_modeled": true,
+        "satshedgezero_K8192": {
+          "aggregated_native_pq_vbytes_per_trade": 5.4191,
+          "individual_native_pq_vbytes_per_trade": 462.0,
+          "individual_stock_n74_blocks_for_batch": 35.1191,
+          "individual_stock_n74_vbytes_per_trade": 4287.0,
+          "recursive_O1_outer_dispute_fits_24blk_window": true,
+          "recursive_whir_capital_compression_vs_stock": 6.79,
+          "recursive_whir_direct_net_vbytes_per_trade": 5.4191,
+          "recursive_whir_pool_root_vbytes_per_trade": 0.0305,
+          "recursive_whir_pool_vbyte_reduction_vs_stock": 140476.4,
+          "unfolded_stress_dispute_fits_24blk_window": true
+        },
+        "total_synthetic_trades_verified": 21824,
+        "workloads_evaluated": [
+          "satshedgezero",
+          "lightninger"
+        ]
+      },
+      "bft_disclosure_service_audited": {
+        "hardware_tpm_hsm_available": false,
+        "independent_ed25519_certs_fraud_proof_and_handover_verified": true,
+        "n4_median_commit_ms": 102.33,
+        "n4_q3_f1_verified": true,
+        "n7_median_commit_ms": 180.8,
+        "n7_q5_f2_verified": true,
+        "provides_physical_hardware_assurance": false,
+        "quorum_arithmetic_alone_claims_complete_bft": false,
+        "simulated_monotonic_counter_explicitly_labeled": true
+      },
+      "disclosure_model_zero_violations": true,
+      "disclosure_split_brain_negative_control_confirmed": true,
+      "end_to_end_settlement_sim_audited": {
+        "b1_capacity_starvation_confirmed_both_architectures": true,
+        "delta_csv_12_safety_vs_completion_gap_observed": true,
+        "fee_250_sat_vb_bifurcation_confirmed": true,
+        "safety_and_completion_reported_separately": true,
+        "trials_per_cell": 400
+      },
+      "evidence_layer": "model_and_static_accounting",
+      "exact_candidate_identities_verified": true,
+      "five_byte_operands_rejected_by_independent_model": true,
+      "frontier_feasible_grouped_tag": 338,
+      "frontier_feasible_total": 616,
+      "grants_security_certificate": false,
+      "holding_policy_matrix_passed": true,
+      "multiprocess_disclosure_service_audited": {
+        "authenticated_evidence_binding_verified": true,
+        "cft_only_bft_not_claimed": true,
+        "crash_torn_write_partition_and_peer_rollback_verified": true,
+        "distinct_os_processes_verified": 3,
+        "median_commit_latency_ms": 251.679,
+        "software_only_blind_rollback_limit_reproduced": true
+      },
+      "numeric_encodings_checked": 65793,
+      "pq_bft_disclosure_service_audited": {
+        "arms_summary": {
+          "ML-DSA-44": {
+            "independently_verified_in_arena": true,
+            "n4_cert_bytes": 16137,
+            "n7_cert_bytes": 26644,
+            "native_rust_q3_verify_total_ms": 0.3432,
+            "native_rust_q5_verify_total_ms": 0.572,
+            "native_rust_single_sign_ms": 0.3877
+          },
+          "SLH-DSA-SHA2-128f": {
+            "independently_verified_in_arena": true,
+            "n4_cert_bytes": 104188,
+            "n7_cert_bytes": 173383,
+            "native_rust_q3_verify_total_ms": 3.0348,
+            "native_rust_q5_verify_total_ms": 5.058,
+            "native_rust_single_sign_ms": 16.7857
+          },
+          "SLH-DSA-SHA2-128s": {
+            "independently_verified_in_arena": true,
+            "n4_cert_bytes": 48800,
+            "n7_cert_bytes": 81074,
+            "native_rust_q3_verify_total_ms": 1.0455,
+            "native_rust_q5_verify_total_ms": 1.7425,
+            "native_rust_single_sign_ms": 322.6178
+          }
+        },
+        "bit_exact_nist_rust_cross_validation_verified": true,
+        "hardware_tpm_hsm_available": false,
+        "pq_arms_independently_verified": [
+          "ML-DSA-44",
+          "SLH-DSA-SHA2-128f",
+          "SLH-DSA-SHA2-128s"
+        ],
+        "provides_physical_hardware_assurance": false
+      },
+      "published_profiles_checked": 20,
+      "published_wrapper_substitutions_fit": 0,
+      "replicated_disclosure_audit_passed": true,
+      "resource_checks": [
+        {
+          "byte_headroom": 27,
+          "layout": "reduced_422_n74",
+          "op_headroom": 6,
+          "within_standard_p2wsh_limits": true,
+          "wrapped_bytes": 3573,
+          "wrapped_ops": 195,
+          "wrapper": "reserve"
+        },
+        {
+          "byte_headroom": 27,
+          "layout": "reduced_224_n74",
+          "op_headroom": 6,
+          "within_standard_p2wsh_limits": true,
+          "wrapped_bytes": 3573,
+          "wrapped_ops": 195,
+          "wrapper": "reserve"
+        },
+        {
+          "byte_headroom": 769,
+          "layout": "reduced_424_n56",
+          "op_headroom": 0,
+          "within_standard_p2wsh_limits": true,
+          "wrapped_bytes": 2831,
+          "wrapped_ops": 201,
+          "wrapper": "reserve"
+        },
+        {
+          "byte_headroom": 22,
+          "layout": "reduced_422_n74",
+          "op_headroom": 2,
+          "within_standard_p2wsh_limits": true,
+          "wrapped_bytes": 3578,
+          "wrapped_ops": 199,
+          "wrapper": "assertion"
+        },
+        {
+          "byte_headroom": 22,
+          "layout": "reduced_224_n74",
+          "op_headroom": 2,
+          "within_standard_p2wsh_limits": true,
+          "wrapped_bytes": 3578,
+          "wrapped_ops": 199,
+          "wrapper": "assertion"
+        },
+        {
+          "byte_headroom": 1104,
+          "layout": "reduced_424_n48",
+          "op_headroom": 0,
+          "within_standard_p2wsh_limits": true,
+          "wrapped_bytes": 2496,
+          "wrapped_ops": 201,
+          "wrapper": "assertion"
+        }
+      ],
+      "rust_mldsa_bft_audited": {
+        "batch_128_par8_certs_per_sec": 4041.1,
+        "n4_commit_speedup_vs_python": 5.35,
+        "provides_physical_hardware_assurance": false,
+        "q3_verify_speedup_vs_python": 44.22,
+        "q5_verify_speedup_vs_python": 55.03,
+        "rust_n4_commit_median_ms": 30.351,
+        "rust_n4_q3_and_n7_q5_and_handover_independently_verified": true,
+        "rust_n7_commit_median_ms": 35.396,
+        "rust_q3_verify_median_ms": 0.631,
+        "rust_q5_verify_median_ms": 0.845,
+        "simulated_nv_rollback_detected": true
+      },
+      "simulation_and_solver_audit": {
+        "all_sampling_variances_binomial_consistent": true,
+        "best1_exhaustive_zero_recovery_confirmed": true,
+        "draw_by_draw_checked": 104,
+        "draw_by_draw_mismatches": 0,
+        "exact_upstream_422_and_224_reproduced": true,
+        "layouts_audited": 7,
+        "local_cpu_profiles_measured": 7,
+        "local_gpu_8pos_profiles_measured": 5,
+        "measured_vs_extrapolated_strictly_separated": true
+      }
+    },
+    "native_consensus_observations": {
+      "bitvm3_whir_l64_arm1_honest_reorg_passed": true,
+      "bitvm3_whir_l64_arm2_disprove_recovery_passed": true,
+      "boundary_controls_cases": 12,
+      "boundary_unexpected_outcomes": 0,
+      "evidence_layer": "native_core_31_1_regtest",
+      "experimental_pq_consensus_audited": {
+        "active_in_stock_bitcoin_core_31_1": false,
+        "batched_K8192_direct_net_stateless_overhead_pct": {
+          "lightninger": 8.47,
+          "satshedgezero": 4.26
+        },
+        "batched_pool_root_stateful_vs_stateless_vbytes": [
+          246,
+          2129
+        ],
+        "batched_pool_root_tamper_rejected_by_ctv": true,
+        "concurrent_4_batch_recovery_verified": true,
+        "consensus_status": "EXPERIMENTAL_ISOLATED_PQ_CONSENSUS_PROTOTYPE_NOT_BITCOIN_CORE",
+        "core_31_1_reject_reason": "bad-txns-nonstandard-inputs",
+        "ecc_keys_present": 0,
+        "experimental_blocks_mined": 86,
+        "matured_csv_payout_vbytes": 101,
+        "permissionless_disprove_vbytes": 133,
+        "sqlite_wal_crash_recovery_verified": true,
+        "stateful_16_leaf_lifecycle_and_anti_reuse_verified": true,
+        "stateful_counter_provides_physical_hardware_assurance": false,
+        "stateful_shrincs_ctv_vbytes": 207,
+        "stateless_slh_dsa_128s_vbytes": 2090,
+        "stock_core_31_1_rejected_p2mr_v2_spend": true,
+        "tpm2_nv_wear_unbatched_days_vs_batched_years": [
+          2.03,
+          45.6,
+          273.8
+        ],
+        "txhash_dynamic_cpfp_feerate_sat_vb": 249.0,
+        "txhash_dynamic_cpfp_vbytes": 249
+      },
+      "grants_security_certificate": false,
+      "isolated_core31_verified": true,
+      "liveness_v1_censored_disprove_custody_loss_sats": 260000,
+      "liveness_v1_measured_deadline_failures": 5,
+      "liveness_v1_total_trials": 20,
+      "liveness_v2_audited": {
+        "anchors_confirmed": 2,
+        "cohorts": {
+          "reduced_224_n74_L79eq_gpu_300s": {
+            "confirmed_k": 4,
+            "contended_shared_host_trials": 4,
+            "dedicated_unloaded_host_trials": 0,
+            "estimated_unloaded_expected_seconds": 11.81,
+            "independent_clopper_pearson_95_ci": [
+              0.3976,
+              1.0
+            ],
+            "observed_completion_rate": 1.0,
+            "observed_max_confirmed_seconds": 17.719,
+            "observed_median_confirmed_seconds": 12.844,
+            "right_censored_count": 0,
+            "supports_guaranteed_reliability_claim": false,
+            "trials_n": 4
+          },
+          "reduced_422_n74_L80eq_gpu_300s": {
+            "confirmed_k": 3,
+            "contended_shared_host_trials": 4,
+            "dedicated_unloaded_host_trials": 0,
+            "estimated_unloaded_expected_seconds": 18.85,
+            "independent_clopper_pearson_95_ci": [
+              0.1941,
+              0.9937
+            ],
+            "observed_completion_rate": 0.75,
+            "observed_max_confirmed_seconds": 67.969,
+            "observed_median_confirmed_seconds": 17.25,
+            "right_censored_count": 1,
+            "supports_guaranteed_reliability_claim": false,
+            "trials_n": 4
+          }
+        },
+        "contended_host_trials": 15,
+        "dedicated_host_trials": 0,
+        "total_right_censored_deadline_trials": 4,
+        "total_trials": 15
+      },
+      "liveness_v3_replayed": {
+        "cohorts": {
+          "published_L80_standalone_cpu_60s": {
+            "candidate_id": "published_L80_422_n113",
+            "complete_settlement_ex_proof_p50_seconds": 6.6506,
+            "contended_shared_host_trials": 30,
+            "core31_inclusion_p50_seconds": 0.0257,
+            "dedicated_unloaded_host_trials": 0,
+            "disclosure_auth_p50_seconds": 0.0812,
+            "exceeds_95pct_lower_bound": false,
+            "replayed_clopper_pearson_95_ci": [
+              0.8843,
+              1.0
+            ],
+            "replayed_confirmed_k": 30,
+            "replayed_kaplan_meier_grid_survival": {
+              "1": 0.9667,
+              "10": 0.3,
+              "15": 0.1333,
+              "2": 0.9333,
+              "20": 0.0667,
+              "30": 0.0333,
+              "45": 0.0,
+              "5": 0.6333,
+              "60": 0.0
+            },
+            "replayed_right_censored_count": 0,
+            "signing_p50_seconds": 5.8943,
+            "signing_p90_seconds": 17.0313,
+            "supports_guaranteed_reliability_claim": false,
+            "trials_n": 30
+          },
+          "reduced_224_n74_L79eq_gpu_30s": {
+            "candidate_id": "assertion_reduced_224_n74",
+            "complete_settlement_ex_proof_p50_seconds": 19.9467,
+            "contended_shared_host_trials": 30,
+            "core31_inclusion_p50_seconds": 0.1643,
+            "dedicated_unloaded_host_trials": 0,
+            "disclosure_auth_p50_seconds": 0.1696,
+            "exceeds_95pct_lower_bound": false,
+            "replayed_clopper_pearson_95_ci": [
+              0.0082,
+              0.2207
+            ],
+            "replayed_confirmed_k": 2,
+            "replayed_kaplan_meier_grid_survival": {
+              "1": 1.0,
+              "10": 1.0,
+              "15": 1.0,
+              "2": 1.0,
+              "20": 0.9667,
+              "30": 0.9333,
+              "45": 0.9333,
+              "5": 1.0,
+              "60": 0.9333
+            },
+            "replayed_right_censored_count": 28,
+            "signing_p50_seconds": 18.7236,
+            "signing_p90_seconds": 28.2673,
+            "supports_guaranteed_reliability_claim": false,
+            "trials_n": 30
+          },
+          "reduced_422_n74_L80eq_gpu_30s": {
+            "candidate_id": "assertion_reduced_422_n74",
+            "complete_settlement_ex_proof_p50_seconds": null,
+            "contended_shared_host_trials": 30,
+            "core31_inclusion_p50_seconds": null,
+            "dedicated_unloaded_host_trials": 0,
+            "disclosure_auth_p50_seconds": null,
+            "exceeds_95pct_lower_bound": false,
+            "replayed_clopper_pearson_95_ci": [
+              0.0,
+              0.1157
+            ],
+            "replayed_confirmed_k": 0,
+            "replayed_kaplan_meier_grid_survival": {
+              "1": 1.0,
+              "10": 1.0,
+              "15": 1.0,
+              "2": 1.0,
+              "20": 1.0,
+              "30": 1.0,
+              "45": 1.0,
+              "5": 1.0,
+              "60": 1.0
+            },
+            "replayed_right_censored_count": 30,
+            "signing_p50_seconds": null,
+            "signing_p90_seconds": null,
+            "supports_guaranteed_reliability_claim": false,
+            "trials_n": 30
+          }
+        },
+        "dedicated_hardware_available": false,
+        "independent_raw_trial_replay_verified": true,
+        "preregistration_matched": true,
+        "published_L80_standalone_cpu_confirmed": 30,
+        "stage_latency_separation_verified": true,
+        "total_right_censored_trials": 58,
+        "total_trials": 90
+      },
+      "liveness_v4_hardware_gate_and_n72_replayed": {
+        "cpu_n72_exceeds_95pct_lower_bound": true,
+        "cpu_n72_km_p50_seconds": 1.904,
+        "cpu_n72_km_p90_seconds": 6.2546,
+        "cpu_n72_replayed_censored": 0,
+        "cpu_n72_replayed_clopper_pearson_95_ci": [
+          0.9501,
+          1.0
+        ],
+        "cpu_n72_replayed_confirmed_k": 72,
+        "gpu_hardware_gate_clocks_mhz": [
+          180,
+          180
+        ],
+        "gpu_hardware_gate_rate_m_per_s": 16.83,
+        "gpu_hardware_gate_verdict": "BLOCKED_NO_EXCLUSIVE_UNTHROTTLED_GPU",
+        "reduced_gpu_n72_reliability_established": false,
+        "retroactive_v3_km_vs_success_only_separated": true,
+        "throttled_gpu_campaign_repeated": false,
+        "unidentified_outside_followup_enforced": true
+      },
+      "liveness_v5_80w_gpu_independent_replay": {
+        "all_confirmed_authenticated_by_mldsa44_bft": true,
+        "all_right_censored_trials_attributed_to_p8_thermal_latch": true,
+        "cohorts": {
+          "published_L80_422_n113_gpu_80w_control": {
+            "candidate_id": "published_L80_422_n113",
+            "core31_inclusion_p50_seconds": 0.0083,
+            "deadline_budget_seconds": 30.0,
+            "exceeds_95pct_lower_bound": false,
+            "min_observed_survival": 0.0,
+            "mldsa44_bft_p50_seconds": 0.1448,
+            "post_hoc_p8_thermal_latch_diagnostic": {
+              "non_p8_stratum_confirmed_k_of_n": [
+                7,
+                7
+              ],
+              "p8_affected_stratum_confirmed_k_of_n": [
+                3,
+                3
+              ],
+              "post_hoc_diagnostic_does_not_override_intent_to_treat_ci": true,
+              "right_censored_with_pre_or_post_p8_latch": 0,
+              "right_censored_without_p8_latch": 0
+            },
+            "replayed_clopper_pearson_95_ci": [
+              0.6915,
+              1.0
+            ],
+            "replayed_confirmed_k": 10,
+            "replayed_kaplan_meier_quantiles_seconds": {
+              "p25": {
+                "status": "IDENTIFIED",
+                "value": 0.9272
+              },
+              "p50": {
+                "status": "IDENTIFIED",
+                "value": 1.0176
+              },
+              "p75": {
+                "status": "IDENTIFIED",
+                "value": 4.0945
+              },
+              "p90": {
+                "status": "IDENTIFIED",
+                "value": 4.4941
+              },
+              "p95": {
+                "status": "IDENTIFIED",
+                "value": 9.5328
+              }
+            },
+            "replayed_kaplan_meier_survival_within_followup": {
+              "10": 0.0,
+              "15": 0.0,
+              "20": 0.0,
+              "30": 0.0
+            },
+            "replayed_right_censored_count": 0,
+            "success_only_complete_ex_proof_p50_seconds": 1.4052,
+            "success_only_signing_p50_seconds": 1.0176,
+            "success_only_signing_p90_seconds": 4.4941,
+            "trials_n": 10
+          },
+          "reduced_224_n74_L79eq_gpu_80w_n72": {
+            "candidate_id": "assertion_reduced_224_n74",
+            "core31_inclusion_p50_seconds": 0.0076,
+            "deadline_budget_seconds": 120.0,
+            "exceeds_95pct_lower_bound": false,
+            "min_observed_survival": 0.0139,
+            "mldsa44_bft_p50_seconds": 0.1075,
+            "post_hoc_p8_thermal_latch_diagnostic": {
+              "non_p8_stratum_confirmed_k_of_n": [
+                56,
+                56
+              ],
+              "p8_affected_stratum_confirmed_k_of_n": [
+                15,
+                16
+              ],
+              "post_hoc_diagnostic_does_not_override_intent_to_treat_ci": true,
+              "right_censored_with_pre_or_post_p8_latch": 1,
+              "right_censored_without_p8_latch": 0
+            },
+            "replayed_clopper_pearson_95_ci": [
+              0.925,
+              0.9996
+            ],
+            "replayed_confirmed_k": 71,
+            "replayed_kaplan_meier_quantiles_seconds": {
+              "p25": {
+                "status": "IDENTIFIED",
+                "value": 2.204
+              },
+              "p50": {
+                "status": "IDENTIFIED",
+                "value": 5.7106
+              },
+              "p75": {
+                "status": "IDENTIFIED",
+                "value": 18.7132
+              },
+              "p90": {
+                "status": "IDENTIFIED",
+                "value": 46.5309
+              },
+              "p95": {
+                "status": "IDENTIFIED",
+                "value": 77.4522
+              }
+            },
+            "replayed_kaplan_meier_survival_within_followup": {
+              "10": 0.375,
+              "120": 0.0139,
+              "15": 0.3056,
+              "20": 0.1944,
+              "30": 0.1389,
+              "45": 0.1111,
+              "60": 0.0833,
+              "90": 0.0417
+            },
+            "replayed_right_censored_count": 1,
+            "success_only_complete_ex_proof_p50_seconds": 5.9431,
+            "success_only_signing_p50_seconds": 5.7106,
+            "success_only_signing_p90_seconds": 43.5926,
+            "trials_n": 72
+          },
+          "reduced_422_n74_L80eq_gpu_80w_n72": {
+            "candidate_id": "assertion_reduced_422_n74",
+            "core31_inclusion_p50_seconds": 0.0262,
+            "deadline_budget_seconds": 120.0,
+            "exceeds_95pct_lower_bound": false,
+            "min_observed_survival": 0.4028,
+            "mldsa44_bft_p50_seconds": 0.1562,
+            "post_hoc_p8_thermal_latch_diagnostic": {
+              "non_p8_stratum_confirmed_k_of_n": [
+                36,
+                36
+              ],
+              "p8_affected_stratum_confirmed_k_of_n": [
+                7,
+                36
+              ],
+              "post_hoc_diagnostic_does_not_override_intent_to_treat_ci": true,
+              "right_censored_with_pre_or_post_p8_latch": 29,
+              "right_censored_without_p8_latch": 0
+            },
+            "replayed_clopper_pearson_95_ci": [
+              0.475,
+              0.7112
+            ],
+            "replayed_confirmed_k": 43,
+            "replayed_kaplan_meier_quantiles_seconds": {
+              "p25": {
+                "status": "IDENTIFIED",
+                "value": 9.0351
+              },
+              "p50": {
+                "status": "IDENTIFIED",
+                "value": 46.7071
+              },
+              "p75": {
+                "status": "UNIDENTIFIED_BEYOND_FOLLOWUP",
+                "value": null
+              },
+              "p90": {
+                "status": "UNIDENTIFIED_BEYOND_FOLLOWUP",
+                "value": null
+              },
+              "p95": {
+                "status": "UNIDENTIFIED_BEYOND_FOLLOWUP",
+                "value": null
+              }
+            },
+            "replayed_kaplan_meier_survival_within_followup": {
+              "10": 0.7361,
+              "120": 0.4028,
+              "15": 0.6389,
+              "20": 0.5972,
+              "30": 0.5417,
+              "45": 0.5139,
+              "60": 0.4722,
+              "90": 0.4167
+            },
+            "replayed_right_censored_count": 29,
+            "success_only_complete_ex_proof_p50_seconds": 11.6775,
+            "success_only_signing_p50_seconds": 11.3167,
+            "success_only_signing_p90_seconds": 62.6813,
+            "trials_n": 72
+          }
+        },
+        "gpu_hardware_gate_clocks_mhz": [
+          180,
+          1500
+        ],
+        "gpu_hardware_gate_rate_m_per_s": 1001.29,
+        "gpu_hardware_gate_verdict": "EXCLUSIVE_UNTHROTTLED_GPU_VERIFIED",
+        "grants_security_certificate": false,
+        "independent_raw_trial_replay_verified": true,
+        "operator_power_cap_w": 80.0,
+        "preregistration_matched": true,
+        "provides_physical_hardware_monotonic_assurance": false,
+        "reduced_224_n74_exceeds_95pct_lb_at_120s": false,
+        "reduced_422_n74_exceeds_95pct_lb_at_120s": false,
+        "stage_latency_separation_verified": true,
+        "total_confirmed": 124,
+        "total_right_censored": 30,
+        "total_trials": 154,
+        "unidentified_beyond_followup_quantiles_enforced": true,
+        "unidentified_outside_followup_enforced": true
+      },
+      "model_vs_core_consensus_disagreements": 4,
+      "native_pq_comparator_regtest_audited": {
+        "consensus_status_explicitly_simulated": true,
+        "core_31_1_p2mr_spend_rejected": true,
+        "frontrunning_tamper_rejected_by_simulated_ctv": true,
+        "p2mr_spend_reject_reason": "bad-txns-nonstandard-inputs",
+        "permissionless_ctv_disprove_vbytes": 117,
+        "stateful_shrincs_vbytes": 199,
+        "stateless_slh_dsa_128s_vbytes": 2082
+      },
+      "policy_vs_consensus_disagreements": 1,
+      "thermal_reliability_v16_audited": {
+        "all_30_right_censored_trials_retained": true,
+        "grants_security_certificate": false,
+        "hardware_pl_live_switched": false,
+        "independent_autocorr_replayed": true,
+        "projected_60w_70w_avoids_86c_latch": true,
+        "reduced_224_n74_block_bootstrap_ci95": [
+          0.9583,
+          1.0
+        ],
+        "reduced_224_n74_campaign_M16_steady": 0.8374,
+        "reduced_224_n74_cold_start_non_p8_k_of_n": [
+          56,
+          56
+        ],
+        "reduced_224_n74_sustained_claims_per_hour_80w": 183.99,
+        "reduced_422_n74_block_bootstrap_ci95": [
+          0.3889,
+          0.7778
+        ],
+        "reduced_422_n74_campaign_M8_steady": 0.1762,
+        "reduced_422_n74_effective_sample_size_n_eff": 18.4,
+        "reduced_422_n74_max_censored_run": 10,
+        "reduced_422_n74_permutation_p_value": 0.003,
+        "reduced_422_n74_replayed_lag1_autocorr": 0.7019,
+        "reduced_422_n74_sustained_claims_per_hour_80w": 33.18
+      },
+      "v14_gpu_hardware_gate_audited": {
+        "published_L80_gpu_control_m_per_s": null,
+        "redirected_compute_to_cpu_and_formal": true,
+        "throttled_gpu_campaign_repeated": false,
+        "verdict": "BLOCKED_NO_EXCLUSIVE_UNTHROTTLED_GPU"
+      },
+      "v15_gpu_hardware_gate_audited": {
+        "clock_mhz": 202,
+        "host_cpu_simd_flags": [
+          "aes",
+          "avx2",
+          "avx512f",
+          "avx512bw",
+          "avx512vl",
+          "vaes",
+          "vpclmulqdq",
+          "sha_ni"
+        ],
+        "pstate": "P4",
+        "redirected_compute_to_cpu_simd_rust_and_formal": true,
+        "throttled_gpu_campaign_repeated": false,
+        "verdict": "BLOCKED_NO_EXCLUSIVE_UNTHROTTLED_GPU",
+        "vram_used_mib": 12766
+      },
+      "v16_gpu_thermal_gate_audited": {
+        "failure_reasons": [
+          "competing_compute_apps_detected_max=2",
+          "gpu_clock_throttled_max_180MHz_lt_1200MHz",
+          "enforced_power_limit_clamped_15.0W_P8",
+          "nvidia_smi_pl_50_60_70_80W_insufficient_permissions"
+        ],
+        "firmware_thermal_protections_preserved": true,
+        "gate_passed_exclusive_unthrottled_gpu": false,
+        "privileged_escalation_attempted": false,
+        "telemetry_summary": {
+          "clock_mhz_range": [
+            180.0,
+            180.0
+          ],
+          "competing_compute_app_count_range": [
+            2,
+            2
+          ],
+          "enforced_power_limit_w_range": [
+            15.0,
+            15.0
+          ],
+          "gpu_util_pct_range": [
+            100.0,
+            100.0
+          ],
+          "power_draw_w_range": [
+            18.32,
+            18.49
+          ],
+          "temp_c_range": [
+            52.0,
+            52.0
+          ],
+          "vram_used_mib_range": [
+            9137.0,
+            9137.0
+          ]
+        },
+        "throttled_gpu_campaign_repeated": false,
+        "verdict": "BLOCKED_HARDWARE_PREREQUISITES_FAILED_COMPETING_WORKLOAD_AND_TDP_PERMISSIONS"
+      },
+      "wrapper_refinement_controls_total": 19,
+      "wrapper_refinement_minimalif_divergence_observed": true,
+      "wrapper_refinement_negative_rejected": 8,
+      "wrapper_refinement_positive_confirmed": 10,
+      "wrapper_refinement_unexpected_outcomes": 0
+    },
+    "offchain_proof_verification": {
+      "acceleration_v5_audited": {
+        "aes_ni_compiled": true,
+        "best_accelerated_claims_per_min": 8.461,
+        "best_accelerated_config": "W8_SIMD_ZeroAllocRing_16threads",
+        "independent_garbling_domains_preserved_everywhere": true,
+        "multigarble_1x4_claims_per_min": 3.221,
+        "multigarble_2x4_claims_per_min": 4.173,
+        "speedup_over_v14": 4.26,
+        "v14_baseline_claims_per_min": 1.986,
+        "w4_mean_claim_seconds": 33.691,
+        "w4_throughput_claims_per_min": 7.101,
+        "w8_aggregate_mib_per_sec": 484.43,
+        "w8_peak_rss_hwm_mib": 2872.28,
+        "w8_ring_buffers_reused": 109920
+      },
+      "control_ciphertext_mib": 793.56,
+      "control_garble_and_eval_seconds": 85.137,
+      "control_mutations_rejected": 18,
+      "control_nonfree_gates": 52006551,
+      "evidence_layer": "offchain_spartan_whir_proof_verification",
+      "grants_onchain_custody_certificate": false,
+      "license": "GPL-3.0-only",
+      "multiround_execute_nonfree_gates": 224662387,
+      "multiround_mutations_rejected": 7,
+      "multiround_streaming_garble_and_evaluate": {
+        "ciphertext_traffic_bytes": 3602019248,
+        "ciphertext_traffic_gib": 3.3546,
+        "constant_folded_nonfree_gates": 248,
+        "garbled_ciphertexts_exact": 225126203,
+        "honest_accepted": true,
+        "honest_elapsed_seconds": 547.92,
+        "mutated_round0_opening_garbled_rejected": true,
+        "nonfree_gates": 225126451,
+        "overall_peak_rss_kib": 360864,
+        "statement_digest_binding_enabled": true,
+        "wrong_statement_digest_garbled_rejected": true
+      },
+      "offchain_vs_onchain_scope_separated": true,
+      "operational_scheduling_v3_audited": {
+        "channel_buffer_mib": 64.0,
+        "data_oblivious_ciphertext_parity": true,
+        "fifo_all3_makespan_seconds": 164.378,
+        "fifo_all3_queue_waits_seconds": [
+          0.0,
+          52.867,
+          95.757
+        ],
+        "native_prefilter_ciphertext_saved_pct": 33.33,
+        "native_prefilter_gated_makespan_seconds": 111.5,
+        "parallel_k2_contention_slowdown_factor": 1.461,
+        "parallel_k2_makespan_seconds": 81.574,
+        "parallel_k2_peak_rss_hwm_kib": 749388,
+        "parallel_k2_rss_overhead_kib": 377752,
+        "parallel_k2_speedup_factor": 1.367
+      },
+      "pinned_whir_commit": "c206024010dd04d505f89e2802d5b4b87a0e8574",
+      "recursive_batch_v6_audited": {
+        "binary_tree_120bit_K8192_peak_rss_mib": 260.45,
+        "binary_tree_120bit_K8192_proofs_executed": 511,
+        "binary_tree_120bit_K8192_root_proof_bytes": 2244,
+        "binary_tree_120bit_K8192_wall_seconds": 0.039,
+        "in_circuit_recursive_whir_verifier_arithmetized": false,
+        "measured_security_bits_executed": [
+          80,
+          100,
+          120
+        ],
+        "monolithic_120bit_K128_directsparse_nonfree_gates": 353100201,
+        "outer_120bit_garbled_ciphertext_gib": 1.271,
+        "outer_120bit_garbled_streaming_seconds": 7.77,
+        "outer_120bit_garbled_tamper_rejected": true,
+        "outer_120bit_nonfree_gates": 85296441,
+        "projected_security_bits_not_yet_executable": [
+          128
+        ],
+        "requested_128bit_rejected_security_above_maximum": true,
+        "spartan_whir_max_security_bits": 123
+      },
+      "streaming_perf_v2_audited": {
+        "backpressure_dominant_bottlenecks": {
+          "deep_cap256_64mib": "GARBLER_PRODUCER_BOUND",
+          "medium_cap32_8mib": "GARBLER_PRODUCER_BOUND",
+          "tight_cap4_1mib": "GARBLER_PRODUCER_BOUND"
+        },
+        "data_oblivious_ciphertext_parity": true,
+        "matched_honest_wall_seconds": 266.502,
+        "matched_mutated_opening_wall_seconds": 199.255,
+        "matched_wrong_stmt_wall_seconds": 220.714,
+        "native_fastpath_honest_ms": 2.653,
+        "native_fastpath_reject_ms": 0.467,
+        "streaming_overall_peak_rss_kib": 324288,
+        "streaming_vs_materialized_ram_reduction_factor": 11.85
+      },
+      "tests_failed": 0,
+      "tests_passed": 4,
+      "throughput_scaling_v4_audited": {
+        "batch_sizes_covered": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "halfgate_ciphertext_sharing_forbidden": true,
+        "k32_ciphertext_saved_pct": 75.0,
+        "k32_fifo_all_garbled_seconds": 2493.728,
+        "k32_parallel_prefilter_gated_seconds": 241.704,
+        "k32_parallel_prefilter_speedup_vs_fifo": 10.317,
+        "total_live_ciphertext_traffic_gib": 53.6736,
+        "total_live_garbled_claims_executed": 16,
+        "w8_contention_slowdown": 2.956,
+        "w8_throughput_speedup_vs_w1": 2.58
+      },
+      "total_adversarial_mutations_rejected": 25
+    }
+  },
+  "four_axis_arena_verdict": {
+    "axis_1_structural_compatibility": {
+      "all_six_fit_standard_p2wsh": true,
+      "exact_candidate_identities_verified": true,
+      "grants_liveness_guarantee": false,
+      "grants_safety_guarantee": false,
+      "grants_security_certificate": false,
+      "verdict": "PASS_STANDARD_P2WSH_REDUCED_POOLS_ONLY",
+      "wrapper_refinement_19_controls_passed": true
+    },
+    "axis_2_measured_liveness": {
+      "estimated_vs_observed_strictly_separated": true,
+      "grants_safety_guarantee": false,
+      "grants_security_certificate": false,
+      "liveness_v1_deadline_failures": 5,
+      "liveness_v2_audited": {
+        "anchors_confirmed": 2,
+        "cohorts": {
+          "reduced_224_n74_L79eq_gpu_300s": {
+            "confirmed_k": 4,
+            "contended_shared_host_trials": 4,
+            "dedicated_unloaded_host_trials": 0,
+            "estimated_unloaded_expected_seconds": 11.81,
+            "independent_clopper_pearson_95_ci": [
+              0.3976,
+              1.0
+            ],
+            "observed_completion_rate": 1.0,
+            "observed_max_confirmed_seconds": 17.719,
+            "observed_median_confirmed_seconds": 12.844,
+            "right_censored_count": 0,
+            "supports_guaranteed_reliability_claim": false,
+            "trials_n": 4
+          },
+          "reduced_422_n74_L80eq_gpu_300s": {
+            "confirmed_k": 3,
+            "contended_shared_host_trials": 4,
+            "dedicated_unloaded_host_trials": 0,
+            "estimated_unloaded_expected_seconds": 18.85,
+            "independent_clopper_pearson_95_ci": [
+              0.1941,
+              0.9937
+            ],
+            "observed_completion_rate": 0.75,
+            "observed_max_confirmed_seconds": 67.969,
+            "observed_median_confirmed_seconds": 17.25,
+            "right_censored_count": 1,
+            "supports_guaranteed_reliability_claim": false,
+            "trials_n": 4
+          }
+        },
+        "contended_host_trials": 15,
+        "dedicated_host_trials": 0,
+        "total_right_censored_deadline_trials": 4,
+        "total_trials": 15
+      },
+      "liveness_v3_independent_replay": {
+        "cohorts": {
+          "published_L80_standalone_cpu_60s": {
+            "candidate_id": "published_L80_422_n113",
+            "complete_settlement_ex_proof_p50_seconds": 6.6506,
+            "contended_shared_host_trials": 30,
+            "core31_inclusion_p50_seconds": 0.0257,
+            "dedicated_unloaded_host_trials": 0,
+            "disclosure_auth_p50_seconds": 0.0812,
+            "exceeds_95pct_lower_bound": false,
+            "replayed_clopper_pearson_95_ci": [
+              0.8843,
+              1.0
+            ],
+            "replayed_confirmed_k": 30,
+            "replayed_kaplan_meier_grid_survival": {
+              "1": 0.9667,
+              "10": 0.3,
+              "15": 0.1333,
+              "2": 0.9333,
+              "20": 0.0667,
+              "30": 0.0333,
+              "45": 0.0,
+              "5": 0.6333,
+              "60": 0.0
+            },
+            "replayed_right_censored_count": 0,
+            "signing_p50_seconds": 5.8943,
+            "signing_p90_seconds": 17.0313,
+            "supports_guaranteed_reliability_claim": false,
+            "trials_n": 30
+          },
+          "reduced_224_n74_L79eq_gpu_30s": {
+            "candidate_id": "assertion_reduced_224_n74",
+            "complete_settlement_ex_proof_p50_seconds": 19.9467,
+            "contended_shared_host_trials": 30,
+            "core31_inclusion_p50_seconds": 0.1643,
+            "dedicated_unloaded_host_trials": 0,
+            "disclosure_auth_p50_seconds": 0.1696,
+            "exceeds_95pct_lower_bound": false,
+            "replayed_clopper_pearson_95_ci": [
+              0.0082,
+              0.2207
+            ],
+            "replayed_confirmed_k": 2,
+            "replayed_kaplan_meier_grid_survival": {
+              "1": 1.0,
+              "10": 1.0,
+              "15": 1.0,
+              "2": 1.0,
+              "20": 0.9667,
+              "30": 0.9333,
+              "45": 0.9333,
+              "5": 1.0,
+              "60": 0.9333
+            },
+            "replayed_right_censored_count": 28,
+            "signing_p50_seconds": 18.7236,
+            "signing_p90_seconds": 28.2673,
+            "supports_guaranteed_reliability_claim": false,
+            "trials_n": 30
+          },
+          "reduced_422_n74_L80eq_gpu_30s": {
+            "candidate_id": "assertion_reduced_422_n74",
+            "complete_settlement_ex_proof_p50_seconds": null,
+            "contended_shared_host_trials": 30,
+            "core31_inclusion_p50_seconds": null,
+            "dedicated_unloaded_host_trials": 0,
+            "disclosure_auth_p50_seconds": null,
+            "exceeds_95pct_lower_bound": false,
+            "replayed_clopper_pearson_95_ci": [
+              0.0,
+              0.1157
+            ],
+            "replayed_confirmed_k": 0,
+            "replayed_kaplan_meier_grid_survival": {
+              "1": 1.0,
+              "10": 1.0,
+              "15": 1.0,
+              "2": 1.0,
+              "20": 1.0,
+              "30": 1.0,
+              "45": 1.0,
+              "5": 1.0,
+              "60": 1.0
+            },
+            "replayed_right_censored_count": 30,
+            "signing_p50_seconds": null,
+            "signing_p90_seconds": null,
+            "supports_guaranteed_reliability_claim": false,
+            "trials_n": 30
+          }
+        },
+        "dedicated_hardware_available": false,
+        "independent_raw_trial_replay_verified": true,
+        "preregistration_matched": true,
+        "published_L80_standalone_cpu_confirmed": 30,
+        "stage_latency_separation_verified": true,
+        "total_right_censored_trials": 58,
+        "total_trials": 90
+      },
+      "liveness_v4_hardware_gate_and_n72_replayed": {
+        "cpu_n72_exceeds_95pct_lower_bound": true,
+        "cpu_n72_km_p50_seconds": 1.904,
+        "cpu_n72_km_p90_seconds": 6.2546,
+        "cpu_n72_replayed_censored": 0,
+        "cpu_n72_replayed_clopper_pearson_95_ci": [
+          0.9501,
+          1.0
+        ],
+        "cpu_n72_replayed_confirmed_k": 72,
+        "gpu_hardware_gate_clocks_mhz": [
+          180,
+          180
+        ],
+        "gpu_hardware_gate_rate_m_per_s": 16.83,
+        "gpu_hardware_gate_verdict": "BLOCKED_NO_EXCLUSIVE_UNTHROTTLED_GPU",
+        "reduced_gpu_n72_reliability_established": false,
+        "retroactive_v3_km_vs_success_only_separated": true,
+        "throttled_gpu_campaign_repeated": false,
+        "unidentified_outside_followup_enforced": true
+      },
+      "liveness_v5_80w_gpu_independent_replay": {
+        "all_confirmed_authenticated_by_mldsa44_bft": true,
+        "all_right_censored_trials_attributed_to_p8_thermal_latch": true,
+        "cohorts": {
+          "published_L80_422_n113_gpu_80w_control": {
+            "candidate_id": "published_L80_422_n113",
+            "core31_inclusion_p50_seconds": 0.0083,
+            "deadline_budget_seconds": 30.0,
+            "exceeds_95pct_lower_bound": false,
+            "min_observed_survival": 0.0,
+            "mldsa44_bft_p50_seconds": 0.1448,
+            "post_hoc_p8_thermal_latch_diagnostic": {
+              "non_p8_stratum_confirmed_k_of_n": [
+                7,
+                7
+              ],
+              "p8_affected_stratum_confirmed_k_of_n": [
+                3,
+                3
+              ],
+              "post_hoc_diagnostic_does_not_override_intent_to_treat_ci": true,
+              "right_censored_with_pre_or_post_p8_latch": 0,
+              "right_censored_without_p8_latch": 0
+            },
+            "replayed_clopper_pearson_95_ci": [
+              0.6915,
+              1.0
+            ],
+            "replayed_confirmed_k": 10,
+            "replayed_kaplan_meier_quantiles_seconds": {
+              "p25": {
+                "status": "IDENTIFIED",
+                "value": 0.9272
+              },
+              "p50": {
+                "status": "IDENTIFIED",
+                "value": 1.0176
+              },
+              "p75": {
+                "status": "IDENTIFIED",
+                "value": 4.0945
+              },
+              "p90": {
+                "status": "IDENTIFIED",
+                "value": 4.4941
+              },
+              "p95": {
+                "status": "IDENTIFIED",
+                "value": 9.5328
+              }
+            },
+            "replayed_kaplan_meier_survival_within_followup": {
+              "10": 0.0,
+              "15": 0.0,
+              "20": 0.0,
+              "30": 0.0
+            },
+            "replayed_right_censored_count": 0,
+            "success_only_complete_ex_proof_p50_seconds": 1.4052,
+            "success_only_signing_p50_seconds": 1.0176,
+            "success_only_signing_p90_seconds": 4.4941,
+            "trials_n": 10
+          },
+          "reduced_224_n74_L79eq_gpu_80w_n72": {
+            "candidate_id": "assertion_reduced_224_n74",
+            "core31_inclusion_p50_seconds": 0.0076,
+            "deadline_budget_seconds": 120.0,
+            "exceeds_95pct_lower_bound": false,
+            "min_observed_survival": 0.0139,
+            "mldsa44_bft_p50_seconds": 0.1075,
+            "post_hoc_p8_thermal_latch_diagnostic": {
+              "non_p8_stratum_confirmed_k_of_n": [
+                56,
+                56
+              ],
+              "p8_affected_stratum_confirmed_k_of_n": [
+                15,
+                16
+              ],
+              "post_hoc_diagnostic_does_not_override_intent_to_treat_ci": true,
+              "right_censored_with_pre_or_post_p8_latch": 1,
+              "right_censored_without_p8_latch": 0
+            },
+            "replayed_clopper_pearson_95_ci": [
+              0.925,
+              0.9996
+            ],
+            "replayed_confirmed_k": 71,
+            "replayed_kaplan_meier_quantiles_seconds": {
+              "p25": {
+                "status": "IDENTIFIED",
+                "value": 2.204
+              },
+              "p50": {
+                "status": "IDENTIFIED",
+                "value": 5.7106
+              },
+              "p75": {
+                "status": "IDENTIFIED",
+                "value": 18.7132
+              },
+              "p90": {
+                "status": "IDENTIFIED",
+                "value": 46.5309
+              },
+              "p95": {
+                "status": "IDENTIFIED",
+                "value": 77.4522
+              }
+            },
+            "replayed_kaplan_meier_survival_within_followup": {
+              "10": 0.375,
+              "120": 0.0139,
+              "15": 0.3056,
+              "20": 0.1944,
+              "30": 0.1389,
+              "45": 0.1111,
+              "60": 0.0833,
+              "90": 0.0417
+            },
+            "replayed_right_censored_count": 1,
+            "success_only_complete_ex_proof_p50_seconds": 5.9431,
+            "success_only_signing_p50_seconds": 5.7106,
+            "success_only_signing_p90_seconds": 43.5926,
+            "trials_n": 72
+          },
+          "reduced_422_n74_L80eq_gpu_80w_n72": {
+            "candidate_id": "assertion_reduced_422_n74",
+            "core31_inclusion_p50_seconds": 0.0262,
+            "deadline_budget_seconds": 120.0,
+            "exceeds_95pct_lower_bound": false,
+            "min_observed_survival": 0.4028,
+            "mldsa44_bft_p50_seconds": 0.1562,
+            "post_hoc_p8_thermal_latch_diagnostic": {
+              "non_p8_stratum_confirmed_k_of_n": [
+                36,
+                36
+              ],
+              "p8_affected_stratum_confirmed_k_of_n": [
+                7,
+                36
+              ],
+              "post_hoc_diagnostic_does_not_override_intent_to_treat_ci": true,
+              "right_censored_with_pre_or_post_p8_latch": 29,
+              "right_censored_without_p8_latch": 0
+            },
+            "replayed_clopper_pearson_95_ci": [
+              0.475,
+              0.7112
+            ],
+            "replayed_confirmed_k": 43,
+            "replayed_kaplan_meier_quantiles_seconds": {
+              "p25": {
+                "status": "IDENTIFIED",
+                "value": 9.0351
+              },
+              "p50": {
+                "status": "IDENTIFIED",
+                "value": 46.7071
+              },
+              "p75": {
+                "status": "UNIDENTIFIED_BEYOND_FOLLOWUP",
+                "value": null
+              },
+              "p90": {
+                "status": "UNIDENTIFIED_BEYOND_FOLLOWUP",
+                "value": null
+              },
+              "p95": {
+                "status": "UNIDENTIFIED_BEYOND_FOLLOWUP",
+                "value": null
+              }
+            },
+            "replayed_kaplan_meier_survival_within_followup": {
+              "10": 0.7361,
+              "120": 0.4028,
+              "15": 0.6389,
+              "20": 0.5972,
+              "30": 0.5417,
+              "45": 0.5139,
+              "60": 0.4722,
+              "90": 0.4167
+            },
+            "replayed_right_censored_count": 29,
+            "success_only_complete_ex_proof_p50_seconds": 11.6775,
+            "success_only_signing_p50_seconds": 11.3167,
+            "success_only_signing_p90_seconds": 62.6813,
+            "trials_n": 72
+          }
+        },
+        "gpu_hardware_gate_clocks_mhz": [
+          180,
+          1500
+        ],
+        "gpu_hardware_gate_rate_m_per_s": 1001.29,
+        "gpu_hardware_gate_verdict": "EXCLUSIVE_UNTHROTTLED_GPU_VERIFIED",
+        "grants_security_certificate": false,
+        "independent_raw_trial_replay_verified": true,
+        "operator_power_cap_w": 80.0,
+        "preregistration_matched": true,
+        "provides_physical_hardware_monotonic_assurance": false,
+        "reduced_224_n74_exceeds_95pct_lb_at_120s": false,
+        "reduced_422_n74_exceeds_95pct_lb_at_120s": false,
+        "stage_latency_separation_verified": true,
+        "total_confirmed": 124,
+        "total_right_censored": 30,
+        "total_trials": 154,
+        "unidentified_beyond_followup_quantiles_enforced": true,
+        "unidentified_outside_followup_enforced": true
+      },
+      "min_all_success_n_for_95pct_lower_bound": 72,
+      "signing_strictly_separated_from_complete_settlement_latency": true,
+      "success_only_strictly_separated_from_km_cohort_quantiles": true,
+      "thermal_reliability_v16_audited": {
+        "all_30_right_censored_trials_retained": true,
+        "grants_security_certificate": false,
+        "hardware_pl_live_switched": false,
+        "independent_autocorr_replayed": true,
+        "projected_60w_70w_avoids_86c_latch": true,
+        "reduced_224_n74_block_bootstrap_ci95": [
+          0.9583,
+          1.0
+        ],
+        "reduced_224_n74_campaign_M16_steady": 0.8374,
+        "reduced_224_n74_cold_start_non_p8_k_of_n": [
+          56,
+          56
+        ],
+        "reduced_224_n74_sustained_claims_per_hour_80w": 183.99,
+        "reduced_422_n74_block_bootstrap_ci95": [
+          0.3889,
+          0.7778
+        ],
+        "reduced_422_n74_campaign_M8_steady": 0.1762,
+        "reduced_422_n74_effective_sample_size_n_eff": 18.4,
+        "reduced_422_n74_max_censored_run": 10,
+        "reduced_422_n74_permutation_p_value": 0.003,
+        "reduced_422_n74_replayed_lag1_autocorr": 0.7019,
+        "reduced_422_n74_sustained_claims_per_hour_80w": 33.18
+      },
+      "unidentified_outside_followup_enforced": true,
+      "v14_gpu_hardware_gate_audited": {
+        "published_L80_gpu_control_m_per_s": null,
+        "redirected_compute_to_cpu_and_formal": true,
+        "throttled_gpu_campaign_repeated": false,
+        "verdict": "BLOCKED_NO_EXCLUSIVE_UNTHROTTLED_GPU"
+      },
+      "v15_gpu_hardware_gate_audited": {
+        "clock_mhz": 202,
+        "host_cpu_simd_flags": [
+          "aes",
+          "avx2",
+          "avx512f",
+          "avx512bw",
+          "avx512vl",
+          "vaes",
+          "vpclmulqdq",
+          "sha_ni"
+        ],
+        "pstate": "P4",
+        "redirected_compute_to_cpu_simd_rust_and_formal": true,
+        "throttled_gpu_campaign_repeated": false,
+        "verdict": "BLOCKED_NO_EXCLUSIVE_UNTHROTTLED_GPU",
+        "vram_used_mib": 12766
+      },
+      "v16_gpu_thermal_gate_audited": {
+        "failure_reasons": [
+          "competing_compute_apps_detected_max=2",
+          "gpu_clock_throttled_max_180MHz_lt_1200MHz",
+          "enforced_power_limit_clamped_15.0W_P8",
+          "nvidia_smi_pl_50_60_70_80W_insufficient_permissions"
+        ],
+        "firmware_thermal_protections_preserved": true,
+        "gate_passed_exclusive_unthrottled_gpu": false,
+        "privileged_escalation_attempted": false,
+        "telemetry_summary": {
+          "clock_mhz_range": [
+            180.0,
+            180.0
+          ],
+          "competing_compute_app_count_range": [
+            2,
+            2
+          ],
+          "enforced_power_limit_w_range": [
+            15.0,
+            15.0
+          ],
+          "gpu_util_pct_range": [
+            100.0,
+            100.0
+          ],
+          "power_draw_w_range": [
+            18.32,
+            18.49
+          ],
+          "temp_c_range": [
+            52.0,
+            52.0
+          ],
+          "vram_used_mib_range": [
+            9137.0,
+            9137.0
+          ]
+        },
+        "throttled_gpu_campaign_repeated": false,
+        "verdict": "BLOCKED_HARDWARE_PREREQUISITES_FAILED_COMPETING_WORKLOAD_AND_TDP_PERMISSIONS"
+      },
+      "verdict": "PUBLISHED_CPU_N72_PASSES_95PCT_LB_AND_80W_GPU_CORRELATED_THERMAL_HYSTERESIS_QUALIFIED"
+    },
+    "axis_3_conditional_settlement_safety": {
+      "batch_dlc_conservation_and_isolation_verified": true,
+      "batched_settlement_and_stateful_counter_proved": true,
+      "bft_n4_q3_and_n7_q5_ed25519_independently_verified": true,
+      "bft_quorum_intersection_and_reconfiguration_proved": true,
+      "correlated_thermal_batch_theorems_proved": true,
+      "cumulative_reorg_and_premise_audit_proved": true,
+      "end_to_end_sim_safety_and_completion_separated": true,
+      "experimental_pq_consensus_strictly_separated_from_stock_core": true,
+      "global_chain_parameterized_finality_and_coupling_proved": true,
+      "grants_security_certificate": false,
+      "inclusion_and_finality_assumptions_required_in_both_stock_and_softfork": true,
+      "lean_125_theorems_sorry_free": true,
+      "lean_140_theorems_sorry_free": true,
+      "modeled_architectures_scope_restricted": true,
+      "native_pq_comparator_simulated_consensus_explicitly_labeled": true,
+      "pq_bft_mldsa44_and_slhdsa_independently_verified": true,
+      "regtest_260k_censorship_regression_formalized": true,
+      "rust_mldsa44_bft_independently_verified": true,
+      "simulated_monotonic_counter_provides_physical_hardware_assurance": false,
+      "stock_consensus_permissionless_slashing_achieved_in_modeled_designs": false,
+      "verdict": "CORRELATED_THERMAL_BATCHED_RECURSIVE_AND_PERSISTENT_PQ_FRONTIER_ESTABLISHED_CONDITIONAL_ON_HW_COUNTER_AND_FINALITY"
+    },
+    "axis_4_cryptographic_assurance": {
+      "arena_native_pq_certificates_granted": 0,
+      "arena_unverified_count": 6,
+      "candidates_evaluated": 6,
+      "exact_candidate_identities_verified": true,
+      "offchain_whir_streaming_does_not_certify_onchain_custody": true,
+      "quantum_claim_hygiene_verified": true,
+      "verdict": "UNVERIFIED"
+    }
+  },
+  "native_consensus_comparator_track": {
+    "experimental_pq_consensus_audited": {
+      "active_in_stock_bitcoin_core_31_1": false,
+      "batched_K8192_direct_net_stateless_overhead_pct": {
+        "lightninger": 8.47,
+        "satshedgezero": 4.26
+      },
+      "batched_pool_root_stateful_vs_stateless_vbytes": [
+        246,
+        2129
+      ],
+      "batched_pool_root_tamper_rejected_by_ctv": true,
+      "concurrent_4_batch_recovery_verified": true,
+      "consensus_status": "EXPERIMENTAL_ISOLATED_PQ_CONSENSUS_PROTOTYPE_NOT_BITCOIN_CORE",
+      "core_31_1_reject_reason": "bad-txns-nonstandard-inputs",
+      "ecc_keys_present": 0,
+      "experimental_blocks_mined": 86,
+      "matured_csv_payout_vbytes": 101,
+      "permissionless_disprove_vbytes": 133,
+      "sqlite_wal_crash_recovery_verified": true,
+      "stateful_16_leaf_lifecycle_and_anti_reuse_verified": true,
+      "stateful_counter_provides_physical_hardware_assurance": false,
+      "stateful_shrincs_ctv_vbytes": 207,
+      "stateless_slh_dsa_128s_vbytes": 2090,
+      "stock_core_31_1_rejected_p2mr_v2_spend": true,
+      "tpm2_nv_wear_unbatched_days_vs_batched_years": [
+        2.03,
+        45.6,
+        273.8
+      ],
+      "txhash_dynamic_cpfp_feerate_sat_vb": 249.0,
+      "txhash_dynamic_cpfp_vbytes": 249
+    },
+    "grants_stock_consensus_certificate": false,
+    "proposed_native_pq_remaining_assumptions_count": 5,
+    "track_verdict": "ISOLATED_EXPERIMENTAL_PROTOTYPE_VERIFIED_STRICTLY_SEPARATE_FROM_STOCK_CORE_31_1"
+  },
+  "overall_arena_verdict": {
+    "all_six_wrappers_unverified": true,
+    "anti_self_certification_control_passed": true,
+    "arena_settlement_feasibility_verdict": "SCALABLE_BATCH_AND_NATIVE_PQ_FRONTIER_ESTABLISHED_STOCK_WRAPPERS_CRYPTOGRAPHICALLY_UNVERIFIED",
+    "native_pq_certificates_granted": 0,
+    "reduced_wrappers_cryptographic_qualification": "UNVERIFIED"
+  },
+  "pinned_bundle": {
+    "bundle_content_sha256": "fa2199394beb9bfb47189a80e1b4f52d2cd1068bbfde4d8bc4fad9b5e4eef24a",
+    "file_sha256": "081b90e779ab02b3678015337c7f2ab8e3edd96080c0280e270363ef30d90cf2",
+    "pinned_whir_commit": "c206024010dd04d505f89e2802d5b4b87a0e8574",
+    "producer_code_commit": "0a5ebc6fb46749346893619a57c92711173d8d65",
+    "source_commit": "07cb0048101ba7749f17a1217bd5df0972eab818",
+    "source_repository": "https://github.com/patrickdugan/EspressoVM",
+    "upstream_pqsb_commit": "3580b122962cca4089b92ae11cbd0ab1791682c5"
+  },
+  "reproducible_negative_results": [
+    {
+      "finding": "0/40 published Espresso PQSB SegWit profiles fit direct two-branch reserve/assertion wrappers under 201 ops and 3,600 B.",
+      "id": "NEG-01-published-wrapper-overflow",
+      "reproduced": true
+    },
+    {
+      "finding": "Upstream qsb2/model.py accepts 4 five-byte numeric operand scripts that Bitcoin Core 31.1 consensus rejects, and fails to model wrapper OP_IF (`opcode 63 not modelled`); negative-zero OP_PICK fails mempool policy but passes block consensus.",
+      "id": "NEG-02-python-model-vs-core31-consensus-divergence",
+      "reproduced": true
+    },
+    {
+      "finding": "Independent non-linearizable local disclosure registries permit conflicting spend reservations on the same commitment pool.",
+      "id": "NEG-03-split-brain-disclosure-conflict",
+      "reproduced": true
+    },
+    {
+      "finding": "Shrinking 9-position 424 layout to n=48 for assertion wrapper collapses 3-seed count.cc kept survival to 1.43% and multiplies expected signing trials by 2,292.6x (+11.16 bits).",
+      "id": "NEG-04-reduced-pool-n48-signing-blowup",
+      "reproduced": true
+    },
+    {
+      "finding": "Without keyless covenants, unauthenticated BitVM3 disprove hash-locks risk mempool front-running theft, while PQSB-gating makes slashing permissioned and enters the unverified reduced-pool frontier.",
+      "id": "NEG-05-stock-consensus-permissionless-disprove-dilemma",
+      "reproduced": true
+    },
+    {
+      "finding": "Planted bundle asserting VERIFIED + all-checked PQ-RACE claims + unconditional Lean arrangement without concrete quantum security or full Core EvalScript refinement is downgraded to UNVERIFIED by BitVMArena.",
+      "id": "NEG-06-anti-self-certification-rejection",
+      "reproduced": true
+    },
+    {
+      "finding": "Exhaustive BEST=1 tag selection produces 100% identical kept histograms to BEST=0 first-fit across all 7 layouts (zero kept recovery possible).",
+      "id": "NEG-07-best1-exhaustive-zero-recovery",
+      "reproduced": true
+    },
+    {
+      "finding": "Core 31.1 exhibits SegWit v0 MINIMALIF policy-vs-consensus divergence and records right-censored deadline failures across EspressoVM-10/11/12 campaigns.",
+      "id": "NEG-08-core31-minimalif-and-deadline-censoring",
+      "reproduced": true
+    },
+    {
+      "finding": "Live Core 31.1 6-block miner censorship of a mempool-valid disprove recovery spend causes direct 260,000-sat principal diversion and is formalized in both ContestedInclusion.lean and SmallStepSettlement.lean.",
+      "id": "NEG-09-censored-disprove-causes-custody-loss-formalized",
+      "reproduced": true
+    },
+    {
+      "finding": "In-script 1-of-3 P2WSH watchers overflow stock limits (8,066 B / 609 ops), while Taproot/Tapscript NUMS key paths remain vulnerable to quantum ECDLP.",
+      "id": "NEG-10-inscript-multiwatcher-and-taproot-nums-blocked",
+      "reproduced": true
+    },
+    {
+      "finding": "Silent storage rollback on 1 intersecting replica (N=3, Q=2) and non-intersecting partitioned quorums (N=4, Q=2) both permit conflicting spends on the same domain (proved in ReplicatedDisclosure.lean and Python audit).",
+      "id": "NEG-11-replicated-rollback-and-split-brain-break-consistency",
+      "reproduced": true
+    },
+    {
+      "finding": "Segregated standalone n=113 recovery custody removes reduced-pool grinding and shared recovery pools, yet remains blocked at the assertion handoff under stock consensus without CTV/TXHASH or a trusted non-front-running relay.",
+      "id": "NEG-12-segregated-recovery-blocked-without-covenant",
+      "reproduced": true
+    },
+    {
+      "finding": "End-to-end streaming GarbleMode + EvaluateMode on the pinned multi-round Spartan-WHIR verifier rejects both wrong statement-digest bindings and mutated round0 openings with garbled reject_label, strictly off-chain.",
+      "id": "NEG-13-whir-multiround-streaming-statement-and-mutation-rejected",
+      "reproduced": true
+    },
+    {
+      "finding": "SmallStepSettlement.lean derives step-by-step 6-block 260,000-sat censorship diversion, reorg eviction of tentative recovery confirmations, and concurrent multi-claim policy isolation where censorship on Claim A never corrupts Claim B.",
+      "id": "NEG-14-smallstep-censorship-reorg-and-multiclaim-isolation",
+      "reproduced": true
+    },
+    {
+      "finding": "Live 3-process CFT disclosure authority proves silent full-volume snapshot rollback on an intersecting replica without peer anti-entropy permits conflicting commit S2 != S1, and explicitly cannot claim Byzantine fault tolerance.",
+      "id": "NEG-15-multiprocess-software-only-blind-rollback-limit",
+      "reproduced": true
+    },
+    {
+      "finding": "Matched streaming GarbleMode + EvaluateMode emits identical 3.3546 GiB ciphertexts across honest, wrong-statement, and mutated-opening proofs with measured backpressure and native fast-path pre-filtering strictly off-chain.",
+      "id": "NEG-16-whir-v2-data-oblivious-matched-rejects-offchain-only",
+      "reproduced": true
+    },
+    {
+      "finding": "GlobalChainSettlement.lean proves exact depth-k reorgs evict k-confirmed recoveries, correlated reorgs simultaneously evict multiple concurrent claims, and finite blockCapacity=1 couples concurrent pre-maturity liveness even while per-claim safety stays isolated.",
+      "id": "NEG-17-global-chain-depth-k-reorg-and-capacity-coupling",
+      "reproduced": true
+    },
+    {
+      "finding": "ByzantineDisclosure.lean and live multi-process Ed25519 clusters prove N=3/Q=2 breaks under f=1 equivocator, N=4/Q=3 breaks under 2>f equivocators, and simulated monotonic storage provides zero physical TPM/HSM hardware assurance.",
+      "id": "NEG-18-bft-equivocation-n3-and-exceeding-f-bounds",
+      "reproduced": true
+    },
+    {
+      "finding": "Dedicated GPU hardware gate caught 180 MHz throttling and blocked repeating the throttled reduced-wrapper campaign; retroactive KM audit marks censored cohort quantiles UNIDENTIFIED_BEYOND_FOLLOWUP and post-followup survival UNIDENTIFIED_OUTSIDE_OBSERVED_FOLLOWUP.",
+      "id": "NEG-19-gpu-hardware-gate-blocked-and-km-unidentified-followup",
+      "reproduced": true
+    },
+    {
+      "finding": "64 MiB streaming across simultaneous synthetic claims incurs linear FIFO queueing wait without native pre-filtering and measurable shared-host contention/RSS overhead under parallel K=2 disputes, strictly off-chain.",
+      "id": "NEG-20-whir-64mib-multi-claim-queueing-and-contention-offchain-only",
+      "reproduced": true
+    },
+    {
+      "finding": "CumulativeFinality.lean proves two consecutive depth-1 reorgs break per-step GlobalReachBounded 2 (260,000-sat diversion), EspressoVM-13 hnoCompoundBelow was strictly over-strengthened, and M > W*B concurrent claims guarantee >= M - W*B unconfirmed claims even with zero censorship.",
+      "id": "NEG-21-cumulative-shallow-reorgs-and-wblock-capacity-pigeonhole",
+      "reproduced": true
+    },
+    {
+      "finding": "Replacing Ed25519 with independently verified NIST ML-DSA-44 and SLH-DSA-SHA2-128f/s increases N=4/N=7 cert sizes by 8.1x-56.6x while simulated monotonic storage still provides zero physical TPM/HSM hardware assurance.",
+      "id": "NEG-22-pq-bft-cert-overhead-and-simulated-monotonic-storage",
+      "reproduced": true
+    },
+    {
+      "finding": "Stock Bitcoin Core 31.1 rejects spending a SegWit v2 P2MR output under -acceptnonstdtxn=0; simulated BIP-119 CTV rejects 260,000-sat front-running destination tamper while stateless SLH-DSA-128s incurs 2,082 vB (200.2% of principal at 250 sat/vB).",
+      "id": "NEG-23-core31-p2mr-nonactivation-and-ctv-tamper-rejection",
+      "reproduced": true
+    },
+    {
+      "finding": "Across K=1..32 WHIR scaling, half-gate ciphertexts remain cryptographically non-reusable (26.84 GiB irreducible floor for 8 disputes, 2.96x W=8 contention), and B=1 L1 block-capacity starvation degrades both stock and soft-fork architectures equally.",
+      "id": "NEG-24-whir-k32-ciphertext-nonreusability-and-shared-capacity-starvation",
+      "reproduced": true
+    },
+    {
+      "finding": "Stock Bitcoin Core 31.1 rejects experimental SegWit v2 P2MR spends (`bad-txns-nonstandard-inputs`); in the isolated experimental PQ consensus prototype, CTV/TXHASH reject destination/output tampering, premature CSV is rejected, and rolled-back stateful SHRINCS leaf reuse & 17th-leaf overspending are blocked.",
+      "id": "NEG-25-experimental-p2mr-rejected-by-stock-core-and-stateful-reuse-blocked",
+      "reproduced": true
+    },
+    {
+      "finding": "At K=8,192 synthetic trades, individual stock EspressoVM requires 35.12 full Bitcoin blocks (4,287 vB/trade), and unfolded native PQ batching misses Lightninger's 12-block stress dispute margin (5,831 s for 820 disputed leaves) even at 8.46 claims/min, motivating O(1) recursive WHIR (recursive prover explicitly labeled modeled).",
+      "id": "NEG-26-unfolded-batch-dlc-misses-lightninger-12blk-window-and-stock-needs-35-blocks",
+      "reproduced": true
+    },
+    {
+      "finding": "Once AES-NI eliminates software AES latency, single-core MultigarblingMode<4> producer serialization (4.17 claims/min) trails W=8 independent AES-NI zero-alloc ring lanes (8.46 claims/min) by 2.03x while preserving independent garbling domains; v15 GPU hardware gate remains blocked (202 MHz P4 / 12,766 MiB VRAM).",
+      "id": "NEG-27-multigarble4-trails-independent-aesni-lanes-and-gpu-gate-blocked-v15",
+      "reproduced": true
+    },
+    {
+      "finding": "Optimized Rust fips204 ML-DSA-44 BFT clusters (44.2x-55.0x faster verify, 4,041 certs/s) still rely on explicitly labeled simulated monotonic storage with zero physical TPM/HSM assurance, and BatchedSettlement.lean constructively proves rollback permits stateful PQ leaf reuse.",
+      "id": "NEG-28-rust-mldsa-bft-simulated-counter-no-physical-hw-and-batched-rollback-reuse-proved",
+      "reproduced": true
+    },
+    {
+      "finding": "Under an 80W laptop GPU cap that passes the exclusive hardware gate (1,001.29 M/s, 1,500 MHz P4, 0 competing apps), sustained 422 n=74 signing crosses 86-87C and trips a hysteretic P8 (180 MHz / ~18W) firmware thermal latch causing 29/29 right-censored 422 trials (43/72 = 59.72% CI95 [0.4750, 0.7112], KM p50=46.71s vs success-only 11.32s, KM p75/p90/p95 UNIDENTIFIED) and 1/1 censored 224 trial (71/72 = 98.61% CI95 [0.9250, 0.9996]); neither reduced cohort clears the >95% two-sided lower bound.",
+      "id": "NEG-29-80w-laptop-gpu-86c-firmware-thermal-latch-breaks-422-n74-95pct-lb",
+      "reproduced": true
+    },
+    {
+      "finding": "v16 GPU gate caught competing host workloads (9,017 MiB VRAM, 99% util, 15W P8 180 MHz) and unprivileged nvidia-smi -pl refusal (Insufficient Permissions) while preserving firmware thermal protections; independent replay of all 154 liveness-v5 trials confirms strong positive serial censoring correlation on 422 n=74 (r1=+0.7019, N_eff=18.4, max run=10, permutation p=0.003, block-bootstrap CI [0.3889, 0.7778], M=8 campaign reliability 0.1762).",
+      "id": "NEG-30-v16-gpu-tdp-permissions-blocked-and-422-correlated-outage-clustering",
+      "reproduced": true
+    },
+    {
+      "finding": "Pinned spartan-whir@14d6da4 enforces MAX_SECURITY_BITS=123 (8-element KoalaBear Poseidon2 digest), rejecting 128-bit (SecurityAboveMaximum) and 123-bit composed setup (attainable=121), while monolithic DirectSparse already inflates verifier gates to 353.1M at K=128 (4.14x the O(1) 85.3M fold root); in-circuit SNARK-in-SNARK IVC arithmetization remains projected rather than executed.",
+      "id": "NEG-31-spartan-whir-max-123bit-koalabear-digest-blocks-128bit-and-monolithic-directsparse-blowup",
+      "reproduced": true
+    },
+    {
+      "finding": "In the isolated experimental P2MR+CTV/TXHASH+SHRINCS prototype (strictly rejected by stock Core 31.1), OP_CTV rejects 1-byte OP_RETURN batch root tampering, unbatched K=8,192 Lightninger exhausts a 100k-cycle physical TPM 2.0 NV counter in 2.03 days (vs 45.6 yrs batched), SQLite WAL crash recovery provides zero physical hardware rollback protection, and unfolded native PQ fails SatsHedgeZero C=4 and Lightninger C=1 concurrent dispute margins.",
+      "id": "NEG-32-batched-p2mr-root-tamper-rejected-and-unbatched-tpm2-nv-wear-exhaustion-in-2-days",
+      "reproduced": true
+    },
+    {
+      "finding": "CorrelatedThermalBatch.lean (expanding Lean 4.19.0 suite to 140 sorry-free audited theorems across 18 modules) proves hysteretic multi-trial blackout runs, correlated-vs-IID failure-run divergence, campaign reliability degradation, binary-tree leaf-tamper invalidation, domain-separated anti-replay, and constructs a volatile crash-rollback OTS leaf-reuse counterexample alongside rollback-immune stateless PQ authorization.",
+      "id": "NEG-33-correlated-thermal-lean-theorems-and-volatile-crash-rollback-leaf-reuse-proved",
+      "reproduced": true
+    }
+  ],
+  "schema": "bitvm-arena-espressovm-verdict-v7",
+  "tranche": "EspressoVM-16"
+}
