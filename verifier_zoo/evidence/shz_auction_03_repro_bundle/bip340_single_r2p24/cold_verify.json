@@ -1,0 +1,15 @@
+{
+  "decoded_public_state": null,
+  "mutated_public_rejected": true,
+  "peak_rss_bytes": 1383075840,
+  "proof_bytes": 713088,
+  "proof_sha256": "c253d4040183d70f0751159956d632d615d4edb6739220622ec8daae43112921",
+  "public_field_elements": 32,
+  "public_inputs_sha256": "e982bf3343ffc4a94822f394e314069c365eaef884622d2d1a47c0a2dd4a4b70",
+  "relation_id": "experimental/shz-bip340-single/v1",
+  "schema": "shz-whir-cold-verify/v2",
+  "total_seconds": 8.013590851,
+  "verified": true,
+  "verify_seconds": 0.024946081,
+  "vk_sha256": "eeda6aab5705af9bb3566e2625bc1fe42c0e633ed31b08ffae0f175a314346ae"
+}

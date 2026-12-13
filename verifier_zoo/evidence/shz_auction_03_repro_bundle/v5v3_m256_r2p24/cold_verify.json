@@ -1,0 +1,77 @@
+{
+  "decoded_public_state": {
+    "btc_sha256_settlement_commit_hex": "5031fdc99b29291b515db4da73972ac2cf449ee39b061077f5b44ccb94ac4474",
+    "end_fill_id": 332,
+    "epoch_id": 1,
+    "fee_account_id": 999000,
+    "fills_root_felts": [
+      1821867098,
+      2106882893,
+      1244237178,
+      152589451,
+      465762784,
+      1873865072,
+      2114246929,
+      560636092
+    ],
+    "oracle_hdr_felts": [
+      2052210904,
+      2066141825,
+      85433341,
+      1734990583,
+      1450626845,
+      897173693,
+      1651851456,
+      1289274626
+    ],
+    "post_acct_root_felts": [
+      1371157786,
+      1970272009,
+      688102617,
+      1474638917,
+      1687694022,
+      1532656753,
+      2051358162,
+      446426987
+    ],
+    "pre_acct_root_felts": [
+      958256667,
+      934626730,
+      586252991,
+      1302325148,
+      2064821041,
+      717379658,
+      254325019,
+      2114831128
+    ],
+    "settlement_alloc_root_felts": [
+      905656433,
+      1863227179,
+      1847927639,
+      1912401452,
+      1072737243,
+      1309210493,
+      2128188663,
+      1416689812
+    ],
+    "shard_index": 0,
+    "start_fill_id": 1,
+    "totals_sats": [
+      237592970,
+      237474381,
+      118589
+    ]
+  },
+  "mutated_public_rejected": true,
+  "peak_rss_bytes": 1447747584,
+  "proof_bytes": 721016,
+  "proof_sha256": "54403ec53b5b309d095680be78cf947164cb4dd6b7d52b33e1987a73df6717b7",
+  "public_field_elements": 83,
+  "public_inputs_sha256": "40207b9132b0b6137f63bd61846bcb4aad7d18de55d46b468d4b55e708418ec2",
+  "relation_id": "v5_p2_sorted_btc_v3",
+  "schema": "shz-whir-cold-verify/v2",
+  "total_seconds": 7.835098732,
+  "verified": true,
+  "verify_seconds": 0.031662271,
+  "vk_sha256": "e6f1d008d71c8acc53cfae0fb3d9b2501809c248b5ee48c89684b3c63de01d64"
+}
