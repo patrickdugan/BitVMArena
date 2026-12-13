@@ -1,0 +1,142 @@
+{
+  "backend": "gpu",
+  "capabilities": {
+    "full_1child_recursive_fits_6gib_rss": false,
+    "funded_verdict_binding": false,
+    "native_verification": true,
+    "production_ready": false
+  },
+  "gpu_hydration": {
+    "fixed_gpu_commit_ms": 1305.261364,
+    "gpu_d2h_bytes": 671088608,
+    "gpu_d2h_ms": 59.7695369720459,
+    "gpu_h2d_bytes": 536870912,
+    "gpu_h2d_ms": 73.6220784781035,
+    "gpu_kernel_ms": 353.1419563293457,
+    "peak_vram_bytes": 1212153824,
+    "resident_handoff_hits": 1,
+    "spark_tables_ms": 1814.755713,
+    "vk_fixed_commitments_matched": true
+  },
+  "gpu_telemetry": {
+    "backend": "cuda-rtx5080-sm120-zero-fork",
+    "cpu_fallback_dft_calls": 0,
+    "gpu_d2h_bytes": 1094255448,
+    "gpu_d2h_ms": 154.7751040160656,
+    "gpu_dft_calls": 17,
+    "gpu_grind_calls": 47,
+    "gpu_grind_kernel_ms": 354.75174129009247,
+    "gpu_h2d_bytes": 1329122616,
+    "gpu_h2d_ms": 218.2812155066058,
+    "gpu_kernel_ms": 545.0000948309898,
+    "gpu_mle_eval_calls": 2,
+    "gpu_mmcs_calls": 17,
+    "peak_vram_bytes": 1215164456,
+    "phase_timings_ms": {
+      "fixed_ood_prep": 17.322445,
+      "observe_and_pad": 1.839636,
+      "r1cs_outer_inner": 269.27101799999997,
+      "read_commit": 1406.6172909999998,
+      "read_tables_compute": 145.57413699999998,
+      "spark_fixed_open": 1147.873242,
+      "spark_products": 2674.098223,
+      "spark_read_open": 1124.5165800000002,
+      "wire_convert": 1.484819,
+      "witness_commit": 41.905737,
+      "witness_open": 131.94065799999998
+    },
+    "resident_handoff_hits": 3,
+    "vram_cap_bytes": 3221225472
+  },
+  "info": {
+    "balanced_3way_abc": true,
+    "bounded_merkle_queries": 64,
+    "max_nnz": 1503195,
+    "merkle_depth": 18,
+    "nnz_a": 1503195,
+    "nnz_b": 1503195,
+    "nnz_c": 1503194,
+    "num_cons": 693314,
+    "padded_cons_pow2": 1048576,
+    "per_leaf_hash_cons": 749,
+    "per_merkle_level_cons": 554,
+    "profile_recursion_sensitivity": [
+      {
+        "est_1child_cons": 11501477,
+        "est_1child_pow2": 16777216,
+        "est_2to1_cons": 23002954,
+        "est_2to1_pow2": 33554432,
+        "est_leaf_hashes": 1092,
+        "est_merkle_steps": 17411,
+        "fits_6gib_rss_transparent_whir": false,
+        "profile": "r2_f6_4_p24"
+      },
+      {
+        "est_1child_cons": 7736911,
+        "est_1child_pow2": 8388608,
+        "est_2to1_cons": 15473822,
+        "est_2to1_pow2": 16777216,
+        "est_leaf_hashes": 728,
+        "est_merkle_steps": 11600,
+        "fits_6gib_rss_transparent_whir": false,
+        "profile": "r3_f6_4_p24"
+      },
+      {
+        "est_1child_cons": 5860445,
+        "est_1child_pow2": 8388608,
+        "est_2to1_cons": 11720890,
+        "est_2to1_pow2": 16777216,
+        "est_leaf_hashes": 546,
+        "est_merkle_steps": 8705,
+        "fits_6gib_rss_transparent_whir": false,
+        "profile": "r4_f6_4_p24"
+      },
+      {
+        "est_1child_cons": 5739979,
+        "est_1child_pow2": 8388608,
+        "est_2to1_cons": 11479958,
+        "est_2to1_pow2": 16777216,
+        "est_leaf_hashes": 534,
+        "est_merkle_steps": 8520,
+        "fits_6gib_rss_transparent_whir": false,
+        "profile": "r4_f6_4_p26"
+      },
+      {
+        "est_1child_cons": 3978439,
+        "est_1child_pow2": 4194304,
+        "est_2to1_cons": 7956878,
+        "est_2to1_pow2": 8388608,
+        "est_leaf_hashes": 364,
+        "est_merkle_steps": 5800,
+        "fits_6gib_rss_transparent_whir": false,
+        "profile": "r6_f7_4_p24"
+      }
+    ],
+    "relation_id": "experimental/shz-whir-recursive-probe/v2",
+    "sumcheck_rounds_checked": 8,
+    "value_domain_size": 2097152
+  },
+  "key_cache_hit": false,
+  "key_cache_schema": "shz-whir-keycache/v3",
+  "key_cache_tag": "shz03_recprobev2_q64_d18_r8_r2_f6_4_p24",
+  "ok": true,
+  "peak_rss_bytes": 4009873408,
+  "proof_bytes": 719564,
+  "proof_sha256": "eb1733dfc307d82d7e1f8a80f49909c75253715c3d7f27237b8d1d3e29ef9962",
+  "public_inputs_sha256": "b2aa364221c145865d59b9753cc475f379e2f349c4a469d5c48739a617498eb6",
+  "relation_id": "experimental/shz-whir-recursive-probe/v2",
+  "schema": "shz-auction-03/recursive-probe-v2-receipt/v1",
+  "soundness_assumption": "JohnsonBound",
+  "timing_seconds": {
+    "native_verify": 0.019787816,
+    "prove": 6.967589806,
+    "setup": 10.620678777,
+    "synthesis": 0.212470392,
+    "total": 25.461322101
+  },
+  "vk_bin_path": "spark_vk.bin",
+  "vk_bytes": 90192677,
+  "vk_sha256": "9e6c25ac2022e0e0778fe797143e55965d20e37cbbbb0eb5a8a4ff1abd8ffd70",
+  "vram_cap_mib": 3072,
+  "whir_profile": "r2_f6_4_p24"
+}
