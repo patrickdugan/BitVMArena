@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -13,6 +14,22 @@ from .engine import Arena
 from .fixtures import fixtures
 from .monitor import MONITORS
 from .runner import calibrate, evaluate, replay, verify_transcript
+
+
+def _write_secret_file(path: Path, content: str) -> None:
+    """Create a secret-bearing file atomically with owner-only permissions (0600 on POSIX)."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if os.name != "nt":
+        os.chmod(path.parent, 0o700)
+    flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL
+    if hasattr(os, "O_NOFOLLOW"):
+        flags |= os.O_NOFOLLOW
+    try:
+        fd = os.open(path, flags, 0o600)
+    except FileExistsError as exc:
+        raise ValidationError("this state directory already holds a stage; use a new one per wave") from exc
+    with os.fdopen(fd, "w", encoding="utf-8") as handle:
+        handle.write(content)
 
 
 def emit(value, output=None):
@@ -225,9 +242,7 @@ def testnet4_command(args):
             raise ValidationError("this state directory already holds a stage; use a new one per wave")
         node = testnet4.StagingNode(args.rpc_port, args.cookie, args.wallet).check()
         stage = testnet4.new_stage()
-        state.mkdir(parents=True, exist_ok=True)
-        (state / "stage.json").write_text(json.dumps(testnet4.stage_record(stage, private=True), indent=1),
-                                          encoding="utf-8")
+        _write_secret_file(state / "stage.json", json.dumps(testnet4.stage_record(stage, private=True), indent=1))
         report = testnet4.run_wave(node, rows, stage, state, wave=wave)
         (state / "report.json").write_text(json.dumps(report, indent=1, sort_keys=True), encoding="utf-8")
     emit(report, args.output)
@@ -275,9 +290,7 @@ def cashu_testnet4_command(args):
         node = testnet4.StagingNode(args.rpc_port, args.cookie, args.wallet).check()
         stage = ct4.new_stage()
         rows = ct4.select(stage, args.row, args.wave)
-        state.mkdir(parents=True, exist_ok=True)
-        (state / "stage.json").write_text(json.dumps(ct4.stage_record(stage, private=True), indent=1),
-                                          encoding="utf-8")
+        _write_secret_file(state / "stage.json", json.dumps(ct4.stage_record(stage, private=True), indent=1))
         report = ct4.run_wave(node, rows, stage, state, wave=wave)
         (state / "report.json").write_text(json.dumps(report, indent=1, sort_keys=True), encoding="utf-8")
     emit(report, args.output)

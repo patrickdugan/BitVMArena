@@ -39,6 +39,7 @@ import hashlib
 import io
 import json
 import os
+import re
 import subprocess
 import sys
 import zipfile
@@ -182,27 +183,46 @@ def package_zip():
     return buffer.getvalue()
 
 
+_WSL_DISTRO_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$")
+_SSH_TARGET_RE = re.compile(
+    r"^(?:[A-Za-z0-9_][A-Za-z0-9._-]{0,63}@)?(?:\[[0-9A-Fa-f:]+\]|[A-Za-z0-9][A-Za-z0-9._-]{0,252})$"
+)
+
+
+def _check_ssh_path(value, label):
+    text = str(value)
+    if not text or any(ord(c) < 0x20 or ord(c) == 0x7f for c in text):
+        raise ValidationError(f"invalid {label} path")
+    return text
+
+
 def host_command(spec, ssh_identity=None, ssh_config=None):
     """argv for one party process, and whether the package archive is shipped on stdin.
     `spec`: local | zip (a local process that imports the shipped archive, as a remote host
     does) | wsl | wsl:<distro> | ssh:<user@host>."""
+    if not isinstance(spec, str):
+        raise ValidationError("host spec must be a string")
     code = "import base64;exec(base64.b64decode('%s'))" % base64.b64encode(BOOTSTRAP.encode()).decode()
     if spec == "local":
         return [sys.executable, "-m", "bitvm_corpus.party"], False
     if spec == "zip":
         return [sys.executable, "-I", "-c", code], True
-    if spec == "wsl" or spec.startswith("wsl:"):
+    if spec == "wsl":
+        return ["wsl.exe", "-e", "python3", "-c", code], True
+    if spec.startswith("wsl:"):
         distro = spec[4:]
-        return ["wsl.exe"] + (["-d", distro] if distro else []) + ["-e", "python3", "-c", code], True
+        if not _WSL_DISTRO_RE.fullmatch(distro):
+            raise ValidationError("wsl distro must be a valid distribution name")
+        return ["wsl.exe", "-d", distro, "-e", "python3", "-c", code], True
     if spec.startswith("ssh:"):
         target = spec[4:]
-        if not target or target.startswith("-") or any(c.isspace() for c in target):
+        if not _SSH_TARGET_RE.fullmatch(target):
             raise ValidationError("ssh host must be user@host")
-        argv = ["ssh"] + (["-F", str(ssh_config)] if ssh_config else [])
+        argv = ["ssh"] + (["-F", _check_ssh_path(ssh_config, "ssh_config")] if ssh_config else [])
         argv += ["-o", "BatchMode=yes", "-o", "ConnectTimeout=15", "-o", "ServerAliveInterval=15"]
         if ssh_identity:
-            argv += ["-i", str(ssh_identity)]
-        return argv + [target, f'python3 -c "{code}"'], True
+            argv += ["-i", _check_ssh_path(ssh_identity, "ssh_identity")]
+        return argv + ["--", target, f'python3 -c "{code}"'], True
     raise ValidationError("host must be local, zip, wsl, wsl:<distro> or ssh:<user@host>")
 
 
@@ -210,6 +230,8 @@ class PartyProcess:
     """One party as a child process: one JSON request per line, one reply per line."""
 
     def __init__(self, role, spec="local", ssh_identity=None, log_dir=None, ssh_config=None):
+        if role not in ROLES:
+            raise ValidationError(f"unknown party role: {role!r}")
         argv, shipped = host_command(spec, ssh_identity, ssh_config)
         self.role, self.spec = role, spec
         log = (Path(log_dir) / f"{role}.stderr.log").open("wb") if log_dir else subprocess.DEVNULL

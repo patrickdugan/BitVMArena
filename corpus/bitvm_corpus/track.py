@@ -287,8 +287,11 @@ def audit_transactions(case, keys=None):
             txin.amount, txin.script_pubkey = prev["amount"], bytes.fromhex(prev["script_pubkey"])
         signature_failure = commitment_failure = False
         for index, txin in enumerate(tx.inputs):
-            if len(txin.witness) == 1 and len(txin.witness[0]) in (64, 65) \
-                    and txin.script_pubkey[:2] == b"\x51\x20":
+            is_p2tr = len(txin.script_pubkey) == 34 and txin.script_pubkey[:2] == b"\x51\x20"
+            if is_p2tr and len(txin.witness) == 0:
+                signature_failure = True
+                continue
+            if is_p2tr and len(txin.witness) == 1:
                 # Taproot key path: the signature must verify against the output key.
                 if not check_signature(tx, index, None, txin.script_pubkey[2:], txin.witness[0]):
                     signature_failure = True

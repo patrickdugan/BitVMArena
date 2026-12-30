@@ -379,11 +379,15 @@ class TapTree:
 
     def tweaked_secret(self, secret):
         """Key-path secret for an internal key whose secret is known (test keys only)."""
+        integer(secret, "test secret", 1, N - 1)
         point = multiply(secret)
         if point[0].to_bytes(32, "big") != self.internal_key:
             raise ValidationError("secret does not match the internal key")
         d = secret if point[1] % 2 == 0 else N - secret
-        return (d + self._info[3]) % N
+        tweaked = (d + self._info[3]) % N
+        if tweaked == 0:
+            raise ValidationError("tweaked secret is zero")
+        return tweaked
 
 
 @dataclass(frozen=True)
@@ -474,7 +478,11 @@ class _Reader:
         first = self.take(1)[0]
         if first < 253:
             return first
-        return int.from_bytes(self.take({253: 2, 254: 4, 255: 8}[first]), "little")
+        size, minimum = {253: (2, 253), 254: (4, 0x10000), 255: (8, 0x100000000)}[first]
+        value = int.from_bytes(self.take(size), "little")
+        if value < minimum:
+            raise ValidationError("non-canonical CompactSize")
+        return value
 
     def vector(self):
         return self.take(self.compact())
@@ -530,10 +538,16 @@ class Transaction:
         outputs = []
         for _ in range(reader.compact()):
             value = struct.unpack("<q", reader.take(8))[0]
+            if not 0 <= value <= 21_000_000 * 100_000_000:
+                raise ValidationError("output value out of range")
             outputs.append((value, reader.vector()))
         if segwit:
+            if not inputs:
+                raise ValidationError("segwit transaction must have at least one input")
             for txin in inputs:
                 txin.witness = [reader.vector() for _ in range(reader.compact())]
+            if not any(txin.witness for txin in inputs):
+                raise ValidationError("segwit marker present with empty witness")
         locktime = struct.unpack("<I", reader.take(4))[0]
         if reader.offset != len(reader.data):
             raise ValidationError("trailing bytes after transaction")
