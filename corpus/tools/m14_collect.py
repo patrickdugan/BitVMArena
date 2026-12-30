@@ -62,28 +62,41 @@ def annotate(source):
     return 0
 
 
+MAX_RESPONSE_BYTES = 16_777_216
+
+
 def get(path):
     request = urllib.request.Request(f"https://api.github.com/repos/{ARENA}/{path}",
                                      headers={"Accept": "application/vnd.github+json", "User-Agent": "m14-collect"})
     with urllib.request.urlopen(request, timeout=60) as response:
-        return json.load(response)
+        body = response.read(MAX_RESPONSE_BYTES + 1)
+    if len(body) > MAX_RESPONSE_BYTES:
+        raise SystemExit("GitHub API response exceeded 16 MiB limit")
+    return json.loads(body.decode("utf-8"))
 
 
 def read_ci(run_id):
     """The same as read_directory, from the annotations of a "Record M14 runs" workflow run."""
-    run = get(f"actions/runs/{run_id}")
+    run_id_str = str(run_id)
+    if not re.fullmatch(r"[0-9]+", run_id_str) or int(run_id_str) <= 0:
+        raise SystemExit(f"invalid GitHub Actions run_id: {run_id!r}")
+    run_num = int(run_id_str)
+    run = get(f"actions/runs/{run_num}")
     if run["conclusion"] != "success":
-        raise SystemExit(f"workflow run {run_id} is {run['status']}/{run['conclusion']}")
+        raise SystemExit(f"workflow run {run_num} is {run['status']}/{run['conclusion']}")
     notes = {}
-    for job in get(f"actions/runs/{run_id}/jobs?per_page=50")["jobs"]:
-        for a in get(f"check-runs/{job['id']}/annotations?per_page=100"):
+    for job in get(f"actions/runs/{run_num}/jobs?per_page=50")["jobs"]:
+        job_id = job.get("id")
+        if type(job_id) is not int or job_id <= 0:
+            raise SystemExit(f"invalid job id from GitHub API: {job_id!r}")
+        for a in get(f"check-runs/{job_id}/annotations?per_page=100"):
             if (a.get("title") or "").startswith("m14-"):
                 notes[a["title"]] = json.loads(a["message"])
     binary = notes["m14-binary"]
     if binary["commit"] != PIN["commit"]:
-        raise SystemExit(f"run {run_id} recorded {binary['commit']}, tools/m14_record.json pins {PIN['commit']}")
+        raise SystemExit(f"run {run_num} recorded {binary['commit']}, tools/m14_record.json pins {PIN['commit']}")
     runs = {name: (notes[f"m14-run {name}"]["record"], notes[f"m14-run {name}"]["resources"]) for name in NAMES}
-    where = {"where": "github-actions", "workflow": "Record M14 runs", "run_id": int(run_id),
+    where = {"where": "github-actions", "workflow": "Record M14 runs", "run_id": run_num,
              "url": run["html_url"], "arena_commit": run["head_sha"]}
     return binary["binary_sha256"], runs, where
 

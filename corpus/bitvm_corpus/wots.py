@@ -74,10 +74,26 @@ def witness_items(pairs):
     return items
 
 
+def decode_scriptnum(data):
+    """Minimal CScriptNum decoder matching Bitcoin Core Tapscript MINIMALDATA rules."""
+    if not data:
+        return 0
+    if len(data) > 4:
+        raise ValidationError("script number exceeds 4 bytes")
+    if (data[-1] & 0x7f) == 0:
+        if len(data) == 1 or (data[-2] & 0x80) == 0:
+            raise ValidationError("non-minimal script number encoding")
+    negative = bool(data[-1] & 0x80)
+    raw = bytearray(data)
+    raw[-1] &= 0x7f
+    magnitude = int.from_bytes(raw, "little")
+    return -magnitude if negative else magnitude
+
+
 def parse_items(items, count):
     if len(items) != 2 * count:
         raise ValidationError("wrong number of Winternitz witness items")
-    return [(items[2 * i], int.from_bytes(items[2 * i + 1], "little")) for i in range(count)]
+    return [(items[2 * i], decode_scriptnum(items[2 * i + 1])) for i in range(count)]
 
 
 def check_pairs(keys, pairs, n0, checksum=True):

@@ -219,8 +219,10 @@ def read_slots(text):
         c = text[i]
         if c == '"':
             j = i + 1
-            while text[j] != '"':
+            while j < n and text[j] != '"':
                 j += 2 if text[j] == "\\" else 1
+            if j >= n:
+                raise ValidationError("unterminated JSON string")
             raw = text[i + 1:j]
             if is_hex(raw):
                 case += [1 if ch.isupper() else 0 for ch in raw if ch.lower() in "abcdef"]

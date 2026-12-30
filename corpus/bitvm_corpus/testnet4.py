@@ -23,11 +23,13 @@ from __future__ import annotations
 
 import base64
 import http.client
+import ipaddress
 import itertools
 import json
 import secrets as entropy
 import threading
 import time
+import urllib.parse
 from datetime import datetime, timezone
 from decimal import Decimal
 from pathlib import Path
@@ -263,6 +265,29 @@ def stage_descriptors(stage):
 
 # --- the node ----------------------------------------------------------------------------
 
+def _is_loopback_host(host):
+    if not isinstance(host, str) or not host:
+        return False
+    if host.lower() == "localhost":
+        return True
+    try:
+        return ipaddress.ip_address(host.strip("[]")).is_loopback
+    except ValueError:
+        return False
+
+
+def _validate_wallet(wallet):
+    if not isinstance(wallet, str):
+        raise ValidationError("wallet name must be a string")
+    if wallet and (
+        any(ord(c) < 0x20 or ord(c) == 0x7f for c in wallet)
+        or any(ch in wallet for ch in ("/", "\\", "?", "#"))
+        or ".." in wallet
+    ):
+        raise ValidationError("invalid wallet name")
+    return wallet
+
+
 class StagingNode:
     """JSON-RPC client for an existing node and one of its wallets. It never mines, and it
     refuses any chain but the one it was built for (testnet4, or regtest for a rehearsal)."""
@@ -270,13 +295,26 @@ class StagingNode:
     def __init__(self, port, cookie, wallet, *, chain=NETWORK, host="127.0.0.1", timeout=60):
         if chain not in (NETWORK, "regtest"):
             raise ValidationError("a staging node is testnet4 or a regtest rehearsal")
-        self.host, self.port, self.cookie = host, int(port), Path(cookie)
-        self.wallet, self.chain, self.timeout = wallet, chain, timeout
+        if not _is_loopback_host(host):
+            raise ValidationError("staging RPC host must be a loopback address")
+        if isinstance(port, bool):
+            raise ValidationError("RPC port must be an integer in [1, 65535]")
+        try:
+            port_num = int(port)
+        except (TypeError, ValueError) as exc:
+            raise ValidationError("RPC port must be an integer in [1, 65535]") from exc
+        if not 1 <= port_num <= 65535:
+            raise ValidationError("RPC port must be an integer in [1, 65535]")
+        self.host, self.port, self.cookie = host, port_num, Path(cookie)
+        self.wallet, self.chain, self.timeout = _validate_wallet(wallet), chain, timeout
         self._ids, self._lock = itertools.count(1), threading.Lock()
         # Many cases share one node: cap concurrent calls below Core's RPC work queue.
         self._slots = threading.BoundedSemaphore(RPC_SLOTS)
 
     def _call(self, method, params, wallet):
+        if wallet and not self.wallet:
+            raise ValidationError("wallet name is required for wallet RPC calls")
+        target = f"/wallet/{urllib.parse.quote(self.wallet, safe='')}" if wallet else "/"
         credentials = self.cookie.read_text(encoding="ascii").strip()
         with self._lock:
             request_id = next(self._ids)
@@ -285,7 +323,7 @@ class StagingNode:
             with self._slots:
                 connection = http.client.HTTPConnection(self.host, self.port, timeout=self.timeout)
                 try:
-                    connection.request("POST", f"/wallet/{self.wallet}" if wallet else "/", body,
+                    connection.request("POST", target, body,
                                        {"Authorization": "Basic " + base64.b64encode(credentials.encode()).decode(),
                                         "Content-Type": "application/json"})
                     response = connection.getresponse()
